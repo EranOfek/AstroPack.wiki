@@ -100,7 +100,7 @@ Installer.compileAllMex
 % # Several spectral linraries.
 %% 
 % In order to see the available external data files:
-
+<code>
 I = Installer; % create an Installer object
 I.seeAvailableData
 %% 
@@ -110,6 +110,7 @@ I = Installer;
 I.install('earthGravity');
 I.install('MinorPlanets');
 I.install('cats');
+</code>
 %% 
 % By default, the data directory will be located in ~matlab/data/
 %% Install additional software
