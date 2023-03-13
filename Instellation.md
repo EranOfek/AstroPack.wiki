@@ -13,7 +13,7 @@ To install, download from github: https://github.com/EranOfek/AstroPack, or alte
 We recommend installing AstroPack in the user ~matlab directory (although this is not mandatory).
 
 
-```
+```matlab
 git clone https://github.com/EranOfek/AstroPack
 mv AstroPack AstroPack.git
 cd AstroPack.git
