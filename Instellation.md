@@ -7,7 +7,23 @@
 * MATLAB v2020b or later on Linux or Windows
 * The following matlab toolboxes are required: communication_toolbox, image_toolbox, map_toolbox, signal_blocks, signal_toolbox, statistics_toolbox, symbolic_toolbox.
 
+## Install
 
+To install, download from github: https://github.com/EranOfek/AstroPack, or alternatively install git (version 2.33 or higher) and run the following commands:
+We recommend installing AstroPack in the user ~matlab directory (although this is not mandatory).
+
+
+```
+git clone https://github.com/EranOfek/AstroPack
+mv AstroPack AstroPack.git
+cd AstroPack.git
+git checkout dev1
+```
+
+
+## startp
+
+Set ASTROPACK_PATH to AstroPack repoistory root folder
 
 
 
