@@ -1,5 +1,6 @@
 * About
 * [Installation](Install#Installation)
-  * Install AstroPack
-  * data and catalogs
+  * [startup file](startupfiles)
+  * [data and catalogs]
+  * [ds9](ds9andxpa)
 * Image processing 
