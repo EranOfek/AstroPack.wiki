@@ -20,7 +20,7 @@ cd AstroPack.git
 git checkout dev1
 ```
 
-## startp file
+# startp file
 
 matlab startup file allows for running a set of commands on matlab startup. MATLAB will automatically look for a startup.m file in its default search path, and execute this file.
 As part of AstroPack we maintain our recomended startup file. This file is available in: AstroPack/matlab/startup/startup.m
@@ -45,7 +45,7 @@ If needed, after instellation, or update, it is recomended to recompile the code
 Installer.compileAllMex
 ```
 
-## Install data files
+# Data files
 
 Some functionality of AstroPack depends on additional data files. Some of these data files are updated constantly, or are very large, and therefore are not distributed with AstroPack.
 Examples for external data files includes:
@@ -69,7 +69,7 @@ I.install('MinorPlanets');
 I.install('cats');
 ```
 
-## ds9 and xpa
+# ds9 and xpa
 
 ds9 is an astronomical image viewing software, while xpa is a protocol that allows to communicate with ds9 from the command line.
 ds9 is available from: https://sites.google.com/cfa.harvard.edu/saoimageds9
