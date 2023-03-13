@@ -1,3 +1,17 @@
+# Installation
+
+## Requirements
+
+* Ubuntu Linux 16.04 or later
+* Windows 7 or 10
+* MATLAB v2020b or later on Linux or Windows
+* The following matlab toolboxes are required: communication_toolbox, image_toolbox, map_toolbox, signal_blocks, signal_toolbox, statistics_toolbox, symbolic_toolbox.
+
+
+
+
+
+
 Table of Contents</span></div><div  class = 'S3'><a href = "#H_B90C4E33"><span>General
 </span></a><a href = "#H_003DB9E3"><span>Requirements
 </span></a><a href = "#H_BCEB3D18"><span>Environment Variables
