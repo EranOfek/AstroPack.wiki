@@ -1,1 +1,0 @@
-MAATv2 include tools for the analysis and reduction of astronomical data, and research in astrophysics.
