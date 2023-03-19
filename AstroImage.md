@@ -76,7 +76,7 @@ isemptyImage(AI)  % will return [0 0] because the image is non empty
 [ValIm, ValBack] = getImageVal(AI(1),[10,20],[10,20]); % get Image and Back value at some X, Y positions
 ```
 
-## Header Related Methods
+### Header Related Methods
 * isImType - Check if header IMTYPE keyword value equal some type.
 * julday - Return the Julian day for AstroImage object. If the julian day is not available, then it will be calculated from some of the dates keywords.
 * getStructKey - Get multiple keys from headers in multiple AstroImage and store in a structure array.
