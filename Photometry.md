@@ -134,9 +134,12 @@ Several relevant routines for photometry are implemented in AstroPack. We list t
 
 ## Examples
 
-Here are a few examples for image analysis, including source detection and measurements on astronomical images. We assume that the images are bias subtracted and flat-divided.
+Here are a few examples of image analysis, including source detection and measurements on astronomical images. We assume that the images are bias subtracted and flat-divided.
 
 ### Aperture photometry
+
+The following example reads images from the disk into an AstroImage object, measures the image background and variance, and stores it in the AstroImage object. The last command in this example, finds the sources using matched filter and measures their properties, including first and second moments, aperture photometry, and convolution-based PSF photometry.
+The catalog data is stored in the CatData property in the AstroImage object. The CatData property contains an AstroCatalog object with the found sources catalog.
 
 ```matlab
 % Select some fits images
@@ -154,6 +157,7 @@ AI = imProc.sources.findMeasureSources(AI);
 ```
 
 ### PSF photometry
+
 After the source detection and aperture photometry is performed, we can add PSF photometry data to the AstroCatalog associated with the AstroImage:
 
 ```matlab
@@ -174,7 +178,7 @@ AI = imProc.sources.psfFitPhot(AI);
 
 Forced photometry is important when we would like to perform photometry on faint targets that may not be detected in all the images.
 The basic routine for forced photometry is imProc.sources.forcedPhot. This routine start with an AstroImage containing a calibrated image, MASK image and optionally a catalog and PSF, and performs the following steps:
-1. Given a stationary or moving source coordinates, it looks for an additional GAIA star near the target.
+1. Given stationary or moving source coordinates, it looks for an additional GAIA star near the target.
 2. For the source + GAIA reference stars, it performs moment estimation and aperture photometry.
 3. Estimate the PSF (if not provided)
 4. Perform PSF photometry on the targets.
