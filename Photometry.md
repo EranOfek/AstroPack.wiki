@@ -69,18 +69,15 @@ A few questions arise:
 What is the best aperture radius?
 What should we do about the fact that the image is pixelated, and the sum within a circular aperture is not straightforward to calculate.
 #### Aperture radius
-Since the variance of the read noise and background are increasing like the aperture radius squared, while the flux in the source is increasing slower than there is an aperture radius that maximizes the S/N for measurements of aperture photometry. For a circular symmetric PSF described by a function the S/N for measurement is given by:
-
-$(S/N)^{2}_{meas} = \frac{t\int_{0}^{r}{P(r)dr}}{\sqrt{\pi r^{2} Bt  +\pi r^{2} R^2 + t\int_{0}^{r}{P(r)dr}}}$
-
-Here we absorbed the dark current into the background term since both of them are linear with the integration time. There is usually an optimal  that will maximize this equation. However, this optimal aperture radius is flux dependent. Typically, a reasonable aperture to use is aperture-radius which equal to about 1.25 times the FWHM of the PSF. 
+Since the variance of the read noise and background are increasing like the aperture radius squared, while the flux in the source is increasing slower then there is an aperture radius that maximizes the S/N for measurements of aperture photometry. 
+There is usually an optimal aperture radius that will maximize this equation. However, this optimal aperture radius is flux dependent. Typically, a reasonable aperture to use is aperture-radius which equals about 1.25 times the FWHM of the PSF. 
 
 #### Aperture pixelization
 The main problem with aperture pixelization is that sources at different sub-pixel positions (which we call here pixel phase) will have a different aperture, and this may affect the photometry. [Bickerton & Lupton (2013)](https://ui.adsabs.harvard.edu/abs/2013MNRAS.431.1275B/abstract) present an algorithm to solve this problem using sinc interpolation. The author's preference, also implemented in AstroPack is to apply a sinc interpolation, using sub-pixel fft shift, on the pixelated aperture according to the source sub-pixel position. In this case, the aperture remains pixelated, but we use the same pixelization for all the sources.
 
 
 ### PSF photometry
-In PSF photometry we fit a PSF-shape to a source. The PSF is usually estimated based on bright sources, and the fitting process may have several free parameters, including the source position, flux, and sometimes the background level may be fitted too.
+In PSF photometry we fit a PSF shape to a source. The PSF is usually estimated based on bright sources, and the fitting process may have several free parameters, including the source position, and flux, and sometimes the background level may be fitted too.
 In some cases, for example, when we are interested in measuring faint sources with known positions,  we are forcing the position of the source and fitting only the flux -- a process called forced PSF photometry.
 PSF photometry can be done with several levels of complexity:
 Single source fitting - Each source is fitted individually.
