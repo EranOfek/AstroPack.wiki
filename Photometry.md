@@ -156,6 +156,15 @@ AI = imProc.background.background(AI, 'SubSizeXY',[256 256]);
 AI = imProc.sources.findMeasureSources(AI);
 ```
 
+#### Display the found sources
+
+You can mark circles around the positions of the found sources on the image using the ds9 tools:
+```matlab
+ds9.open
+ds9(AI(1))
+```
+
+
 ### PSF photometry
 
 After the source detection and aperture photometry is performed, we can add PSF photometry data to the AstroCatalog associated with the AstroImage:
@@ -172,6 +181,7 @@ AI(1).PSFData.fwhm
 % Perform PSF photometry and add it to the AstroCatalog
 AI = imProc.sources.psfFitPhot(AI);
 ```
+
 
 
 ### Forced Photometry
