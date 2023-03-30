@@ -1,4 +1,5 @@
 * Background
+
 Among the first operations performed on a raw science image are bias/dark subtraction and division by a flat image. In some cases, we may be interested in additional operations including masking bad pixels, de-fringing, and multiplying the image by the gain. 
 Further details regarding mask images in AstroPack are discussed in manuals.topic.Masks
 The terminology and rationale are explained below.
