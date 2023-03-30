@@ -38,14 +38,14 @@ $\Big(\frac{S}{N}\Big)_{\rm meas} = \frac{Ft}{\sqrt{FAt + aBAt + aDt + aR^{2}}}$
 
 Here $F$ is the flux of the source, $t$ is the exposure time, $B$ is the background level per unit time, $D$ is the same as the background  but for the dark current contribution, $R$ is the readout noise, $A$ is the effective collecting area of the telescope, and $a$ is the area of the source (e.g., in pixels). For a Gaussian PSF $a=4\pi\sigma^{2}$, where $\sigma$ is the Gaussian sigma-width.
 The square root in the denominator is due to the fact that we assume that the noise is Poisson and the photons are not correlated (i.e., the std of a Poisson random variable is given by its square root).
-When $F>B$ and $F>R^{2}$ we say that the noise is dominated by the source (i.e, the source-noise dominated regime),
+When $F>B$ and $F>R^{2}$ we say that the noise is dominated by the source (i.e, the source-noise-dominated regime),
 when $B>F$ and $B>R^{2}$ we are in the background-noise dominated regime,
-while when $R^{2}$ is the largest we are in the read-noise dominated regime.
+while when $R^{2}$ is the largest we are in the read-noise-dominated regime.
 
-In reality, the sources have some point spread function (PSF). This means that different pixels containing the source contains different counts, and therefore one can apply diffreent weight to different pixels. We usually interested in the weights that maximize the S/N.
+In reality, the sources have some point spread function (PSF). This means that different pixels containing the source contains different counts, and therefore one can apply different weight to different pixels. We usually interested in the weights that maximize the S/N.
 For Gaussian noise the S/N for detection it is possible to show that the optimal weights have the exact shape of the PSF (see [Zackay & Ofek 2017a](https://ui.adsabs.harvard.edu/abs/2017ApJ...836..187Z/abstract); and [Ofek & Zackay 2018](https://ui.adsabs.harvard.edu/abs/2018AJ....155..169O/abstract) for the Poisson noise case).
-The optimal S/N (i.e., the maximal possible) for detection of a Gaussian PSF is given by ([Ofek & Ben-Ami 2020](https://ui.adsabs.harvard.edu/abs/2020PASP..132l5004O/abstract)):
+The optimal S/N (i.e., the maximal possible) for the detection of a Gaussian PSF is given by ([Ofek & Ben-Ami 2020](https://ui.adsabs.harvard.edu/abs/2020PASP..132l5004O/abstract)):
 
 
-$ \Big(\frac{S}{N}\Big) = \sqrt{\int_{0}^{\infty}{2\pi r dr \frac{F^{2}A_{\rm eff}^{2}t_{\rm E}^{2} }{B A_{\rm eff} t_{\rm E} }\frac{e^{-r^2/(\sigma^{2})} }{4\pi^{2}\sigma^{4}}  }}  = \frac{F A_{\rm eff} t_{\rm E}}{\sqrt{4\pi\sigma^{2} B A_{\rm eff} t_{\rm E} }} $
+$\Big(\frac{S}{N}\Big) = \sqrt{\int_{0}^{\infty}{2\pi r dr \frac{F^{2}A_{\rm eff}^{2}t_{\rm E}^{2} }{B A_{\rm eff} t_{\rm E} }\frac{e^{-r^2/(\sigma^{2})} }{4\pi^{2}\sigma^{4}}  }}  = \frac{F A_{\rm eff} t_{\rm E}}{\sqrt{4\pi\sigma^{2} B A_{\rm eff} t_{\rm E} }} $
 
