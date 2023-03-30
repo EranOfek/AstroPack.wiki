@@ -46,3 +46,6 @@ In reality, the sources have some point spread function (PSF). This means that d
 For Gaussian noise the S/N for detection it is possible to show that the optimal weights have the exact shape of the PSF (see [Zackay & Ofek 2017a](https://ui.adsabs.harvard.edu/abs/2017ApJ...836..187Z/abstract); and [Ofek & Zackay 2018](https://ui.adsabs.harvard.edu/abs/2018AJ....155..169O/abstract) for the Poisson noise case).
 The optimal S/N (i.e., the maximal possible) for detection of a Gaussian PSF is given by ([Ofek & Ben-Ami 2020](https://ui.adsabs.harvard.edu/abs/2020PASP..132l5004O/abstract)):
 
+
+$ \Big(\frac{S}{N}\Big) = \sqrt{\int_{0}^{\infty}{2\pi r dr \frac{F^{2}A_{\rm eff}^{2}t_{\rm E}^{2} }{B A_{\rm eff} t_{\rm E} }\frac{e^{-r^2/(\sigma^{2})} }{4\pi^{2}\sigma^{4}}  }}  = \frac{F A_{\rm eff} t_{\rm E}}{\sqrt{4\pi\sigma^{2} B A_{\rm eff} t_{\rm E} }} $
+
