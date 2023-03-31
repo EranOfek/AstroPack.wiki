@@ -199,3 +199,37 @@ In step 2, the 1st moment is calculated and may shift the user-supplied RA/Dec o
 In step 4. The default is that up to 10 iterations are performed, and this may shift the final position of the source by +/-0.5 pixels relative to the initial position. You can control this maximum shift using the 'MaxIter' and 'MaxStep' arguments.
 For moving sources, set the 'Moving' argument to true, and the number of entries in the 'Coo' argument must match the number of epochs (i.e., the number of images in the AstroImage).
 Another useful script is pipeline.last.forcedPhotAll - this script will go over an entire directory tree, look for images that contain the requested coordinates and perform forced photometry.
+
+An example for the use of the forced photometry routine:
+```matlab
+% load the required images into an AstroImage object
+AI = AstroImage('*.fits');
+% to expedite the process, you can select the images that contains the source position
+% for required source position RA, Dec in degrees:
+[AI] = isSkyCooInImage(AI, RA, Dec, [], 'deg');
+R = imProc.sources.forcedPhot(AI,'Coo',[RA, Dec],'CooUnits','deg');
+% by default this routine will perform forced photometry for the target at RA,Dec,
+% but also to all the GAIA stars within 300 arcsec from the target.
+% This can be sued to photometrically calibrate the flux
+% The output is in MatchedSources object.
+% The output can be calibrated using lcUtil.zp_external.
+% you can use the 'MomentMaxIter', 'SmallStep', 'MaxStep', 'MaxIter' arguments to control by how much
+% the exact position of the source will be allowed to change.
+% for more information, use:
+help imProc.sources.forcedPhot
+```
+
+### Forced photometry for moving sources
+
+The forced photometry routine can be applied to moving sources (e.g., asteroids).
+First, you have to provide a table of coordinates as a function of time from which the target coordinates will be interpolated.
+Fir example:
+```matlab
+% generate ephemerids for the required solar system object:
+[Cat]=celestial.SolarSys.jpl_horizons('ObjectInd','9804','StartJD',[1 1 2023],'StopJD',[1 3 2023],'StepSizeUnits','h');
+R = imProc.sources.forcedPhot(AI,'Coo',Cat, 'Moving',true);
+```
+
+
+
+
