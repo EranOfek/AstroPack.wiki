@@ -70,3 +70,84 @@ AC=AstroCatalog('asu.fit','HDU',2);
 The setters and getters will set the IsSorted to false when a Catalog is changed. Furthermore, when the ColNames is modified, if the Catalog property contains a table, it will be updated accordingly.
 In Addition getter for CooUnits - if empty, attempt to obtain from the catalog. Note this is not cleared when the catalog is changed.
 
+## Static methods
+see AstroTable.
+unitTest - unitTest for the class
+
+```matlab
+% test the class
+AstroTable.unitTest
+```
+
+## Methods
+For many more methods see AstroTable. Note that AstroTable contains most of the useful functions for this class.
+General coordinates type and conversion
+* convertCooUnits - Convert all coordinates Units for multiple element object
+* isCooSphere - Check if RA/Dec (units) coordinates exist in an AstroCatalog.
+* getCooType - Return the Coordinate type of an AstroCatalog.
+* getCommonCooType - get common CooType for two AstroCatalog objects.
+* getColCooForCooType - Get the X/RA and Y/Dec column indices for a specific CooType.
+
+A few examples
+```matlab
+% convert the units in the coordinate columns from 'rad' to 'deg'
+AC=AstroCatalog({'asu.fit','asu.fit'},'HDU',2)
+AC.convertCooUnits('deg')
+Obj.convertCooUnits('deg')
+```
+
+
+### Methods for retrieving coordinate columns
+
+* getLonLat - Get Lon/Lat columns from AstroCatalog.
+* getRADecPM - Get RA/Dec/PM/Plx/RV from astrometric catalog.
+* getXY - Get X/Y columns from AstroCatalog.
+
+#### Examples
+
+```matlab
+% Get RA/Dec columns
+AC=AstroCatalog({'asu.fit'},'HDU',2);
+% get RA, Dec, or X, Y (according to CooType) in deg in seperate variables
+[RA, Dec] = AC.getLonLat('deg');
+% get RA, Dec in rad in a single two column array
+[RADec]   = AC.getLonLat('rad');
+
+AC=AstroCatalog({'asu.fit'},'HDU',2);
+% get RA, Dec
+[Lon,Lat] = getLonLat(AC);
+[Lon,Lat] = getLonLat(AC,'rad');
+
+% get proper motion information:
+C=catsHTM.cone_search('GAIADR2',1,1,100,'OutType','astrocatalog');
+[RA, Dec, PM_RA, PM_Dec, Plx, RV] = getRADecPM(C)
+
+% get X, Y coordinates
+AC=AstroCatalog({rand(100,2)},'ColNames',{'XWIN_IMAGE','YWIN_IMAGE'});
+[X,Y] = getXY(AC);
+```
+
+
+### Special coordinates related functions
+
+* boundingCircle - Fit a bounding circle position and radius to a catalog
+* sphere_dist - Calculate the spherical distance and PA between Lon,Lat in Astrocatalog and a Lon, Lat in array.
+* cropXY - crop AstroCatalog object by X/Y coordinates.
+Examples
+
+```matlab
+% crop AstroCatalog by X,Y coordinates
+AC = AstroCatalog({rand(100,3).*100}, 'ColNames',{'XWIN','YWIN','Flux'});
+Result = cropXY(AC, [1 50 1 50])
+Result = cropXY(AC, [81 100 41 70],'AddX',{'Flux'})
+Result = cropXY(AC, [81 100 41 70; 1 50 1 50]); % multiple crops of a single catalog
+
+% Calculate spherical distance between Lon,Lat and celestial coordinates in
+% AstroCatalog
+AC=AstroCatalog({'asu.fit'},'HDU',2);
+[Dist, PA] = sphere_dist(AC,1,1);
+```
+
+
+
+
