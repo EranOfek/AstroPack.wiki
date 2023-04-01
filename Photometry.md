@@ -238,7 +238,7 @@ in a different filter or slightly different filter (e.g., due to differences in 
 the zero point alone is not enough, and we need also some color dependent zero point.
 
 Some basic functions that can be used for photometric calibration include:
-* imUtil.calib.simplePhotometricZP - Simple photometric ZP solver. Given the instrumental magnitude and calibrated magnitude fit a ZP including color terms, airmass, position, width: $InstMag-calibMag = ZP + a1*color + a2*color^2 + ... + a3*AM + a4*AM*color + a5*width + a6*X + a7*Y + ...$. Note that the median of each vector is subtracted before the fit.
+* imUtil.calib.simplePhotometricZP - Simple photometric ZP solver. Given the instrumental magnitude and calibrated magnitude fit a ZP including color terms, airmass, position, width: $InstMag-calibMag = ZP + a_1*color + a_2*color^2 + ... + a_3*AM + a_4*AM*color + a_5*width + a_6*X + a_7*Y + ...$. Note that the median of each vector is subtracted before the fit.
 * imProc.calib.photometricZP - Calculate an absolute photometric calibration to AstroCatalog. Given an AstroCatalog or AstroImage with a catalog, match the sources against a photometric catalog, and calculate the zero point (ZP) of the catalog. If the input is an AstroImage, the photometric ZP will be calculated only if the WCS.Success is true.
 
 # Relative photometry
