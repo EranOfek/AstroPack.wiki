@@ -132,11 +132,11 @@ Several relevant routines for photometry are implemented in AstroPack. We list t
 
 * ds9.imexam - An interactive tool for inspection of astronomical images including on-the-fly photometry and reading data on sources from an associated AstroCatalog.
 
-## Examples
+### Examples
 
 Here are a few examples of image analysis, including source detection and measurements on astronomical images. We assume that the images are bias subtracted and flat-divided.
 
-### Aperture photometry
+## Aperture photometry
 
 The following example reads images from the disk into an AstroImage object, measures the image background and variance, and stores it in the AstroImage object. The last command in this example, finds the sources using matched filter and measures their properties, including first and second moments, aperture photometry, and convolution-based PSF photometry.
 The catalog data is stored in the CatData property in the AstroImage object. The CatData property contains an AstroCatalog object with the found sources catalog.
@@ -156,7 +156,7 @@ AI = imProc.background.background(AI, 'SubSizeXY',[256 256]);
 AI = imProc.sources.findMeasureSources(AI);
 ```
 
-#### Display the found sources
+### Display the found sources
 
 You can mark circles around the positions of the found sources on the image using the ds9 tools:
 ```matlab
@@ -165,7 +165,7 @@ ds9(AI(1))
 ```
 
 
-### PSF photometry
+## PSF photometry
 
 After the source detection and aperture photometry is performed, we can add PSF photometry data to the AstroCatalog associated with the AstroImage:
 
@@ -184,7 +184,7 @@ AI = imProc.sources.psfFitPhot(AI);
 
 
 
-### Forced Photometry
+## Forced Photometry
 
 Forced photometry is important when we would like to perform photometry on faint targets that may not be detected in all the images.
 The basic routine for forced photometry is imProc.sources.forcedPhot. This routine start with an AstroImage containing a calibrated image, MASK image and optionally a catalog and PSF, and performs the following steps:
@@ -230,6 +230,22 @@ Fir example:
 R = imProc.sources.forcedPhot(AI,'Coo',Cat, 'Moving',true);
 ```
 
+# Photometric calibration
 
+The conversion of instrumental flux to calibrated flux (with physical units) is called absolute photometric calibration. In order to achieve this goal we usually calibrate our photometry against some sources in which flux in physical units is known.
+In order to perform photometric calibration we need to find the zero point which converts the magnitude or flux to calibrated magnitude or flux. However, since the calibrated photometry is given in some band (filter), while our flux is measured
+in a different filter or slightly different filter (e.g., due to differences in the telescope, detector or atmosphere transmission),
+the zero point alone is not enough, and we need also some color dependent zero point.
+
+Some basic functions that can be used for photometric calibration include:
+* imUtil.calib.simplePhotometricZP - Simple photometric ZP solver. Given the instrumental magnitude and calibrated magnitude fit a ZP including color terms, airmass, position, width: $InstMag-calibMag = ZP + a1*color + a2*color^2 + ... + a3*AM + a4*AM*color + a5*width + a6*X + a7*Y + ...$. Note that the median of each vector is subtracted before the fit.
+* imProc.calib.photometricZP - Calculate an absolute photometric calibration to AstroCatalog. Given an AstroCatalog or AstroImage with a catalog, match the sources against a photometric catalog, and calculate the zero point (ZP) of the catalog. If the input is an AstroImage, the photometric ZP will be calculated only if the WCS.Success is true.
+
+# Relative photometry
+
+In relative photometry, our goal is to minimize the scatter in the photometry of all the sources. 
+
+The following functions are available:
+* lcUtil.zp_meddiff - Estimate light curve ZP based on a simple median of differences. In this method, the ZP is calculated relative to a specific image (specified by RefImInd; default is 1). No color term is calculated. The ZP is calculated by selecting the stars that appear in all images with a mean error below some threshold (MagMagErr). The difference in magnitude between successive images is calculated, the median of mag diff is declared as the ZP.
 
 
