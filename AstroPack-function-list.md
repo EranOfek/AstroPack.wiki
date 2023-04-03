@@ -1,6 +1,4 @@
-<b>The table is sortable: click on a column header to sort</b> <br> Number of functions: 3487<br> Last update: 03-Apr-2023<br>
-<br>
-  
+Number of functions: 3487<br> Last update: 03-Apr-2023<br>
  
  
  
