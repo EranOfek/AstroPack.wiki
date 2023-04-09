@@ -124,7 +124,7 @@ Functions related to time series analyses can be found in the following packages
 * timeseries - General utilities for time series analysis including periodogram and more.
 * TimeDelay - functionality for searching and measuring for time delays for photometric and photometric-astrometric time series (following Springer & Ofek 2021a,b).
 
-Virtual Observatory and catalogs
+## Virtual Observatory and catalogs
 Excess to some online astronomical databases is available using the VO package.
 Sub packages in VO include:
 * Chandra
@@ -166,3 +166,34 @@ Use the Installer class to download the catalogs.
 <a href="https://github.com/EranOfek/AstroPack/wiki/cats">cats</a> support locally installed small catalogs and databases.
 Using the Installer class you can install the +cats directory under the matlab/data directory.
 This is a collection of small astronomical catalogs (up to a few milion lines). Each catalog is saved as an AstroCatalog (or AstCat) object and one can download the catalog by calling it (e.g., cats.X.ChandraObs).
+
+## Plot tools
+
+## General tools
+
+Some general tools are available in the tools package. Additional tools related to worldwide web access are available in the www package.
+The tools package includes the following sub-packages:
+
+* tools.array - Functions related to array manipulations.
+* tools.cell - Functions related to cell manipulations.
+* tools.code - Functions related to code and documentation generation.
+* tools.deriv - Numerical derivatives.
+* tools.gui - Graphic user interface.
+* tools.install - Installation.
+* tools.interp - Interpolation.
+* tools.latex - Latex.
+* tools.math.fft - FFT.
+* tools.math.filter - Filtering.
+* tools.math.fit - Fitting tools.
+* tools.math.fun - Spatial functions.
+* tools.math.geometry - Geometry.
+* tools.math.integral - Numerical integration.
+* tools.math.stat - Statistics.
+* tools.math.symbolic - Symbolic functions.
+* tools.os - Operating system.
+* tools.rand - Random numbers.
+* tools.string - Strings.
+* tools.struct - Structure manipulations.
+* tools.table - Table manipulations.
+
+
