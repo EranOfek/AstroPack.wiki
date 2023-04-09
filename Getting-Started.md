@@ -61,17 +61,17 @@ The functions and classes under this category resides mostly in the celestial pa
 celestial.coo - Functions to manipulate celestial coordinates, including coordinate conversion, precession, angular distances, searches, refraction, etc.
 * celestial.Earth - Geodetic to geocentric conversion and Earth gravity field.
 * celestial.htm - Heirarchical Triangular Mesh functions.
-* celestial.Kepler - Two body motion, kepler law, and orbital elements functions (see also celestial.OrbitalEl class).
-* celestial.map - Map plotting, including monthly maps and finding charts.
+* <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.Kepler">celestial.Kepler</a> - Two body motion, kepler law, and orbital elements functions (see also celestial.OrbitalEl class).
+* <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.map">celestial.map</a> - Map plotting, including monthly maps and finding charts.
 * celestial.meteors - Meteors related functions.
 * celestial.pm - Fit proper motion.
-* celestial.proj - Map projections.
+* <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.proj">celestial.proj</a> - Map projections.
 * celestial.scheduling - Observations scheduling (see also the celestial.Targets class).
 * celestial.search - Coordinate search.
-* celestial.SolarSys - Solar System ephemeris, including Sun Moon, Planets, Jovian satellites, Saturn rings, Moon phase, rsie and set, etc. (eee also celestial.INPOP class)
+* celestial.SolarSys - Solar System ephemeris, including Sun Moon, Planets, Jovian satellites, Saturn rings, Moon phase, rsie and set, etc. (eee also <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a> class)
 * celestial.time - Time conversion and manipulation including Julian day and sidereal time.
 and classes:
-* celestial.INPOP - A class to download, read, and use the (https://www.imcce.fr/inpop) planetary ephmeris. This can be used for accurate positional predictions of Solar System bodies.
+* <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a> - A class to download, read, and use the (https://www.imcce.fr/inpop) planetary ephmeris. This can be used for accurate positional predictions of Solar System bodies.
 * celestial.OrbitalEl - A class for downloading, read, and use orbital elements. Can be used to store orbital elements, and use them to calculate positions and ephemeris. The class also supports orbital integration from initial conditions provided by the orbital elements.
 * celestial.Targets - A class to store astronomical targets, calculate their visibility, weight functions by observational history and observing strategy and targets selection.
 
