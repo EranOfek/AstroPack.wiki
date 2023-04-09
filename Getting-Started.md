@@ -169,6 +169,8 @@ This is a collection of small astronomical catalogs (up to a few milion lines). 
 
 ## Plot tools
 
+The plot package contains some spatial plotting tools.
+
 ## General tools
 
 Some general tools are available in the tools package. Additional tools related to worldwide web access are available in the www package.
