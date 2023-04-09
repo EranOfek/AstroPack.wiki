@@ -105,14 +105,14 @@ The following subpacakage are available:
 ## Image reduction and analysis
 There are several classes and packages designed for basic and advanced astronomical image processing. The classes are designed mainly as data containers (e.g., a PSF, catalog and image), they also contain basic methods (functions) for the objects, while advance functionality is typically available in the packages.
 The following high-level classes are available:
-* AstroImage - A high level class for storing image arrays and their meta data. AstroIormage contains properties that are of some more basic classes (like ImageComponent, AstroPSF, AstroCatalog, AstroHeader, etc.). AstroImage provides basic functionality on images like some operators, catalog, header, and PSF access.
-* CalibImages - A high level class for storing calibration images (bias, dark, flat, fringe). It includes functionality to generate calibration images, as well as the processImage method that uses the calibration images and apply them to a set of science images.
-* MatchedSources - A high level class for storing matrices (matrix per proprty like, RA, Mag, etc.) of  epochs vs. sources. Functionality includes relative calibration, matching, and more.
-There are several packages which are used for image processing:
+* <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> - A high-level class for storing image arrays and their meta data. AstroIormage contains properties that are of some more basic classes (like ImageComponent, AstroPSF, AstroCatalog, AstroHeader, etc.). AstroImage provides basic functionality on images like some operators, catalog, header, and PSF access.
+* CalibImages - A high-level class for storing calibration images (bias, dark, flat, fringe). It includes functionality to generate calibration images, as well as the processImage method that uses the calibration images and apply them to a set of science images.
+* MatchedSources - A high-level class for storing matrices (matrix per property like, RA, Mag, etc.) of epochs vs. sources. Functionality includes relative calibration, matching, and more.
+There are several packages that are used for image processing:
 * imProc - Advance functionality that can operate on AstroImage and AstroCatalog objects. This includes, background estimation, source detection, astrometry, calibration, and many more.
 * lcUtil - Advance functionality that can operate on MatchedSources objects (e.g., relative photometry).
-* imUtil -Low level image reduction funcationality that can operate directly on matrices (not objects). For modularity, all the high-level functionality are implemented in this package. 
-* pipeline - This package contains high level scripts that perform some sort of a full image analysis. For example, reducing as ingle image for start to end, or reducuing a list of images.
+* imUtil - Low-level image reduction functionality that can operate directly on matrices (not objects). For modularity, all the high-level functionality are implemented in this package. 
+* pipeline - This package contains high-level scripts that perform some sort of full image analysis. For example, reducing as ingle image for start to end, or reducing a list of images.
 
 ## Spectra reduction and analysis
 TBD
