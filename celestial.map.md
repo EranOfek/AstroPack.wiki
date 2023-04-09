@@ -13,6 +13,6 @@ celestial.map.plot_monthly_smap([1 1 2010 18./24], 'GeodPos',[35 30 0]./RAD);
 
 % Add all planets:
 celestial.map.plot_monthly_smap([1 1 2010 18./24], 'GeodPos',[35 30 0]./RAD, 'Planets','All'); 
-% Add naked eye planets:
+% Add naked-eye planets:
 celestial.map.plot_monthly_smap([1 1 2010 18./24], 'GeodPos',[35 30 0]./RAD, 'Planets','Eye'); 
 ```
