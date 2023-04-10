@@ -6,7 +6,13 @@
 * [Code by Topics]
    * [Image Processing]
       * [AstroImage class](https://github.com/EranOfek/AstroPack/wiki/AstroImage)
-      * [AstroCatalog and AstroTable class](https://github.com/EranOfek/AstroPack/wiki/AstroCatalog)
+      * [PhotonsList class]
+      * [AstroHeader class]
+      * [CalibImages class]
+      * [AstroWCS and Tran2D class]
+      * [AstroPSF class]
+      * [AstroTable class]
+      * [AstroCatalog class](https://github.com/EranOfek/AstroPack/wiki/AstroCatalog)
       * [MatchedSources class]
       * [The imUtil package]
       * [The imProc package]
@@ -18,6 +24,8 @@
       * [Introduction to image processing]
          * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
          * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
+   * [Spectra processing]
+      * [AstroSpec class]
    * [The celestial package - coordinates and epehemerides]
       * [celestial.coo]
       * [celestial.time](https://github.com/EranOfek/AstroPack/wiki/celestial.time)
