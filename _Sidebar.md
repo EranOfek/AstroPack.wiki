@@ -49,6 +49,7 @@
       * [The catsHTM package](https://github.com/EranOfek/AstroPack/wiki/catsHTM)
    * [Plotting tools]
    * [General tools]
+   * [Database]
    * [Low-level classes]
       * [Base and Component]
       * [Msg loggers and syslog]
