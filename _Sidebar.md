@@ -1,4 +1,4 @@
-* [AstroPack/MAATv2 content]
+* [AstroPack/MAATv2 content](https://github.com/EranOfek/AstroPack/wiki/content)
 * [Install](https://github.com/EranOfek/AstroPack/wiki/Install)
 * [Coding conventions]
 * [Getting Started](https://github.com/EranOfek/AstroPack/wiki/Getting-Started)
