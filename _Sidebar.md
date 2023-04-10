@@ -3,7 +3,7 @@
 * [Coding conventions](https://github.com/EranOfek/AstroPack/wiki/Coding-Standards)
 * [Getting Started](https://github.com/EranOfek/AstroPack/wiki/Getting-Started)
 * [List of all functions, classes, and methods](https://github.com/EranOfek/AstroPack/wiki/AstroPack-function-list)
-* [startup file]
+* [startup file](https://github.com/EranOfek/AstroPack/wiki/startup)
 * [configuration files]
 * [Code by Topics]
    * [Image Processing]
