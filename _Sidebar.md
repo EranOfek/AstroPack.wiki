@@ -51,6 +51,9 @@
       * [The catsHTM package](https://github.com/EranOfek/AstroPack/wiki/catsHTM)
    * [Plotting tools]
    * [General tools]
+      * [tools package]
+      * [www package]
+      * [io package]
    * [Database]
    * [Low-level classes]
       * [Base and Component]
