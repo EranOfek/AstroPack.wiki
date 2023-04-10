@@ -1,5 +1,7 @@
 # Description
 
+**Class Hierarchy: Base -> Component -> AstroTable -> AstroCatalog**
+
 The AstroCatalog class is a container for storing and manipulating astronomical catalogs (i.e., tables with two-dimensional coordinates like X, Y or RA, Dec). This class inherits from AstroTable.
 The class includes the basic functionality needed for catalog manipulation.
 Additional help is available using:
