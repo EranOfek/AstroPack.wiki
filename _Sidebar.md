@@ -13,7 +13,7 @@
       * [CalibImages class]
       * [AstroWCS and Tran2D class]
       * [AstroPSF class]
-      * [AstroTable class]
+      * [AstroTable class](https://github.com/EranOfek/AstroPack/wiki/AstroTable)
       * [AstroCatalog class](https://github.com/EranOfek/AstroPack/wiki/AstroCatalog)
       * [MatchedSources class]
       * [The imUtil package]
