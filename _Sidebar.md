@@ -1,6 +1,6 @@
 * [AstroPack/MAATv2 content](https://github.com/EranOfek/AstroPack/wiki/content)
 * [Install](https://github.com/EranOfek/AstroPack/wiki/Install)
-* [Coding conventions]
+* [Coding conventions](https://github.com/EranOfek/AstroPack/wiki/Coding-Standards)
 * [Getting Started](https://github.com/EranOfek/AstroPack/wiki/Getting-Started)
 * [List of all functions, classes, and methods](https://github.com/EranOfek/AstroPack/wiki/AstroPack-function-list)
 * [Code by Topics]
