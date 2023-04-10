@@ -1,4 +1,5 @@
 Welcome to the AstroPack/MAATv2 wiki!
+This package contains functions for astronomy and astrophysics research including advanced image reduction and analysis.
 
 Use the sidebar to navigate the pages.
 It is recomended to start by reading the  <a href="https://github.com/EranOfek/AstroPack/wiki/Install">install</a>,
