@@ -9,7 +9,7 @@
    * [Image Processing]
       * [AstroImage class](https://github.com/EranOfek/AstroPack/wiki/AstroImage)
       * [PhotonsList class]
-      * [AstroHeader class]
+      * [AstroHeader class](https://github.com/EranOfek/AstroPack/wiki/AstroHeader)
       * [CalibImages class]
       * [AstroWCS and Tran2D class]
       * [AstroPSF class]
