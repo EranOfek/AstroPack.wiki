@@ -18,11 +18,16 @@ There are a few options:
 The AstroPack startup.m file is doing the following:
 1. Set some of the graphic defaults - e.g., 'DefaultAxesFontSize',14, 'DefaultAxesFontName','times'.
 2. Shuffle the random number generator seed using the _rng('shuffle')_ command.
-
-
+3. Set the matlab format using _format short g_
+4. Add the RAD=180./pi as a constant to the matlab base.
+5. Add all the relevant AstroPack directories to the matlab search path.
+6. Add the ~matlab/data directories to the matlab search path. These directories are defined in the AstroPack configuration file (see <a href="https://github.com/EranOfek/AstroPack/wiki/Install">install</a> web page).
+7. Add the configuration directory to the search path.
+8. Add the catsHTM directories to the search path.
 
 # Passing arguments to the startup.m file
 
+The user can pass arguments to the startup function in order to control its behavior. For example, skip some of the steps, define the base path for the directories (e.g., the directory under the data/ or catsHTM/ directory tree is located), and finally it is possible to pass some of these arguments as system environment variables.
 
 
 
