@@ -11,13 +11,17 @@
       * [The imUtil package]
       * [The imProc package]
       * [The lcUtil package]
+      * [pipelines]
+      * [FileNames]
+      * [FITS and ImageIO]
+      * [ds9]
       * [Introduction to image processing]
          * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
          * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
    * [The celestial package - coordinates and epehemerides]
       * [celestial.coo]
       * [celestial.time](https://github.com/EranOfek/AstroPack/wiki/celestial.time)
-      * [celestial.map]https://github.com/EranOfek/AstroPack/wiki/celestial.map)
+      * [celestial.map](https://github.com/EranOfek/AstroPack/wiki/celestial.map)
       * [celestial.Kepler](https://github.com/EranOfek/AstroPack/wiki/celestial.Kepler)
       * [celestial.SolarSys]
       * [celestial.INPOP](https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP)
@@ -25,6 +29,9 @@
       * [celestial.Targets]
       * [celestial.proj](https://github.com/EranOfek/AstroPack/wiki/celestial.proj)
    * [The astro package]
+      * [Cosmology]
+      * [Spectra]
+      * [Gravitational Lensing]
    * [constant - physical constants](https://github.com/EranOfek/AstroPack/wiki/constant)
    * [convert - physical units conversions](https://github.com/EranOfek/AstroPack/wiki/convert)
    * [Telescopes]
@@ -34,4 +41,8 @@
       * [The catsHTM package](https://github.com/EranOfek/AstroPack/wiki/catsHTM)
    * [Plotting tools]
    * [General tools]
+   * [Low-level classes]
+      * [Base and Component]
+      * [Msg loggers and syslog]
+
  
