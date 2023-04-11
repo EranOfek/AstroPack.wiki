@@ -57,7 +57,7 @@ The file path is constructed from the following sub directories, described in th
 
 <BasePath>/<YYYY>/<MM>/<DD>/proc/
 
-<BasePath>/<YYYY>/<MM>/<DD>/proc/<SubDir>
+\<BasePath\>/\<YYYY\>/\<MM\>/\<DD\>/proc/\<SubDir\>
 
 Here <SubDir> is typically a numerical index. It is used in LAST because the number of processed files from a single visit can be larger than 1500. To reduce the number of files in a directory we store each visit data in a separate <SubDir> directory.
 
