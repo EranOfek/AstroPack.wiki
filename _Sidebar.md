@@ -20,7 +20,7 @@
       * [The imProc package]
       * [The lcUtil package]
       * [pipelines]
-      * [FileNames]
+      * [FileNames](https://github.com/EranOfek/AstroPack/wiki/FileNames)
       * [FITS and ImageIO]
       * [ds9]
       * [Introduction to image processing]
