@@ -44,7 +44,22 @@ File type extensions are typicaly, `fits', `hdf5', or `mat'.
 
 ## Path names
 
+The FileNames class is also responsible for generating the directory names in which the files are stored.
+The file path is constructed from the following sub directories, described in the following options:
 
+<BasePath>/new
+
+<BasePath>/calib
+
+<BasePath>/failed
+
+<BasePath>/<YYYY>/<MM>/<DD>/raw
+
+<BasePath>/<YYYY>/<MM>/<DD>/proc/
+
+<BasePath>/<YYYY>/<MM>/<DD>/proc/<SubDir>
+
+Here <SubDir> is typically a numerical index. It is used in LAST because the number of processed files from a single visit can be larger than 1500. To reduce the number of files in a directory we store each visit data in a separate <SubDir> directory.
 
 # Properties
 
