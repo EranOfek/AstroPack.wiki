@@ -21,7 +21,7 @@
       * [MatchedSources class]
       * [The imUtil package]
       * [The imProc package]
-         * [imProc.stat]
+         * [imProc.stat](https://github.com/EranOfek/AstroPack/wiki/imProc.stat)
          * [imProc.background]
          * [imProc.calib]
          * [imProc.cat]
