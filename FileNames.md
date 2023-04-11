@@ -13,7 +13,7 @@ If some sub-string is not relevant to the file, then it appears as an empty stri
 In this case, two (or more) successive underlines (e.g., "__") will appear in the file name.
 The strings, by their order of appearance in the file names, are:
 
-* Project Name -  Project/telescope name. For LAST we use _LAST_.<_Node_>.<_Mount_>.<_Camera_>, where _Node_ is the node index (1 for the first node in Neot-Smadar, Israel). _Mount_ for the telescope-mount index (e.g., 1 to 12). _Camera_, for the camera on mount index (e.g., 1 to 4).
+* Project Name -  Project/telescope name. For LAST we use _LAST_.\<_Node_\>.\<_Mount_\>.\<_Camera_\>, where _Node_ is the node index (1 for the first node in Neot-Smadar, Israel). _Mount_ for the telescope-mount index (e.g., 1 to 12). _Camera_, for the camera on mount index (e.g., 1 to 4).
 * Time -  UTC date and time in format _YYYYMMDD.HHMMSS.FFF_.
 * Filter - Filter name (e.g., `clear').
 * Field - The field ID. For LAST the field ID is a string of the format ddd+dd, indicating the RA and Dec in decimal degrees.
@@ -47,15 +47,15 @@ File type extensions are typicaly, `fits', `hdf5', or `mat'.
 The FileNames class is also responsible for generating the directory names in which the files are stored.
 The file path is constructed from the following sub directories, described in the following options:
 
-<BasePath>/new
+\<BasePath\>/new
 
-<BasePath>/calib
+\<BasePath\>/calib
 
-<BasePath>/failed
+\<BasePath\>/failed
 
-<BasePath>/<YYYY>/<MM>/<DD>/raw
+\<BasePath\>/\<YYYY\>/\<MM\>/\<DD\>/raw
 
-<BasePath>/<YYYY>/<MM>/<DD>/proc/
+\<BasePath\>/\<YYYY\>/\<MM\>/\<DD\>/proc/
 
 \<BasePath\>/\<YYYY\>/\<MM\>/\<DD\>/proc/\<SubDir\>
 
