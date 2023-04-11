@@ -31,6 +31,7 @@
          * [imProc.match]
          * [imProc.psf]
          * [imProc.sources]
+         * [imProc.astrometry]
          * [imProc.stack]
          * [imProc.trans]
          * [imProc.transIm]
