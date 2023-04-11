@@ -13,7 +13,7 @@
       * [AstroImage class](https://github.com/EranOfek/AstroPack/wiki/AstroImage)
       * [PhotonsList class]
       * [AstroHeader class](https://github.com/EranOfek/AstroPack/wiki/AstroHeader)
-      * [CalibImages class]
+      * [CalibImages class](https://github.com/EranOfek/AstroPack/wiki/CalibImages)
       * [AstroWCS and Tran2D class]
       * [AstroPSF class]
       * [AstroTable class](https://github.com/EranOfek/AstroPack/wiki/AstroTable)
