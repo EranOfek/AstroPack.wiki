@@ -6,7 +6,10 @@
 * [startup file](https://github.com/EranOfek/AstroPack/wiki/startup)
 * [configuration files]
 * [Code by Topics]
-   * [Image Processing]
+   * [Introduction to image processing]
+      * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
+      * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
+   * [Image processing tools]
       * [AstroImage class](https://github.com/EranOfek/AstroPack/wiki/AstroImage)
       * [PhotonsList class]
       * [AstroHeader class](https://github.com/EranOfek/AstroPack/wiki/AstroHeader)
@@ -23,9 +26,6 @@
       * [FileNames](https://github.com/EranOfek/AstroPack/wiki/FileNames)
       * [FITS and ImageIO]
       * [ds9]
-      * [Introduction to image processing]
-         * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
-         * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
    * [Spectra processing]
       * [AstroSpec class]
    * [The celestial package - coordinates and epehemerides]
