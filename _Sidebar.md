@@ -7,24 +7,27 @@
 * [configuration files]
 * [Code by Topics]
    * <details><summary>[Introduction to image processing]</summary>
-
+   
       * <a href="https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration">Dark & Flat calibration</a><br>
       * <a href="https://github.com/EranOfek/AstroPack/wiki/Photometry">Photometry</a>
      </deatils>
    * [Image processing tools]
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage class</a>
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/MaskImage">MaskImage</a>
-         * <a href="https://github.com/EranOfek/AstroPack/wiki/BitDictionary">BitDictionary</a>
-      * [PhotonsList class]
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroHeader">AstroHeader class</a>
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/CalibImages">CalibImages class</a>
-      * [AstroWCS and Tran2D class]
-      * [AstroPSF class]
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroTable">AstroTable class</a>
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroCatalog">AstroCatalog class</a>
-      * [MatchedSources class]
+      * <details><summary>[Classes]</summary>
+
+         * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage class</a><br>
+         * <a href="https://github.com/EranOfek/AstroPack/wiki/MaskImage">MaskImage</a><br>
+            * <a href="https://github.com/EranOfek/AstroPack/wiki/BitDictionary">BitDictionary</a>
+         * [PhotonsList class]
+         * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroHeader">AstroHeader class</a>
+         * <a href="https://github.com/EranOfek/AstroPack/wiki/CalibImages">CalibImages class</a>
+         * [AstroWCS and Tran2D class]
+         * [AstroPSF class]
+         * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroTable">AstroTable class</a>
+         * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroCatalog">AstroCatalog class</a>
+         * [MatchedSources class]
+	 </details>
       * [The imUtil package]
-      * [The imProc package]
+      * <details><summary>[The imProc package]</summary>
          * <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.stat">imProc.stat</a>
          * [imProc.background]
          * [imProc.calib]
@@ -42,6 +45,7 @@
          * [imProc.io]
          * [imProc.instCharc]
          * [imProc.asteroids]
+	 </details>
       * [The lcUtil package]
       * [pipelines]
       * <a href="https://github.com/EranOfek/AstroPack/wiki/FileNames">FileNames</a>
@@ -49,7 +53,7 @@
       * [ds9]
    * [Spectra processing]
       * [AstroSpec class]
-   * [The celestial package - coordinates and epehemerides]
+   * <details><summary>[The celestial package - coordinates and epehemerides]</summary>
       * [celestial.coo]
       * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.time">celestial.time</a>
       * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.map">celestial.map</a>
@@ -59,6 +63,7 @@
       * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl">celestial.OrbitalEl</a>
       * [celestial.Targets]
       * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.proj">celestial.proj</a>
+      </details>
    * [The astro package]
       * [Cosmology]
       * [Spectra]
