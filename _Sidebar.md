@@ -5,11 +5,11 @@
 * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroPack-function-list">List of all functions, classes, and methods</a>
 * <a href="https://github.com/EranOfek/AstroPack/wiki/startup">startup file</a>
 * [configuration files]
-* <details><summary>[Code by Topics]</summary>
+* [Code by Topics]
    * <details><summary>[Introduction to image processing]</summary>
       * <a href="https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration">Dark & Flat calibration</a>
       * <a href="https://github.com/EranOfek/AstroPack/wiki/Photometry">Photometry</a>
-  </deatils>
+     </deatils>
    * [Image processing tools]
       * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage class</a>
       * <a href="https://github.com/EranOfek/AstroPack/wiki/MaskImage">MaskImage</a>
