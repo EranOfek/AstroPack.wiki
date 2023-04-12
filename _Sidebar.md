@@ -29,7 +29,7 @@
          * [imProc.cat]
          * [imProc.dark and imProc.flat]
          * [imProc.image]
-         * [imProc.mask]
+         * [imProc.mask](https://github.com/EranOfek/AstroPack/wiki/imProc.mask)
          * [imProc.match]
          * [imProc.psf]
          * [imProc.sources]
