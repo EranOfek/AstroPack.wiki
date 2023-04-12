@@ -188,3 +188,15 @@ To generate random orbital elements:
 % see help for details:
 R = celestial.OrbitalEl.randomElements;
 ```
+
+# Additional examples
+
+## Plot the apparent magnitude/positions of all numbered minor planets at a specific epoch
+
+```matlab
+OrbElA = celestial.OrbitalEl.loadSolarSystem;
+C=OrbElA(1).ephem(2451545);                  
+hist(C.Catalog.Mag)
+plot(C.Catalog.RA, C.Catalog.Dec,'.')
+```
+
