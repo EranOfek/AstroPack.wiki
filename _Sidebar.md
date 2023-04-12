@@ -5,8 +5,7 @@
 * [List of all functions, classes, and methods](https://github.com/EranOfek/AstroPack/wiki/AstroPack-function-list)
 * [startup file](https://github.com/EranOfek/AstroPack/wiki/startup)
 * [configuration files]
-* <details>
-   <summary>[Code by Topics]</summary>
+* [Code by Topics]
    * [Introduction to image processing]
       * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
       * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
@@ -78,5 +77,4 @@
    * [Low-level classes]
       * [Base and Component]
       * [Msg loggers and syslog]
-</details>
  
