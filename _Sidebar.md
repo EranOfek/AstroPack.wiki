@@ -45,6 +45,10 @@
       * [FileNames](https://github.com/EranOfek/AstroPack/wiki/FileNames)
       * [FITS and ImageIO]
       * [ds9]
+   * [Image processing start-to-end examples]
+      * [Generate a calibrated source catalog from an image]
+      * [Forced photometry]
+      * [Image subtraction and transient detection]
    * [Spectra processing]
       * [AstroSpec class]
    * [The celestial package - coordinates and epehemerides]
@@ -77,4 +81,3 @@
    * [Low-level classes]
       * [Base and Component]
       * [Msg loggers and syslog]
- 
