@@ -1,5 +1,4 @@
-$wgCollapsibleVectorFeatures['collapsiblenav']['global'] = false;
-
+> 
 
 * [AstroPack/MAATv2 content](https://github.com/EranOfek/AstroPack/wiki/content)
 * [Install](https://github.com/EranOfek/AstroPack/wiki/Install)
