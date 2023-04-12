@@ -1,7 +1,3 @@
-
-<details>
-  <summary>Click me</summary>
-
 * [AstroPack/MAATv2 content](https://github.com/EranOfek/AstroPack/wiki/content)
 * [Install](https://github.com/EranOfek/AstroPack/wiki/Install)
 * [Coding conventions](https://github.com/EranOfek/AstroPack/wiki/Coding-Standards)
