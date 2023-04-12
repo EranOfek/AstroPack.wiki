@@ -28,13 +28,13 @@
 	 </details>
       * [The imUtil package]
       * <details><summary>[The imProc package]</summary>
-         * <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.stat">imProc.stat</a>
+         * <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.stat">imProc.stat</a><br>
          * [imProc.background]
          * [imProc.calib]
          * [imProc.cat]
          * [imProc.dark and imProc.flat]
          * [imProc.image]
-         * <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.mask">imProc.mask</a>
+         * <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.mask">imProc.mask</a><br>
          * [imProc.match]
          * [imProc.psf]
          * [imProc.sources]
