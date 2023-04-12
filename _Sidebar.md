@@ -55,12 +55,12 @@
       * [AstroSpec class]
    * <details><summary>[The celestial package - coordinates and epehemerides]</summary>
       * [celestial.coo]
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.time">celestial.time</a>
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.map">celestial.map</a>
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.Kepler">celestial.Kepler</a>
+      * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.time">celestial.time</a><br>
+      * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.map">celestial.map</a><br>
+      * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.Kepler">celestial.Kepler</a><br>
       * [celestial.SolarSys]
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a>
-      * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl">celestial.OrbitalEl</a>
+      * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a><br>
+      * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl">celestial.OrbitalEl</a><br>
       * [celestial.Targets]
       * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.proj">celestial.proj</a>
       </details>
