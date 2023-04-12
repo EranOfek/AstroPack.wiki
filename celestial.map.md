@@ -16,3 +16,6 @@ celestial.map.plot_monthly_smap([1 1 2010 18./24], 'GeodPos',[35 30 0]./RAD, 'Pl
 % Add naked-eye planets:
 celestial.map.plot_monthly_smap([1 1 2010 18./24], 'GeodPos',[35 30 0]./RAD, 'Planets','Eye'); 
 ```
+
+An output example:
+[[https://github.com/EranOfek/AstroPack/blob/dev1/wiki_images/SkyMap.jpg|Sky Map]]
