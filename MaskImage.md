@@ -74,15 +74,8 @@ Stat = Bias.MaskData.bitStat
 
 # imProc.mask
 
-Additional functions that deal with MaskImages, <a href="https://github.com/EranOfek/AstroPack/wiki/BitDictionary">BitDictionary</a> in <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> objects are available in the imProc.mask package.
+For more information see the <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.mask">imProc.mask</a> page.
+
+Additional functions that deal with MaskImages, <a href="https://github.com/EranOfek/AstroPack/wiki/BitDictionary">BitDictionary</a> in <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> objects are available in the <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.mask">imProc.mask</a> package.
 Unlike the functions in MaskImage, the functions in imProc.mask works directly on AstroImage objects and updates the bit masks.
 For example, the imProc.mask.maskSaturated function will look for saturated pixels and flag them in the MaskImage.
-
-imProc.mask.allFunList
-maskCR
-maskSaturated
-replaceMaskedPixVal  
-interpOverMaskedPix
-maskHoles
-maskSourceNoise
-unitTest             
