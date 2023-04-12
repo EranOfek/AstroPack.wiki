@@ -28,6 +28,7 @@
 	 </details>
       * [The imUtil package]
       * <details><summary>[The imProc package]</summary>
+      
          * <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.stat">imProc.stat</a><br>
          * [imProc.background]
          * [imProc.calib]
@@ -54,6 +55,7 @@
    * [Spectra processing]
       * [AstroSpec class]
    * <details><summary>[The celestial package - coordinates and epehemerides]</summary>
+   
       * [celestial.coo]
       * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.time">celestial.time</a><br>
       * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.map">celestial.map</a><br>
