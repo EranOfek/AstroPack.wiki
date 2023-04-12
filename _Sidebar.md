@@ -11,7 +11,7 @@
       * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
    * [Image processing tools]
       * [AstroImage class](https://github.com/EranOfek/AstroPack/wiki/AstroImage)
-      * [MaskImage]
+      * [MaskImage](https://github.com/EranOfek/AstroPack/wiki/MaskImage)
          * [BitDictionary](https://github.com/EranOfek/AstroPack/wiki/BitDictionary)
       * [PhotonsList class]
       * [AstroHeader class](https://github.com/EranOfek/AstroPack/wiki/AstroHeader)
