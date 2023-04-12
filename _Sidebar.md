@@ -12,6 +12,7 @@
    * [Image processing tools]
       * [AstroImage class](https://github.com/EranOfek/AstroPack/wiki/AstroImage)
       * [MaskImage]
+         * [BitDictionary]
       * [PhotonsList class]
       * [AstroHeader class](https://github.com/EranOfek/AstroPack/wiki/AstroHeader)
       * [CalibImages class](https://github.com/EranOfek/AstroPack/wiki/CalibImages)
