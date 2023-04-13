@@ -176,6 +176,8 @@ Read write from header:
 
 * readFromHeader - Attempt to read properties from <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> image header.
 * writeToHeader - Write properties to AstroImage image header.
+* updateForAstroImage - Update an FileNames object using the headers of AstroImage.
+
 
 Sort and select:
 * reorderEntries - Reorder/select all the entries in FileNames object.
