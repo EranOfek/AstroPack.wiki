@@ -23,7 +23,8 @@ The imUtil package contains functions for image and catalog analysis. All the fu
 ## imUtil.filter
 
 ## imUtil.headerCell
-+image
+
+## imUtil.image
 
 ## imUtil.interactive
 
