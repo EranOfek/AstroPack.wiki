@@ -1,6 +1,6 @@
 # Description
 
-The imProc package contains high-level functions for image and catalog analysis and manipulation. The input of imProc functions is usually <a href="">AstroImage</a> or <a href="">AstroCatalog</a> objects. Low-level functionality related to these classes typically appears as methods in these classes. For example, the AstroImage class contains methods for unary and binary operators on AstroImage objects. However, high-level functions like photometric calibration, astrometry, source finding, PSF fitting, etc. can be found in the imProc package.
+The imProc package contains high-level functions for image and catalog analysis and manipulation. The input of imProc functions is usually <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> or <a href="https://github.com/EranOfek/AstroPack/wiki/AstroCatalog">AstroCatalog</a> objects. Low-level functionality related to these classes typically appears as methods in these classes. For example, the AstroImage class contains methods for unary and binary operators on AstroImage objects. However, high-level functions like photometric calibration, astrometry, source finding, PSF fitting, etc. can be found in the imProc package.
 
 # Sub packages:
 
