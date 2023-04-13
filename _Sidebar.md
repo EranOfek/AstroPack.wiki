@@ -21,8 +21,8 @@
       * [AstroTable class](https://github.com/EranOfek/AstroPack/wiki/AstroTable)
       * [AstroCatalog class](https://github.com/EranOfek/AstroPack/wiki/AstroCatalog)
       * [MatchedSources class]
-      * [The imUtil package]
-      * [The imProc package]
+      * [The imUtil package](https://github.com/EranOfek/AstroPack/wiki/imUtil)
+      * [The imProc package](https://github.com/EranOfek/AstroPack/wiki/imProc)
          * [imProc.stat](https://github.com/EranOfek/AstroPack/wiki/imProc.stat)
          * [imProc.background]
          * [imProc.calib]
