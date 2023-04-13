@@ -6,23 +6,44 @@ The imUtil package contains functions for image and catalog analysis. All the fu
 
 ## imUtil.art
 
+Basic, low-level, tools for creating artificial images.
+
 ## imUtil.asteroids
+
+Search moving sources in catalogs using KD-tree and generate MPC reports.
 
 ## imUtil.background
 
+Estimate background and variance of images.
+
 ## imUtil.calib
+
+Photometric calibration of catalogs.
 
 ## imUtil.cat
 
+Catalog related functions.
+
 ## imUtil.ccdsec
+
+Catalogs for generating and reading the CCDSEC.
+CCDSEC is a vector of [Xmin Xmax Ymin Ymax].
 
 ## imUtil.cut
 
+Tools for cut/crop images.
+
 ## imUtil.dimm
+
+Tools for DIMM analysis.
 
 ## imUtil.filter
 
+Filtering, convolution, and auto-correlation of 2D images.
+
 ## imUtil.headerCell
+
+Manipulate header-like information contains in a 3-columns cell arrays.
 
 ## imUtil.image
 
