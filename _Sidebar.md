@@ -27,7 +27,8 @@
          * [imProc.background]
          * [imProc.calib]
          * [imProc.cat]
-         * [imProc.dark and imProc.flat]
+         * [imProc.dark]
+         * [imProc.flat]
          * [imProc.image]
          * [imProc.mask](https://github.com/EranOfek/AstroPack/wiki/imProc.mask)
          * [imProc.match]
