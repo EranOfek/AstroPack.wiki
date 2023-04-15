@@ -7,6 +7,7 @@ An introduction bias and flat calibration is available <a href="https://github.c
 
 
 This class can be used to generate calibration images and to apply them in a single step to science images.
+This class is using functions available in the <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.dark">imProc.dark</a> and <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.flat">imProc.flat</a> packages.
 
 # Class Properties
 
