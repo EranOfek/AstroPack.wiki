@@ -8,9 +8,8 @@ Additional related packages and classes are: <a href="https://github.com/EranOfe
 # Functions
 * isFlat - Function for identifying flat images based on the header information, and similarity to some flat template image.
 * flat - Create a master flat image. If necessary this function will identify the flat images.
-* deflat - Divide science images by the master flat image. If neccesery this function will create the master flat image.
+* deflat - Divide science images by the master flat image. If necessary this function will create the master flat image.
 
-# Examples:
 
 ## imProc.flat.isFlat
 
@@ -42,6 +41,7 @@ imProc.flat.isFlat(AI)
 imProc.dark.debias(AI,Bias);  % note that with CreateNewObj it fails
 % Create a master flat image
 [Flat,IsFlat,CoaddN]=imProc.flat.flat(AI);
+```
 
 ## imProc.flat.deflat
 
