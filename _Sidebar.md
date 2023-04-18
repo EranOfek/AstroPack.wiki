@@ -38,7 +38,7 @@
          * [imProc.stack]
          * [imProc.trans]
          * [imProc.transIm]
-         * [imProc.io]
+         * [imProc.io](https://github.com/EranOfek/AstroPack/wiki/imProc.io)
          * [imProc.instCharc](https://github.com/EranOfek/AstroPack/wiki/imProc.instCharc)
          * [imProc.asteroids]
       * [The lcUtil package]
