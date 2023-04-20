@@ -49,6 +49,7 @@
    * [Image processing start-to-end examples]
       * [Generate a calibrated source catalog from an image]
       * [Forced photometry]
+      * [Astrometry related topics]
       * [Image subtraction and transient detection]
    * [Spectra processing]
       * [AstroSpec class]
