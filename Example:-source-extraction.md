@@ -7,6 +7,8 @@ Finally, we assume that the images are stored in an <a href="https://github.com/
 
 ## Step-by-step example:
 
+### background and variance estimation
+
 The first step is to estimate the background and variance:
 
 ```matlab
@@ -17,6 +19,8 @@ AI = imProc.background.background(AI);
 AI = imProc.background.background(AI, 'SubSizeXY',[256 256], 'BackFun',@median);
 ```
 
+### SOurce finding and aperture photometry
+
 After applying the background function, the background and variance images are stored in the AI AstroImage object.
 Next, we can find sources. This can be done using imProc.sources.findSources to locate the X,Y position of candidate sources.
 In order to find sources and to measure their properties, including first and second moments, <a href="https://github.com/EranOfek/AstroPack/wiki/Photometry">aperture photometry, convolutional-based photometry</a>, and flags propagation.
@@ -24,6 +28,49 @@ In order to find sources and to measure their properties, including first and se
 ```matlab
 AI = imProc.sources.findMeasureSources(AI);
 ```
+
+The catalog of sources found in the image is stored in the AstroImage object in the CatData property.
+
+findMeasureSources find sources by cross-correlating the image with some PSFs.
+The user can control the PSF using the 'Psf', 'PsfFun', and 'PsfFunPar' arguments. By default, the function uses Gaussian PSF with sigma-width of [0.1, 1, 1.5, 2.6, 5] pixels.
+
+Note that the 0.1 pixels PSF is usually used for cosmic-ray detection via hypothesis testing. I.e., the S/N of the 0.1 pixel is compared to the S/N of the other PSFs.
+
+```matlab
+% The following example, will use only two PSFs:
+AI = imProc.sources.findMeasureSources(AI, 'PsfFunPar',[0.1; 2]);
+```
+
+You can also control the catalog columns output using the 'ColCell' arguments. For example,
+
+```matlab
+AI = imProc.sources.findMeasureSources(AI, 'ColCell',{'XPEAK','YPEAK',...
+                                                 'X1', 'Y1',...
+                                                 'X2','Y2','XY',...
+                                                 'SN','BACK_IM','VAR_IM',...  
+                                                 'BACK_ANNULUS', 'STD_ANNULUS', ...
+                                                 'FLUX_APER', 'FLUXERR_APER',...
+                                                 'MAG_APER', 'MAGERR_APER'});
+
+```
+
+For complete information see the function help.
+
+The function can also be used to perform forced photometry, or to mix detection of sources with forced photometry (controled via the 'ForcedList' and 'OnlyForced' arguments).
+```matlab
+AI = imProc.sources.findMeasureSources(AI, 'ForcedList',[100 100;200 102]);
+```
+
+### PSF photometry
+
+
+### Astrometry
+
+
+### Matching the sources with external catalogs
+
+
+### Matching the sources with known Solar System objects
 
 
 
