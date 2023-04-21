@@ -19,9 +19,11 @@ AI = imProc.background.background(AI, 'SubSizeXY',[256 256], 'BackFun',@median);
 
 After applying the background function, the background and variance images are stored in the AI AstroImage object.
 Next, we can find sources. This can be done using imProc.sources.findSources to locate the X,Y position of candidate sources.
-In order to find sources and to measure their propertis, including first and second moments, <a href="">aperture photometry, convolutional-based photometry</a>, and flags propagation.
+In order to find sources and to measure their properties, including first and second moments, <a href="https://github.com/EranOfek/AstroPack/wiki/Photometry">aperture photometry, convolutional-based photometry</a>, and flags propagation.
 
-
+```matlab
+AI = imProc.sources.findMeasureSources(AI);
+```
 
 
 
