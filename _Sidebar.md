@@ -4,7 +4,7 @@
 * [Getting Started](https://github.com/EranOfek/AstroPack/wiki/Getting-Started)
 * [List of all functions, classes, and methods](https://github.com/EranOfek/AstroPack/wiki/AstroPack-function-list)
 * [startup file](https://github.com/EranOfek/AstroPack/wiki/startup)
-* [configuration files]
+* [configuration files]https://github.com/EranOfek/AstroPack/wiki/Example:-source-extraction
 * [Code by Topics]
    * [Introduction to image processing]
       * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
@@ -47,7 +47,7 @@
       * [FITS and ImageIO]
       * [ds9]
    * [Image processing start-to-end examples]
-      * [Generate a calibrated source catalog from an image]
+      * [Generate a calibrated source catalog from an image](https://github.com/EranOfek/AstroPack/wiki/Example:-source-extraction)
       * [Forced photometry]
       * [Astrometry related topics]
       * [Image subtraction and transient detection]
