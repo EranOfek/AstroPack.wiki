@@ -97,6 +97,36 @@ For example, using the 'FitRadius' argument, the user can control the radius rel
 
 ### Astrometry
 
+Given an AI AstroImage object that contains the image and catalog, we can solve the astrometry of the image, populated the WCS object and the WCS data in the header, and add the RA and Dec information for each source in the catalog.
+For more details on astrometry see the imProc.astrometry package.
+
+```matlab
+[Res, AI, AstrometricCat] = imProc.astrometry.astrometryCore(AI);
+```
+By default the astrometryCore function will look for the first guess RA/Dec coordinates in the header.
+However, the use can specify the header keywords to use, or the coordinates:
+
+```matlab
+[Res, AI, AstrometricCat] = imProc.astrometry.astrometryCore(AI, 'RA','RA2000', 'Dec','DE2000');
+[Res, AI, AstrometricCat] = imProc.astrometry.astrometryCore(AI, 'RA',120.1, 'Dec',-12.3);
+```
+
+The output include the Res structure that contains general information on the fit.
+The AI object with the updated WCS information, and the Astrometric catalog used.
+This catalog is returned for cases in which the user would like to reuse the catalog without generating it again:
+
+```matlab
+[Res, AI] = imProc.astrometry.astrometryCore(AI,'CatName',AstrometricCat);
+```
+
+By default (see 'UpdateHeader' argument), the function add to the header the following keywords:
+* AST_NSRC - Number of sources used in the astrometric solution.
+* AST_ARMS - Asymtotic rms of the astrometric solution (i.e., the rms at the bright end).
+* AST_ERRM - Error on the astrometric system (rms/sqrt(N)) - Note this is not the astrometric uncertainty of stars, but the uncertainty on the fiducial point of the astrometric grid.
+
+By default, this program will also add the RA/Dec to the catalog. This is controlled via the 
+'OutCatCooUnits', 'OutCatColRA', 'OutCatColDec', and 'OutCatColPos' arguments.
+
 
 ### Matching the sources with external catalogs
 
