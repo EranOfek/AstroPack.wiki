@@ -100,6 +100,8 @@ For example, using the 'FitRadius' argument, the user can control the radius rel
 Given an AI AstroImage object that contains the image and catalog, we can solve the astrometry of the image, populated the WCS object and the WCS data in the header, and add the RA and Dec information for each source in the catalog.
 For more details on astrometry see the imProc.astrometry package.
 
+Note that the astrometry requires to install the GAIA-DR3 of <a href="">catsHTM</a> (see <a href="https://github.com/EranOfek/AstroPack/wiki/Install">install</a>).
+
 ```matlab
 [Res, AI, AstrometricCat] = imProc.astrometry.astrometryCore(AI);
 ```
@@ -130,9 +132,21 @@ By default, this program will also add the RA/Dec to the catalog. This is contro
 
 ### Matching the sources with external catalogs
 
+You can match sources in the catalog with sources in the various catsHTM catalogs.
+
+In the following example we match the catalog in each element in AI with the WISE catalog with search radius of 3 arcsec.
+
+```matlab
+[AI, SelObj, ResInd, CatH] = match_catsHTM(AI, 'WISE', 'Radius',3, 'RadiusUnits','arcsec');
+```
+The function will add two columns to each catalog in the AI object, including the angular distance to the closest match (if any),
+and the number of matches within the search radius (see the 
+'AddColDist', 'ColDistPos', 'ColDistName', 'ColDistUnits', 'AddColNmatch', 'ColNmatchPos', and 'ColNmatchName' argumnets).
+
 
 ### Matching the sources with known Solar System objects
 
+You can use the imProc.match.match2solarSystem function to match sources in the catalogs in AI to known Solar System objects.
 
 
 ## Sources extraction and astrometry in one step
