@@ -19,7 +19,7 @@ AI = imProc.background.background(AI);
 AI = imProc.background.background(AI, 'SubSizeXY',[256 256], 'BackFun',@median);
 ```
 
-### SOurce finding and aperture photometry
+### Source finding and aperture photometry
 
 After applying the background function, the background and variance images are stored in the AI AstroImage object.
 Next, we can find sources. This can be done using imProc.sources.findSources to locate the X,Y position of candidate sources.
@@ -62,6 +62,37 @@ AI = imProc.sources.findMeasureSources(AI, 'ForcedList',[100 100;200 102]);
 ```
 
 ### PSF photometry
+
+In the following example, we construct the mean PSF for all the images in the AI AstroImage object,
+and perform PSF fitting for all the sources in the catalog of the AstroImage.
+Additional PSF photometry tools like iterative PSF fitting (i.e., subtract bright sources, and refind faint sources) are available in the imProc.sources package.
+
+
+```matlab
+% Construct PSF
+% After this step the PSFData property in the Astrocatalog will be
+% populated with a PSF
+AI = imProc.psf.constructPSF(AI);
+% To see the PSF of the first image
+AI(1).PSFData.surface
+% Estimate the FWHM of the PSF of the fisrt image
+AI(1).PSFData.fwhm
+% Perform PSF photometry and add it to the AstroCatalog
+AI = imProc.sources.psfFitPhot(AI);
+```
+
+After this step, the PSF of each image will be populated in the AstroImage object (PSFData property),
+and the PSF photometry for each source will be added to the catalogs (i.e., new columns with PSF photometry will be added).
+Specifically, for each catalog, the following columns will be added:
+* X - Best fit X position.
+* Y - Best Fit Y position.
+* FLUX_PSF - PSF flux.
+* MAG_PSF - PSF magnitude.
+* PSF_CHI2DOF - chi^2/dof for PSF fitting.
+* SN - S/N for detection.
+
+The PSF photometry program has several important arguments.
+For example, using the 'FitRadius' argument, the user can control the radius relative to the PSF center, of the pixels that will be used in the PSF fitting process (i.e., not using the entire PSF). This is important in order to avoid blended sources to effect the fitting.
 
 
 ### Astrometry
