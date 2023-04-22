@@ -58,7 +58,7 @@
       * [celestial.time](https://github.com/EranOfek/AstroPack/wiki/celestial.time)
       * [celestial.map](https://github.com/EranOfek/AstroPack/wiki/celestial.map)
       * [celestial.Kepler](https://github.com/EranOfek/AstroPack/wiki/celestial.Kepler)
-      * [celestial.SolarSys]
+      * [celestial.SolarSys](https://github.com/EranOfek/AstroPack/wiki/celestial.SolarSys)
       * [celestial.INPOP](https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP)
       * [celestial.OrbitalEl](https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl)
       * [celestial.Targets]
