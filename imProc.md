@@ -10,7 +10,7 @@ The imProc package contains high-level functions for image and catalog analysis 
 * calib - Photometric calibration
 * cat - Catalog manipulations
 * dark - Dark generation and subtraction
-* flat - Flat generation and correction
+* <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.flat">flat</a> - Flat generation and correction
 * image - General image functions
 * instCharc - Instrument characterization
 * io - I/O
