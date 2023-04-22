@@ -149,7 +149,5 @@ and the number of matches within the search radius (see the
 You can use the imProc.match.match2solarSystem function to match sources in the catalogs in AI to known Solar System objects.
 
 
-## Sources extraction and astrometry in one step
-
 
 
