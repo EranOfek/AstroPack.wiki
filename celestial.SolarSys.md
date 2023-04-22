@@ -73,5 +73,6 @@ and in the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.Kepler"
 
 ## Jupiter satellites
 
-<img="https://github.com/EranOfek/AstroPack/blob/dev1/wiki_images/JupSat.jpg">
+
+<img="![Jupiter satellites montly curves](https://github.com/EranOfek/AstroPack/blob/dev1/wiki_images/JupSat.jpg)">
 
