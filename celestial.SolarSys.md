@@ -1,7 +1,8 @@
 # Description
 
-The celestial.SolarSys package include functions to generate Solar System ephemeris. Additional functions are available in the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celetial.INPOP</a> class and the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl">celestial.OrbitalEl</a> class,
-and in the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.Kepler">celestial.Kepler</a> package.
+The celestial.SolarSys package includes functions to generate Solar System ephemeris. Additional functions are available in the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celetial.INPOP</a> class and the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl">celestial.OrbitalEl</a> class,
+and in the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.Kepler">celestial.Kepler</a> package,
+and the <a href="">celestial.conjunctions</a> pacakge.
 
 # Function list
 
@@ -71,8 +72,103 @@ and in the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.Kepler"
 
 # Examples
 
+## Get ephemeris from JPL horizons
+
+To get ephemeris from the <a href="https://ssd.jpl.nasa.gov/horizons/">JPL horizons<a/> system
+ use the celestial.SolarSys.jpl_horizons function.
+
+Example for generating Geocentric ephemeris:
+```matlab
+% Generate ephemeris for asteroid Kulkarni 9804 from 14-6-2018 to 20-6-2018
+[Cat]=celestial.SolarSys.jpl_horizons('ObjectInd','9804;','StartJD',[14 6 2018],'StopJD',  [20 6 2018]);
+% Note that the ";" after the asteroid number is used to distinguish between asteroid numbers to planets codes.
+
+% Generate ephemeris for Neptune
+[Cat]=celestial.SolarSys.jpl_horizons('ObjectInd','899','StartJD',[14 6 2018],'StopJD',  [20 6 2018]);
+
+% The same but with step size of 2h:
+[Cat]=celestial.SolarSys.jpl_horizons('ObjectInd','899','StartJD',[14 6 2018],'StopJD',  [20 6 2018], 'StepSizeUnits','h','StepSize',2);
+```
+
+and for Topocentric ephemeris (i.e., long=35 deg, lat=30 deg, height=0.415 km):
+```matlab
+[Cat]=celestial.SolarSys.jpl_horizons('ObjectInd','899','StartJD',[14 6 2018],'StopJD',  [20 6 2018],'GeodCoo',[35 30 0.415]);
+```
+
+## Moon
+
+To generate low accuracy coordinates of the Moon for a list of JD and Topocentric observer at log=1 rad, lat=1 rad.
+Notes that several accuracy options are available (see help for options):
+
+```matlab
+[RA,Dec,HP]=celestial.SolarSys.mooncool(2451545+(0:1:10)',[1 1]);
+% ALl outputs and inputs in radians.
+% HP is the Moon horizontal parallax.
+
+% Another option is to use:
+S=celestial.SolarSys.get_moon(2451545, [1 1])
+% the return a summary of moon position, Az, ALt, illumination, and phase
+```
+
+To get a list of Moon phases (e.g., full moon) between two dates:
+
+```matlab
+MP=celestial.SolarSys.moon_phases([1 1 2015],[1 1 2016]);
+% Output is a two colum vector of [PhaseCode, JD]
+```
+
+Although some high-accuracy codes are available in this package, we recommend using the <a href="">celestial.INPOP</a> class for high accuracy calculations, or the celestial.SolarSys.jpl_horizons function.
+
+Note that many more functions are available, including for calculating the Moon's illumination on the Earth.
+
+## Sun
+
+A few examples to how to use some of the Sun ephemeris related functions:
+
+```matlab
+% Sun low accuracy J2000 coordinates for a list of dates:
+[RA,Dec,R,SL,EquationTime]=celestial.SolarSys.suncoo(2451545+[0:1:10]','j');
+
+% Summary of Sun coordinates now (see help):
+celestial.SolarSys.get_sun
+
+% Write to fil a Sun Az/Alt as a function of time
+celestial.SolarSys.sunAzAlt([1 3 2022],'FileName','NeoSmadarSunAlt.txt');
+
+% List of Sun rise/set times:
+[Time,Ang]=celestial.SolarSys.sun_rise_set(2451545+(0:5:365)',[35 32 0].*pi./180,0,0)
+```
+
+For high-accuracy coordinates of the Sun, it is recommended to use the celestial.INPOP class.
+
+## Planets ephemeris
+
+### Low accuracy
+
+For low-accuracy coordinates of the planets (based on truncated VSOP87 series), see functions that start with:
+celestial.SolarSys.ple_<tab>.
+By default, these functions return the heliocentric longitude latitude and radius vector referred to mean ecliptic and equinox of date.
+
+```matlab
+[L,B,R]=celestial.SolarSys.ple_mars(2451545+(0:1:10)');
+```
+
+### High accuracy
+
+For high-accuracy coordinates of the planets, there are three options:
+1. The celestial.SolarSys.jpl_horizons function.
+2. The celestial.SolarSys.calc_vsop87 function.
+3. The celestial.INPOP class.
+
+Options 1 and 3 are most recommended, and option 2 is kept for backward compatibility.
+
 ## Jupiter satellites
 
+To plot the Jovian satellite monthly curves (i.e., position in respect to Jupiter):
+```matlab
+% For January 2024
+celestial.SolarSys.jup_satcurve(1,2024)
+```
 
 ![Jupiter satellites montly curves](https://github.com/EranOfek/AstroPack/blob/dev1/wiki_images/JupSat.jpg)
 
