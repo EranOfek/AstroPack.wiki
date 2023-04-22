@@ -61,12 +61,23 @@
       * [celestial.SolarSys](https://github.com/EranOfek/AstroPack/wiki/celestial.SolarSys)
       * [celestial.INPOP](https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP)
       * [celestial.OrbitalEl](https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl)
+      * [celestial.conjunctions]
       * [celestial.Targets]
+      * [celestial.scheduling]
+      * [celestial.Earth]
+      * [celestial.htm]
+      * [celestial.pm]
+      * [celestial.meterors]
+      * [celestial.rigidBody]
+      * [celestial.stars]
       * [celestial.proj](https://github.com/EranOfek/AstroPack/wiki/celestial.proj)
    * [The astro package]
       * [Cosmology]
       * [Spectra]
       * [Gravitational Lensing]
+      * [binary]
+      * [occultation]
+      * [supernova]
    * [constant - physical constants](https://github.com/EranOfek/AstroPack/wiki/constant)
    * [convert - physical units conversions](https://github.com/EranOfek/AstroPack/wiki/convert)
    * [Telescopes]
