@@ -36,7 +36,7 @@
          * [imProc.sources]
          * [imProc.astrometry]
          * [imProc.stack]
-         * [imProc.trans]
+         * [imProc.trans](https://github.com/EranOfek/AstroPack/wiki/imProc.trans)
          * [imProc.transIm]
          * [imProc.io](https://github.com/EranOfek/AstroPack/wiki/imProc.io)
          * [imProc.instCharc](https://github.com/EranOfek/AstroPack/wiki/imProc.instCharc)
