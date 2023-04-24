@@ -4,8 +4,71 @@ The pipeline.DemonLAST class is a demon that excute the LAST image processing pi
 
 # Properties
 
+* CI - A <a href="https://github.com/EranOfek/AstroPack/wiki/CalibImages">CalibImages</a> object that contains the dark, flat and other calibration data.
+
+The following properties are the input parameters for getPath() and getFileName()
+* ProjectName  - Default is 'LAST';
+* Node         - LAST Node. Default is 1;
+* DataDir      - Data directory on the computer (e.g., 'data1' | 'data2'). The default is 1.
+* CamNumber    - Camera number (1|2|3|4). If empty, then use DataDir to establish the path. Default is [].
+
+* BasePath     - Base path - e.g., 'last02w/data1/archive/LAST.01.02.02'. If BasePath is updated, the NewPath, CalibPath, FailedPath, and LogPath will be updated. If you want to change these paths you need to modify them after BasePath is modified.
+* NewPath      - Path for new images. If start with '/' then this is an absolute path, otherwise, this is a relative path that will be added to the BasePath. The default is 'new'.
+* CalibPath    - Same as Newpath, but for the directory containing the master calibration images. The default is 'calib'.
+* FailedPath   - Same as Newpath, but for the directory containing the failed images. The default is 'failed'.
+* LogPath      - Same as Newpath, but for the directory containing the log files. The default is 'log'.
+
+* ObsCoo       - Observatory geodetic position [Long(deg), Lat(deg), Height(m)]. Used for calculating day/night time. Default is [35 30 415].
+
+Hidden properties:
+
+Fields formatting
+* FormatCounter   - Default is '%03d'.
+* FormatCCDID     - Default is '%03d'.
+* FormatCropID    - Default is '%03d'.
+* FormatVersion   - Default is '%03d'.
+        
+
+Some default parameters:
+        
+* DefNewPath      - Default is 'new'.
+* DefCalibPath    - Default is 'calib'.
+* DefFailedPath   - Default is 'failed'.
+* DefLogPath      - Default is 'log'.
+
 # Methods
 
+## Static methods
+
+* constructProjectName - Construct the project name of the form LAST.01.02.03
+* getMountNumber - Get the mount number from the computer name.
+* camNumber2dataDir - Camera number to data dir.
+* camNumber2computerSide - Camera number to the computer side (east|west).
+* dataDir2cameraNumber - data dir number to camera number and computer side.
+* getBasePath - get base path for LAST computers.
+* getArchivePath - get archive (proc/raw) images directory from FileNames object.
+
+## Utility methods
+
+* getPath - get the base path, computer, data, camera,...
+* deleteDayTimeImages - Delete science images taken when the Sun is above the horizon.
+* moveToDestination - Move list of files in the NewPath dir to the destination.
+* setPath - set the BasePath and other paths of the pipeline.DemonLAST object.
+* writeStatus - Write ready-to-transfer in the '.status' file.
+* writeLog - write a log message to the screen and log file.
+
+## Master dark and flat
+
+To run specific tasks - e.g., generate master dark and flat:
+
+```matlab
+D = pipeline.DemonLAST;
+D.prepMasterDark
+% or
+D.prepMasterFlat
+```
+
+Note that the calibration images will be stored in the CI property which contains a <a href="https://github.com/EranOfek/AstroPack/wiki/CalibImages">CalibImages</a> object.
 
 ## The main method
 
@@ -13,9 +76,6 @@ Its main method waits for new images in the 'new' directory, process them, store
 and the raw images are copied to: <BasePath>/YYYY/MM/DD/raw/.
 Calibration images are stored <BasePath>/calib,
 and failed images in: <BasePath>/failed,
-
-
-# Examples:
 
 To execute the LAST pipline:
 
@@ -30,14 +90,3 @@ D.BasePath = <Base dir>  % e.g., '/last08e/data1/archive/LAST.01.08.01'
 D.DataDir  = <1|2>  %    % e.g., 1 for disk1, or 2 for disk2
 D.CamNumber = <1|2|3|4|[]>  % If empty, will use DataDir
 ```
-
-To run specific tasks - e.g., generate master dark and flat:
-
-```matlab
-D = pipeline.DemonLAST;
-D.prepMasterDark
-% or
-D.prepMasterFlat
-```
-
-Note that the calibration images will be stored in the CI property which contains a <a href="https://github.com/EranOfek/AstroPack/wiki/CalibImages">CalibImages</a> object.
