@@ -31,7 +31,7 @@ Among these are:
 
 ## The imProc package
 
-The <a href="https://github.https://github.com/EranOfek/AstroPack/wiki/imProc"</a> pcakge contains high-level functions that works on AstroImage and AstroCatalog objects. Typically, the data container classes contain only the basic functionality like operator on images.
+The <a href="https://github.https://github.com/EranOfek/AstroPack/wiki/imProc">imProc</a> pcakge contains high-level functions that works on AstroImage and AstroCatalog objects. Typically, the data container classes contain only the basic functionality like operator on images.
 The imProc package contains more advance tools like source finding, astrometry, calibration, stacking and more.
 
 ## The lcUtil package
