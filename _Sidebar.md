@@ -43,6 +43,7 @@
          * [imProc.asteroids]
       * [The lcUtil package]
       * [pipelines]
+         * [pipeline.DemonLAST](https://github.com/EranOfek/AstroPack/wiki/pipeline.DemonLAST)
       * [FileNames](https://github.com/EranOfek/AstroPack/wiki/FileNames)
       * [FITS and ImageIO]
       * [ds9]
