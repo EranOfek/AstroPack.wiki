@@ -9,7 +9,7 @@
    * [Introduction to image processing]
       * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
       * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
-   * [Image processing tools]
+   * [Image processing tools](https://github.com/EranOfek/AstroPack/wiki/Image-Processing-Tools)
       * [AstroImage class](https://github.com/EranOfek/AstroPack/wiki/AstroImage)
       * [MaskImage](https://github.com/EranOfek/AstroPack/wiki/MaskImage)
          * [BitDictionary](https://github.com/EranOfek/AstroPack/wiki/BitDictionary)
