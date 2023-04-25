@@ -88,7 +88,7 @@
       * [The catsHTM package](https://github.com/EranOfek/AstroPack/wiki/catsHTM)
    * [Plotting tools]
    * [General tools]
-      * [tools package]
+      * [tools package](https://github.com/EranOfek/AstroPack/wiki/tools)
       * [www package]
       * [io package]
    * [Database]
