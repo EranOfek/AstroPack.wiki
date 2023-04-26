@@ -13,7 +13,7 @@
       * [AstroImage class](https://github.com/EranOfek/AstroPack/wiki/AstroImage)
       * [MaskImage](https://github.com/EranOfek/AstroPack/wiki/MaskImage)
          * [BitDictionary](https://github.com/EranOfek/AstroPack/wiki/BitDictionary)
-      * [PhotonsList class]
+      * [PhotonsList class](https://github.com/EranOfek/AstroPack/wiki/PhotonsList)
       * [AstroHeader class](https://github.com/EranOfek/AstroPack/wiki/AstroHeader)
       * [CalibImages class](https://github.com/EranOfek/AstroPack/wiki/CalibImages)
       * [AstroWCS and Tran2D class]
