@@ -89,7 +89,7 @@
    * [Plotting tools]
    * [General tools]
       * [tools package](https://github.com/EranOfek/AstroPack/wiki/tools)
-      * [www package]
+      * [www package](https://github.com/EranOfek/AstroPack/wiki/www)
       * [io package]
    * [Database]
    * [Low-level classes]
