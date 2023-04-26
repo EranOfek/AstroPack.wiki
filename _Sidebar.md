@@ -65,7 +65,7 @@
       * [celestial.conjunctions]
       * [celestial.Targets]
       * [celestial.scheduling]
-      * [celestial.Earth]
+      * [celestial.earth]
       * [celestial.htm]
       * [celestial.pm]
       * [celestial.meterors]
