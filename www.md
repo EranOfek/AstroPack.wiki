@@ -2,7 +2,7 @@
 
 The www package contains functions for reading and manipulating data on the world wide web.
 
-Some of the functions in this package are old and no longer work properly.
+**Some of the functions in this package are old and no longer work properly.**
 
 # Functions:
 
