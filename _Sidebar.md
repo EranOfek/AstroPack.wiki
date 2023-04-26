@@ -65,7 +65,7 @@
       * [celestial.conjunctions]
       * [celestial.Targets]
       * [celestial.scheduling]
-      * [celestial.earth]
+      * [celestial.earth](https://github.com/EranOfek/AstroPack/wiki/celestial.earth)
       * [celestial.htm]
       * [celestial.pm]
       * [celestial.meterors]
