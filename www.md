@@ -6,8 +6,8 @@ The www package contains functions for reading and manipulating data on the worl
 
 # Functions:
 
-* \www.allFunList - Functions and Classes list for the www package
-* \www.cgibin_parse_query_str - Break a URL parameters query string to parameter names and values.
+* www.allFunList - Functions and Classes list for the www package
+* www.cgibin_parse_query_str - Break a URL parameters query string to parameter names and values.
 * www.find_urls - Read the URL content and extract all the links within the URL
 * www.find_urls_ftp - Find files in a FTP link
 * www.ftp_dir_list - Return files URLs from FTP containing a file listing.
