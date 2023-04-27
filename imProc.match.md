@@ -67,6 +67,18 @@ ds9(AllSI(end,I), 2);
 ds9.plot(MergedCat(I).Catalog(Flag,1:2),'o','Coo','fk5')
 ```
 
+## imProc.match.match_catsHTM
+
+To match between sources in an AstroImage or AstroCatalog and catsHTM catalog you can use the following:
+
+```matlab
+% load a FITS table into a AstroCatalog object:
+AC=AstroCatalog({'asu.fit'},'HDU',2); % where coordinates are in deg
+% match with 5" radius:
+[Result, SelObj, ResInd, CatH] = match_catsHTM(AC, 'GAIADR3','CooUnits','deg', Radius',5); 
+```
+The Result output contain the input catalog with added columns for the nearest match in the catsHTM catalog.
+
 ## imProc.match.match_catsHTMmerged
 
 Match an AstroCatalog with the catsHTM MergedCat. MergedCat is a special catsHTM catalog of several merged catalogs. It contains 4 columns [RA, Dec, BitFlag, AngRadius].
