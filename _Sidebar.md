@@ -40,7 +40,7 @@
          * [imProc.transIm]
          * [imProc.io](https://github.com/EranOfek/AstroPack/wiki/imProc.io)
          * [imProc.instCharc](https://github.com/EranOfek/AstroPack/wiki/imProc.instCharc)
-         * [imProc.asteroids]
+         * [imProc.asteroids](https://github.com/EranOfek/AstroPack/wiki/imProc.asteroids)
       * [The lcUtil package]
       * [pipelines]
          * [pipeline.DemonLAST](https://github.com/EranOfek/AstroPack/wiki/pipeline.DemonLAST)
