@@ -67,3 +67,10 @@ ds9(AllSI(end,I), 2);
 ds9.plot(MergedCat(I).Catalog(Flag,1:2),'o','Coo','fk5')
 ```
 
+## imProc.match.match_catsHTMmerged
+
+Match an AstroCatalog with the catsHTM MergedCat. MergedCat is a special catsHTM catalog of several merged catalogs. It contains 4 columns [RA, Dec, BitFlag, AngRadius].
+```matlab
+AC = AstroCatalog({[1 1]},{'RA','Dec'});
+Result = imProc.match.match_catsHTMmerged(AC)
+```
