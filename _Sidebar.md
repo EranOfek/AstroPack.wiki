@@ -62,7 +62,7 @@
       * [celestial.SolarSys](https://github.com/EranOfek/AstroPack/wiki/celestial.SolarSys)
       * [celestial.INPOP](https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP)
       * [celestial.OrbitalEl](https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl)
-      * [celestial.conjunctions]
+      * [celestial.conjunctions](https://github.com/EranOfek/AstroPack/wiki/celestial.conjunctions)
       * [celestial.Targets]
       * [celestial.scheduling]
       * [celestial.earth](https://github.com/EranOfek/AstroPack/wiki/celestial.earth)
