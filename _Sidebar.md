@@ -81,6 +81,7 @@
       * [supernova]
    * [constant - physical constants](https://github.com/EranOfek/AstroPack/wiki/constant)
    * [convert - physical units conversions](https://github.com/EranOfek/AstroPack/wiki/convert)
+   * [timeSeries - Time series analysis tools]
    * [Telescopes]
    * [Virtual observatory and catalogs]
       * [The VO package]
