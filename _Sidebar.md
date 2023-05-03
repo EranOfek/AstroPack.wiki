@@ -86,7 +86,7 @@
    * [timeSeries - Time series analysis tools]
    * [Telescopes]
       * [ULTRASAT](https://github.com/EranOfek/AstroPack/wiki/ULTRASAT)
-         *[ULTRASAT image simulator](https://github.com/EranOfek/AstroPack/wiki/usim)
+         * [ULTRASAT image simulator](https://github.com/EranOfek/AstroPack/wiki/usim)
    * [Virtual observatory and catalogs]
       * [The VO package]
       * [The cats package](https://github.com/EranOfek/AstroPack/wiki/cats)
