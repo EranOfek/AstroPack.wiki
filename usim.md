@@ -14,9 +14,9 @@ as well as ds9-style region files containing positions of all the modeled emissi
   * the number of sources N to be randomly distributed in the tile FOV (def. to 10)
 * source magnitudes: an array mag (or 1 mag for all, def. to 20) and the filter for which the magnitudes are set (def. ULTRASAT R1)
 * source spectra: 
-      * an array of AstroSpec objects or 
-      * an array of spectral parameters (‘BB’ + temp. or ‘PL’ + index) different or same for all the sources or 
-      * an array of N source spectra as N table columns [+ wavelength grid in the last N+1 column if the grid differs from the 2000:1:11000 A grid] 
+  * an array of AstroSpec objects or 
+  * an array of spectral parameters (‘BB’ + temp. or ‘PL’ + index) different or same for all the sources or 
+  * an array of N source spectra as N table columns [+ wavelength grid in the last N+1 column if the grid differs from the 2000:1:11000 A grid] 
 * the desired PSF resolution (1/47.5, 1/10, ⅕, ½, 1 of the ULTRASAT pixel) (def. to ⅕) 
 * the number of exposures in a set (def. to 3) and the exposure length (def. to 300 s)
 * the rotation angle of each source or one angle for all the objects (def. to 0 deg) 
@@ -34,6 +34,9 @@ as well as ds9-style region files containing positions of all the modeled emissi
 Sim = ultrasat.usim('InCat',10); 
 
 ```
+
+
+
 
 
 
