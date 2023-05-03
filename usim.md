@@ -29,31 +29,13 @@ as well as ds9-style region files containing positions of all the modeled sky so
 ## Example
 
 ```matlab
-% Generate 10 sources randomly distributed in the tile FOV, 
-% all with the same default magnitude and spectrum
-Sim = ultrasat.usim('InCat',10); 
-
+% Make an ULTRASAT tile 'B' image of 10 sources randomly distributed in the tile FOV, 
+% all with the same default magnitude and spectrum, for 3 standard exposures of 300 seconds each,
+% with source PSFs calculated at the scale of 1/5 pixel.
+SimImage = ultrasat.usim('InCat',10); 
+% Make an ULTRASAT tile 'A' image of sources with coordinates from catalog _Cat_ of ULTRASAT R11 magnitudes 
+% listed in vector _Mag_ and spectra given by a vector of AstroSpec objects _Spec_,
+% for 30 standard exposures of 300 seconds each, with source PSFs calculated at the scale of 1/2 pixel.
+simImage = ultrasat.usim('InCat', Cat, 'InMag', Mag, 'InSpec', Spec, 'Tile', 'A', 'Exposure', [30 300],...
+                          'ImRes', 2, 'InMagFilt', {'ULTRASAT','R11'});
 ```
-
-
-
-
-
-
-% Input:    
-    %       -  Args.InCat (a catalog of simulated sources or the number of sources to generate randomly)
-    %       -  Args.InMag (a vector of source magnitudes or 1 magnitude for all the sources)
-    %       -  Args.InMagFilt (the filter[s] of source magnitudes)
-    %       -  Args.InSpec (individual spectra or one spectral model for all the objects)
-    %       -  Args.Exposure (image exposure)
-    %       -  Args.Tile (name of the ULTRASAT tile)
-    %       -  Args.ImRes (image resolution in 1/pix units)
-    %       -  Args.RotAng (tile rotation angle[s] relative to the axis of the raw PSF database)
-    %       -  Args.ArraySizeLimit (the maximal array size, machine-dependent, determines the method in specWeight)
-    %       -  Args.NoiseDark (dark current noise)
-    %       -  Args.NoiseSky  (sky background)
-    %       -  Args.NoisePoisson (Poisson noise)
-    %       -  Args.NoiseReadout (Read-out noise)
-    %       -  Args.Inj (injection method, technical)
-    %       -  Args.OutType (type of output image: FITS, AstroImage object, RAW object)
-    %       -  Args.Dir (the output directory)
