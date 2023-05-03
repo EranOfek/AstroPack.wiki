@@ -5,6 +5,8 @@ Given an array of source spectra and their positions on the detector plane, as w
 ## Example
 
 ```matlab
-% RadSrc is a vector of source pixel radii, Spec is a vector of their AstroSpec spectra, PSFData is a 4-D array of laboratory PSFs
-PSF = imUtil.psf.specWeight( PSFdata, RadSrc, Rad, Spec );
+% SpecSrc is a vector of AstroSpec spectra, RadSrc is a vector of source pixel distances,
+% PSFData is a 4-D array of laboratory PSFs
+% 
+PSF = imUtil.psf.specWeight( SpecSrc, RadSrc, PSFdata, Args);
 ```
