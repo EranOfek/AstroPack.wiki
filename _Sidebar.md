@@ -84,7 +84,7 @@
    * [constant - physical constants](https://github.com/EranOfek/AstroPack/wiki/constant)
    * [convert - physical units conversions](https://github.com/EranOfek/AstroPack/wiki/convert)
    * [timeSeries - Time series analysis tools]
-   * [Telescopes]
+   * [Telescopes](https://github.com/EranOfek/AstroPack/wiki/Telescopes)
       * [ULTRASAT](https://github.com/EranOfek/AstroPack/wiki/ULTRASAT)
          * [ULTRASAT image simulator](https://github.com/EranOfek/AstroPack/wiki/usim)
    * [Virtual observatory and catalogs]
