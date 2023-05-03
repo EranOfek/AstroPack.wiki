@@ -22,7 +22,7 @@
       * [AstroCatalog class](https://github.com/EranOfek/AstroPack/wiki/AstroCatalog)
       * [MatchedSources class](https://github.com/EranOfek/AstroPack/wiki/MatchedSources)
       * [The imUtil package](https://github.com/EranOfek/AstroPack/wiki/imUtil)
-         * [imUtil.psf] (https://github.com/EranOfek/AstroPack/wiki/imUtil.psf) 
+         * [imUtil.psf](https://github.com/EranOfek/AstroPack/wiki/imUtil.psf) 
       * [The imProc package](https://github.com/EranOfek/AstroPack/wiki/imProc)
          * [imProc.stat](https://github.com/EranOfek/AstroPack/wiki/imProc.stat)
          * [imProc.background](https://github.com/EranOfek/AstroPack/wiki/imProc.background)
