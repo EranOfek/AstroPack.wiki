@@ -8,5 +8,5 @@ The outputs are a 2D array containing the resulting source image and a 2+1 D arr
 
 ```matlab
 % Make a SizeX x SizeY sky image containing images of input sources all rotated by -90 deg:
-[Image, JPSF] = injectArtSrc (X, Y, CPS, SizeX, SizeY, PSF, 'RotatePSF', -90);
+[Image, JPSF] = imUtil.art.injectArtSrc (X, Y, CPS, SizeX, SizeY, PSF, 'RotatePSF', -90);
 ```
