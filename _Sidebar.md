@@ -88,6 +88,7 @@
    * [ULTRASAT](https://github.com/EranOfek/AstroPack/wiki/ULTRASAT)
       * [ULTRASAT image simulator](https://github.com/EranOfek/AstroPack/wiki/usim)
       * [ULTRASAT tile image merging](https://github.com/EranOfek/AstroPack/wiki/umergeTileImages)
+      * [PSF blurring due to S/C jitter](https://github.com/EranOfek/AstroPack/wiki/jitter)
    * [Virtual observatory and catalogs]
       * [The VO package]
       * [The cats package](https://github.com/EranOfek/AstroPack/wiki/cats)
