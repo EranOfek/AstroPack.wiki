@@ -23,8 +23,6 @@
       * [MatchedSources class](https://github.com/EranOfek/AstroPack/wiki/MatchedSources)
       * [The imUtil package](https://github.com/EranOfek/AstroPack/wiki/imUtil)
          * [imUtil.art](https://github.com/EranOfek/AstroPack/wiki/imUtil.art)
-            * [imUtil.art.injectArtSrc](https://github.com/EranOfek/AstroPack/wiki/imUtil.art.injectArtSrc)
-            * [imUtil.art.directInjectSources](https://github.com/EranOfek/AstroPack/wiki/imUtil.art.directInjectSources)
          * [imUtil.psf](https://github.com/EranOfek/AstroPack/wiki/imUtil.psf) 
             * [imUtil.psf.specWeight](https://github.com/EranOfek/AstroPack/wiki/imUtil.psf.specWeight) 
             * [imUtil.psf.containment](https://github.com/EranOfek/AstroPack/wiki/imUtil.psf.containment) 
