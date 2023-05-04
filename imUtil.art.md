@@ -3,7 +3,7 @@
 * imUtil.art.injectArtSrc
 * imUtil.art.directInjectSources
 
-# Descriptions and exmaples
+# Descriptions and examples
 
 ## imUtil.art.injectArtSrc
 
