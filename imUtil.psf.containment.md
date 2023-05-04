@@ -7,5 +7,5 @@ Note that the result may be unstable at low containment levels or if most of the
 
 ```matlab
 % Here PSF is a 2D array containing the PSF stamp and 0.5 corresponds to 50% signal containment
-Rad = containment (PSF, 0.5);
+Rad = imUtil.psf.containment (PSF, 0.5);
 ```
