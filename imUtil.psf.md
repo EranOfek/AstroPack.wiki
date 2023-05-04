@@ -1,16 +1,16 @@
+# Description
+
+The imUtil.psf package contains functions for creation and transformations of source point spread functions (PSFs).
+
 # List of functions
 
 * imUtil.psf.containment
 * imUtil.psf.specWeight
 
-# Descriptions and examples
-
 ## imUtil.psf.containment
 
 Measure the pixel radius of signal containment in a PSF stamp at a given containment level.
-Note that the result may be unstable at low containment levels or if most of the signal is located relatively far from the center of the PSF stamp.
-
-### Example
+Note that the result may be unstable at low containment levels, especially if most of the signal is located relatively far from the center of the PSF stamp.
 
 ```matlab
 % Here PSF is a 2D array containing the PSF stamp and 0.5 corresponds to 50% signal containment
@@ -20,10 +20,8 @@ Rad = imUtil.psf.containment (PSF, 0.5);
 ## imUtil.psf.specWeight
 
 Given an array of source spectra and their positions on the detector plane, as well as an array of laboratory-measured 
-point spread functions (PSFs) for various wavelengths and positions on the plane, the function makes a 3-D array  
-where 2-D spectrum-weighted PSFs are contained for each of the sources.
-
-### Example
+PSFs for various wavelengths and positions on the plane, the function makes a 3-D array where 2-D spectrum-weighted PSFs 
+are contained for each of the sources.
 
 ```matlab
 % basic usage with mandatory inputs only:
