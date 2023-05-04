@@ -1,7 +1,6 @@
 # Description
 
-The imUtil.art package contains function for generating artificial astronomical images including background and sources.
-
+The imUtil.art package contains functions for generating artificial astronomical images including background and sources.
 
 # List of functions
 
