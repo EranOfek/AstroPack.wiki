@@ -1,17 +1,17 @@
-# List of functions:
+# List of functions
 
-imUtil.art.injectArtSrc
-imUtil.art.directInjectSources
+* imUtil.art.injectArtSrc
+* imUtil.art.directInjectSources
 
-# Description
+# Descriptions and exmaples
 
-imUtil.art.injectArtSrc
+## imUtil.art.injectArtSrc
 
 Make an artificial sky image with rotated and jitter-blurred source point source functions (PSFs) injected to the catalog positions.
 The mandatory inputs are the image sizes, the pixel positions of the emission sources, their integral count rates, and their PSF stamps (it is also possible to use one PSF stamp for all the sources). It is possible to rotate the source PSFs by individual angles or by a single angle for all the sources.
 The outputs are a 2D array containing the resulting source image and a 2+1 D array of rotated and jitter-blurred source PSFs.
 
-## Example
+### Example
 
 ```matlab
 % Make a SizeX x SizeY sky image containing images of input sources all rotated by -90 deg
@@ -19,16 +19,13 @@ The outputs are a 2D array containing the resulting source image and a 2+1 D arr
 [Image, JPSF] = imUtil.art.injectArtSrc (X, Y, CPS, SizeX, SizeY, PSF, 'RotatePSF', -90);
 ```
 
-
-# Description
-
-imUtil.art.directInjectSources
+## imUtil.art.directInjectSources
 
 In an given artificial sky image inject a list of input sources to their catalog positions with source point spread functions (PSFs) scaled relative to the image pixel size by a given factor. 
 The mandatory inputs are the initial sky image (without sources), a 3-columnt table of sources (X, Y, full band flux normalization), a pixel scaling factor, and a 2+1 D array of source PSFs.
 The output is a 2D array containing the resulting sky image.
 
-## Example
+### Example
 
 ```matlab
 % Inject into Image0 all the source PSFs scaled by the factor Scaling at positions given by Cat:
