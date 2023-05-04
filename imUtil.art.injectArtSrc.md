@@ -7,6 +7,7 @@ The outputs are a 2D array containing the resulting source image and a 2+1 D arr
 ## Example
 
 ```matlab
-% Make a SizeX x SizeY sky image containing images of input sources all rotated by -90 deg:
+% Make a SizeX x SizeY sky image containing images of input sources all rotated by -90 deg
+% (X, Y, CPS are vectors, PSF is either a 2D or a 3D array):
 [Image, JPSF] = imUtil.art.injectArtSrc (X, Y, CPS, SizeX, SizeY, PSF, 'RotatePSF', -90);
 ```
