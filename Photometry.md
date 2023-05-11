@@ -223,7 +223,7 @@ help imProc.sources.forcedPhot
 
 The forced photometry routine can be applied to moving sources (e.g., asteroids).
 First, you have to provide a table of coordinates as a function of time from which the target coordinates will be interpolated.
-Fir example:
+For example:
 ```matlab
 % generate ephemerids for the required solar system object:
 [Cat]=celestial.SolarSys.jpl_horizons('ObjectInd','9804','StartJD',[1 1 2023],'StopJD',[1 3 2023],'StepSizeUnits','h');
