@@ -187,7 +187,7 @@ AI = imProc.sources.psfFitPhot(AI);
 ## Forced Photometry
 
 Forced photometry is important when we would like to perform photometry on faint targets that may not be detected in all the images.
-The basic routine for forced photometry is imProc.sources.forcedPhot. This routine start with an AstroImage containing a calibrated image, MASK image and optionally a catalog and PSF, and performs the following steps:
+The basic routine for forced photometry is imProc.sources.forcedPhot. This routine starts with an AstroImage containing a calibrated image, MASK image and optionally a catalog and PSF, and performs the following steps:
 1. Given stationary or moving source coordinates, it looks for an additional GAIA star near the target.
 2. For the source + GAIA reference stars, it performs moment estimation and aperture photometry.
 3. Estimate the PSF (if not provided)
