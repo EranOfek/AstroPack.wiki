@@ -66,3 +66,6 @@ The function looks, recursively,  for all relevant images in a directory tree. N
 MS=pipeline.last.forcedPhotAll('Coo',[50.0452635724,+8.748787337], 'FileTemp','LAST*_089+48_*_sci_proc_Image_*.fits')
 ```
 
+# Generate a light curve
+
+TBD
