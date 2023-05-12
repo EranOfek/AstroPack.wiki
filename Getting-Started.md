@@ -21,9 +21,12 @@ Throughout the toolbox we tried to use the following conventions (there are a fe
 In many cases, the packages contains sub packages (e.g., celestial.coo; astro.cosmo). Packages typically have a help function (e.g., imProc.help) that presents some basic help for the package.
 Classes structure
 The classes usually contain only basic functionality, while more advanced functionality is stored in some specialized packages. An example, the AstroImage class has methods like plus, filter and julday, while more advanced functionality like astrometry and photometry on AstroImage objects is available in the imProc package. The logic for this separation is to make it possible to navigate and find specific functions. For example, if AstroImage would include all the advance methods, then writing AstroImage.<TAB> will result in a very long list that is hard to search. Instead, the imProc package contains sub-packages according to topics (e.g., astrometry, statistics), that allows the user to navigate and find functionality faster.
-Each class typically have several static functions that are available outside the scope of the class. All classes usually have a unitTest static method and an help static method. The unitTest can be used to test the class integrity, while the help presents the corresponding mlx (LiveEditor) file in the manuals package. 
+Each class typically has several static functions that are available outside the scope of the class. All classes usually have a unitTest static method and a help static method. The unitTest can be used to test the class integrity, while the help presents the corresponding mlx (LiveEditor) file in the manuals package. 
 
 # Navigation and how to find functions
+
+List of all functions, classes, and methods is available in the <a href="https://github.com/EranOfek/AstroPack/wiki/AstroPack-function-list">function list</a> page.
+
 ## Display all the packages and classes
 To search for all the classes and packages in the AstroPack toolbox you can use the following commands:
 
@@ -45,8 +48,8 @@ Each package and sub-package contains a function allFunList. This function is au
 
 To find a function you can use the sortable table of all functions and methods available through the WWW or the tools.code.classifyAllFiles function.
 The easiest way to find a function is to guess in which package or class the function is located. A few examples:
-* Looking for a function that calculates the angular-diameter distance. Start with the astro package, astro.<TAB> will reveal all the subpackages, one of them is cosmo (for cosmology), and next astro.cosmo.<TAB> will reveal several functions, one of them is the ad_dist function.
-* Looking for a function to calculate the angular distance between two points on the celestial sphere. This will reside in the celestial.coo subpackage that hosts functions related to spherical coordinates. Inspecting the functions in this subpackage will reveal several functions startng with sphere_dist*. You can inspect the help of these functions to understand the differences.
+* Looking for a function that calculates the angular diameter distance. Start with the astro package, astro.<TAB> will reveal all the sub-packages, one of them is cosmo (for cosmology), and next astro.cosmo.<TAB> will reveal several functions, one of them is the ad_dist function.
+* Looking for a function to calculate the angular distance between two points on the celestial sphere. This will reside in the celestial.coo subpackage that hosts functions related to spherical coordinates. Inspecting the functions in this subpackage will reveal several functions starting with sphere_dist*. You can inspect the help of these functions to understand the differences.
 * For image reduction functions it is good to start looking for methods in the AstroImage class, imProc package, or lcUtil package. Another place to look is the imUtil package. While imUtil contains functions that works directly on matrices, the rest works on images in AstroImage objects.
 
 # How to read the help files
