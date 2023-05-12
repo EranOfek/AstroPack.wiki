@@ -51,8 +51,8 @@
       * [ds9]
    * [Image processing start-to-end examples]
       * [Generate a calibrated source catalog from an image](https://github.com/EranOfek/AstroPack/wiki/Example:-source-extraction)
-      * [Forced photometry]
-      * [Astrometry related topics]
+      * [Forced photometry](https://github.com/EranOfek/AstroPack/wiki/ForcedPhotometry)
+      * [Astrometry-related topics]
       * [Image subtraction and transient detection]
    * [Spectra processing]
       * [AstroSpec class]
