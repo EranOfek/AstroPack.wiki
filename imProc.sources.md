@@ -89,9 +89,8 @@ R = imProc.sources.psfFitPhot(AI);
 This function can be used to perform PSF-fit forced photometry on the position of stationary or moving sources.
 The output of this function is a <a href="https://github.com/EranOfek/AstroPack/wiki/MatchedSources">MatchedSources</a> object that contains the photometry of the sources.
 
-By default the forced photometry is allowd to shift the best fit position by up to 0.5 pixels.
+By default, the forced photometry is allowd to shift the best fit position by up to 0.5 pixels.
 To relax or change this default you can use the: _MomentMaxIter_, _UseMomCoo_, _SmallStep_, _MaxStep_, _MaxIter_ arguments.
-
 
 ### Forced photometry by pixel positions:
 ```matlab
