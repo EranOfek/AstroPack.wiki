@@ -1,6 +1,8 @@
 # Description
 
-celestial.INPOP is a container class for storing the high-accuracy Solar-System INPOP ephemeris, and use them to calculates the planets position.
+celestial.INPOP is a container class for storing the high-accuracy <a href="https://www.imcce.fr/inpop">Solar-System INPOP ephemeris</a>, and using them to calculate the planet's position.
+
+The class provides functionality for fast access, and generating, Solar-System ephemeris for multiple epochs simultaneously.
 
 ## Install
 
