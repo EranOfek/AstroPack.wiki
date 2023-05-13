@@ -50,9 +50,9 @@ Each property contains a vector or array in which different rows refer to differ
 
 # Methods
 
-In the following we cover some of the available methods and show some examples on how to use them:
+In the following, we cover some of the available methods and show some examples of how to use them:
 
-## Loading the JPL orbital elements.
+## Loading the JPL orbital elements of minor planets and comets.
 ```matlab
 E=celestial.OrbitalEl.loadSolarSystem;
 ```
