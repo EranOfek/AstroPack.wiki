@@ -7,7 +7,7 @@ The class can be used to store orbital elements or to upload orbital elements fr
 
 Additional functionality related to orbital elements, and ephemeris ia available in the following packages, classes, and functions:
 
-* celestial.INPOP - A class that store and use the <a href="https://www.imcce.fr/recherche/equipes/asd/inpop/download19a">IMPOP</a> high-accuracy Solar System ephemeris.
+* celestial.INPOP - A class that store and use the <a href="https://www.imcce.fr/recherche/equipes/asd/inpop/download19a">INPOP</a> high-accuracy Solar System ephemeris.
 * celestial.SolarSys - General tools for calculating low-accuracy and medium-accuracy Solar System ephemeris. 
 * celestial.Kepler - Tools for solving the Kepler equation.
 * celestial.SolarSys.jpl_horizons - A function for downloading ephemeris tables from the <a href="https://ssd.jpl.nasa.gov/horizons/app.html#/">JPL horizons website</a>.
