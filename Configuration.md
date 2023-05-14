@@ -1,5 +1,7 @@
 # Background
 
+**Class Hierarchy: handle -> Configuration**
+
 The Configuration singleton class is a container for configuration parameters, pipelines default arguments, and additional data required by some AstroPack functions.
 The Configuration class generates a singleton object.
 This means only that one copy of the object exists in the MATLAB session. Whenever the user generates a new Configuration object, they will get a pointer for the single copy of this object.
@@ -61,6 +63,46 @@ CoaddLessImages  : [29 ,       'Number of images in coadd is less than X percent
 SrcDetected      : [30 ,       'Source detected (all pixels within 1xFWHM radius from detected source)']
 ```
 
+You can also store anonymous functions in a config file. For example, the Header.Time.KeyNames.yml file contains instructions on how to convert various header keyword values to JD:
+```
+MIDJD  : ['@(Time,Exp) Time']
+MIDMJD : ['@(Time,Exp) convert.time(Time,''MJD'',''JD'')']
+JD     : ['@(Time,Exp) Time + 0.5.*Exp./86400']
+MJD    : ['@(Time,Exp) convert.time(Time,''MJD'',''JD'') + 0.5.*Exp./86400']
+DATEOBS: ['@(Time,Exp) convert.time(Time,''StrDate'',''JD'') + 0.5.*Exp./86400']
+TIMEOBS: ['@(Time,Exp) convert.time(Time,''StrDate'',''JD'') + 0.5.*Exp./86400']
+DATE   : ['@(Time,Exp) convert.time(Time,''StrDate'',''JD'') + 0.5.*Exp./86400']
+```
+These will be stored as anonymous functions and can be executed by MATLAB.
 
 
+# Usage
 
+To generate Singelton Configuration object:
+```matlab
+C=Configuration.getSingleton;
+```
+
+A Configuration object is generated and linked to any class that inherits from the Component class.
+For example, the <a href="">AstroImage</a> class contains a Configuration object in the __Config__ property.
+```matlab
+AI = AstroImage;
+AI.Config
+```
+
+In case the config/ directory was updated, you may want to reload its content (this will not happen automatically):
+
+```matlab
+Configuration.reloadSysConfig()
+```
+To upload additional file to a Configuration object:
+```matlab
+MyConfig = Configuration();
+MyConfig.loadFile('C:/Temp/MyConfig.yml');
+```
+
+Alternatively, you can load all the files in a directory:
+```matlab
+MyConfig = Configuration();
+MyConfig.loadFile('C:/Temp/MyConfigFolder');
+```
