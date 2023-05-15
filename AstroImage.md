@@ -8,6 +8,7 @@ For additional help see manuals.main
 
 ## Properties
 
+* Table - Get catalog data in table format. Can not use this to set catalog data.
 * ImageData - A SciImage object containing the science image. Most image-related methods will operate on this property by default.
 * BackData - A BackImage object containing the background image, or a background scalar.
 * VarData - A VarImage object containing the variance image, or a variance scalar.
