@@ -53,7 +53,8 @@ JD = AI.julday;
 % Interpolate the columns of Cat onto the times in JD:
 Cat.interp1('JD',{'RA','Dec','r','Delta'}, JD);
 
-R=imProc.sources.forcedPhot(AI, 'Coo',Cat, 'Moving',true);
+% Note Cat.Catalog(:,2:3) contains [RA, Dec]
+R=imProc.sources.forcedPhot(AI, 'Coo',Cat.Catalog(:,2:3), 'Moving',true);
 ```
 
 # Forced photometry using pipeline.last.forcedPhotAll
