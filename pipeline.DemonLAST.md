@@ -90,3 +90,9 @@ D.BasePath = <Base dir>  % e.g., '/last08e/data1/archive/LAST.01.08.01'
 D.DataDir  = <1|2>  %    % e.g., 1 for disk1, or 2 for disk2
 D.CamNumber = <1|2|3|4|[]>  % If empty, will use DataDir
 ```
+
+Using the 'StartJD' and 'EndJD' optional arguments you can specify a range of dates of images to analyze.
+For example:
+```matlab
+D.main('StartJD',[20 4 2023]);
+```
