@@ -51,10 +51,10 @@ JD = AI.julday;
 [Cat]=celestial.SolarSys.jpl_horizons('ObjectInd','9804','StartJD',floor(min(JD)-1),'StopJD',ceil(min(JD)+1), 'StepSizeUnits','h');
 
 % Interpolate the columns of Cat onto the times in JD:
-Cat.interp1('JD',{'RA','Dec','r','Delta'}, JD);
+CatInterp = Cat.interp1('JD',{'RA','Dec','r','Delta'}, JD);
 
 % Note Cat.Catalog(:,2:3) contains [RA, Dec]
-R=imProc.sources.forcedPhot(AI, 'Coo',Cat.Catalog(:,2:3), 'Moving',true);
+R=imProc.sources.forcedPhot(AI, 'Coo',CatInterp.Catalog(:,2:3), 'Moving',true);
 ```
 
 # Forced photometry using pipeline.last.forcedPhotAll
