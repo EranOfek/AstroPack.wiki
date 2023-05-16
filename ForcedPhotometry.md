@@ -16,15 +16,37 @@ AI = imProc.sources.findMeasureSources(AI, 'ForcedList',[X, Y], 'OnlyForced',tru
 This function can be used to perform PSF-fit forced photometry on the position of stationary or moving sources.
 The output of this function is a <a href="https://github.com/EranOfek/AstroPack/wiki/MatchedSources">MatchedSources</a> object that contains the photometry of the sources.
 
-By default, the forced photometry is allowd to shift the best fit position by up to 0.5 pixels.
+By default, forced photometry is allowed to shift the best-fit position by up to 0.5 pixels.
 To relax or change this default you can use the: _MomentMaxIter_, _UseMomCoo_, _SmallStep_, _MaxStep_, _MaxIter_ arguments.
 
-### Forced photometry by pixel positions:
+The imProc.sources.forcedPhot function requires an AstroImage object in which the source catalog associated with the image is populated (in the CatData property). The reason for that is that the source catalog is needed for the PSF construction.
+
+## Reading an images and meta data to an AstroImage
+
+There are several options to read an image with its associated catalog, and other meta data into an AstroImage.
+
+1. Reduce an astronomical image to the level it is available with its source catalog (see <a href="https://github.com/EranOfek/AstroPack/wiki/Example:-source-extraction">extract source catalogs</a>).
+2. Read all the products using the AstroImage constructor. For example:
+```matlab
+AI = AstroImage(FileName, 'Mask',MaskFileName);
+AI.CatData = AstroCatalog(CatFileName);
+```
+
+3. In case the image names are in the <a href="https://github.com/EranOfek/AstroPack/wiki/FileNames">LAST/ULTRASAT file name format</a>, you can use the AstroImage.readFileNamesObj function:
+```matlab
+AI=AstroImage.readFileNamesObj('LAST.01.02.01_20230425.213135.086_clear_185-02_020_001_*_sci_proc_Image_1.fits')
+% or
+AI=AstroImage.readFileNamesObj('*proc_Image*.fits')
+```
+This function will attempt reading the Mask and Cat data into the AstroImage object.
+
+
+## Forced photometry by pixel positions:
 ```matlab
 R=imProc.sources.forcedPhot(AI, 'Coo',[X Y], 'CooUnits','pix');
 ```
 
-### Forced photometry by RA/Dec positions:
+## Forced photometry by RA/Dec positions:
 ```matlab
 R=imProc.sources.forcedPhot(AI, 'Coo',[RA, Dec]);
 ```
@@ -32,7 +54,7 @@ R=imProc.sources.forcedPhot(AI, 'Coo',[RA, Dec]);
 In the case the coordinates are in RA/Dec then by default, the function will also perform forced photometry on all GAIA-DR3 catalog positions within 300 arcseconds from the target position.
 The following arguments can be used to control this behavior: _AddRefStarsDist_,  _AddCatName_, and _RefColNames_.
 
-### Forced photometry for moving source:
+## Forced photometry for moving source:
 ```matlab
 R=imProc.sources.forcedPhot(AI, 'Coo',[RA, Dec], 'Moving',true);
 ```
