@@ -94,5 +94,5 @@ D.CamNumber = <1|2|3|4|[]>  % If empty, will use DataDir
 Using the 'StartJD' and 'EndJD' optional arguments you can specify a range of dates of images to analyze.
 For example:
 ```matlab
-D.main('StartJD',[20 4 2023]);
+D.main('StartJD',[20 4 2023], 'EndJD',[28 4 2023]);
 ```
