@@ -70,6 +70,12 @@ D.prepMasterFlat
 
 Note that the calibration images will be stored in the CI property which contains a <a href="https://github.com/EranOfek/AstroPack/wiki/CalibImages">CalibImages</a> object.
 
+Alternatively you can load exiting master calibration images using:
+```matlab
+D.loadCalib;
+```
+
+
 ## The main method
 
 Its main method waits for new images in the 'new' directory, process them, store the processed images in the <BasePath>/YYYY/MM/DD/proc/#/ dir,
