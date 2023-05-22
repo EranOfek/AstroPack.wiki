@@ -119,6 +119,9 @@ MS.Data
 
 % redo the relative photometry and apply to magnitudes
 R = lcUtil.zp_meddiff(MS)
+% in case you need to change the MAG column:
+R = lcUtil.zp_meddiff(MS,'MagField','MAG_APER_3', 'MagErrField','MAGERR_APER_3');
+
 [MS,ApplyToMagField] = applyZP(MS, R.FitZP);
 
 % bin the data by 4 epochs
