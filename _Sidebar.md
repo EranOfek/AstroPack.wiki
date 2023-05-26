@@ -47,18 +47,18 @@
       * [imProc.dark](https://github.com/EranOfek/AstroPack/wiki/imProc.dark)
       * [imProc.flat](https://github.com/EranOfek/AstroPack/wiki/imProc.flat)
       * [imProc.image]
-         * [imProc.mask](https://github.com/EranOfek/AstroPack/wiki/imProc.mask)
-         * [imProc.match](https://github.com/EranOfek/AstroPack/wiki/imProc.match)
-         * [imProc.psf]
-         * [imProc.sources](https://github.com/EranOfek/AstroPack/wiki/imProc.sources)
-         * [imProc.astrometry]
-         * [imProc.stack]
-         * [imProc.trans](https://github.com/EranOfek/AstroPack/wiki/imProc.trans)
-         * [imProc.transIm]
-         * [imProc.io](https://github.com/EranOfek/AstroPack/wiki/imProc.io)
-         * [imProc.instCharc](https://github.com/EranOfek/AstroPack/wiki/imProc.instCharc)
-         * [imProc.asteroids](https://github.com/EranOfek/AstroPack/wiki/imProc.asteroids)
-      * [The lcUtil package]
+      * [imProc.mask](https://github.com/EranOfek/AstroPack/wiki/imProc.mask)
+      * [imProc.match](https://github.com/EranOfek/AstroPack/wiki/imProc.match)
+      * [imProc.psf]
+      * [imProc.sources](https://github.com/EranOfek/AstroPack/wiki/imProc.sources)
+      * [imProc.astrometry]
+      * [imProc.stack]
+      * [imProc.trans](https://github.com/EranOfek/AstroPack/wiki/imProc.trans)
+      * [imProc.transIm]
+      * [imProc.io](https://github.com/EranOfek/AstroPack/wiki/imProc.io)
+      * [imProc.instCharc](https://github.com/EranOfek/AstroPack/wiki/imProc.instCharc)
+      * [imProc.asteroids](https://github.com/EranOfek/AstroPack/wiki/imProc.asteroids)
+   * [The lcUtil package]
 
 ### Spectra processing
 
@@ -67,14 +67,14 @@
 
 ### Pipelines
 
-      * [pipelines]
-         * [pipeline.DemonLAST](https://github.com/EranOfek/AstroPack/wiki/pipeline.DemonLAST)
+   * [pipelines]
+      * [pipeline.DemonLAST](https://github.com/EranOfek/AstroPack/wiki/pipeline.DemonLAST)
 
 ### Start-to-end examples      
-      * [Generate a calibrated source catalog from an image](https://github.com/EranOfek/AstroPack/wiki/Example:-source-extraction)
-      * [Forced photometry](https://github.com/EranOfek/AstroPack/wiki/ForcedPhotometry)
-      * [Astrometry-related topics]
-      * [Image subtraction and transient detection]
+   * [Generate a calibrated source catalog from an image](https://github.com/EranOfek/AstroPack/wiki/Example:-source-extraction)
+   * [Forced photometry](https://github.com/EranOfek/AstroPack/wiki/ForcedPhotometry)
+   * [Astrometry-related topics]
+   * [Image subtraction and transient detection]
    
 # Celestial coordinates and mechanics
 
