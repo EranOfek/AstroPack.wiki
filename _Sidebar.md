@@ -112,6 +112,19 @@
 # Time series analysis
 
    * [timeSeries - Time series analysis tools]
+      * [arma]
+      * [bin]
+      * [detrend]
+      * [fit]
+      * [fold]
+      * [interp]
+      * [period]
+      * [rand]
+      * [stat]
+      * [time]
+      * [xcorr]
+      * [timeDelay]
+
 
 # Telescopes
 
