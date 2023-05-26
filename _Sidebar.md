@@ -32,9 +32,6 @@
       * [FileNames](https://github.com/EranOfek/AstroPack/wiki/FileNames)
       * [FITS and ImageIO]
       * [ds9]
-
-### High-level image processing tools
-
       * [The imUtil package](https://github.com/EranOfek/AstroPack/wiki/imUtil)
          * [imUtil.art](https://github.com/EranOfek/AstroPack/wiki/imUtil.art)
          * [imUtil.psf](https://github.com/EranOfek/AstroPack/wiki/imUtil.psf) 
