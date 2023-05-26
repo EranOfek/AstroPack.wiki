@@ -14,6 +14,9 @@
    * [Introduction to image processing]
       * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
       * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
+
+### Imapce processing classes
+
    * [Image processing tools](https://github.com/EranOfek/AstroPack/wiki/Image-Processing-Tools)
       * [AstroImage class](https://github.com/EranOfek/AstroPack/wiki/AstroImage)
       * [MaskImage](https://github.com/EranOfek/AstroPack/wiki/MaskImage)
@@ -26,6 +29,12 @@
       * [AstroTable class](https://github.com/EranOfek/AstroPack/wiki/AstroTable)
       * [AstroCatalog class](https://github.com/EranOfek/AstroPack/wiki/AstroCatalog)
       * [MatchedSources class](https://github.com/EranOfek/AstroPack/wiki/MatchedSources)
+      * [FileNames](https://github.com/EranOfek/AstroPack/wiki/FileNames)
+      * [FITS and ImageIO]
+      * [ds9]
+
+### High-level image processing tools
+
       * [The imUtil package](https://github.com/EranOfek/AstroPack/wiki/imUtil)
          * [imUtil.art](https://github.com/EranOfek/AstroPack/wiki/imUtil.art)
          * [imUtil.psf](https://github.com/EranOfek/AstroPack/wiki/imUtil.psf) 
@@ -49,19 +58,22 @@
          * [imProc.instCharc](https://github.com/EranOfek/AstroPack/wiki/imProc.instCharc)
          * [imProc.asteroids](https://github.com/EranOfek/AstroPack/wiki/imProc.asteroids)
       * [The lcUtil package]
+
+### Spectra processing
+  * [Spectra processing]
+      * [AstroSpec class]
+
+### Pipelines
+
       * [pipelines]
          * [pipeline.DemonLAST](https://github.com/EranOfek/AstroPack/wiki/pipeline.DemonLAST)
-      * [FileNames](https://github.com/EranOfek/AstroPack/wiki/FileNames)
-      * [FITS and ImageIO]
-      * [ds9]
-   * [Image processing start-to-end examples]
+
+### Start-to-end examples      
       * [Generate a calibrated source catalog from an image](https://github.com/EranOfek/AstroPack/wiki/Example:-source-extraction)
       * [Forced photometry](https://github.com/EranOfek/AstroPack/wiki/ForcedPhotometry)
       * [Astrometry-related topics]
       * [Image subtraction and transient detection]
-   * [Spectra processing]
-      * [AstroSpec class]
-
+   
 # Celestial coordinates and mechanics
 
    * [The celestial package - coordinates and epehemerides]
