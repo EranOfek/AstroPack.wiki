@@ -5,6 +5,9 @@
 * [List of all functions, classes, and methods](https://github.com/EranOfek/AstroPack/wiki/AstroPack-function-list)
 * [startup file](https://github.com/EranOfek/AstroPack/wiki/startup)
 * [configuration files](https://github.com/EranOfek/AstroPack/wiki/Configuration)
+
+# Image Processing
+
 * [Code by Topics]
    * [Introduction to image processing]
       * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
