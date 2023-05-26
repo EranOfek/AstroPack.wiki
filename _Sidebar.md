@@ -8,7 +8,7 @@
 
 # Image Processing
 
-## Background
+### Background
 
 * [Code by Topics]
    * [Introduction to image processing]
