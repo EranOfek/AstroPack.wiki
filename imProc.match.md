@@ -9,7 +9,7 @@ Match two catalogs:
 * imProc.match.matchReturnIndices - Match two catalogs in AstroCatalog objects and return the matched indices.
 * imProc.match.matchedReturnCat - (OBSOLETE) Match AsstroCatalogs and return an array of matched catalogs.
 
-% Search sources in catalogs:
+Search sources in catalogs:
 * imProc.match.coneSearch - cone search(s) on AstroCatalog/AstroImage object
 * imProc.match.flagSrcWithNeighbors - Flag sources in AstroCatalog which have neighbors within a radius
 * imProc.match.inPolygon - Return sources inside a polygon.
