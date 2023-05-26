@@ -79,3 +79,8 @@ For more information see the <a href="https://github.com/EranOfek/AstroPack/wiki
 Additional functions that deal with MaskImages, <a href="https://github.com/EranOfek/AstroPack/wiki/BitDictionary">BitDictionary</a> in <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> objects are available in the <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.mask">imProc.mask</a> package.
 Unlike the functions in MaskImage, the functions in imProc.mask works directly on AstroImage objects and updates the bit masks.
 For example, the imProc.mask.maskSaturated function will look for saturated pixels and flag them in the MaskImage.
+
+# Support by other functions
+
+In general, all the image processing functions can work with bit masks.
+For example, the functions in <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.stat">imProc.stat</a> can exclude/include pixels with specific bit mask names, and functions in <a href="https://github.com/EranOfek/AstroPack/wiki/CalibImages">CalibImages</a> class treat and populates the bit mask.
