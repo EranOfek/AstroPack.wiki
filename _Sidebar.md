@@ -59,6 +59,9 @@
       * [Image subtraction and transient detection]
    * [Spectra processing]
       * [AstroSpec class]
+
+# Celestial coordinates and mechanics
+
    * [The celestial package - coordinates and epehemerides]
       * [celestial.coo]
       * [celestial.time](https://github.com/EranOfek/AstroPack/wiki/celestial.time)
@@ -77,6 +80,9 @@
       * [celestial.rigidBody]
       * [celestial.stars]
       * [celestial.proj](https://github.com/EranOfek/AstroPack/wiki/celestial.proj)
+
+# Astrophysics
+
    * [The astro package]
       * [Cosmology]
       * [Spectra]
@@ -86,16 +92,28 @@
       * [supernova]
    * [constant - physical constants](https://github.com/EranOfek/AstroPack/wiki/constant)
    * [convert - physical units conversions](https://github.com/EranOfek/AstroPack/wiki/convert)
+
+# Time series analysis
+
    * [timeSeries - Time series analysis tools]
+
+# Telescopes
+
    * [Telescopes](https://github.com/EranOfek/AstroPack/wiki/Telescopes)
    * [ULTRASAT](https://github.com/EranOfek/AstroPack/wiki/ULTRASAT)
       * [ULTRASAT image simulator](https://github.com/EranOfek/AstroPack/wiki/usim)
       * [ULTRASAT tile image merging](https://github.com/EranOfek/AstroPack/wiki/umergeTileImages)
       * [PSF blurring due to S/C jitter](https://github.com/EranOfek/AstroPack/wiki/jitter)
+
+# Virtual observatory and catalogs
+
    * [Virtual observatory and catalogs]
       * [The VO package]
       * [The cats package](https://github.com/EranOfek/AstroPack/wiki/cats)
       * [The catsHTM package](https://github.com/EranOfek/AstroPack/wiki/catsHTM)
+
+# General tools
+
    * [Plotting tools]
    * [General tools]
       * [tools package](https://github.com/EranOfek/AstroPack/wiki/tools)
@@ -105,5 +123,8 @@
    * [Low-level classes]
       * [Base and Component]
       * [Msg loggers and syslog]
+
+# For developers
+
 * [Developers]
 
