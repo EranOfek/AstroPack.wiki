@@ -33,17 +33,20 @@
       * [FITS and ImageIO]
       * [ds9]
 
-      * [The imUtil package](https://github.com/EranOfek/AstroPack/wiki/imUtil)
-         * [imUtil.art](https://github.com/EranOfek/AstroPack/wiki/imUtil.art)
-         * [imUtil.psf](https://github.com/EranOfek/AstroPack/wiki/imUtil.psf) 
-      * [The imProc package](https://github.com/EranOfek/AstroPack/wiki/imProc)
-         * [imProc.stat](https://github.com/EranOfek/AstroPack/wiki/imProc.stat)
-         * [imProc.background](https://github.com/EranOfek/AstroPack/wiki/imProc.background)
-         * [imProc.calib]
-         * [imProc.cat](https://github.com/EranOfek/AstroPack/wiki/imProc.cat)
-         * [imProc.dark](https://github.com/EranOfek/AstroPack/wiki/imProc.dark)
-         * [imProc.flat](https://github.com/EranOfek/AstroPack/wiki/imProc.flat)
-         * [imProc.image]
+
+### High-level image processing tools
+
+   * [The imUtil package](https://github.com/EranOfek/AstroPack/wiki/imUtil)
+      * [imUtil.art](https://github.com/EranOfek/AstroPack/wiki/imUtil.art)
+      * [imUtil.psf](https://github.com/EranOfek/AstroPack/wiki/imUtil.psf) 
+   * [The imProc package](https://github.com/EranOfek/AstroPack/wiki/imProc)
+      * [imProc.stat](https://github.com/EranOfek/AstroPack/wiki/imProc.stat)
+      * [imProc.background](https://github.com/EranOfek/AstroPack/wiki/imProc.background)
+      * [imProc.calib]
+      * [imProc.cat](https://github.com/EranOfek/AstroPack/wiki/imProc.cat)
+      * [imProc.dark](https://github.com/EranOfek/AstroPack/wiki/imProc.dark)
+      * [imProc.flat](https://github.com/EranOfek/AstroPack/wiki/imProc.flat)
+      * [imProc.image]
          * [imProc.mask](https://github.com/EranOfek/AstroPack/wiki/imProc.mask)
          * [imProc.match](https://github.com/EranOfek/AstroPack/wiki/imProc.match)
          * [imProc.psf]
