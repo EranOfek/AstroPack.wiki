@@ -1,6 +1,7 @@
 # Description
 
 The imProc.stat package contains pixel-wise statistics functions that can be implemented on <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> object.
+The functions also allow the statistics to include or exclude pixels flagged by specific bit masks.
 
 # Functions
 
@@ -35,4 +36,19 @@ AI = AstroImage({rand(100,100), rand(1000,1000)});
 imProc.stat.min(AI)
 % the same for robust std:
 imProc.stat.rstd(AI)
+```
+
+Calculating statistics including/excluding pixels marked by specific bit mask names:
+```matlab
+% calculate the median of pixels marked as saturated
+[a,b]=imProc.stat.median(AI,'BitNames',{'Saturated'})
+
+% calculate the mean of pixels marked as LowRN __AND__ HighRN 
+[a,b]=imProc.stat.mean(AI,'BitNames',{'LowRN','HighRN})
+
+% calculate the robust std of pixels marked as LowRN __OR__ HighRN 
+[a,b]=imProc.stat.mean(AI,'BitNames',{'LowRN','HighRN}, 'Method','any')
+
+% calculate the min of pixels marked as __NOT__ saturated:
+[a,b]=imProc.stat.median(AI,'BitNames',{'Saturated'},'UseNot',true)
 ```
