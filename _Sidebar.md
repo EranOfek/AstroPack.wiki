@@ -60,6 +60,7 @@
       * [The lcUtil package]
 
 ### Spectra processing
+
   * [Spectra processing]
       * [AstroSpec class]
 
