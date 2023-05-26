@@ -32,6 +32,7 @@
       * [FileNames](https://github.com/EranOfek/AstroPack/wiki/FileNames)
       * [FITS and ImageIO]
       * [ds9]
+      * [DS9analysis]
 
 
 ### High-level image processing tools
