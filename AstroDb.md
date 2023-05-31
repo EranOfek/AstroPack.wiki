@@ -1,0 +1,59 @@
+# Description
+
+**Class Hierarchy: Base -> Component -> AstroDb**
+
+The AstroDb class is a container for storing and manipulating database objects for various missions and observatories (currently, only LAST functionality is coded). This class inherits from Component.
+
+Additional help is available using:
+```matlab
+help AstroDb
+
+% to see this file
+open +manuals.AstroDb
+AstroDb.help
+
+% while a list of properties and methods is available by typing AstroDb followed by <tab>, or using
+methods(AstroDb)
+```
+
+## Class properties
+This class inherits from Component that inherits from Base.
+Additional properties for this class are:
+* Query  - a DbQuery object.
+* Telescope - a telescope object ('LAST' by default).
+
+## Constructor
+The AstroDb constructor can be used to generate empty database objects:
+```matlab
+ADB = AstroDb
+```
+## Static methods
+see AstroDb.
+unitTest - unitTest for the class
+
+```matlab
+% test the class
+AstroDb.unitTest
+```
+
+## Methods
+For many more methods see AstroDb. 
+* createTables - Create or update definitions of LAST database tables for images (RAW, PROC, COADD) and source catalogue
+* addImages2DB - Add images from a directory tree to a LAST database
+* updateByTupleID - Update DB table column values for the specified tuple numbers 
+
+A few examples
+```matlab
+% create a DB object:
+A = db.AstroDb; 
+% Add to the DB metadata from RAW level images contained in the /home/sasha/Raw2/ directory according to the internal template:
+A.addImages2DB(A,'DataDir','/home/sasha/Raw2/','DBname','LAST','DBtable','raw_images');
+% Add to the DB metadata from PROC level images contained in the /home/sasha/Obs2/ directory according to the template:
+A.addImages2DB(A,'DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*proc_Image*.fits','DBtable','proc_images')
+% Add to the DB metadata from COADD level images contained in the /home/sasha/Obs2/ directory according to the template:
+A.addImages2DB(A,'DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*coadd_Image*.fits','DBtable','coadd_images')
+% Change 'ra' to 218 in tuples with ids from 2 to 10 in the 'proc_images' table
+A.updateByTupleID(A,'proc_images',[2:10],'ra',218)
+% Change 'procstat' to 'seeing 0.5' for tuples listed in the vector Tuples)
+A.updateByTupleID(A,'raw_images',Tuples,'procstat','seeing 0.5')
+```
