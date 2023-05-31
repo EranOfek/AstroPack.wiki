@@ -150,6 +150,7 @@
       * [www package](https://github.com/EranOfek/AstroPack/wiki/www)
       * [io package]
    * [Database]
+      * [AstroDb class](https://github.com/EranOfek/AstroPack/wiki/AstroDb)
    * [Low-level classes]
       * [Base and Component]
       * [Msg loggers and syslog]
