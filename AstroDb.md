@@ -25,7 +25,7 @@ Additional properties for this class are:
 ## Constructor
 The AstroDb constructor can be used to generate empty database objects:
 ```matlab
-ADB = AstroDb
+ADB = db.AstroDb
 ```
 ## Static methods
 see AstroDb.
@@ -33,7 +33,7 @@ unitTest - unitTest for the class
 
 ```matlab
 % test the class
-AstroDb.unitTest
+db.AstroDb.unitTest
 ```
 
 ## Methods
