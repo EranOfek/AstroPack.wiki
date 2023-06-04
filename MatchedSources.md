@@ -56,6 +56,9 @@ Methods for populating, and reading matrices from/to the object:
 * getUnits - Return the units for a matrix name.
 * deleteMatrix - remove matrix and field name from a MatchedSources object
 * addSrcData - Populate/calculate the SrcData structure 
+* addAirMassPA - Add Airmass, Parallactic angle, Az, Alt to MatchedSources.
+* addExtMagColor - Add magnitude/color from an external catalog into a MatchedSources object.
+
 
 Convert a matched AstroCatalog to a MatchedSources object:
 
