@@ -43,8 +43,9 @@ PSF = imUtil.psf.specWeight( SpecSrc, RadSrc, PSFdata, ...
 
 ## imUtil.psf.readULTRASATlabDB 
 
-Digest the raw PSF database and produce .mat DB files for 5 resolution levels.
-The .mat files are saved locally in order not to interfere with the existing versions at ../data/ULTRASAT/PSF/
+Digest the raw PSF database and produce .mat DB files for 5 resolution levels: 
+ULTRASATlabPSF10.mat, ULTRASATlabPSF1.mat, ULTRASATlabPSF2.mat, ULTRASATlabPSF47.5.mat, ULTRASATlabPSF5.mat
+NB: the .mat files are saved locally in order not to interfere with the existing versions at ../data/ULTRASAT/PSF/
 
 ```matlab
 % digest the raw PSF database and produce .mat DB files for 5 resolution levels:
