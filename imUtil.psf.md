@@ -6,6 +6,7 @@ The imUtil.psf package contains functions for creation and transformations of so
 
 * imUtil.psf.containment
 * imUtil.psf.specWeight
+* imUtil.psf.readULTRASATlabDB 
 
 ## imUtil.psf.containment
 
@@ -39,3 +40,15 @@ PSF = imUtil.psf.specWeight( SpecSrc, RadSrc, PSFdata);
 PSF = imUtil.psf.specWeight( SpecSrc, RadSrc, PSFdata, ...
 'Rad', Rad, 'Lambda', WavePSF, 'SpecLam', Wave, 'SizeLimit', 8);
 ```
+
+## imUtil.psf.readULTRASATlabDB 
+
+Digest the raw PSF database and produce .mat DB files for 5 resolution levels.
+The .mat files are saved locally in order not to interfere with the existing versions at ../data/ULTRASAT/PSF/
+
+```matlab
+% digest the raw PSF database and produce .mat DB files for 5 resolution levels:
+imUtil.psf.readULTRASATlabDB;
+```
+
+
