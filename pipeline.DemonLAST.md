@@ -102,3 +102,8 @@ For example:
 ```matlab
 D.main('StartJD',[20 4 2023], 'EndJD',[28 4 2023]);
 ```
+
+The main function can calculates a new master bias/flat from a newly available calibration file. By default, it will load existing master bias/flat files and use them. If you want to change this behavior and generate and use new calibration files then use:
+```matlab
+D.main('RegenCalib',true);
+```
