@@ -51,7 +51,7 @@ The strings, by their order of appearance in the file names, are:
    * _Spec_ - A spectrum.
 * Version - Processing version.
 
-File type extensions are typicaly, `fits', `hdf5', or `mat'.
+File type extensions are typicaly, `fits`, `hdf5`, or `mat`.
 
 ## Path names
 
@@ -70,7 +70,7 @@ The file path is constructed from the following sub directories, described in th
 
 \<BasePath\>/\<YYYY\>/\<MM\>/\<DD\>/proc/\<SubDir\>
 
-Here <SubDir> is typically a numerical index. It is used in LAST because the number of processed files from a single visit can be larger than 1500. To reduce the number of files in a directory we store each visit data in a separate <SubDir> directory.
+Here \<SubDir\> is typically a numerical index. It is used in LAST because the number of processed files from a single visit can be larger than 1500. To reduce the number of files in a directory we store each visit data in a separate <SubDir> directory.
 
 The construction of the date directory is done by changing the directory at local noon. In order to determine the local noon, the time zone is a property of the FileNames class.
 
