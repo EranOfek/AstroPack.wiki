@@ -49,11 +49,14 @@ A = db.AstroDb;
 % Add to the DB metadata from RAW level images contained in the /home/sasha/Raw2/ directory according to the internal template:
 A.addImages2DB(A,'DataDir','/home/sasha/Raw2/','DBname','LAST','DBtable','raw_images');
 % Add to the DB metadata from PROC level images contained in the /home/sasha/Obs2/ directory according to the template:
-A.addImages2DB(A,'DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*proc_Image*.fits','DBtable','proc_images')
+TupleIDs = A.addImages2DB(A,'DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*proc_Image*.fits','DBtable','proc_images')
 % Add to the DB metadata from COADD level images contained in the /home/sasha/Obs2/ directory according to the template:
-A.addImages2DB(A,'DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*coadd_Image*.fits','DBtable','coadd_images')
+TupleIDs = A.addImages2DB(A,'DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*coadd_Image*.fits','DBtable','coadd_images')
 % Change 'ra' to 218 in tuples with ids from 2 to 10 in the 'proc_images' table
 A.updateByTupleID(A,'proc_images',[2:10],'ra',218)
 % Change 'procstat' to 'seeing 0.5' for tuples listed in the vector Tuples)
 A.updateByTupleID(A,'raw_images',Tuples,'procstat','seeing 0.5')
 ```
+
+The output vector TupleIDs contains unique database identificators of the newly made records. If a user attempts to insert the same record twice, the corresponding output TupleID will be negative (equal to the negated identificator of the already existing record). 
+
