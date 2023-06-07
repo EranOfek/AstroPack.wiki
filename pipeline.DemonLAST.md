@@ -107,3 +107,10 @@ The main function can calculates a new master bias/flat from a newly available c
 ```matlab
 D.main('RegenCalib',true);
 ```
+
+The main function allows the user to control which data products will be saved, which is done using the following arguments:
+* SaveEpochProduct - A cell array of products to write for the single image (epoch) data. To save all the data use: {'Image','Mask','Cat','PSF'}. Default is  {[],[],'Cat'} (i.e., saving only the Catalog data.
+* SaveVisitProduct - A cell array of products to write for the coadd image (visit) data. Default is {'Image','Mask','Cat','PSF'}.
+* SaveMergedCat - A logical indicating if to write the visit merged catalog. Default is true.
+* SaveMergedMat - A logical indicating if to write the visit merged matrices (hdf5 file). Default is true.
+* SaveAsteroids - A logical indicating if to write the visit asteroid search results (mat file). Default is true.
