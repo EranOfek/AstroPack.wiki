@@ -30,6 +30,7 @@ The output file name will look like _LAST.01.02.01_20221204.161938.037_369-08_st
 (the beginning of the name comes from the name of the first of the input images).
 The _Mosaic_ variable will contain the stitched AstroImage with Mosaic.Header containing the WCS data.
 The _AH_ variable will contain the corresponding AstroHeader object, and the _RemappedXY_ variable is a 
-4D-matrix containing the remapped X, Y pixel coordinates from each of the input images: [Image number, Xremapped, Yremapped, 1 -> X or 2 -> Y]
+4D-matrix containing the remapped X, Y pixel coordinates from each of the input images: 
+[Image number, Xremapped, Yremapped, 1 -> X or 2 -> Y].
 
 
