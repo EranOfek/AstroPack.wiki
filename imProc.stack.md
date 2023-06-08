@@ -24,6 +24,6 @@ To make a mosaic sky image from a set of input image files:
 ```matlab
 % Make a mosaic image from coadd images of LAST residing in LastDir:
 LastDir = '/home/sasha/Obs1/';
-Mosaic = imProc.stack.stitch('DataDir',LastDir,'InputImages','LAST*coadd_Image*.fits');
+Mosaic = imProc.stack.stitch('LAST*coadd_Image*.fits','DataDir','/home/sasha/Obs1/');
 ```
 
