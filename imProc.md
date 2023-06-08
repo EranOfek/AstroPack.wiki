@@ -18,7 +18,7 @@ The imProc package contains high-level functions for image and catalog analysis 
 * match - Source catalog matching
 * psf - PSF functions
 * sources - Source findings and measurements
-* stack - Image coaddition
+<a href="https://github.com/EranOfek/AstroPack/wiki/imProc.stack">stack</a> - Image coaddition
 * stat - Pixel statistics
 * trans - catalog coordinate transformations.
 * transIm - Image spatial transformations.
