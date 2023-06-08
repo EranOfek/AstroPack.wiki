@@ -26,6 +26,7 @@ To make a mosaic sky image from a set of input image files:
 LastDir = '/home/sasha/Obs1/';
 Mosaic = imProc.stack.stitch('LAST*coadd_Image*.fits','DataDir','/home/sasha/Obs1/');
 ```
-The output file name will look like LAST.01.02.01_20221204.161938.037_369-08_stitched_image.fits, depending on the name of the first of the stitched images.
+The output file name will look like _LAST.01.02.01_20221204.161938.037_369-08_stitched_image.fits_
+(the beginning of the name comes from the name of the first of the input images).
 
 
