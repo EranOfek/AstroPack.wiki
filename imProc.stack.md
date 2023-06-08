@@ -24,9 +24,12 @@ To make a mosaic sky image from a set of input image files:
 ```matlab
 % Make a mosaic image from coadd images of LAST residing in LastDir:
 LastDir = '/home/sasha/Obs1/';
-Mosaic = imProc.stack.stitch('LAST*coadd_Image*.fits','DataDir','/home/sasha/Obs1/');
+[Mosaic, AH, RemappedXY] = imProc.stack.stitch('LAST*coadd_Image*.fits','DataDir','/home/sasha/Obs1/');
 ```
 The output file name will look like _LAST.01.02.01_20221204.161938.037_369-08_stitched_image.fits_
 (the beginning of the name comes from the name of the first of the input images).
+The _Mosaic_ variable will contain the stitched AstroImage with Mosaic.Header containing the WCS data.
+The _AH_ variable will contain the corresponding AstroHeader object, and the _RemappedXY_ variable is a 
+4D-matrix containing the remapped X, Y pixel coordinates from each of the input images: [Image number, Xremapped, Yremapped, 1 -> X or 2 -> Y]
 
 
