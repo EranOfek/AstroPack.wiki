@@ -5,7 +5,7 @@ High-level functions for manipulation of astronomical images
 # Functions
 
 * imProc.stack.allFunList - Functions and Classes list for the imProc.stack package
-* imProc.stack.addImageRedistributePixels - Add Image1 to Image according to the pixel redistribution defined by the coordinate arrays X, Y with the signal distributed amoung 4 neighbouring pixels
+* imProc.stack.addImageRedistributePixels - Add Image1 to Image according to the pixel redistribution defined by the coordinate arrays X, Y with the signal distributed amoung 4 neighbouring pixels so that the total "flux" is conserved
 * imProc.stack.applyUnaryFun - Apply scalar-unary function (e.g., function that returns a scalar) on AstroImage
 * imProc.stack.coadd - Coadd images in AstroImage object including pre/post normalization
 * imProc.stack.coaddProperCore - Proper coaddition of images in AstroImage object
