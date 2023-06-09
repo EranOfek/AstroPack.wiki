@@ -10,10 +10,9 @@
 
 ### Background
 
-* [Code by Topics]
-   * [Introduction to image processing]
-      * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
-      * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
+* [Introduction to image processing]
+   * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
+   * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
 
 ### Imapce processing classes
 
