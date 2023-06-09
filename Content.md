@@ -15,6 +15,13 @@ AstroPack is a general-purpose package for astronomy & astrophysics using MATLAB
 The functionality is organized in classes and packages. Our default strategy is that classes are typically used as data containers (e.g., a class that stores WCS information). The classes typically come with basic functionality. For example, the AstroImage class (image container) includes methods like binary operations, plus, minus, simple header manipulation, julday, etc. More advanced functionality (e.g., catalog matching, photometry, astrometry, flat) are typically included in packages (e.g., +imProc, +lcUtil).
 In addition, the ./AstroPack/matlab/external directory contains 3rd party utilities which are usually package-less.
 
+To see a list of all packages, or classes, in AstroPack you can use:
+```matlab
+tools.code.listPackages
+tools.code.listClasses
+```
+
+
 ## List of packages
 Packages are typically contain sub-packages. For example, the +imProc package contains several sub-packages like +astrometry, +flat, +dark, and more.
 * manuals - A package containing LiveEditor documentation (including this document).
