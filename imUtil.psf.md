@@ -3,7 +3,8 @@
 The imUtil.psf package contains functions for the creation and transformations of source point spread functions (PSFs).
 
 # List of functions
-F properties:
+
+PSF properties:
 * imUtil.psf.containment - Measure the radius of signal containment in a PSF stamp at a given level
 * imUtil.psf.curve_of_growth - Calculate the curve of growth of a PSF
 * imUtil.psf.pseudoFWHM - Measure pseudo-FWHM width in a PSF stamp at a given flux level
