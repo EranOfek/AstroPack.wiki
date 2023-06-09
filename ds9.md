@@ -11,6 +11,9 @@ DS9analysis allows the user to load AstroImage objects including their metadata 
 
 ## ds9 examples
 
+### open ds9 and load images
+
+
 # DS9analysis main functions
 
 ## DS9analaysis examples
