@@ -250,4 +250,4 @@ In relative photometry, our goal is to minimize the scatter in the photometry of
 The following functions are available:
 * lcUtil.zp_meddiff - Estimate light curve ZP based on a simple median of differences. In this method, the ZP is calculated relative to a specific image (specified by RefImInd; default is 1). No color term is calculated. The ZP is calculated by selecting the stars that appear in all images with a mean error below some threshold (MagMagErr). The difference in magnitude between successive images is calculated, the median of mag diff is declared as the ZP.
 
-
+* lsqRelPhot - Perform relative photometry calibration using the linear least square method. This function solves the following linear problem: m_ij = z_i + M_j + alpha*C + ... (see Ofek et al. 2011). By default will perform two iterations, wherein the second iteration, the errors will be taken from the magnitude vs. std diagram and stars with bad measurements will be removed.
