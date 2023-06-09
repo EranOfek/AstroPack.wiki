@@ -1,12 +1,35 @@
 # Description
 
-The imUtil.psf package contains functions for creation and transformations of source point spread functions (PSFs).
+The imUtil.psf package contains functions for the creation and transformations of source point spread functions (PSFs).
 
 # List of functions
+F properties:
+* imUtil.psf.containment - Measure the radius of signal containment in a PSF stamp at a given level
+* imUtil.psf.curve_of_growth - Calculate the curve of growth of a PSF
+* imUtil.psf.pseudoFWHM - Measure pseudo-FWHM width in a PSF stamp at a given flux level
+* imUtil.psf.radialProfile - Calculate the radial profile around a position
 
-* imUtil.psf.containment
-* imUtil.psf.specWeight
-* imUtil.psf.readULTRASATlabDB 
+Measure image quality:           
+* imUtil.psf.fwhm_fromBank - Measure the FWHM of an image by cross corr. with a Gaussian template bank
+* imUtil.psf.image_quality - Measure the image quality as a function of position in image.
+
+Fit PSF:
+* imUtil.psf.fitFunPSF - Fit a composite function to a PSF stamp.
+
+Modify PSF:
+* imUtil.psf.psf_zeroConverge - Set the tail of the PSF to converge to zero.
+
+Moments and shape:
+* imUtil.psf.mom2shape - Calculate shape (A, B, Theta, Elongation,...) from 2nd moments
+                   
+ULTRASAT and spectral dependent PSF:
+* imUtil.psf.readULTRASATlabDB - Make .mat DB files from the ASCII DB of ULTRASAT PSFs for 5 resolution levels
+* imUtil.psf.specWeight - Make source PSFs at certain pixel distances on the detector weighted with the given spectra of the sources
+            
+Auxilary:
+* imUtil.psf.unitTest - Package Unit-Test
+
+
 
 ## imUtil.psf.containment
 
