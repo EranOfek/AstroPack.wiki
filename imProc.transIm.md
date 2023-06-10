@@ -27,8 +27,13 @@ The transformation can be any of the following.
 * An affine transformation object
 * struct array with displacement fields in DF field.
 
-For example, give an AstroImage objects AI and RefAI, register the images in AI to RefAI:
+For example, give an AstroImage objects AI and RefAI, and register the images in AI to RefAI:
 ```matlab
 RegisteredAI = imProc.transIm.imwarp(AI, RefAI);
 ```
 
+To transform the image using a simpler function (e.g., shift):
+```matlab
+% Shift image by DX=3, DY=2:
+RegisteredAI = imProc.transIm.imwarp(AI, [3 2]);
+```
