@@ -2,11 +2,11 @@
 
 The imUtil package contains functions for image and catalog analysis. All the functions work directly on images in matrix format or catalogs in matrix format (i.e., functions that do not use classes like <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a>).  ImUtil contains low-level functions that are being used by the functions in <a href="https://github.com/EranOfek/AstroPack/wiki/imProc">imProc</a>.
 
-# Sub packags
+# Sub packages
 
 ## imUtil.art
 
-Basic, low-level, tools for creating artificial images.
+Basic, low-level, tools for creating artificial images (See <a href="https://github.com/EranOfek/AstroPack/wiki/imUtil.art">imUtil.art</a> page).
 
 ## imUtil.asteroids
 
@@ -140,6 +140,9 @@ Functions for generating 2-D kernels (e.g., Gaussian, box, annulus). The functio
 ## imUtil.properSub
 
 ## imUtil.psf
+
+Basic tools for constructing, manipulating and fitting Point Spread Functions (PSFs). This tools are used by functions in imProc.psf, <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.sources">imProc.sources</a>, and AstroPSF.
+(See <a href="https://github.com/EranOfek/AstroPack/wiki/imUtil.psf">imUtil.psf</a> page).
 
 ## imUtil.sources
 
