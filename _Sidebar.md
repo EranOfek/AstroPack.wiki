@@ -42,7 +42,7 @@
    * [The imProc package](https://github.com/EranOfek/AstroPack/wiki/imProc)
       * [imProc.stat](https://github.com/EranOfek/AstroPack/wiki/imProc.stat)
       * [imProc.background](https://github.com/EranOfek/AstroPack/wiki/imProc.background)
-      * [imProc.calib]
+      * [imProc.calib](https://github.com/EranOfek/AstroPack/wiki/imProc.calib)
       * [imProc.cat](https://github.com/EranOfek/AstroPack/wiki/imProc.cat)
       * [imProc.dark](https://github.com/EranOfek/AstroPack/wiki/imProc.dark)
       * [imProc.flat](https://github.com/EranOfek/AstroPack/wiki/imProc.flat)
