@@ -74,7 +74,7 @@
    * [Generate a calibrated source catalog from an image](https://github.com/EranOfek/AstroPack/wiki/Example:-source-extraction)
    * [Forced photometry](https://github.com/EranOfek/AstroPack/wiki/ForcedPhotometry)
    * [Astrometry-related topics]
-   * [Registration and coaddition]
+   * [Registration and coaddition](https://github.com/EranOfek/AstroPack/wiki/Registration-and-coaddition)
    * [Image subtraction and transient detection]
    
 # Celestial coordinates and mechanics
