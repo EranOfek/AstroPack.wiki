@@ -54,7 +54,7 @@
       * [imProc.astrometry]
       * [imProc.stack](https://github.com/EranOfek/AstroPack/wiki/imProc.stack)
       * [imProc.trans](https://github.com/EranOfek/AstroPack/wiki/imProc.trans)
-      * [imProc.transIm]
+      * [imProc.transIm](https://github.com/EranOfek/AstroPack/wiki/imProc.transIm)
       * [imProc.io](https://github.com/EranOfek/AstroPack/wiki/imProc.io)
       * [imProc.instCharc](https://github.com/EranOfek/AstroPack/wiki/imProc.instCharc)
       * [imProc.asteroids](https://github.com/EranOfek/AstroPack/wiki/imProc.asteroids)
