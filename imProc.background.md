@@ -35,6 +35,13 @@ Another important parameter that can be controlled is 'SubSizeXY' which sets the
 AI = imProc.background.background(AI, 'SubSizeXY',[128 128],'Overlap',12);
 ```
 
+To subtract the background from an image, and to recalculate it if it does not exist, you can use the subtractBackground method of <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a>.
+```matlab
+AI=AI.subtractBackground;
+AI=AI.subtractBackground('backgroundArgs',{'SubSizeXY',[]});
+```
+
+
 ## imProc.background.subtractMeanColRow
 
 This function subtracts the collapsed median of rows and columns from an AstroImage. This function may be useful in order to remove lines correlated noise from images. The function works on AstroImage objects and it is implemented using the imUtil.background.subtractMeanColRow in the imUtil package.
