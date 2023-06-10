@@ -19,7 +19,40 @@ High-level functions for manipulation of astronomical images
 
 # Selected examples
 
-To make a mosaic sky image from a set of input image files:
+## Image coaddition
+
+First, if the images have an astrometric solution in the headers, but their WCS property is not populated:
+```matlab
+% populate the WCS
+N = numel(AI);
+for I=1:1:N
+   AI(I).WCS = AstroWCS.header2wcs(AI(I).HeaderData);
+end
+```
+
+Given an AstroImage object containing several images of the same field, where the images are astrometrically solved, and containing a WCS:
+```matlab
+% Register the images against a reference image in the first element of AI(1):
+RegisteredAI = imProc.transIm.imwarp(AI, AI(1));
+[Result] = imProc.stack.coadd(RegisteredAI);
+```
+
+In many cases, you may be interested in removing the background from the images prior to coaddition:
+If the Back property is empty in the AstroImage, start by populating it (see also <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.background">imProc.background</a>):
+```matlab
+AI = imProc.background.background(AI);
+```
+
+To subtract the background prior to coaddition (and calculate if Back property is empty):
+```matlab
+RegisteredAI.subtractBackground;
+[Result] = imProc.stack.coadd(RegisteredAI);
+```
+
+
+## Mosaicing
+
+To make a mosaic sky image from a set of input image files.
 
 ```matlab
 % Make a mosaic image from coadd images of LAST residing in LastDir:
