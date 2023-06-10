@@ -38,6 +38,7 @@
    * [The imUtil package](https://github.com/EranOfek/AstroPack/wiki/imUtil)
       * [imUtil.art](https://github.com/EranOfek/AstroPack/wiki/imUtil.art)
       * [imUtil.psf](https://github.com/EranOfek/AstroPack/wiki/imUtil.psf) 
+      * [imUtil.properSub](https://github.com/EranOfek/AstroPack/wiki/imUtil.properSub)
    * [The imProc package](https://github.com/EranOfek/AstroPack/wiki/imProc)
       * [imProc.stat](https://github.com/EranOfek/AstroPack/wiki/imProc.stat)
       * [imProc.background](https://github.com/EranOfek/AstroPack/wiki/imProc.background)
