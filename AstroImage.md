@@ -123,6 +123,7 @@ AI.cast('single'); % covert the Image, Back, Var to single type
 
 ### Operate functions on AstroImage sub-classes
 These methods activate functions that belong to the AstroImage properties.
+* subtractBackground - Subtract the background from an image and set the IsBackSubtracted to true.
 * funCat - Apply function of Cat properties in AstroImage array.
 * funWCS - Apply function of WCS properties in AstroImage array.
 * funPSF - Apply function of PSF properties in AstroImage array.
