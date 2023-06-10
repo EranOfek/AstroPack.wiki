@@ -139,6 +139,9 @@ Functions for generating 2-D kernels (e.g., Gaussian, box, annulus). The functio
 
 ## imUtil.properSub
 
+Basic tools implemeting the ZOGY image subtraction, and Translient motion detector
+(See <a href="https://github.com/EranOfek/AstroPack/wiki/imUtil.properSub">imUtil.properSub</a> page).
+
 ## imUtil.psf
 
 Basic tools for constructing, manipulating and fitting Point Spread Functions (PSFs). This tools are used by functions in imProc.psf, <a href="https://github.com/EranOfek/AstroPack/wiki/imProc.sources">imProc.sources</a>, and AstroPSF.
