@@ -22,12 +22,9 @@ High-level functions for manipulation of astronomical images
 ## Image coaddition
 
 First, if the images have an astrometric solution in the headers, but their WCS property is not populated:
-```matlab
+```Matlab
 % populate the WCS
-N = numel(AI);
-for I=1:1:N
-   AI(I).WCS = AstroWCS.header2wcs(AI(I).HeaderData);
-end
+AI.populateWCS;
 ```
 
 Given an AstroImage object containing several images of the same field, where the images are astrometrically solved, and containing a WCS:
