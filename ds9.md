@@ -78,7 +78,36 @@ ds9.scale('limits',1520,1900)
 
 ### Coordinates
 
-### Get pixel values
+You can use the ds9 engines to convert RA/Dec coordinates to X/Y coordinates and vice versa.
+The following functions work on the image in the current frame, and they require the image header will contain the WCS information.
+```matlab
+[CooX,CooY]=ds9.coo2xy(RA,Dec);
+
+% or
+[CooX,CooY]=ds9.coo2xy(RA,Dec,'image');
+% where the 3rd optional argument can be image/physical
+
+% and from X/Y to RA/Dec:
+[RA,Dec]=ds9.xy2coo(X,Y)
+% and you cam also choose the output coordinate system: 'icrs'|'fk5'|'fk4'
+[RA,Dec]=ds9.xy2coo(X, Y, 'fk4')
+```
+
+### Interactivly get position and pixel values
+
+The following functions are availble:
+* ds9.ginput - Interactively get the coordinates (X/Y or WCS)
+* ds9.getpos - Get X,Y position and pixel value (like ds9.ginput, but for X/Y positions)
+* ds9.getcoo - Interactively get the coordinates (WCS). (like ds9.ginput but for RA/Dec positions).
+* ds9.getbox - Get the pixel values in a specified box region.
+
+```matlab
+[CooX,CooY,Val,Key]=ds9.ginput('icrs','q','key'); % stop after user clicked 'q'
+[CooX,CooY,Val,Key]=ds9.ginput('icrs',2,'mouse'); % return after two mouse clicks
+
+% Get a matrix of pixel values within a box:
+[MatVal,MatX,MatY]=getbox([1 10 21 30], 'section', 'image')
+```
 
 ### region files and plot
 
