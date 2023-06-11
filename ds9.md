@@ -48,6 +48,8 @@ ds9(AI, 2)
 and you can switch frame using:
 ```matlab
 ds9.frame(2)
+% and delete the content of a frame
+ds9.delete_frame;
 ```
 
 ### Manipulate the image
@@ -112,6 +114,9 @@ The following functions are availble:
 ### region files and plot
 
 
+### Lock and Match
+
+### image examination
 
 
 # DS9analysis main functions
