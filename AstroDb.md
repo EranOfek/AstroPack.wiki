@@ -46,8 +46,10 @@ The methods normally employed by a user are listed below. For all the internal m
 
 **Examples**:
 ```matlab
-% create a DB object:
+% create a DB object with the default parameters:
 A = db.AstroDb; 
+% create a DB object with some more user-defined parameters:
+A = db.AstroDb('Host', '10.23.1.1', 'DatabaseName', 'last_operational', 'UserName', 'myuser', 'Password', 'mypwd', 'Port', 5432);
 % view the list of existing tables:
 A.Tables
 % re-create the raw_images table (existing data will be lost):
