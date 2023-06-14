@@ -19,13 +19,14 @@ methods(AstroDb)
 ## Class properties
 This class inherits from Component that inherits from Base.
 Additional properties for this class are:
-* Query  - a DbQuery object.
-* Telescope - a telescope object ('LAST' by default).
+* Query  - a DbQuery object
+* Tables - the list of existing tables
+* Telescope - a telescope name
 
 ## Constructor
 The AstroDb constructor can be used to generate empty database objects:
 ```matlab
-ADB = db.AstroDb
+ADB = db.AstroDb;
 ```
 ## Static methods
 see AstroDb.
@@ -53,10 +54,10 @@ TupleIDs = A.addImages2DB('DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*
 % Add to the DB metadata from COADD level images contained in the /home/sasha/Obs2/ directory according to the template:
 TupleIDs = A.addImages2DB('DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*coadd_Image*.fits','DBtable','coadd_images')
 % Change 'ra' to 218 in tuples with ids from 2 to 10 in the 'proc_images' table
-A.updateByTupleID(A,'proc_images',[2:10],'ra',218)
+A.updateByTupleID('proc_images',[2:10],'ra',218)
 % Change 'procstat' to 'seeing 0.5' for tuples listed in the vector Tuples)
-A.updateByTupleID(A,'raw_images',Tuples,'procstat','seeing 0.5')
+A.updateByTupleID('raw_images',Tuples,'procstat','seeing 0.5')
 ```
 
-The output vector TupleIDs contains unique database identificators of the newly made records. If a user attempts to insert the same record twice, the corresponding output TupleID will be negative (equal to the negated identificator of the already existing record). 
+The output vector TupleIDs contains unique database identificators of the newly made records. If a user attempts to insert the same record twice and the 'Force' keyword is false, the corresponding output TupleID will be negative (equal to the negated identificator of the already existing record). If the 'Force' keyword is true (the default), the record will be inserted and the _procversion_ column value advanced by 1.
 
