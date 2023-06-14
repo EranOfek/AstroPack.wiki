@@ -39,18 +39,23 @@ db.AstroDb.unitTest
 
 ## Methods
 For many more methods see AstroDb. 
-* createTables - Create or update definitions of LAST database tables for images (RAW, PROC, COADD) and source catalogue
-* addImages2DB - Add images from a directory tree to a LAST database
+* createImageTable - Create or update definitions of database image tables of various types (RAW, PROC, COADD) 
+* createCatalogTable - Create or update definitions of database catalog table
+* insert - Add records to the database. Possible inputs are: AstroImage, AstroHeader, AstroCatalog objects, FITS file lists, data directory + FITS file name template 
 * updateByTupleID - Update DB table column values for the specified tuple numbers 
 
 A few examples
 ```matlab
 % create a DB object:
 A = db.AstroDb; 
+% view the list of existing tables:
+A.Tables
+% re-create the raw_images table:
+createImageTable('raw_images','Drop',1);
 % Add to the DB metadata from RAW level images contained in the /home/sasha/Raw2/ directory according to the internal template:
-A.addImages2DB('DataDir','/home/sasha/Raw2/','DBname','LAST','DBtable','raw_images');
+TupleIDs = A.insert('LAST*raw*Ima*fits','DataDir','/home/sasha/Raw2/','Table','raw_images');
 % Add to the DB metadata from PROC level images contained in the /home/sasha/Obs2/ directory according to the template:
-TupleIDs = A.addImages2DB('DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*proc_Image*.fits','DBtable','proc_images')
+TupleIDs = A.insert('LAST*proc*Ima*fits','DataDir','/home/sasha/Obs2/','Table','raw_images')
 % Add to the DB metadata from COADD level images contained in the /home/sasha/Obs2/ directory according to the template:
 TupleIDs = A.addImages2DB('DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*coadd_Image*.fits','DBtable','coadd_images')
 % Change 'ra' to 218 in tuples with ids from 2 to 10 in the 'proc_images' table
