@@ -44,7 +44,7 @@ For many more methods see AstroDb.
 * insert - Add records to the database. Possible inputs are: AstroImage, AstroHeader, AstroCatalog objects, FITS file lists, data directory + FITS file name template 
 * updateByTupleID - Update DB table column values for the specified tuple numbers 
 
-A few examples
+**Examples**:
 ```matlab
 % create a DB object:
 A = db.AstroDb; 
