@@ -50,14 +50,20 @@ A few examples
 A = db.AstroDb; 
 % view the list of existing tables:
 A.Tables
-% re-create the raw_images table:
-createImageTable('raw_images','Drop',1);
+% re-create the raw_images table (existing data will be lost):
+A.createImageTable('raw_images','Drop',1);
 % Add to the DB metadata from RAW level images contained in the /home/sasha/Raw2/ directory according to the internal template:
 TupleIDs = A.insert('LAST*raw*Ima*fits','DataDir','/home/sasha/Raw2/','Table','raw_images');
 % Add to the DB metadata from PROC level images contained in the /home/sasha/Obs2/ directory according to the template:
-TupleIDs = A.insert('LAST*proc*Ima*fits','DataDir','/home/sasha/Obs2/','Table','raw_images')
+TupleIDs = A.insert('LAST*proc*Ima*fits','DataDir','/home/sasha/Obs2/','Table','proc_images');
+% Same, but do not insert the records which already exist in the table:
+TupleIDs = A.insert('LAST*proc*Ima*fits','DataDir','/home/sasha/Obs2/','Table','proc_images','Force',0);
 % Add to the DB metadata from COADD level images contained in the /home/sasha/Obs2/ directory according to the template:
-TupleIDs = A.addImages2DB('DataDir','/home/sasha/Obs2/','InputImages','LAST*sci*coadd_Image*.fits','DBtable','coadd_images')
+TupleIDs = A.insert('LAST*coadd*Ima*fits','DataDir','/home/sasha/Obs2/','Table','coadd_images');
+% Same, but also put out the processed file names:
+TupleIDs = A.insert('LAST*coadd*Ima*fits','DataDir','/home/sasha/Obs2/','Table','coadd_images','Verbose',1);
+% Add to the DB source data from COADD level catalogs in the /home/sasha/Obs2/ directory according to the template:
+TupleIDs = A.insert('LAST*coadd*Cat*fits','DataDir','/home/sasha/Obs2/','Type','cat','Table','src_catalog');
 % Change 'ra' to 218 in tuples with ids from 2 to 10 in the 'proc_images' table
 A.updateByTupleID('proc_images',[2:10],'ra',218)
 % Change 'procstat' to 'seeing 0.5' for tuples listed in the vector Tuples)
