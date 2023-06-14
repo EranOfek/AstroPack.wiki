@@ -54,12 +54,16 @@ A.Tables
 A.createImageTable('raw_images','Drop',1);
 % Add to the DB metadata from RAW level images contained in the /home/sasha/Raw2/ directory according to the internal template:
 TupleIDs = A.insert('LAST*raw*Ima*fits','DataDir','/home/sasha/Raw2/','Table','raw_images');
+% Add to the DB metadata from RAW level images contained in a vector of AstroImages (AI):
+TupleIDs = A.insert(AI,'Table','raw_images');
 % Add to the DB metadata from PROC level images contained in the /home/sasha/Obs2/ directory according to the template:
 TupleIDs = A.insert('LAST*proc*Ima*fits','DataDir','/home/sasha/Obs2/','Table','proc_images');
 % Same, but do not insert the records which already exist in the table:
 TupleIDs = A.insert('LAST*proc*Ima*fits','DataDir','/home/sasha/Obs2/','Table','proc_images','Force',0);
 % Add to the DB metadata from COADD level images contained in the /home/sasha/Obs2/ directory according to the template:
 TupleIDs = A.insert('LAST*coadd*Ima*fits','DataDir','/home/sasha/Obs2/','Table','coadd_images');
+% Add to the DB metadata from COADD level images contained in a vector of AstroHeaders (AH):
+TupleIDs = A.insert(AH,'Table','coadd_images'); 
 % Same, but also put out the processed file names:
 TupleIDs = A.insert('LAST*coadd*Ima*fits','DataDir','/home/sasha/Obs2/','Table','coadd_images','Verbose',1);
 % Add to the DB source data from COADD level catalogs in the /home/sasha/Obs2/ directory according to the template:
