@@ -38,7 +38,7 @@ db.AstroDb.unitTest
 ```
 
 ## Methods
-For many more methods see AstroDb. 
+The methods normally employed by a user are listed below. For all the internal methods see the AstroDb.m file. 
 * createImageTable - Create or update definitions of database image tables of various types (RAW, PROC, COADD) 
 * createCatalogTable - Create or update definitions of database catalog table
 * insert - Add records to the database. Possible inputs are: AstroImage, AstroHeader, AstroCatalog objects, FITS file lists, data directory + FITS file name template 
