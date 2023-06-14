@@ -68,6 +68,8 @@ TupleIDs = A.insert(AH,'Table','coadd_images');
 TupleIDs = A.insert('LAST*coadd*Ima*fits','DataDir','/home/sasha/Obs2/','Table','coadd_images','Verbose',1);
 % Add to the DB source data from COADD level catalogs in the /home/sasha/Obs2/ directory according to the template:
 TupleIDs = A.insert('LAST*coadd*Cat*fits','DataDir','/home/sasha/Obs2/','Type','cat','Table','src_catalog');
+% Add to the DB source data from COADD level catalogs contained in a vector of AstroCatalogs (AC):
+TupleIDs = A.insert(AC,'Type','cat','Table','src_catalog');
 % Change 'ra' to 218 in tuples with ids from 2 to 10 in the 'proc_images' table
 A.updateByTupleID('proc_images',[2:10],'ra',218)
 % Change 'procstat' to 'seeing 0.5' for tuples listed in the vector Tuples)
