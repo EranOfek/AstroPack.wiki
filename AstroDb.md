@@ -73,9 +73,9 @@ TupleIDs = A.insert('LAST*coadd*Cat*fits','DataDir','/home/sasha/Obs2/','Type','
 % Add to the DB source data from COADD level catalogs contained in a vector of AstroCatalogs (AC):
 TupleIDs = A.insert(AC,'Type','cat','Table','src_catalog');
 % Change 'ra' to 218 in tuples with ids from 2 to 10 in the 'proc_images' table
-A.updateByTupleID('proc_images',[2:10],'ra',218)
+A.updateByTupleID([2:10],'ra',218,'Table','proc_images')
 % Change 'procstat' to 'seeing 0.5' for tuples listed in the vector Tuples)
-A.updateByTupleID('raw_images',Tuples,'procstat','seeing 0.5')
+A.updateByTupleID(Tuples,'procstat','seeing 0.5','Table','raw_images')
 ```
 
 The output vector TupleIDs contains unique database identificators of the newly made records. If a user attempts to insert the same record twice and the 'Force' keyword is false, the corresponding output TupleID will be negative (equal to the negated identificator of the already existing record). If the 'Force' keyword is true (the default), the record will be inserted and the _procversion_ column value advanced by 1.
