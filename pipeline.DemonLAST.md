@@ -52,6 +52,7 @@ Some default parameters:
 
 * getPath - get the base path, computer, data, camera,...
 * deleteDayTimeImages - Delete science images taken when the Sun is above the horizon.
+* getBasePathWithOutProjName - Get the BasePath without the last directory.
 * moveToDestination - Move list of files in the NewPath dir to the destination.
 * setPath - set the BasePath and other paths of the pipeline.DemonLAST object.
 * writeStatus - Write ready-to-transfer in the '.status' file.
