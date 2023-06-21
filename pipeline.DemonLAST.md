@@ -76,6 +76,11 @@ Alternatively you can load exiting master calibration images using:
 D.loadCalib;
 ```
 
+You can also load calibration files nearest to some date or JD. If not specified, then the largest JD will be selected:
+```matlab
+D.loadCalib('BiasNearJD',[31 1 2023], 'FlatNearJD',2451545);
+```
+
 
 ## The main method
 
