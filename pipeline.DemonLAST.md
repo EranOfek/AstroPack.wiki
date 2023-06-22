@@ -81,6 +81,12 @@ You can also load calibration files nearest to some date or JD. If not specified
 D.loadCalib('BiasNearJD',[31 1 2023], 'FlatNearJD',2451545);
 ```
 
+You can also tell the pipeline to stop working after it is done (i.e., not waiting for more images).
+Note that default is false.
+```matlab
+D.main('StopWhenDone',true);
+```
+
 
 ## The main method
 
