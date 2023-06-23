@@ -67,6 +67,7 @@ Matrix = uint32(floor(rand(100,100).*1000));
 
 The default bit mask dictionary is stored in the config/ directory (BitMask.Image.Default.yml) and is loaded into the Configuration object.
 
+
 * Saturated        : [0  ,       'Pixel is saturated']
 * LowRN            : [1  ,       'Pixel noise is low (Var<median(Var).*0.05) (probably dead)']
 * HighRN           : [2  ,       'Pixel noise is high (Var>10*median(Var)) (noisy pixel)']
