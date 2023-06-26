@@ -149,6 +149,26 @@ Result = cropXY(AC, [81 100 41 70; 1 50 1 50]); % multiple crops of a single cat
 AC=AstroCatalog({'asu.fit'},'HDU',2);
 [Dist, PA] = sphere_dist(AC,1,1);
 ```
+### Conversion to other formats:
+
+* cat2csv - save the headers and source entries from an AstroCatalog object (or a vector of AC objects) to a single .csv file
+
+```matlab
+% make a list of Catalog files in the current directory:
+Files  = dir ( fullfile('./', '**', '*Cat*') );
+NData  = numel(Files); Data   = repmat({''}, NData, 1);
+       for IData = 1:1:NData
+              Data{IData} = fullfile(Files(IData).folder, Files(IData).name);
+        end
+% make an AstroCatalog object from all the catalog FITS files:
+AC = AstroCatalog(Data);
+% save all the source entries from all the data files as a single .csv file with default delimiter (,):
+AC.cat2csv('/home/ocs/cat.csv');
+```
+
+
+
+
 
 
 
