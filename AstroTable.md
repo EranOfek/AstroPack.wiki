@@ -236,6 +236,22 @@ AT.plot({'RA','Dec'},'o','MarkerFaceColor',[0.8 0.8 0.8])
 AT(1).plotFun(@hist,{'RA'})
 ```
 
+### Conversion to other formats:
+
+* writeCSV - save the entries from an AstroTable object (or a vector of AT objects) into a single .csv file
+
+```matlab
+% make a list of AstroCatalog files in the current directory:
+Files  = dir ( fullfile('./', '**', '*Cat*') );
+NData  = numel(Files); Data   = repmat({''}, NData, 1);
+       for IData = 1:1:NData
+              Data{IData} = fullfile(Files(IData).folder, Files(IData).name);
+        end
+% make an AstroCatalog object from all the catalog FITS files:
+AC = AstroCatalog(Data);
+% save all the source entries from all the data files as a single .csv file:
+AC.writeCSV('/home/ocs/cat.csv');
+```
 
 
 
