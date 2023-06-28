@@ -151,7 +151,7 @@ AC=AstroCatalog({'asu.fit'},'HDU',2);
 ```
 ### Conversion to other formats:
 
-* cat2csv - save the headers and source entries from an AstroCatalog object (or a vector of AC objects) to a single .csv file
+* writeCSV - save the headers and source entries from an AstroCatalog object (or a vector of AC objects) to a single .csv file
 
 ```matlab
 % make a list of Catalog files in the current directory:
@@ -163,7 +163,7 @@ NData  = numel(Files); Data   = repmat({''}, NData, 1);
 % make an AstroCatalog object from all the catalog FITS files:
 AC = AstroCatalog(Data);
 % save all the source entries from all the data files as a single .csv file with default delimiter (,):
-AC.cat2csv('/home/ocs/cat.csv');
+AC.writeCSV('/home/ocs/cat.csv');
 ```
 
 
