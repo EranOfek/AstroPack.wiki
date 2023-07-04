@@ -117,21 +117,52 @@ In the following example, load MatchedSources objects stored as hdf5 files. Thes
 % The following command will read ALL the MergedMat files under the current
 % directory. Note all these files should belong to a single field:
 MS = MatchedSources.read_rdir('*_sci_merged_MergedMat_*.hdf5')
-% MS.Data contains matrices (epoch vs. source) for various properties
-MS.Data
-
-% redo the relative photometry and apply to magnitudes
-R = lcUtil.zp_meddiff(MS)
-% in case you need to change the MAG column:
-R = lcUtil.zp_meddiff(MS,'MagField','MAG_APER_3', 'MagErrField','MAGERR_APER_3');
-
-[MS,ApplyToMagField] = applyZP(MS, R.FitZP);
-
-% bin the data by 4 epochs
-MS4 = binning(MS, 4);
-
-% plot rms vs. magnitude
-MS.plotRMS
-hold on;
-MS4.plotRMS
 ```
+
+Alternatively you can use:
+```matlab
+MS=MatchedSources.read_rdir('OrderPart','CropID');
+```
+This will generate an array of MatchedSOurces object in which different columns represents different CropID (i.e., sub images).
+
+Next, you can merge all the sources in each sub image (CropID) by coordinates. In the following example the first entry MS(1,1) is used as a reference:
+```matlab
+MS1=MS(:,1).mergeByCoo(MS(1,1));
+```
+
+You can use the plotRMS function to plot the rms vs. magnitude plot:
+```matlab
+MS(1,1).plotRMS
+% or:
+MS(1,1).plotRMS('FieldX','MAG_APER_3')
+```
+
+If you will plot the rms vs. magnitude for the merged by coordinates results (in the above example this is stored in MS1):
+```matlab
+MS1.plotRMS
+```
+you will likely get results with a higher scatter.
+The reason for this is that the data was not detrended.
+
+There are several options to detrend the data.
+For example, a simple detrending based on adding a zero point to each epoch using the median differences method:
+```matlab
+R = lcUtil.zp_meddiff(MS1,'MagField','MAG_APER_3','MagErrField','MAGERR_APER_3');
+```
+
+You can apply the zero points to each epoch using:
+```matlab
+MS1.applyZP(R.FitZP);
+```
+
+The MatchedSources SrcData property may contain the average measurements per source, over all epochs.
+You can populate this property using:
+```matlab
+MS1.addSrcData
+```
+
+You can apply sysrem detrending to the data:
+```matlab
+MS1.sysrem;
+```
+
