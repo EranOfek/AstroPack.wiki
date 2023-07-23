@@ -43,6 +43,7 @@ The methods normally employed by a user are listed below. For all the internal m
 * createCatalogTable - Create or update definitions of database catalog table
 * insert - Add records to the database. Possible inputs are: AstroImage, AstroHeader, AstroCatalog objects, FITS file lists, data directory + FITS file name template 
 * updateByTupleID - Update DB table column values for the specified tuple numbers 
+* coneSearch - Make a coordinate search (from RA, Dec and Radius) in a DB table (image, catalog) combined with other user-supplied constraints 
 
 **Examples**:
 ```matlab
