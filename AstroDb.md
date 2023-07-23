@@ -81,3 +81,15 @@ A.updateByTupleID(Tuples,'procstat','seeing 0.5','Table','raw_images')
 
 The output vector TupleIDs contains unique database identificators of the newly made records. If a user attempts to insert the same record twice and the 'Force' keyword is false, the corresponding output TupleID will be negative (equal to the negated identificator of the already existing record). If the 'Force' keyword is true (the default), the record will be inserted and the _procversion_ column value advanced by 1.
 
+```matlab
+% create a DB object with the default parameters:
+A = db.AstroDb; 
+% Search 'coadd_images' table for images with centers not further than 600 arcsec from (RA,Dec) = (34.5,-4.3) deg J2000
+% producing a record with ra and dec columns only
+Res = A.coneSearch('coadd_images',34.5,-4.3,600);
+% Search 'src_catalog' table for sources with centers not further than 5 arcmin from (RA,Dec) = (220,51) deg J2000 AND S/N > 10
+% producing a record with all the columns existing in the DB table
+Res = A.coneSearch('src_catalog',220,51,5,'DistUnit','arcmin','AND','sn>10','Columns','*');
+```
+
+
