@@ -32,11 +32,11 @@ as well as ds9-style region files containing positions of all the modeled sky so
 % Make an ULTRASAT tile 'B' image of 10 sources randomly distributed in the tile FOV, 
 % all with the same default magnitude and spectrum, for 3 standard exposures of 300 seconds each,
 % with source PSFs calculated at the scale of 1/5 pixel.
-SimImage = ultrasat.usim('InCat',10); 
+SimImage = ultrasat.usim('Cat', 10); 
 % Make an ULTRASAT tile 'A' image of sources with coordinates from the catalog Cat,
 % of ULTRASAT R11 magnitudes listed in the vector Mag and spectra 
-% given by the vector of AstroSpec objects Spec, for 30 standard exposures of 300 seconds each, 
+% given by the vector of AstroSpec objects Spec, for 10 standard exposures of 300 seconds each, 
 % with source PSFs calculated at the scale of 1/2 pixel.
-simImage = ultrasat.usim('InCat', Cat, 'InMag', Mag, 'InSpec', Spec, 'Tile', 'A', 'Exposure', [30 300],...
-                          'ImRes', 2, 'InMagFilt', {'ULTRASAT','R11'});
+SimImage = ultrasat.usim('Cat', Cat, 'Mag', Mag, 'Spec', Spec, 'Tile', 'A', 'Exposure', [10 300],...
+                          'ImRes', 2, 'FiltFam', {'ULTRASAT'}, 'Filt', {'R11'});
 ```
