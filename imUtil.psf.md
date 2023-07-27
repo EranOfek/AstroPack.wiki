@@ -61,6 +61,14 @@ M1 = M0; M1(7,7) = 0.6; M1(2,1) = 0.1; M(10,10) = 1; M(12,4) = 0.8;
 IC = imUtil.psf.information_loss(M0, M1)
 ```
 
+## imUtil.psf.pseudoFWHM
+
+Measure pseudo-FWHM width (in pixels) in a PSF stamp at a given flux level (relative to the maximum, 0.5 is default).
+
+```matlab
+[FWHM_X, FWHM_Y] = pseudoFWHM (PSF, 'Level', 0.8)
+```
+
 ## imUtil.psf.specWeight
 
 Given an array of source spectra and their positions on the detector plane, as well as an array of laboratory-measured 
