@@ -11,15 +11,17 @@ Some basic functions to treat MaskImage are available as part of the MaskImage c
 
 # Functions
 
-The followinf functions are available:
+The following functions are available:
 
 * imProc.mask.allFunList - List of all functions in the package.
+* maskBadColumns - Mask pixels which belong to bad columns, by applying a sliding block filter.
 * maskCR - Mask cosmic rays in an image [TBD]. See also: imProc.sources.cleanSources
 * maskSaturated - Set mask bits for saturated and non-linear pixels. This function can get the saturation level from the image header.
 * replaceMaskedPixVal - Replace the values of image pixels which have a specific bit mask.
 * interpOverMaskedPix - Interpolate over pixels with a specific bit mask.
 * maskHoles - Search for holes (negative sources) in images and add a bitmask marking the hole's central position (A hole can be generated from stars in the flat image).
 * maskSourceNoise - Mask pixels that are dominated by source noise (rather than background noise).
+* maskTracks - Mask satellite/airplane tracks as lines in the image, using Hough transform.
 * unitTest - Test the package.
 
 # Examples
