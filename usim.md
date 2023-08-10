@@ -1,6 +1,4 @@
-
-
-The function can be employed to simulate an image obtained with one of the four ULTRASAT tiles 
+This function can be employed to simulate an image obtained with one of the four ULTRASAT tiles 
 exposed to a number of emission sources in its field of view. 
 The primary outputs are an AstroImage object containing the injected source catalog and a FITS image file, 
 as well as ds9-style region files containing positions of all the modeled sky sources and a text table with the catalog 
