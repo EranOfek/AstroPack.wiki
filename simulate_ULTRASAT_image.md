@@ -8,7 +8,7 @@ source positions (X, Y, RA, DEC), source magnitudes and count rates.
 
 ## Inputs
 
-* the number of the standard 300s exposures to take
+* the number of the standard 300-second exposures to take
 * the output directory and file name template
 * the sky coordinates of the telescope's aimpoint and its positional angle 
 * the sky or pixel coordinates and the size of the field to model (def. 0.5 x 0.5 deg)
