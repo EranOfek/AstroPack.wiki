@@ -1,4 +1,4 @@
-# Description
+
 
 The function can be employed to simulate an image obtained with one of the four ULTRASAT tiles 
 exposed to a number of emission sources in its field of view. 
@@ -39,3 +39,4 @@ SimImage = ultrasat.usim('Cat', Cat, 'Mag', Mag, 'Spec', Spec, 'Tile', 'A', 'Exp
 % and rotate it by 40 deg counterclockwise. Start the output file names with 'skysim':
 SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'PlaneRotation', 40, 'OutName', 'skysim');
 ```
+
