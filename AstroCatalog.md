@@ -26,6 +26,7 @@ Additional properties for this class are:
 
 In addition, the following are inherited from AstroTable:
 
+* JD - A scalar representing the time (or mean epoch) of the catalog.
 * Catalog - Containing the table data. This can be either a matrix, or a table.
 * ColNames - A cell array of column names.
 * ColUnits - A cell array of column units.
