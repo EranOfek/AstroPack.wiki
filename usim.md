@@ -40,6 +40,6 @@ SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Pl
 % Make an ULTRASAT tile 'B' image of sources with sky coordinates from the catalog Cat, 
 % and dereddened SDSS g magnitudes given by a vector Mag, account for extinction of E(B-V) = 0.1, 
 % with the telescope aimpoint at RA, Dec = 210, 52:
-SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Mag', Mag, 'Ebv', 0.1);
+SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Mag', Mag, 'Ebv', 0.1, 'FiltFam', 'SDSS', 'Filt', 'g');
 ```
 
