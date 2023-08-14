@@ -12,6 +12,7 @@ source positions (X, Y, RA, DEC), source magnitudes and count rates.
   * an XY source table OR 
   * the number of sources N to be randomly distributed in the tile FOV (def. to 10)
 * source magnitudes: an array mag (or 1 mag for all, def. to 20) and the filter for which the magnitudes are set (def. to ULTRASAT)
+* galactic extinction in the field as E(B-V)
 * source spectra: 
   * an array of AstSpec/AstroSpec objects or 
   * an array of spectral parameters (‘BB’ + temp. or ‘PL’ + index) different or same for all the sources or 
@@ -33,8 +34,11 @@ SimImage = ultrasat.usim('Cat', 10);
 % given by the vector of AstroSpec objects Spec, for 10 standard exposures of 300 seconds each, 
 % with source PSFs calculated at the scale of 1/2 pixel.
 SimImage = ultrasat.usim('Cat', Cat, 'Mag', Mag, 'Spec', Spec, 'Tile', 'A', 'Exposure', [10 300], 'ImRes', 2);
-% Make an ULTRASAT image of sources with sky coordinates from the catalog Cat, center the detector at RA, Dec = 210, 52 
+% Make an ULTRASAT tile 'B' image of sources with sky coordinates from the catalog Cat, with the telescope aimpoint at RA, Dec = 210, 52 
 % and rotate it by 40 deg counterclockwise. Start the output file names with 'skysim':
 SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'PlaneRotation', 40, 'OutName', 'skysim');
+% Make an ULTRASAT tile 'B' image of sources with sky coordinates from the catalog Cat, 
+% and dereddened SDSS g magnitudes given by a vector Mag, account for extinction of E(B-V) = 0.1, with the telescope aimpoint at RA, Dec = 210, 52:
+SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Mag', Mag, 'Ebv', 0.1);
 ```
 
