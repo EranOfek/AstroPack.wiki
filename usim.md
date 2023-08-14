@@ -38,7 +38,8 @@ SimImage = ultrasat.usim('Cat', Cat, 'Mag', Mag, 'Spec', Spec, 'Tile', 'A', 'Exp
 % and rotate it by 40 deg counterclockwise. Start the output file names with 'skysim':
 SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'PlaneRotation', 40, 'OutName', 'skysim');
 % Make an ULTRASAT tile 'B' image of sources with sky coordinates from the catalog Cat, 
-% and dereddened SDSS g magnitudes given by a vector Mag, account for extinction of E(B-V) = 0.1, with the telescope aimpoint at RA, Dec = 210, 52:
+% and dereddened SDSS g magnitudes given by a vector Mag, account for extinction of E(B-V) = 0.1, 
+% with the telescope aimpoint at RA, Dec = 210, 52:
 SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Mag', Mag, 'Ebv', 0.1);
 ```
 
