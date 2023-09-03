@@ -4,13 +4,13 @@ Among the first operations performed on a raw science image are bias/dark subtra
 Further details regarding mask images in AstroPack are discussed in manuals.topic.Masks
 The terminology and rationale are explained below.
 ## Bias Image
-A bias image map the number of counts in each pixel under zero exposure time and closed shutter (or darkness). In typical detectors, the bias level is added in order to avoid negative values that can appear due to noise in the reading process (read noise).
+A bias image maps the number of counts in each pixel under zero exposure time and closed shutter (or darkness). In typical detectors, the bias level is added in order to avoid negative values that can appear due to noise in the reading process (read noise).
 ## Dark Image
 A dark image is an exposure taken with a closed shutter (or darkness), usually with the same exposure time as the science images. It maps the bias level plus the dark current. It is usually used when the dark current is not negligible.
 ## Overscan
 In CCDs overscan refers to continuously reading the pixel values after all the actual pixels in the column were read. Therefore, this process provides an extra bias reading which is specific for the current image. This process allows us to verify, or correct, the bias level of the CCD.
 ## Darkened Pixels 
-In CMOS detectors the concept of overscan does not exist. However, we can use darkened pixels to get a typical dark level per image.
+In CMOS detectors, the concept of overscan does not exist. However, we can use darkened pixels to get a typical dark level per image.
 ## Flat Image
 A flat image maps the response of the optical system (including the detector) to a uniform illumination.
 
@@ -20,11 +20,11 @@ Detectors usually have a non-uniform thickness. Therefore, a mono-chromatic ligh
 The intensity of this pattern is proportional to the strength of the emission line compared to the background (i.e., the equivalent widths of the lines).
 ## Gain
 Gain is the conversion factor between photo-electrons generated on the detector and counts after the readout process. In astronomy, the gain is commonly measured in units of electrons per ADU.
-Images that are converted back to units of electrons are useful since in this case, the variance is equal to the pixel value.
+Images that are converted back to units of electrons are useful since, in this case, the variance is equal to the pixel value.
 
 # How to apply dark, flat, fringe and overscan calibration
 
-In AstroPack there are two ways one can implement the basic calibration process:
+In AstroPack, there are two ways one can implement the basic calibration process:
 1. Using specific functions to create and use bias, dark and flat images.
 2. Using the CalibImages class. This class allows for calibrating images in a single function call.
 
@@ -63,7 +63,7 @@ Search for flat images (similar to isBias).
 ### imProc.flat.flat
 
 Constructing the master flat image (similar to bias).
-In the mask image, three kinds of problems are detected using the flat images: low value flat, high-std flat, and NaN pixels. The definitions of this masked pixels are available as input arguments of this function.
+In the mask image, three kinds of problems are detected using the flat images: low-value flat, high-std flat, and NaN pixels. The definitions of these masked pixels are available as input arguments of this function.
 
 ### imProc.flat.deflat
 
@@ -79,10 +79,10 @@ CI = CalibImages('Bias',Bias, 'Flat',Flat);  % load bias/flat images
 % create bias/flat and process:
 CI.createBias(Images);
 CI.createFlatFilter(Images, 'R');  % create a flat image for a single filter
-CI.createFlat(Images);  % create a flat images for all filters
-CI.processImages(Images); % subtract bias and divided by flat
+CI.createFlat(Images);  % create flat images for all filters
+CI.processImages(Images); % subtract bias and divide by flat
 ```
-The class also contains specific functions for the individual steps. Note that the processImages method will also apply other calibration steps (e.g., fringing, and multiplication by the gain).
+The class also contains specific functions for the individual steps. Note that the processImages method will also apply other calibration steps (e.g., fringing and multiplication by the gain).
 
 
 
