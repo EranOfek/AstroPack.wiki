@@ -109,10 +109,19 @@ The FileNames class contains the following properties
 
 ## Generating a FileNames object 
 
-To generate a FileNames object of files in the current directory, you can use
+The generateFromFileName method can be used in two modes:
+
+To generate a FileNames object of files that exist (with wild cards) in the current directory, you can use
 ```matlab
 FN=FileNames.generateFromFileName('LAST*.fits');
 ```
+
+However, if you want to run it on a string of file names that do not exist (no wild cards are allowed), then you have to use
+a cell array input:
+```matlab
+FN=FileNames.generateFromFileName('LAST.01.03.02_20230626.171715.051_clear_____twflat_proc_Image_1.fits');
+```
+
 
 ## Additional Static methods
 
