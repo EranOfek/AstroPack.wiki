@@ -179,6 +179,7 @@ For time and JD:
 
 * julday - get JD
 * jd2str - convert JD to string
+* validTimes - Return a vector of logical indicating if Time argument is valid.
 
 
 Read write from header:
