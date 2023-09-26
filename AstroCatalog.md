@@ -137,6 +137,7 @@ AC=AstroCatalog({rand(100,2)},'ColNames',{'XWIN_IMAGE','YWIN_IMAGE'});
 * sphere_dist - Calculate the spherical distance and PA between Lon,Lat in Astrocatalog and a Lon, Lat in array.
 * cropXY - crop AstroCatalog object by X/Y coordinates.
 Examples
+* interpCoo - Interpolate all elements in catalog, and treat Lon/Lat columns taking into account zero crossing (convert to cosine direction prior to interpolation).
 
 ```matlab
 % crop AstroCatalog by X,Y coordinates
@@ -150,6 +151,13 @@ Result = cropXY(AC, [81 100 41 70; 1 50 1 50]); % multiple crops of a single cat
 AC=AstroCatalog({'asu.fit'},'HDU',2);
 [Dist, PA] = sphere_dist(AC,1,1);
 ```
+
+Interpolation example:
+```matlab
+[Cat]=celestial.SolarSys.jpl_horizons('ObjectInd','9804','StartJD',celestial.time.julday([14 6 2018]),'StopJD',  celestial.time.julday([20 6 2018]));
+Res = Cat.interpCoo(celestial.time.julday([15 6 2018])+(0:0.01:1).');
+```
+
 ### Conversion to other formats:
 
 * writeCSV - save the headers and source entries from an AstroCatalog object (or a vector of AC objects) to a single .csv file
