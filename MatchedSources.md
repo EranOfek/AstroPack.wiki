@@ -106,6 +106,7 @@ Photometric zero points and light curves
 Search utilities:
 
 * coneSearch - search sources in MatchedSource object by RA/Dec
+* epochCooSearch - Search for epoch-dependent coordinates in MatchedSources object.
 
 # Examples
 
