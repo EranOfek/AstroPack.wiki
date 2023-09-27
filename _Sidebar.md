@@ -14,7 +14,7 @@
    * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
    * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
 
-### Imapce processing classes
+### Image processing classes
 
    * [Image processing tools](https://github.com/EranOfek/AstroPack/wiki/Image-Processing-Tools)
       * [AstroImage class](https://github.com/EranOfek/AstroPack/wiki/AstroImage)
