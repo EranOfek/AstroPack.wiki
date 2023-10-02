@@ -106,6 +106,7 @@
       * [Gravitational Lensing]
       * [binary]
       * [occultation]
+      * [stars](https://github.com/EranOfek/AstroPack/wiki/astro.stars)
       * [supernova]
    * [constant - physical constants](https://github.com/EranOfek/AstroPack/wiki/constant)
    * [convert - physical units conversions](https://github.com/EranOfek/AstroPack/wiki/convert)
