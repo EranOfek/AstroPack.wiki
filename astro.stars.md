@@ -11,13 +11,13 @@ The astro.stars package contains functions related to stellar classification and
 * astro.stars.star_sptype_color - Spectral type to color
 * astro.stars.stellar_imf - The stellar initial mass function
 * astro.stars.stellar_tracks - Geneva stellar tracks as a function of time
-* astro.stars.star_picklesclass - spectral class and luminosity class to be used with AstroSpec.specStarsPickles 
+* astro.stars.tlogg2picklesClass - spectral class and luminosity class to be used with AstroSpec.specStarsPickles 
 
 # Selected examples:
 
 Given a star's effective temperature and log(g), model its spectrum with a closest match from the Pickles' library:
 ```matlab
 Teff = 6e3; LogG = 4.6; % parameters of a star
-R = astro.stars.star_picklesclass(Teff,LogG);
+R = astro.stars.tlogg2picklesClass(Teff,LogG);
 Spec = AstroSpec.specStarsPickles(R.class,R.lumclass);
 ```
