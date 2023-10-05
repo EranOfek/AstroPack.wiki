@@ -5,7 +5,6 @@
 * [List of all functions, classes, and methods](https://github.com/EranOfek/AstroPack/wiki/AstroPack-function-list)
 * [startup file](https://github.com/EranOfek/AstroPack/wiki/startup)
 * [configuration files](https://github.com/EranOfek/AstroPack/wiki/Configuration)
-
 * [Change log](https://docs.google.com/document/d/1CTrcJIZ1IStNLiJPuWravzvfVHVMlOceVVt-iu3dcf0/edit?usp=sharing)
 * [Pipeline tasks](https://docs.google.com/document/d/1y-5KaoadvIEu6ISCLtw2t--r9pWfZhyuDkezuozrHL0/edit?usp=sharing)
 
