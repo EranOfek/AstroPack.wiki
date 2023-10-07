@@ -11,7 +11,7 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 * __astro.binary.self_microlensing__ - Calculate the self microlensing for binary stars.
 * __MatchedSources/searchFlags__ - Identify specific flags in MatchedSources matrix.
 * __MatchedSources/countFlags__ - Count specific flags per source or per epoch.
-* __MatchedSources/lsqRelPhot_ - Perform relative photometry calibration using the linear least square method.
+* __MatchedSources/lsqRelPhot__ - Perform relative photometry calibration using the linear least square method.
 
 
 
