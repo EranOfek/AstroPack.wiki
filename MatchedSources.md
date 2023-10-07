@@ -71,6 +71,8 @@ Summary and statistics of MatchedSources data:
 * notNanEpochs - Return a vector of logicals indicating epochs that do have any NaNs in their data.
 * statSummary - Calculate statistical summary properties of a data property in a MatchedSources object.
 * combineFlags - Combine (bitwise or) the flags of each source over all epochs
+* searchFlags - Search specific flags in MatchedSources matrix. Return a matrix of logical indicating if the specific flags are present in each entry.
+* countFlags - Count specific flags per source or per epoch.
 
 
 Find a field name using a dictionary:
