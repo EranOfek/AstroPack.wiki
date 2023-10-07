@@ -7,11 +7,11 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 ## Eran Ofek (2023 Oct 7)
 
 * __imProc.psf.populatePSF__ - Populate PSF in an AstroImage (to replace constructPSF).
-* astro.stars.mass_radius_lum - Return the mass-radius-effective T, logg, Lum, for the main sequence.
-* astro.binary.self_microlensing - Calculate the self microlensing for binary stars.
-* MatchedSources/searchFlags - Identify specific flags in MatchedSources matrix.
-* MatchedSources/countFlags - Count specific flags per source or per epoch.
-* MatchedSources/lsqRelPhot - Perform relative photometry calibration using the linear least square method.
+* __astro.stars.mass_radius_lum__ - Return the mass-radius-effective T, logg, Lum, for the main sequence.
+* __astro.binary.self_microlensing__ - Calculate the self microlensing for binary stars.
+* __MatchedSources/searchFlags__ - Identify specific flags in MatchedSources matrix.
+* __MatchedSources/countFlags__ - Count specific flags per source or per epoch.
+* __MatchedSources/lsqRelPhot_ - Perform relative photometry calibration using the linear least square method.
 
 
 
