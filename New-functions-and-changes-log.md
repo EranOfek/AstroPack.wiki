@@ -2,6 +2,8 @@
 
 For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.com/document/d/1CTrcJIZ1IStNLiJPuWravzvfVHVMlOceVVt-iu3dcf0/edit?usp=sharing">this link</a>
 
+__Important__: When editing this page please follow the format used without changes 
+
 # Oct 2023
 
 ## Eran Ofek (2023 Oct 7)
