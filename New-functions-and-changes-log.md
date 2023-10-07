@@ -6,7 +6,7 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 ## Eran Ofek (2023 Oct 7)
 
-* &imProc.psf.populatePSF& - Populate PSF in an AstroImage (to replace constructPSF).
+* __imProc.psf.populatePSF__ - Populate PSF in an AstroImage (to replace constructPSF).
 * astro.stars.mass_radius_lum - Return the mass-radius-effective T, logg, Lum, for the main sequence.
 * astro.binary.self_microlensing - Calculate the self microlensing for binary stars.
 * MatchedSources/searchFlags - Identify specific flags in MatchedSources matrix.
