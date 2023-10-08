@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2023 Oct 8)
 
 * __astro.stars.tlogg2picklesClass__ - Get a star's spectral class and luminosity class from its Teff and log(g)
+* __AstroPSF1__ - a development version of AstroPSF capable of dealing with multi-D PSF stamps 
 
 ## Eran Ofek (2023 Oct 7)
 
