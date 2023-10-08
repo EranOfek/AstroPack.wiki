@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Sasha Krassilchtchikov (2023 Oct 8)
+
+* __astro.stars.tlogg2picklesClass__ - Get a star's spectral class and luminosity class from its Teff and log(g)
+
 ## Eran Ofek (2023 Oct 7)
 
 * __imProc.psf.populatePSF__ - Populate PSF in an AstroImage (to replace constructPSF).
