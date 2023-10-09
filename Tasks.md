@@ -15,10 +15,10 @@ _QA_ : <br>
 _Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
 
 * Need to add some additional functionality (e.g., the low/high gain bit, ghosts, spikes):
-** imUtil.image.lowHighGainUnify
-** imUtil.imProc.lowHighGainUnify
-** imUtil.filter.findDiffractionSpikes
-** imUtil.mask.maskDiffractionSpikes
+* imUtil.image.lowHighGainUnify
+* imUtil.imProc.lowHighGainUnify
+* imUtil.filter.findDiffractionSpikes
+* imUtil.mask.maskDiffractionSpikes
 
 ### Master corrections (bias, flat, gain, etc.)
 
@@ -35,7 +35,6 @@ _Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat<br>
 * A function for star (low frequency) flat field.
 * Toosls to measure gain (in imProc.instChar) - map of per pixel values (at least, for USat)
 * Non-linearity - implemented in CalibImages class, but not activated.
-
 * Fringing correction
 
 ### Background and variance estimation
