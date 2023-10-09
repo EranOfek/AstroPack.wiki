@@ -9,12 +9,9 @@ In the following, we list the major components of the LAST/ULTRASAT pipeline and
 
 ### Image Masking 
 
-_Priority_ : Low/On-demand
-
+_Priority_ : Low/On-demand<br>
 _Lead_ : ?
-
 _QA_ : 
-
 _Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)
 
 * Need to add some additional functionality (e.g., the low/high gain bit, ghosts, spikes):
