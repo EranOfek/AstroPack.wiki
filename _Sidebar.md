@@ -6,7 +6,6 @@
 * [startup file](https://github.com/EranOfek/AstroPack/wiki/startup)
 * [configuration files](https://github.com/EranOfek/AstroPack/wiki/Configuration)
 * [New functions and changes log](https://github.com/EranOfek/AstroPack/wiki/New-functions-and-changes-log)
-* [Pipeline tasks](https://docs.google.com/document/d/1y-5KaoadvIEu6ISCLtw2t--r9pWfZhyuDkezuozrHL0/edit?usp=sharing)
 * [Pipeline tasks](https://github.com/EranOfek/AstroPack/wiki/Tasks)
 
 # Image Processing
