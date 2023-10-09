@@ -1,6 +1,7 @@
 # Tasks and pipeline tasks
 
-List of tasks related to AstroPack
+List of tasks related to AstroPack and the LAST/ULTRASAT pipeline.
+Old version of this document is available <a href="https://docs.google.com/document/d/1y-5KaoadvIEu6ISCLtw2t--r9pWfZhyuDkezuozrHL0/edit?usp=sharing">here</a>.
 
 ## Pipeline
 
@@ -44,7 +45,7 @@ _Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat
 
 _Priority_ : High
 _Lead_ : ?
-_QA_ :+1: 
+_QA_ : 
 _Status_ : Current algorithms are ok, but biased in dense fields. This causes degradation in the limiting magnitude.
 
 * improve the existing algorithms, think of new approaches?
@@ -74,7 +75,209 @@ _Status_ : Currently using old version in imProc.psf.constructPSF, new version i
 * Test
 * Implement in existing code.
 
-###
+### Construct PSF from undersampled images
+
+_Priority_ : Low
+_Lead_ : 
+_QA_ : ?
+_Status_ : Not started
+
+* Need to derive the equations for the solution.
+
+### Source Detection 
+
+_Priority_ : Low
+_Lead_ : 
+_QA_ : ?
+_Status_ : Mostly exist
+
+* There may be a bug when running detection simultaneously with multiple PSFs. Need to test.
+
+### PSF photometry
+
+_Priority_ : High
+_Lead_ : 
+_QA_ : ?
+_Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration version and improvement in fitting.
+
+* Better/robust convergence - New code in: imUtil.psf.psfChi2_RangeIter, imUtil.psf.psfChi2 - Need to test.
+* Multi-iteration PSF fitting
+* Faster
+
+### Source finding and measuring end-to-end code
+
+_Priority_ : Medium
+_Lead_ : 
+_QA_ : ?
+_Status_ : Template code in: imProc.sources.mextractor
+
+* An end-to-end code for source finding, PSF construction, refinding using PSF, multi-iteration, flagging and masking.
+* Define building blocks and combine.
+
+### Astrometry
+
+_Priority_ : Medium
+_Lead_ : 
+_QA_ : ?
+_Status_ : Current code in imProc.astrometry
+
+* Sometimes do not converge
+* Explore why the algorithms
+
+### External catalogs
+
+_Priority_ : Low
+_Lead_ : 
+_QA_ : ?
+_Status_ : Mostly in catsHTM
+
+* An astrometric/photometric catalog for ULTRASAT (catsHTM version)
+* DECLeS-DR9
+
+### Photometric calibration
+
+_Priority_ : Low
+_Lead_ : Simone G.
+_QA_ : ?
+_Status_ : Current version in imProc.calib.photometricZP
+
+* A new approach for measuring the transmission .
+
+### Gridded reference images
+
+_Priority_ : High
+_Lead_ : 
+_QA_ : ?
+_Status_ : 
+
+* Functionality in the FileNames class to locate reference images by ID or field-coordinate string.
+* Approach for Reference image versions. E.g., using the file name version.
+
+
+### Approach and functionality for un gridded reference images 
+
+_Priority_ : Medium
+_Lead_ : 
+_QA_ : ?
+_Status_ : 
+
+* A scheme to manage reference images. Grid? What to interpolate? How to combine subimages? etc.
+* Management
+* Interpolation/stitching tools
+* Faster interpolation
+* Lanczos interpolation
+
+### Image registration
+
+_Priority_ : Medium
+_Lead_ : 
+_QA_ : ?
+_Status_ : Existing code in: imProc.transIm.imwarp (some issues), imProc.transIm.interp2wcs
+
+* Missing: treatment for undersampled images.
+* Requires interpolating to the nearest whole pixel. Sending the images + deltas to undersampled coaddition. 
+
+### Image coaddition
+
+_Priority_ : Medium
+_Lead_ : 
+_QA_ : ?
+_Status_ : Current version in imProc.stack.coadd
+
+* Verify/debug weight options in existing coadd code.
+* Robustness to CR
+* Proper coaddition code (basics is in: imUtil.properCoadd.combine_proper). Need a partitioning scheme (operating on small blacks and stitch) + CR treatment
+* Undersampled image coaddition
+
+### Image subtraction
+
+_Priority_ : High
+_Lead_ : 
+_QA_ : ?
+_Status_ : Current version in: imProc.sub.properSubtraction
+
+* Debug existing code: imProc.sub.properSubtraction
+* Translient - test.
+* Undersampled subtraction I: using multiple pixel-phase PSFs
+* Undersampled subtraction II: Matan’s algorithm.
+
+
+### Transients detection in image subtraction
+
+_Priority_ : High
+_Lead_ : 
+_QA_ : ?
+_Status_ : First attempt in:imProc.sources.findTransients
+
+* Test
+
+### Forced photometry
+
+_Priority_ : Medium
+_Lead_ : 
+_QA_ : ?
+_Status_ :
+
+* Forced photometry on subtraction images (Generalization of Nimrod's code)
+* Forced photometry on a predefined list as part of the pipeline.
+* Adaptive forced photometry for moving sources - refine source trajectory before forced phot.
+
+### Relative photometry
+
+_Priority_ : Medium
+_Lead_ : 
+_QA_ : ?
+_Status_ : Existing code can be improved. Many tools in MatchedSources
+
+* test MatchedSources/lsqRelPhot
+* Remove sources with bad flags (use searchFlags, countFlags)
+* Investigate residuals
+* Investigate cross-correlation function
+
+### Asteroid detection
+
+_Priority_ : Medium
+_Lead_ : 
+_QA_ : ?
+_Status_ : Search in individual epochs of a single visit is operational but not tested carefully.
+
+* imProc.asteroids.searchAsteroids_pmCat called by pipeline.generic.procMergeCoadd - Test carefully and debug.
+* Asteroid orphan search in visit and among visits - main tool is ready: imUtil.asteroids.pairsMotionMatchKDTree
+* Test report generation and submit report: imUtil.asteroids.generateReportMPC
+* Streak detection
+
+
+### DB
+
+_Priority_ : Medium
+_Lead_ : 
+_QA_ : ?
+_Status_ : Current version is working, but not used so no extensive information on bugs.
+
+* Test speed for large DB
+
+### Pipeline tools
+
+_Priority_ : Low
+_Lead_ : 
+_QA_ : ?
+_Status_ : Current functionality in pipeline.generic
+
+* More functionality
+* Memory efficient version 
+* Robstness to individual bad images in sequence
+
+### Pipeline Managers
+
+_Priority_ : Low
+_Lead_ : 
+_QA_ : ?
+_Status_ : Current version in pipeline.DemonLAST
+
+* Cleaning code
+* More options
+
+## General functionality
 
 
 
