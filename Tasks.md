@@ -5,7 +5,7 @@ Old version of this document is available <a href="https://docs.google.com/docum
 
 ## Pipeline
 
-In the following, we list the major components of the LAST/ULTRASAT pipeline and the tasks needed for completion if each component
+In the following, we list the major components of the LAST/ULTRASAT pipeline and the tasks needed for the completion of each component.
 
 ### Image Masking 
 
