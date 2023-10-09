@@ -117,8 +117,8 @@ _Lead_ : <br>
 _QA_ : ?<br>
 _Status_ : Current code in imProc.astrometry<br>
 
-* Sometimes do not converge
-* Explore why the algorithms
+* Explore why sometimes the algorithm do not converge
+* Explore new algorithms
 
 ### External catalogs
 
@@ -229,6 +229,7 @@ _Status_ : Existing code can be improved. Many tools in MatchedSources<br>
 * Remove sources with bad flags (use searchFlags, countFlags)
 * Investigate residuals
 * Investigate cross-correlation function
+* photometric calibration of the forced photometry reults
 
 ### Asteroid detection
 
@@ -272,6 +273,17 @@ _Status_ : Current version in pipeline.DemonLAST<br>
 
 * Cleaning code
 * More options
+
+### High level functionality
+
+_Priority_ : On-demand<br>
+_Lead_ : <br>
+_QA_ : ?<br>
+_Status_ : Some exist<br>
+
+* DS9analysis - A new class for analysis in the ds9 environment. Add features.
+
+
 
 ## General functionality
 
