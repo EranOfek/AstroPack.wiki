@@ -248,10 +248,10 @@ _Status_ : Search in individual epochs of a single visit is operational but not 
 
 ### DB
 
-_Priority_ : Medium
-_Lead_ : 
-_QA_ : ?
-_Status_ : Current version is working, but not used so no extensive information on bugs.
+_Priority_ : Medium<br>
+_Lead_ : Sasha<br>
+_QA_ : ?<br>
+_Status_ : Current version is working, but not used so no extensive information on bugs.<br>
 
 * Test speed for large DB
 
