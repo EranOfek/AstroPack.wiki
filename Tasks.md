@@ -159,7 +159,7 @@ _Lead_ : <br>
 _QA_ : ?<br>
 _Status_ : <br>
 
-* A scheme to manage reference images. Grid? What to interpolate? How to combine subimages? etc.
+* A scheme to manage reference images: Define grid of reference images (size, overlap). What to interpolate? How to combine subimages? etc.
 * Management
 * Interpolation/stitching tools
 * Faster interpolation
