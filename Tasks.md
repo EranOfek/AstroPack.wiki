@@ -28,10 +28,12 @@ _QA_ : <br>
 _Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat<br>
 
 * Test the options to identify problematic bias/dark images.
+* Test the evolution of bad pixels masks.
 * build a dark/bias management system - e.g., how to select the right dark/flat image based on Mode/ExpTime/etc.
 * Calib images DB
 * Extrapolating Dark images to different exp times.
-* Test the options to identify problematic  of removal of stars from flat images
+* Test the options to identify problematic flats.
+* removal of stars from flat images
 * A function for star (low frequency) flat field.
 * Toosls to measure gain (in imProc.instChar) - map of per pixel values (at least, for USat)
 * Non-linearity - implemented in CalibImages class, but not activated.
