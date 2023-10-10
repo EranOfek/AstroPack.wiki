@@ -1,7 +1,7 @@
-# Tasks and pipeline tasks
+# AstroPack pipeline-related tasks 
 
 List of tasks related to AstroPack and the LAST/ULTRASAT pipeline.
-Old version of this document is available <a href="https://docs.google.com/document/d/1y-5KaoadvIEu6ISCLtw2t--r9pWfZhyuDkezuozrHL0/edit?usp=sharing">here</a>.
+An old version of this document is available <a href="https://docs.google.com/document/d/1y-5KaoadvIEu6ISCLtw2t--r9pWfZhyuDkezuozrHL0/edit?usp=sharing">here</a>.
 
 ## Pipeline
 
