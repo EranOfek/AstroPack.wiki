@@ -139,6 +139,8 @@
       * [merger of individual tile images](https://github.com/EranOfek/AstroPack/wiki/umergeTileImages)
       * [PSF blurring due to S/C jitter](https://github.com/EranOfek/AstroPack/wiki/jitter)
       * [ADU matrix encoding](https://github.com/EranOfek/AstroPack/wiki/e2ADU)
+      * [ADU matrix decoding](https://github.com/EranOfek/AstroPack/wiki/ADU2e)
+      * [a library of spectrum-weighted PSF stamps](https://github.com/EranOfek/AstroPack/wiki/weightedPSF)
 
 # Virtual observatory and catalogs
 
