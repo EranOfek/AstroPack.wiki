@@ -101,16 +101,10 @@ _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration
 * Better/robust convergence - New code in: imUtil.psf.psfChi2_RangeIter, imUtil.psf.psfChi2 - Need to test.
 * Multi-iteration PSF fitting
 * Faster
+* Need to write imUtil.psf.psfFit (a new version of imUtil.source.psfFitCube) using psfChi2_RangeIter...
+* Optional moment estimation after psf phot.
+* End-to-End code for source finding and measuring - Template in: imProc.sources.mextractor
 
-### Source finding and measuring end-to-end code
-
-_Priority_ : Medium<br>
-_Lead_ : <br>
-_QA_ : ?<br>
-_Status_ : Template code in: imProc.sources.mextractor<br>
-
-* An end-to-end code for source finding, PSF construction, refinding using PSF, multi-iteration, flagging and masking.
-* Define building blocks and combine.
 
 ### Astrometry
 
