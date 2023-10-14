@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Sasha Krassilchtchikov (2023 Oct 13)
+
+* __ ultrasat.weightedPSF __ - construct a library of spectrum-weighted ULTRASAT PSFs based on Pickles' stellar spectra or black body spectra
+* __ ultrasat.getULTRASAT_PSF __ - get a weighted PSF stamp either from a prepared library of Pickles' or black body spectra or to directly produce a weighted PSF stamp for a given stellar class and angular distance of the source
+
 ## Eran Ofek (2023 Oct 12)
 
 
