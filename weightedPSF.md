@@ -14,4 +14,6 @@ ultrasat.weightedPSF('ContainmentLevel',0.9);
 % A cube of PSF stamps weighted with the black body spectra is produces and the PSF containment radius 
 % is calculated for an 80% flux containment:
 ultrasat.weightedPSF('Type','BB','ContainmentLevel',0.8);
+% A single 2D PSF stamp is produced for the given stellar class and source distance [in deg] from the tile's inner corner:
+P = ultrasat.weightedPSF('Type','stellarclass','Class',{'o9','v'}, 'RDist', 5.5);
 ```
