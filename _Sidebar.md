@@ -140,8 +140,8 @@
       * [PSF blurring due to S/C jitter](https://github.com/EranOfek/AstroPack/wiki/jitter)
       * [ADU matrix encoding](https://github.com/EranOfek/AstroPack/wiki/e2ADU)
       * [ADU matrix decoding](https://github.com/EranOfek/AstroPack/wiki/ADU2e)
-      * [a library of spectrum-weighted PSF stamps](https://github.com/EranOfek/AstroPack/wiki/weightedPSF)
-      * [get an ULTRASAT PSF stamp from object's parameters](https://github.com/EranOfek/AstroPack/wiki/getULTRASAT_PSF)
+      * [produce spectrum-weighted PSFs](https://github.com/EranOfek/AstroPack/wiki/weightedPSF)
+      * [get a model PSF](https://github.com/EranOfek/AstroPack/wiki/getULTRASAT_PSF)
 
 # Virtual observatory and catalogs
 
