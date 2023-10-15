@@ -25,17 +25,17 @@ _Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
 _Priority_ : Low<br>
 _Lead_ : ?<br>
 _QA_ : <br>
-_Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat<br>
+_Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
 
 * Test the options to identify problematic bias/dark images.
 * Test the evolution of bad pixels masks.
-* build a dark/bias management system - e.g., how to select the right dark/flat image based on Mode/ExpTime/etc.
+* Build a dark/bias management system - e.g., how to select the right dark/flat image based on Mode/ExpTime/etc.
 * Calib images DB
 * Extrapolating Dark images to different exp times.
 * Test the options to identify problematic flats.
-* removal of stars from flat images
+* Removal of stars from flat images
 * A function for star (low frequency) flat field.
-* Toosls to measure gain (in imProc.instChar) - map of per pixel values (at least, for USat)
+* Tools to measure gain (in imProc.instChar) - map of per pixel values (at least, for USat)
 * Non-linearity - implemented in CalibImages class, but not activated.
 * Fringing correction
 
@@ -75,7 +75,7 @@ _Status_ : Currently using old version in imProc.psf.constructPSF, new version i
 
 ### Construct PSF from undersampled images
 
-_Priority_ : Low<br>
+_Priority_ : Med<br>
 _Lead_ : <br>
 _QA_ : ?<br>
 _Status_ : Not started<br>
@@ -105,7 +105,6 @@ _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration
 * Optional moment estimation after psf phot.
 * End-to-End code for source finding and measuring - Template in: imProc.sources.mextractor
 
-
 ### Astrometry
 
 _Priority_ : Medium<br>
@@ -113,7 +112,7 @@ _Lead_ : <br>
 _QA_ : ?<br>
 _Status_ : Current code in imProc.astrometry<br>
 
-* Explore why sometimes the algorithm do not converge
+* Explore why sometimes the algorithms do not converge
 * Explore new algorithms
 
 ### External catalogs
@@ -146,14 +145,15 @@ _Status_ : <br>
 * Approach for Reference image versions. E.g., using the file name version.
 
 
-### Approach and functionality for un gridded reference images 
+### Approach and functionality for ungridded reference images 
 
 _Priority_ : Medium<br>
 _Lead_ : <br>
 _QA_ : ?<br>
 _Status_ : <br>
 
-* A scheme to manage reference images: Define grid of reference images (size, overlap). What to interpolate? How to combine subimages? etc.
+* A scheme to manage reference images: Define grid of reference images (size, overlap). 
+What to interpolate? How to combine subimages? etc.
 * Management
 * Interpolation/stitching tools
 * Faster interpolation
@@ -192,7 +192,6 @@ _Status_ : Current version in: imProc.sub.properSubtraction<br>
 * Translient - test.
 * Undersampled subtraction I: using multiple pixel-phase PSFs
 * Undersampled subtraction II: Matan’s algorithm.
-
 
 ### Transients detection in image subtraction
 
@@ -238,7 +237,6 @@ _Status_ : Search in individual epochs of a single visit is operational but not 
 * Asteroid orphan search in visit and among visits - main tool is ready: imUtil.asteroids.pairsMotionMatchKDTree
 * Test report generation and submit report: imUtil.asteroids.generateReportMPC
 * Streak detection
-
 
 ### DB
 
