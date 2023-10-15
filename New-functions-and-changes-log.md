@@ -16,6 +16,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __timeSeries.period.periodPoisson__ - Power spectrum (periodogram) for time-tagged events with Poisson statistics. Function created (partial testing done).
 * __timeSeries.period.periodFoldedEvents__ - Search periodicity in time-tagged events by folding and sin fitting.
+* __VO.Chandra.getSrcPhotons - Get Chandra photons of a single source over all ObsIDs.
 
 
 ## Sasha Krassilchtchikov (2023 Oct 13)
