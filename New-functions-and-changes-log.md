@@ -12,9 +12,10 @@ __Important__: When editing this page please follow the format used without chan
 * __Installer__ - added a section for the HST Low Resolution Stellar Library (http://astro.wsu.edu/hststarlib/); the data are installed locally, waiting for the repository to come up
 * __AstroSpec.specHSTStarlib23__ - access to the spectra of the HST Low Resolution Stellar Library
 
-## Eran Ofek (2023 Oct 12)
+## Eran Ofek (2023 Oct 15)
 
 * __timeSeries.period.periodPoisson__ - Power spectrum (periodogram) for time-tagged events with Poisson statistics. Function created (partial testing done).
+* __timeSeries.period.periodFoldedEvents__ - Search periodicity in time-tagged events by folding and sin fitting.
 
 
 ## Sasha Krassilchtchikov (2023 Oct 13)
