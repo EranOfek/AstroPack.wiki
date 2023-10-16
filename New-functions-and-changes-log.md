@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2023 Oct 15)
 
-* __Installer__ - added a section for the HST Low Resolution Stellar Library (http://astro.wsu.edu/hststarlib/)
+* __Installer__ - added a section for the HST Low Resolution Stellar Library (http://astro.wsu.edu/hststarlib/), added support for data archives in ZIP format
 * __AstroSpec.specHSTStarlib23__ - access to the spectra of the HST Low Resolution Stellar Library
 
 ## Eran Ofek (2023 Oct 15)
