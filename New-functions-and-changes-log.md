@@ -8,7 +8,6 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2023 Oct 15)
 
-* __tools.os.getULTRASATDataPath__ - the path to the ULTRASAT data (e.g., PSF) to be used in various functions that need them
 * __Installer__ - added a section for the HST Low Resolution Stellar Library (http://astro.wsu.edu/hststarlib/)
 * __AstroSpec.specHSTStarlib23__ - access to the spectra of the HST Low Resolution Stellar Library
 
