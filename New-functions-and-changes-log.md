@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Eran Ofek (2023 Oct 17)
+
+* __plot.cornerPlot4cube__ - Cut a cube to all possible 2D cuts, and plot
+
 ## Sasha Krassilchtchikov (2023 Oct 15)
 
 * __Installer__ - added a section for the HST Low Resolution Stellar Library (http://astro.wsu.edu/hststarlib/), added support for data archives in ZIP format
