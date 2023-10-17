@@ -8,7 +8,8 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2023 Oct 17)
 
-* __plot.cornerPlot4cube__ - Cut a cube to all possible 2D cuts, and plot
+* __plot.cornerPlot4cube__ - Cut a cube to all possible 2D cuts, and plot.
+
 
 ## Sasha Krassilchtchikov (2023 Oct 15)
 
