@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __plot.cornerPlot4cube__ - Cut a cube to all possible 2D cuts, and plot.
 * __tools.array.arrayAllCuts__ - Cut a cube to all possible 2D cuts (1 by 2, 1 by 3, ..., 2 by 3, etc.
+* __tools.array.arrayMarginalization__ - For each dimension in an array, marginalize over all other dimensions. Also apply function prior and following the marginalization.
 
 ## Sasha Krassilchtchikov (2023 Oct 15)
 
