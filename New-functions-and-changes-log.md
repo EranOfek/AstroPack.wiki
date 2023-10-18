@@ -12,6 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.array.arrayAllCuts__ - Cut a cube to all possible 2D cuts (1 by 2, 1 by 3, ..., 2 by 3, etc.
 * __tools.array.arrayMarginalization__ - For each dimension in an array, marginalize over all other dimensions. Also apply function prior and following the marginalization.
 * __imProc.sources.getSrcStamps__ - Given an AstroImage, get a cube of stamps around sources.
+* __AstroCube__ - A container class for Cubes of images and stamps
 
 ## Sasha Krassilchtchikov (2023 Oct 15)
 
