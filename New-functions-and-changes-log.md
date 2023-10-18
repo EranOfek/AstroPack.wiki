@@ -6,10 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
-## Eran Ofek (2023 Oct 17)
+## Eran Ofek (2023 Oct 18)
 
 * __plot.cornerPlot4cube__ - Cut a cube to all possible 2D cuts, and plot.
-
+* __tools.array.arrayAllCuts__ - Cut a cube to all possible 2D cuts (1 by 2, 1 by 3, ..., 2 by 3, etc.
 
 ## Sasha Krassilchtchikov (2023 Oct 15)
 
