@@ -15,6 +15,6 @@ P = ultrasat.getULTRASAT_PSF('Type','BB','Teff', 4300, 'Rad', 1.2);
 P = ultrasat.getULTRASAT_PSF('Type','stellarclass','Class',{'o9','v'}, 'Rad', 4.6);
 % For a given angular distance of the source get a PSF weighted with the blackbody spectrum of T = Teff:
 P = ultrasat.getULTRASAT_PSF('Teff',4e3,'Rad',3.1);
-% For a given angular distance of the source get a PSF weighted with the Pickles' stellar spectrum for a g0v star:
+% For a given angular distance of the source get a PSF weighted with the Pickles' spectrum of a g0v star:
 P = ultrasat.getULTRASAT_PSF('Class',{'g0', 'v'},'Rad',4.9);
 ```
