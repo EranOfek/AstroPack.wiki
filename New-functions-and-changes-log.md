@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Sasha Krassilchtchikov (2023 Oct 19)
+
+* __ultrasat.weightedPSFindex__ - build an array of spectra for ULTRASAT PSF weighting or find the index of a particular spectrum in this array, which is able to include any types of spectra (currently populated with the whole set of Pickles' spectra for normal metallicity and with blackbodies)
+* __ultrasat.weightedPSF__ - added a section which can be used to build a "universal" weighted PSF library including all types of spectra
+* __ultrasat.getULTRASAT_PSF__ - added a section to deal with a "universal" weighted PSF library 
+
 ## Eran Ofek (2023 Oct 18)
 
 * __plot.cornerPlot4cube__ - Cut a cube to all possible 2D cuts, and plot.
