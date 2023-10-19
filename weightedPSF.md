@@ -1,7 +1,7 @@
 # Description
 
 The function allows one to construct a library of spectrum-weighted ULTRASAT PSFs based on 
-a) Pickles' stellar spectra determined by a grid of T_{eff} and log(g)
+a) Pickles' stellar spectra determined by a grid of T_{eff} and log(g) \\ 
 OR
 b) black body spectra on a grid of T
 OR
