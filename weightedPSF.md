@@ -1,8 +1,10 @@
 # Description
 
-The function allows to construct a library of spectrum-weighted ULTRASAT PSFs based on 
-a) Pickles' stellar spectra determined by a grid of T_{eff} and log(g), 
-b) black body spectra on a grid of T,
+The function allows one to construct a library of spectrum-weighted ULTRASAT PSFs based on 
+a) Pickles' stellar spectra determined by a grid of T_{eff} and log(g)
+OR
+b) black body spectra on a grid of T
+OR
 c) mixed library, containing any types of spectra in a linear sequence, determined by **ultrasat.weightedPSFindex**.
 The output is two matlab objects containing a) spectrum-weighted PSFs and b) their flux containment radii for a range of 
 two spectral parameters -- T_{eff} and log(g) [or just T for the black body case] -- and a range of radial distances of the source from the detector tile's inner corner. All the output PSF stamps are normalized to unity.
