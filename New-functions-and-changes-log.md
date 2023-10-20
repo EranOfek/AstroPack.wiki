@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2023 Oct 19)
 
-* __timeSeries.filter.fitFilter1D__ - chi^2 fitting of a 1-D time series with a template bank.
+* __timeSeries.filter.fitFilter1D__ - Matched filter fitting of a 1-D time series with a template bank.
 
 ## Sasha Krassilchtchikov (2023 Oct 19)
 
