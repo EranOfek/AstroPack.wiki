@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Eran Ofek (2023 Oct 19)
+
+* __timeSeries.filter.fitFilter1D__ - chi^2 fitting of a 1-D time series with a template bank.
+
 ## Sasha Krassilchtchikov (2023 Oct 19)
 
 * __ultrasat.weightedPSFindex__ - build an array of spectra for ULTRASAT PSF weighting or find the index of a particular spectrum in this array, which is able to include any types of spectra (currently populated with the whole set of Pickles' spectra for normal metallicity and with blackbodies)
