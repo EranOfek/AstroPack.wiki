@@ -10,7 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __timeSeries.filter.fitFilter1D__ - Matched filter fitting of a 1-D time series with a template bank.
 * __timeSeries.period.periodFoldedMatchedFilter__ - Matched filter periodicity search for unevenly spaced light curves.
-* __celestial.OrbitalEl.compareEphem2JPL - (Static) Compare ephemeris with JPL ephemeris [see issue https://github.com/EranOfek/AstroPack/issues/263]
+* __celestial.OrbitalEl.compareEphem2JPL - (Static) Compare ephemeris with JPL ephemeris [see <a href="https://github.com/EranOfek/AstroPack/issues/263">issue 263</a>]
 
 ## Sasha Krassilchtchikov (2023 Oct 19)
 
