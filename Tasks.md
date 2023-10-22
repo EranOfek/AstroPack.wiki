@@ -15,7 +15,8 @@ _QA_ : <br>
 _Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
 
 * Need to add some additional functionality (e.g., the low/high gain bit, ghosts, spikes):
-* imUtil.image.lowHighGainUnify
+* imUtil.image.doubleGain2singleGain
+* imUtil.image.singleGain2doubleGain
 * imUtil.imProc.lowHighGainUnify
 * imUtil.filter.findDiffractionSpikes
 * imUtil.mask.maskDiffractionSpikes
