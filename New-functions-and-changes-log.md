@@ -14,7 +14,10 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.spec.meanPhotonWeightedFlux__ - Calculate the mean flux (photon-weighted) multiplied by the response.
 * __astro.spec.fLambda2fNu__ - Convert specific flux in f_lambda to f_nu units.
 * __astro.spec.fNu2fLambda__ - Convert specific flux in f_nu to f_lambda units.
-* __astro.spec.sourceInstSensetivity__ - Calculate the Source independent instrumental sensitivities
+* __astro.spec.sourceInstSensetivity__ - Calculate the Source independent instrumental sensitivities.
+* __astro.spec.transmissionPivotWave__ - Calculate the Pivot wavelength of a transmission function.
+* __transmissionEffWave__ - Calculate the effective wavelength of a transmission function.
+* __transmissionMeanWave__ - Calculate the mean wavelength of a transmission function.
 
 
 ## Sasha Krassilchtchikov (2023 Oct 19)
