@@ -6,11 +6,15 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
-## Eran Ofek (2023 Oct 19)
+## Eran Ofek (2023 Oct 23)
 
 * __timeSeries.filter.fitFilter1D__ - Matched filter fitting of a 1-D time series with a template bank.
 * __timeSeries.period.periodFoldedMatchedFilter__ - Matched filter periodicity search for unevenly spaced light curves.
 * __celestial.OrbitalEl.compareEphem2JPL__ - (Static) Compare ephemeris with JPL ephemeris [see <a href="https://github.com/EranOfek/AstroPack/issues/263">issue 263</a>]
+* __astro.spec.meanPhotonWeightedFlux__ - Calculate the mean flux (photon-weighted) multiplied by the response.
+* __astro.spec.fLambda2fNu__ - Convert specific flux in f_lambda to f_nu units.
+* __astro.spec.fNu2fLambda__ - Convert specific flux in f_nu to f_lambda units.
+
 
 ## Sasha Krassilchtchikov (2023 Oct 19)
 
