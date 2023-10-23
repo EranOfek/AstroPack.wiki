@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.spec.meanPhotonWeightedFlux__ - Calculate the mean flux (photon-weighted) multiplied by the response.
 * __astro.spec.fLambda2fNu__ - Convert specific flux in f_lambda to f_nu units.
 * __astro.spec.fNu2fLambda__ - Convert specific flux in f_nu to f_lambda units.
+* __astro.spec.sourceInstSensetivity__ - Calculate the Source independent instrumental sensitivities
 
 
 ## Sasha Krassilchtchikov (2023 Oct 19)
