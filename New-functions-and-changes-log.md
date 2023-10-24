@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
-## Eran Ofek (2023 Oct 23)
+## Eran Ofek (2023 Oct 24)
 
 * __timeSeries.filter.fitFilter1D__ - Matched filter fitting of a 1-D time series with a template bank.
 * __timeSeries.period.periodFoldedMatchedFilter__ - Matched filter periodicity search for unevenly spaced light curves.
@@ -18,6 +18,7 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.spec.transmissionPivotWave__ - Calculate the Pivot wavelength of a transmission function.
 * __transmissionEffWave__ - Calculate the effective wavelength of a transmission function.
 * __transmissionMeanWave__ - Calculate the mean wavelength of a transmission function.
+* __pipeline.DemonLAST/populateRefPath__ - Get path for reference images location on the LAST computers.
 
 
 ## Sasha Krassilchtchikov (2023 Oct 19)
