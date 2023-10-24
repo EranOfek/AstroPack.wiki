@@ -21,6 +21,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.DemonLAST/populateRefPath__ - Get path for reference images location on the LAST computers.
 * __pipeline.DemonLAST.getCamNumFromProjName - (Static) get camera number from project name.
 * __timeSeries.detrend.regress__ - Detrend a time series by regression against external parameters.
+* __timeSeries.detrend.cleanByExternalSigmaClip__ - Clean dataset in a matrix by selecting entries that are with N*sigma from the mean of each column.
 
 
 ## Sasha Krassilchtchikov (2023 Oct 19)
