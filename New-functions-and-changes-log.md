@@ -20,6 +20,7 @@ __Important__: When editing this page please follow the format used without chan
 * __transmissionMeanWave__ - Calculate the mean wavelength of a transmission function.
 * __pipeline.DemonLAST/populateRefPath__ - Get path for reference images location on the LAST computers.
 * __pipeline.DemonLAST.getCamNumFromProjName - (Static) get camera number from project name.
+* __timeSeries.detrend.regress__ - Detrend a time series by regression against external parameters.
 
 
 ## Sasha Krassilchtchikov (2023 Oct 19)
