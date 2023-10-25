@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Sasha Krassilchtchikov (2023 Oct 25)
+
+* __pipeline.DemonLAST.unitTest__ - a unit test for the DemonLAST pipeline: a minimal example (MWP) containing 1 x 20 standard exposures taken by LAST.01.08.03 at 2023/06/16. The test performs a single run of the pipeline up to COADD, writes the products to the disk, but does not invoke any DB manipulation (in order to be possible to run it in a wider range of environments and machines). 
+An important note: before running the test, a user needs to install the dataset with the Installer class: 
+`I = Installer; I.installSingle('LASTpipelineUnitTest');`
+
 ## Eran Ofek (2023 Oct 24)
 
 * __timeSeries.filter.fitFilter1D__ - Matched filter fitting of a 1-D time series with a template bank.
