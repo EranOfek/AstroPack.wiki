@@ -5,7 +5,7 @@ The imUtil.psf package contains functions for the creation and transformations o
 # List of functions
 
 PSF properties:
-* imUtil.psf.containment - Measure the radius of signal containment in a PSF stamp at a given level
+* imUtil.psf.quantileRadius - Measure the radius of signal containment in a PSF stamp at a given level
 * imUtil.psf.curve_of_growth - Calculate the curve of growth of a PSF
 * imUtil.psf.information_loss - Measure information content lost when using a modified PSF stamp instead of the original stamp
 * imUtil.psf.pseudoFWHM - Measure pseudo-FWHM width in a PSF stamp at a given flux level
@@ -24,31 +24,22 @@ Modify PSF:
 Moments and shape:
 * imUtil.psf.mom2shape - Calculate shape (A, B, Theta, Elongation,...) from 2nd moments
                    
-ULTRASAT and spectral dependent PSF:
+ULTRASAT and spectrum-dependent PSF:
 * imUtil.psf.readULTRASATlabDB - Make .mat DB files from the ASCII DB of ULTRASAT PSFs for 5 resolution levels
 * imUtil.psf.specWeight - Make source PSFs at certain pixel distances on the detector weighted with the given spectra of the sources
             
 Auxilary:
 * imUtil.psf.unitTest - Package Unit-Test
 
-## imUtil.psf.containment
+## imUtil.psf.quantileRadius
 
 Measure the pixel radius of signal containment in a PSF stamp at a given containment level.
-Note that the result may be unstable at low containment levels, especially if most of the signal is located relatively far from the center of the PSF stamp.
+Note that the result may be unstable at low containment levels, especially if most of the signal 
+is located relatively far from the center of the PSF stamp.
 
 ```matlab
 % Here PSF is a 2D array containing the PSF stamp and 0.5 corresponds to 50% signal containment
-Rad = imUtil.psf.containment (PSF, 0.5);
-```
-
-## imUtil.psf.containment
-
-Measure the pixel radius of signal containment in a PSF stamp at a given containment level.
-Note that the result may be unstable at low containment levels, especially if most of the signal is located relatively far from the center of the PSF stamp.
-
-```matlab
-% Here PSF is a 2D array containing the PSF stamp and 0.5 corresponds to 50% signal containment
-Rad = imUtil.psf.containment (PSF, 0.5);
+Rad = imUtil.psf.quantileRadius (PSF, 0.5);
 ```
 
 ## imUtil.psf.information_loss
