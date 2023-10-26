@@ -12,6 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 (this can be used, e.g., to digest collections of high-resolution spectra and produce more compact archives at lower resolution without loosing the main features and with keeping the total energy and the spectral energy balance between different bands)
 * __imUtil.psf.containment__ renamed to __imUtil.psf.quantileRadius__ (with appropriate call name changes throughout the AstroPack)
 * __tools.os.relPath2absPath__ - make the path of a file or of a directory absolute if it is relative 
+* __imUtil.psf.oversampling__ - resample a PSF stamp to a different pixel scale 
 
 ## Sasha Krassilchtchikov (2023 Oct 25)
 
