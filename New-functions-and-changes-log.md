@@ -14,7 +14,7 @@ An important note: before running the test, a user needs to install the dataset 
 * __imUtil.psf.normPSF__ - normalize a PSF stamp or to 1 or to the rms value
 * __tools.math.filter.smooth_downsample__ - smooth a 1D function with a Gaussian kernel and then downsample it by a whole factor
 (this can be used, e.g., to digest collections of high-resolution spectra and produce more compact archives at lower resolution without loosing the main features and with keeping the total energy and the spectral energy balance between different bands)
-* __imUtil.psf.containment__ renamed to __imUtil.psf.quantileRadius__
+* __imUtil.psf.containment__ renamed to __imUtil.psf.quantileRadius__ (with appropriate call name changes throughout the AstroPack)
 
 ## Eran Ofek (2023 Oct 24)
 
