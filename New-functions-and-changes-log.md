@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Eran Ofek (2023 Oct 26)
+
+* __tools.rand.randInCirc__ - Generate random numbers uniformly within a circle.
+
+
 ## Sasha Krassilchtchikov (2023 Oct 26)
 
 * __tools.math.filter.smooth_downsample__ - smooth a 1D function with a Gaussian kernel and then downsample it by a whole factor
