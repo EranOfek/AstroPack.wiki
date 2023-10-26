@@ -6,15 +6,19 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Sasha Krassilchtchikov (2023 Oct 26)
+
+* __tools.math.filter.smooth_downsample__ - smooth a 1D function with a Gaussian kernel and then downsample it by a whole factor
+(this can be used, e.g., to digest collections of high-resolution spectra and produce more compact archives at lower resolution without loosing the main features and with keeping the total energy and the spectral energy balance between different bands)
+* __imUtil.psf.containment__ renamed to __imUtil.psf.quantileRadius__ (with appropriate call name changes throughout the AstroPack)
+* __tools.os.relPath2absPath__ - make the path of a file or of a directory absolute if it is relative 
+
 ## Sasha Krassilchtchikov (2023 Oct 25)
 
 * __pipeline.DemonLAST.unitTest__ - a unit test for the DemonLAST pipeline: a minimal example (MWP) containing 1 x 20 standard exposures taken by LAST.01.08.03 at 2023/06/16. The test performs a single run of the pipeline up to COADD, writes the products to the disk, but does not invoke any DB manipulation (in order to be possible to run it in a wider range of environments and machines). 
 An important note: before running the test, a user needs to install the dataset with the Installer class: 
 `I = Installer; I.installSingle('LASTpipelineUnitTest');`
 * __imUtil.psf.normPSF__ - normalize a PSF stamp or to 1 or to the rms value
-* __tools.math.filter.smooth_downsample__ - smooth a 1D function with a Gaussian kernel and then downsample it by a whole factor
-(this can be used, e.g., to digest collections of high-resolution spectra and produce more compact archives at lower resolution without loosing the main features and with keeping the total energy and the spectral energy balance between different bands)
-* __imUtil.psf.containment__ renamed to __imUtil.psf.quantileRadius__ (with appropriate call name changes throughout the AstroPack)
 
 ## Eran Ofek (2023 Oct 24)
 
