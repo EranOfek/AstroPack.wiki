@@ -6,15 +6,17 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Eran Ofek (2023 Oct 28)
+
+* __tools.rand.randInCirc__ - Generate random numbers uniformly within a circle.
+* __astro.stars.limbDarkening__ - Return the limb darkening value as a function of mu and coef.
+* __astro.stars.getClaret2020_LimbDarkeningWD__ - Get the Claret (2020) WD limb darkening coef.
+* __cats.stars.limbDarkening.LimbDarkeningWD_4par__ - Table of 4par limb darkening for WDs from Claret (2020)
+
 ## Nora Strotjohann (2023 Oct 27)
 
 * __pipeline.DemonLAST.getRefImage__ - implemented function. Still missing: what to do when more than one reference image available, deal with missing CropID, FieldID or coordinate string not in file name
 *  __pipeline.DemonLAST.populateRefPath__ - repaired function
-
-
-## Eran Ofek (2023 Oct 26)
-
-* __tools.rand.randInCirc__ - Generate random numbers uniformly within a circle.
 
 
 ## Sasha Krassilchtchikov (2023 Oct 26)
