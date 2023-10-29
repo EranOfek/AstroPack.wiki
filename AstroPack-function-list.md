@@ -1,4 +1,4 @@
-Number of functions: 3487<br> Last update: 29-Oct-2023<br>
+Number of functions: 3836<br> Last update: 29-Oct-2023<br>
 * imUtil.psf.padshift  [PadShift](http://git.com/imutil.m)
 <br>
 Function  | Full Name | Brief description
