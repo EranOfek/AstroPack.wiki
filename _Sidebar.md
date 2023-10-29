@@ -26,7 +26,7 @@
       * [AstroHeader class](https://github.com/EranOfek/AstroPack/wiki/AstroHeader)
       * [CalibImages class](https://github.com/EranOfek/AstroPack/wiki/CalibImages)
       * [AstroWCS and Tran2D class]
-      * [AstroPSF class]
+      * [AstroPSF class](https://github.com/EranOfek/AstroPack/wiki/AstroPSF)
       * [AstroTable class](https://github.com/EranOfek/AstroPack/wiki/AstroTable)
       * [AstroCatalog class](https://github.com/EranOfek/AstroPack/wiki/AstroCatalog)
       * [MatchedSources class](https://github.com/EranOfek/AstroPack/wiki/MatchedSources)
