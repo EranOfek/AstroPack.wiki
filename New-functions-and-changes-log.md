@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Sasha Krassilchtchikov (2023 Oct 26)
+
+* __AstroPSF__ - a new version of the class file supporting multi-D PSF stamps 
+and with a number of additional properties and functions replaced the current one 
+(a detailed description will be given in the git Wiki at https://github.com/EranOfek/AstroPack/wiki/AstroPSF)
+
 ## Eran Ofek (2023 Oct 28)
 
 * __tools.rand.randInCirc__ - Generate random numbers uniformly within a circle.
@@ -17,7 +23,6 @@ __Important__: When editing this page please follow the format used without chan
 
 * __pipeline.DemonLAST.getRefImage__ - implemented function. Still missing: what to do when more than one reference image available, deal with missing CropID, FieldID or coordinate string not in file name
 *  __pipeline.DemonLAST.populateRefPath__ - repaired function
-
 
 ## Sasha Krassilchtchikov (2023 Oct 26)
 
