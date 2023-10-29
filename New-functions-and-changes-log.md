@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2023
 
+## Eran Ofek (2023 Oct 29)
+
+* __tools.code.countLinesCode__ - Count lines of .m files code under some directory.
+
+
 ## Sasha Krassilchtchikov (2023 Oct 26)
 
 * __AstroPSF__ - a new version of the class file supporting multi-D PSF stamps 
