@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2023 Oct 29)
 
 * __tools.code.countLinesCode__ - Count lines of .m files code under some directory.
+* __celestial.INPOP.getAll__ - Get the position and velocity for all INPOP objects.
 
 
 ## Sasha Krassilchtchikov (2023 Oct 26)
