@@ -6,7 +6,8 @@ AstroSpec is a container for source spectra and relevant auxiliary data, as well
 ## Properties
 
 ## Dependent Properties 
-These dependent properties allow accessing the image data directly, without going through the main subclasses.
+
+These dependent properties allow accessing the spectral data directly.
 
 * Wave
 * Flux
