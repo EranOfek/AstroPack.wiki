@@ -1,9 +1,20 @@
 # Description
 **Class Hierarchy: Base -> Component -> AstroSpec**
 
-AstroSpec is a container for source spectra and relevant auxiliary data, as well as basic functionality for spectral data manipulation.
+AstroSpec is a container for source spectra and relevant auxiliary data, 
+as well as of basic functions for spectral data manipulation.
 
 ## Properties
+
+* Data -- main data table 
+* MaskData -- a MaskImage
+* Z  -- spectrum redshift-frame [0 - restframe]
+* Vel -- velocity (overrides Z)
+* DistZ -- redshift for ditsnace
+* LumDist  
+* Ebv  -- the color excess
+* Zext -- the redshift of extinction
+* R -- the extinction ratio (R_V)
 
 ## Dependent Properties 
 
