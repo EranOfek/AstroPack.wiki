@@ -29,7 +29,7 @@ relay on getPSF
 * specWeightedPSF -- produce a spectrum-weighted PSF of a single-element AstroPSF object
 * isemptyPSF -- сheck if PSFData is empty
 * fitFunPSF -- fit a composite function to a PSF stamp and replace it
-* curve_of_growth -- calculate a curve of growth of a PSF including radii
+* curve_of_growth -- calculate a curve of growth of a PSF 
 * moment2 -- calculate the moments and aperture photometry of all PSF stamps in an AstroPSF object
 * fwhm -- calculate the FWHM of a PSF using the curve of growth
 * radialProfile -- extract a radial profile from an AstroPSF object 
