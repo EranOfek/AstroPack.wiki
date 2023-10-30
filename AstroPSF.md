@@ -54,4 +54,4 @@ AP = AstroPSF; P = imUtil.kernel2.gauss; AP.DataPSF = P;
 
 ```
 
-More examples can be found in AstroPSF.unitTest (https://github.com/EranOfek/AstroPack/blob/dev1/matlab/image/%40AstroPSF/unitTest.m).
+More examples can be found in **AstroPSF.unitTest** (https://github.com/EranOfek/AstroPack/blob/dev1/matlab/image/%40AstroPSF/unitTest.m).
