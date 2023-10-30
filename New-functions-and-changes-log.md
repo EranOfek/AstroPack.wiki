@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.INPOP.getAll__ - Get the position and velocity for all INPOP objects.
 
 
-## Sasha Krassilchtchikov (2023 Oct 26)
+## Sasha Krassilchtchikov (2023 Oct 29)
 
 * __AstroPSF__ - a new version of the class file supporting multi-D PSF stamps 
 and with a number of additional properties and functions replaced the current one 
