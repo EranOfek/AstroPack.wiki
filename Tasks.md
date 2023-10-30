@@ -44,7 +44,7 @@ _Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
 
 ### Background and variance estimation
 
-_Priority_ : High<br>
+_Priority_ : **High**<br>
 _Lead_ : ?<br>
 _Involved_ :<br> 
 _QA_ : <br>
@@ -58,7 +58,7 @@ _Status_ : Current algorithms are ok, but biased in dense fields. This causes de
 
 ### PSF class
 
-_Priority_ : High<br>
+_Priority_ : **High**<br>
 _Lead_ : Sasha<br>
 _Involved_ :<br> 
 _QA_ : <br>
@@ -70,7 +70,7 @@ _Status_ : Current version in AstroPSF, a new version is being developed in Astr
 
 ### PSF estimation
 
-_Priority_ : High<br>
+_Priority_ : **High**<br>
 _Lead_ : Eran<br>
 _Involved_ :<br> 
 _QA_ : ?<br>
@@ -101,7 +101,7 @@ _Status_ : Mostly exist<br>
 
 ### PSF photometry
 
-_Priority_ : High<br>
+_Priority_ : **High**<br>
 _Lead_ : <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
@@ -148,9 +148,9 @@ _Status_ : Current version in imProc.calib.photometricZP<br>
 
 ### Gridded reference images
 
-_Priority_ : High<br>
+_Priority_ : **High**<br>
 _Lead_ : <br>
-_Involved_ :<br> 
+_Involved_ : Nora? <br> 
 _QA_ : ?<br>
 _Status_ : <br>
 
@@ -201,7 +201,7 @@ _Status_ : Current version in imProc.stack.coadd<br>
 
 ### Image subtraction
 
-_Priority_ : High<br>
+_Priority_ : **High**<br>
 _Lead_ : <br>
 _Involved_ : Ruslan <br> 
 _QA_ : ?<br>
@@ -214,7 +214,7 @@ _Status_ : Current version in: imProc.sub.properSubtraction<br>
 
 ### Transients detection in image subtraction
 
-_Priority_ : High<br>
+_Priority_ : **High**<br>
 _Lead_ : <br>
 _Involved_ : Ruslan <br> 
 _QA_ : ?<br>
