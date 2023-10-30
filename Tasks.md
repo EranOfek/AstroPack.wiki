@@ -62,10 +62,8 @@ _Priority_ : **High**<br>
 _Lead_ : Sasha<br>
 _Involved_ :<br> 
 _QA_ : <br>
-_Status_ : Current version in AstroPSF, a new version is being developed in AstroPSF1 (will be renamed)<br>
+_Status_ : Mostly Done<br>
 
-* Need a consistent treatment of PSF management.
-* AstroPSF should treat cubes of multiple parameters (e.g., wavelength, pixel phase, etc.)
 * Add functionality.
 
 ### PSF estimation
