@@ -45,9 +45,13 @@ relay on getPSF
 ### Examples
 
 ```matlab
-% get a 2-element array of :
-
+% create an empty AstroPSF object and fill the DataPSF with a simple 2D stamp:
+AP = AstroPSF; P = imUtil.kernel2.gauss; AP.DataPSF = P;
+% get a radial profile of the PSF stamp:
+[R, V] = AP.radialProfile;
+% measure the moments and make an aperture photometry of the PSF:
+[M1,M2,Aper] = moment2(AP,'moment2Args',{'Momradius',4,'Annulus',[3, 4]});
 
 ```
 
-A number of examples can be also found in the relevant unitTest at https://github.com/EranOfek/AstroPack/blob/dev1/matlab/image/%40AstroPSF/unitTest.m
+More examples can be found in AstroPSF.unitTest (https://github.com/EranOfek/AstroPack/blob/dev1/matlab/image/%40AstroPSF/unitTest.m).
