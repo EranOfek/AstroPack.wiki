@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __tools.code.countLinesCode__ - Count lines of .m files code under some directory.
 * __celestial.INPOP.getAll__ - Get the position and velocity for all INPOP objects.
+* __celestial.SolarSys.getJPL_CloseApproachNEO__ - Get list of NEO close approaches to Earth along with their JPL ephemeris.
 
 
 ## Sasha Krassilchtchikov (2023 Oct 29)
