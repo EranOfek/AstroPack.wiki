@@ -203,7 +203,7 @@ _Status_ : Current version in imProc.stack.coadd<br>
 
 _Priority_ : High<br>
 _Lead_ : <br>
-_Involved_ :<br> 
+_Involved_ : Ruslan <br> 
 _QA_ : ?<br>
 _Status_ : Current version in: imProc.sub.properSubtraction<br>
 
@@ -216,7 +216,7 @@ _Status_ : Current version in: imProc.sub.properSubtraction<br>
 
 _Priority_ : High<br>
 _Lead_ : <br>
-_Involved_ :<br> 
+_Involved_ : Ruslan <br> 
 _QA_ : ?<br>
 _Status_ : First attempt in:imProc.sources.findTransients<br>
 
