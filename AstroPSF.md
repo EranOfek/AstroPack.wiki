@@ -43,8 +43,11 @@ relay on getPSF
 * plotRadialProfile -- plot radial profiles of the input AstroPSF objects
 
 ### Examples
+
 ```matlab
 % get a 2-element array of :
 
 
 ```
+
+A number of examples can be also found in the relevant unitTest at https://github.com/EranOfek/AstroPack/blob/dev1/matlab/image/%40AstroPSF/unitTest.m
