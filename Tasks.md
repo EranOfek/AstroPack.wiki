@@ -251,8 +251,8 @@ _Status_ : Existing code can be improved. Many tools in MatchedSources<br>
 ### Asteroid detection
 
 _Priority_ : Medium  <br>
-_Lead_ : <br>
-_Involved_ :<br> 
+_Lead_ : **Eran?** <br>
+_Involved_ : **David** <br> 
 _QA_ : ? <br>
 _Status_ : Search in individual epochs of a single visit is operational but not tested carefully.<br>
 
