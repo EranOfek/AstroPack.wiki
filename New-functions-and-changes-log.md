@@ -8,8 +8,8 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2023 Nov 01)
 
-* __celestial.INPOP.forceAll__ - Calculate the Sun+Planets+Moon forcre on a Solar System object.
-
+* __celestial.INPOP.forceAll__ - Calculate the Sun+Planets+Moon force on a Solar System object.
+* __celestial.SolarSys.earthObserverPos - Earth/topocentric ecliptic position relative to the Solar System barycenter.
 
 # Oct 2023
 
