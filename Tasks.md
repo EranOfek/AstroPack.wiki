@@ -45,8 +45,8 @@ _Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
 ### Background and variance estimation
 
 _Priority_ : **High**<br>
-_Lead_ : ?<br>
-_Involved_ :<br> 
+_Lead_ : ? <br>
+_Involved_ : <br> 
 _QA_ : <br>
 _Status_ : Current algorithms are ok, but biased in dense fields. This causes degradation in the limiting magnitude.<br>
 
@@ -58,8 +58,8 @@ _Status_ : Current algorithms are ok, but biased in dense fields. This causes de
 
 ### PSF class
 
-_Priority_ : **High**<br>
-_Lead_ : Sasha<br>
+_Priority_ : **High** <br>
+_Lead_ : **Sasha** <br>
 _Involved_ :<br> 
 _QA_ : <br>
 _Status_ : Mostly Done<br>
@@ -68,8 +68,8 @@ _Status_ : Mostly Done<br>
 
 ### PSF estimation
 
-_Priority_ : **High**<br>
-_Lead_ : Eran<br>
+_Priority_ : **High** <br>
+_Lead_ : **Eran** <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
 _Status_ : Currently using old version in imProc.psf.constructPSF, new version is in imProc.psf.populatePSF<br>
@@ -99,9 +99,9 @@ _Status_ : Mostly exist<br>
 
 ### PSF photometry
 
-_Priority_ : **High**<br>
-_Lead_ : Sasha<br>
-_Involved_ : Eran<br>
+_Priority_ : **High** <br>
+_Lead_ : **Sasha** <br>
+_Involved_ : **Eran** <br>
 _QA_ : ?<br>
 _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration version and improvement in the fitting.<be>
 
@@ -117,7 +117,7 @@ _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration
 
 ### Astrometry
 
-_Priority_ : Medium<br>
+_Priority_ : Medium <br>
 _Lead_ : <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
@@ -128,7 +128,7 @@ _Status_ : Current code in imProc.astrometry<br>
 
 ### External catalogs
 
-_Priority_ : Low<br>
+_Priority_ : Low <br>
 _Lead_ : <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
@@ -139,19 +139,19 @@ _Status_ : Mostly in catsHTM<br>
 
 ### Photometric calibration
 
-_Priority_ : Low<br>
-_Lead_ : Simone Garrappe<br>
+_Priority_ : Low <br>
+_Lead_ : **Simone** <br>
 _Involved_ :<br> 
-_QA_ : ?<br>
+_QA_ : ? <br>
 _Status_ : Current version in imProc.calib.photometricZP<br>
 
 * A new approach for measuring the transmission.
 
 ### Gridded reference images
 
-_Priority_ : **High**<br>
+_Priority_ : **High** <br>
 _Lead_ : <br>
-_Involved_ : Nora? <br> 
+_Involved_ : **Nora?** <br> 
 _QA_ : ?<br>
 _Status_ : <br>
 
@@ -159,7 +159,6 @@ _Status_ : <br>
 * In FileNames - I added a property named: BasePathRef - this should be used as the base locator
 * DemonLAST/getRefImage - under construction.
 * Approach for Reference image versions. E.g., using the file name version.
-
 
 ### Approach and functionality for ungridded reference images 
 
@@ -178,9 +177,9 @@ What to interpolate? How to combine subimages? etc.
 
 ### Image registration
 
-_Priority_ : Medium<br>
+_Priority_ : Medium <br>
 _Lead_ : <br>
-_Involved_ :<br> 
+_Involved_ : <br> 
 _QA_ : ?<br>
 _Status_ : Existing code in: imProc.transIm.imwarp (some issues), imProc.transIm.interp2wcs<br>
 
@@ -189,11 +188,11 @@ _Status_ : Existing code in: imProc.transIm.imwarp (some issues), imProc.transIm
 
 ### Image coaddition
 
-_Priority_ : Medium<br>
+_Priority_ : Medium <br>
 _Lead_ : <br>
-_Involved_ :<br> 
-_QA_ : ?<br>
-_Status_ : Current version in imProc.stack.coadd<br>
+_Involved_ : <br> 
+_QA_ : ? <br>
+_Status_ : Current version in imProc.stack.coadd <br>
 
 * Verify/debug weight options in existing coadd code.
 * Robustness to CR
@@ -202,9 +201,9 @@ _Status_ : Current version in imProc.stack.coadd<br>
 
 ### Image subtraction
 
-_Priority_ : **High**<br>
+_Priority_ : **High** <br>
 _Lead_ : <br>
-_Involved_ : Ruslan <br> 
+_Involved_ : **Ruslan** <br> 
 _QA_ : ?<br>
 _Status_ : Current version in: imProc.sub.properSubtraction<br>
 
@@ -217,7 +216,7 @@ _Status_ : Current version in: imProc.sub.properSubtraction<br>
 
 _Priority_ : **High**<br>
 _Lead_ : <br>
-_Involved_ : Ruslan <br> 
+_Involved_ : **Ruslan** <br> 
 _QA_ : ?<br>
 _Status_ : First attempt in:imProc.sources.findTransients<br>
 
@@ -225,10 +224,10 @@ _Status_ : First attempt in:imProc.sources.findTransients<br>
 
 ### Forced photometry
 
-_Priority_ : Medium<br>
+_Priority_ : Medium <br>
 _Lead_ : <br>
 _Involved_ :<br> 
-_QA_ : ?<br>
+_QA_ : ? <br>
 _Status_ :<br>
 
 * Forced photometry on subtraction images (Generalization of Nimrod's code)
@@ -237,9 +236,9 @@ _Status_ :<br>
 
 ### Relative photometry
 
-_Priority_ : Medium<br>
+_Priority_ : Medium <br>
 _Lead_ : <br>
-_Involved_ :<br> 
+_Involved_ : **Yarin** <br> 
 _QA_ : ?<br>
 _Status_ : Existing code can be improved. Many tools in MatchedSources<br>
 
@@ -251,10 +250,10 @@ _Status_ : Existing code can be improved. Many tools in MatchedSources<br>
 
 ### Asteroid detection
 
-_Priority_ : Medium<br>
+_Priority_ : Medium  <br>
 _Lead_ : <br>
 _Involved_ :<br> 
-_QA_ : ?<br>
+_QA_ : ? <br>
 _Status_ : Search in individual epochs of a single visit is operational but not tested carefully.<br>
 
 * imProc.asteroids.searchAsteroids_pmCat called by pipeline.generic.procMergeCoadd - Test carefully and debug.
@@ -264,10 +263,10 @@ _Status_ : Search in individual epochs of a single visit is operational but not 
 
 ### DB
 
-_Priority_ : Medium<br>
-_Lead_ : Sasha<br>
-_Involved_ :<br> 
-_QA_ : ?<br>
+_Priority_ : Medium <br>
+_Lead_ : **Sasha** <br>
+_Involved_ : <br> 
+_QA_ : ? <br>
 _Status_ : Current version is working, but not used so no extensive information on bugs.<br>
 
 * Test speed for large DB
@@ -286,7 +285,7 @@ _Status_ : Current functionality in pipeline.generic<br>
 
 ### Pipeline Managers
 
-_Priority_ : Low<br>
+_Priority_ : Low <br>
 _Lead_ : <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
