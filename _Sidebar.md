@@ -161,7 +161,7 @@
       * [AstroDb class](https://github.com/EranOfek/AstroPack/wiki/AstroDb)
    * [Low-level classes]
       * [Base and Component]
-      * [Msg loggers and syslog]
+      * [Msg loggers and [syslog](https://github.com/EranOfek/AstroPack/wiki/Syslog)]
 
 # For developers
 
