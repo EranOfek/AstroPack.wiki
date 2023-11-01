@@ -4,6 +4,13 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Nov 2023
+
+## Eran Ofek (2023 Nov 01)
+
+* __celestial.INPOP.forceAll__ - Calculate the Sun+Planets+Moon forcre on a Solar System object.
+
+
 # Oct 2023
 
 ## Eran Ofek (2023 Oct 29)
