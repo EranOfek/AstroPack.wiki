@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
+## Chen Tishler (2023 Nov 02)
+
+* Added new functions in tools.os: getCmdLine(), getPid(), getProcessList(), getProcessName(), updateWatchdogFile()
+* Fixes in SnrApp: Terminated after 8 hours, the batch file loads the python monitor before running the matlab process in loop
+
+
 ## Eran Ofek (2023 Nov 01)
 
 * __celestial.INPOP.forceAll__ - Calculate the Sun+Planets+Moon force on a Solar System object.
