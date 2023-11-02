@@ -11,6 +11,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.INPOP.forceAll__ - Calculate the Sun+Planets+Moon force on a Solar System object.
 * __celestial.SolarSys.earthObserverPos__ - Earth/topocentric ecliptic position relative to the Solar System barycenter.
 * __celestial.OrbitalEl.ephemKepler__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation (like ephem, but without the integration option).
+* __tools.array.init__ - Initialize an array with a given value (Mex version available to potentially speead up the process).
 
 # Oct 2023
 
