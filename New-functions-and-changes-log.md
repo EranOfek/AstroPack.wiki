@@ -8,8 +8,8 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Chen Tishler (2023 Nov 02)
 
-* Added new functions in tools.os: getCmdLine(), getPid(), getProcessList(), getProcessName(), updateWatchdogFile()
-* Fixes in SnrApp: Terminated after 8 hours, the batch file loads the python monitor before running the matlab process in loop
+* Added new functions in __tools.os__: getCmdLine(), getPid(), getProcessList(), getProcessName(), updateWatchdogFile()
+* Fixes in __SnrApp__: Terminated after 8 hours, the batch file loads __python monitor__ before running the matlab process in loop
 
 
 ## Eran Ofek (2023 Nov 01)
