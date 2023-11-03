@@ -7,41 +7,6 @@ An old version of this document is available <a href="https://docs.google.com/do
 
 In the following, we list the major components of the LAST/ULTRASAT pipeline and the tasks needed for the completion of each component.
 
-### Image Masking 
-
-_Priority_ : Low/On-demand<br>
-_Lead_ : ?<br>
-_Involved_ :<br> 
-_QA_ : <br>
-_Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
-
-* Need to add some additional functionality (e.g., the low/high gain bit, ghosts, spikes):
-* imUtil.image.doubleGain2singleGain
-* imUtil.image.singleGain2doubleGain
-* imUtil.imProc.lowHighGainUnify
-* imUtil.filter.findDiffractionSpikes
-* imUtil.mask.maskDiffractionSpikes
-
-### Master corrections (bias, flat, gain, etc.)
-
-_Priority_ : Low<br>
-_Lead_ : ?<br>
-_Involved_ :<br> 
-_QA_ : <br>
-_Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
-
-* Test the options to identify problematic bias/dark images.
-* Test the evolution of bad pixels masks.
-* Build a dark/bias management system - e.g., how to select the right dark/flat image based on Mode/ExpTime/etc.
-* Calib images DB
-* Extrapolating Dark images to different exp times.
-* Test the options to identify problematic flats.
-* Removal of stars from flat images
-* A function for star (low frequency) flat field.
-* Tools to measure gain (in imProc.instChar) - map of per pixel values (at least, for USat)
-* Non-linearity - implemented in CalibImages class, but not activated.
-* Fringing correction
-
 ### Background and variance estimation
 
 _Priority_ : **High**<br>
@@ -76,6 +41,46 @@ _Status_ : Currently using old version in imProc.psf.constructPSF, new version i
 
 * Test
 * Implement in existing code.
+
+
+***
+
+
+
+### Image Masking 
+
+_Priority_ : Low/On-demand<br>
+_Lead_ : ?<br>
+_Involved_ :<br> 
+_QA_ : <br>
+_Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
+
+* Need to add some additional functionality (e.g., the low/high gain bit, ghosts, spikes):
+* imUtil.image.doubleGain2singleGain
+* imUtil.image.singleGain2doubleGain
+* imUtil.imProc.lowHighGainUnify
+* imUtil.filter.findDiffractionSpikes
+* imUtil.mask.maskDiffractionSpikes
+
+### Master corrections (bias, flat, gain, etc.)
+
+_Priority_ : Low<br>
+_Lead_ : ?<br>
+_Involved_ :<br> 
+_QA_ : <br>
+_Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
+
+* Test the options to identify problematic bias/dark images.
+* Test the evolution of bad pixels masks.
+* Build a dark/bias management system - e.g., how to select the right dark/flat image based on Mode/ExpTime/etc.
+* Calib images DB
+* Extrapolating Dark images to different exp times.
+* Test the options to identify problematic flats.
+* Removal of stars from flat images
+* A function for star (low frequency) flat field.
+* Tools to measure gain (in imProc.instChar) - map of per pixel values (at least, for USat)
+* Non-linearity - implemented in CalibImages class, but not activated.
+* Fringing correction
 
 ### Construct PSF from undersampled images
 
@@ -162,6 +167,34 @@ _Status_ : Mostly done. <br>
 * works only if coordinate string or correct field id in file name
 
 
+### Image subtraction
+
+_Priority_ : **High** <br>
+_Lead_ : <br>
+_Involved_ : **Ruslan** <br> 
+_QA_ : ?<br>
+_Status_ : Current version in: imProc.sub.properSubtraction<br>
+
+* Debug existing code: imProc.sub.properSubtraction
+* Translient - test.
+* Undersampled subtraction I: using multiple pixel-phase PSFs
+* Undersampled subtraction II: Matan’s algorithm.
+
+### Transients detection in image subtraction
+
+_Priority_ : **High**<br>
+_Lead_ : <br>
+_Involved_ : **Ruslan** <br> 
+_QA_ : ?<br>
+_Status_ : First attempt in:imProc.sources.findTransients<br>
+
+* Test
+
+
+***
+
+
+
 ### Selecting reference images using the DB
 
 _Priority_ : **Medium** <br>
@@ -214,28 +247,6 @@ _Status_ : Current version in imProc.stack.coadd <br>
 * Proper coaddition code (basics is in: imUtil.properCoadd.combine_proper). Need a partitioning scheme (operating on small blacks and stitch) + CR treatment
 * Undersampled image coaddition
 
-### Image subtraction
-
-_Priority_ : **High** <br>
-_Lead_ : <br>
-_Involved_ : **Ruslan** <br> 
-_QA_ : ?<br>
-_Status_ : Current version in: imProc.sub.properSubtraction<br>
-
-* Debug existing code: imProc.sub.properSubtraction
-* Translient - test.
-* Undersampled subtraction I: using multiple pixel-phase PSFs
-* Undersampled subtraction II: Matan’s algorithm.
-
-### Transients detection in image subtraction
-
-_Priority_ : **High**<br>
-_Lead_ : <br>
-_Involved_ : **Ruslan** <br> 
-_QA_ : ?<br>
-_Status_ : First attempt in:imProc.sources.findTransients<br>
-
-* Test
 
 ### Forced photometry
 
@@ -285,6 +296,11 @@ _QA_ : ? <br>
 _Status_ : Current version is working, but not used so no extensive information on bugs.<br>
 
 * Test speed for large DB
+
+
+
+
+
 
 ### Pipeline tools
 
