@@ -150,8 +150,8 @@ _Status_ : Current version in imProc.calib.photometricZP<br>
 ### Gridded reference images
 
 _Priority_ : **High** <br>
-_Lead_ : <br>
-_Involved_ : **Nora** <br> 
+_Lead_ : **Nora & Eran** <br>
+_Involved_ : <br> 
 _QA_ : ?<br>
 _Status_ : Mostly done. <br>
 
@@ -159,6 +159,21 @@ _Status_ : Mostly done. <br>
 * In FileNames - I added a property named: BasePathRef - this should be used as the base locator. Finished.
 * DemonLAST/getRefImage - Works for single images so far.
 * Approach for Reference image versions. E.g., using the file name version. - Not yet implemented.
+* works only if coordinate string or correct field id in file name
+
+
+### Selecting reference images using the DB
+
+_Priority_ : **Medium** <br>
+_Lead_ : **Nora** <br>
+_Involved_ : <br> 
+_QA_ : ?<br>
+_Status_ : not implemented, but workaround existing <br>
+
+* use DB to select references based on image quality and other criteria
+* so far used a python script that generates a bash script to copy refs, many currents references have bad quality (wind shake!)
+* need to deal with different versions
+
 
 ### Approach and functionality for ungridded reference images 
 
