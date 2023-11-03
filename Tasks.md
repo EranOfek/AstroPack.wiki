@@ -43,114 +43,6 @@ _Status_ : Currently using old version in imProc.psf.constructPSF, new version i
 * Implement in existing code.
 
 
-***
-
-
-
-### Image Masking 
-
-_Priority_ : Low/On-demand<br>
-_Lead_ : ?<br>
-_Involved_ :<br> 
-_QA_ : <br>
-_Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
-
-* Need to add some additional functionality (e.g., the low/high gain bit, ghosts, spikes):
-* imUtil.image.doubleGain2singleGain
-* imUtil.image.singleGain2doubleGain
-* imUtil.imProc.lowHighGainUnify
-* imUtil.filter.findDiffractionSpikes
-* imUtil.mask.maskDiffractionSpikes
-
-### Master corrections (bias, flat, gain, etc.)
-
-_Priority_ : Low<br>
-_Lead_ : ?<br>
-_Involved_ :<br> 
-_QA_ : <br>
-_Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
-
-* Test the options to identify problematic bias/dark images.
-* Test the evolution of bad pixels masks.
-* Build a dark/bias management system - e.g., how to select the right dark/flat image based on Mode/ExpTime/etc.
-* Calib images DB
-* Extrapolating Dark images to different exp times.
-* Test the options to identify problematic flats.
-* Removal of stars from flat images
-* A function for star (low frequency) flat field.
-* Tools to measure gain (in imProc.instChar) - map of per pixel values (at least, for USat)
-* Non-linearity - implemented in CalibImages class, but not activated.
-* Fringing correction
-
-### Construct PSF from undersampled images
-
-_Priority_ : Med<br>
-_Lead_ : <br>
-_Involved_ :<br> 
-_QA_ : ?<br>
-_Status_ : Not started<br>
-
-* Need to derive the equations for the solution.
-
-### Source Detection 
-
-_Priority_ : Low<br>
-_Lead_ : <br>
-_Involved_ :<br> 
-_QA_ : ?<br>
-_Status_ : Mostly exist<br>
-
-* There may be a bug when running detection simultaneously with multiple PSFs. Need to test.
-
-### PSF photometry
-
-_Priority_ : **High** <br>
-_Lead_ : **Sasha** <br>
-_Involved_ : **Eran** <br>
-_QA_ : ?<br>
-_Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration version and improvement in the fitting.<be>
-
-
-* Compare: imProc.psf.constructPSF (old) with imProc.psf.populatePSF (new)
-* Compare two psf fitting algorithms: imUtil.sources.psfPhotCube (old) with imUtil.psf.psfPhot (new) which uses: imUtil.psf.psfChi2_RangeIter
-* Better/robust convergence - New code in: imUtil.psf.psfChi2_RangeIter, imUtil.psf.psfChi2 - Need to test.
-* Multi-iteration PSF fitting
-* Faster
-* Need to write imUtil.psf.psfFit (a new version of imUtil.source.psfFitCube) using psfChi2_RangeIter...
-* Optional moment estimation after psf phot.
-* End-to-End code for source finding and measuring - Template in: imProc.sources.mextractor
-
-### Astrometry
-
-_Priority_ : Medium <br>
-_Lead_ : <br>
-_Involved_ :<br> 
-_QA_ : ?<br>
-_Status_ : Current code in imProc.astrometry<br>
-
-* Explore why sometimes the algorithms do not converge
-* Explore new algorithms
-
-### External catalogs
-
-_Priority_ : Low <br>
-_Lead_ : <br>
-_Involved_ :<br> 
-_QA_ : ?<br>
-_Status_ : Mostly in catsHTM<br>
-
-* An astrometric/photometric catalog for ULTRASAT (catsHTM version)
-* DECLeS-DR9
-
-### Photometric calibration
-
-_Priority_ : Low <br>
-_Lead_ : **Simone** <br>
-_Involved_ :<br> 
-_QA_ : ? <br>
-_Status_ : Current version in imProc.calib.photometricZP<br>
-
-* A new approach for measuring the transmission.
 
 ### Gridded reference images
 
@@ -190,8 +82,51 @@ _Status_ : First attempt in:imProc.sources.findTransients<br>
 
 * Test
 
+### PSF photometry
+
+_Priority_ : **High** <br>
+_Lead_ : **Sasha** <br>
+_Involved_ : **Eran** <br>
+_QA_ : ?<br>
+_Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration version and improvement in the fitting.<be>
+
+
+* Compare: imProc.psf.constructPSF (old) with imProc.psf.populatePSF (new)
+* Compare two psf fitting algorithms: imUtil.sources.psfPhotCube (old) with imUtil.psf.psfPhot (new) which uses: imUtil.psf.psfChi2_RangeIter
+* Better/robust convergence - New code in: imUtil.psf.psfChi2_RangeIter, imUtil.psf.psfChi2 - Need to test.
+* Multi-iteration PSF fitting
+* Faster
+* Need to write imUtil.psf.psfFit (a new version of imUtil.source.psfFitCube) using psfChi2_RangeIter...
+* Optional moment estimation after psf phot.
+* End-to-End code for source finding and measuring - Template in: imProc.sources.mextractor
+
+
 
 ***
+
+
+
+### Construct PSF from undersampled images
+
+_Priority_ : Med<br>
+_Lead_ : <br>
+_Involved_ :<br> 
+_QA_ : ?<br>
+_Status_ : Not started<br>
+
+* Need to derive the equations for the solution.
+
+
+### Astrometry
+
+_Priority_ : Medium <br>
+_Lead_ : <br>
+_Involved_ :<br> 
+_QA_ : ?<br>
+_Status_ : Current code in imProc.astrometry<br>
+
+* Explore why sometimes the algorithms do not converge
+* Explore new algorithms
 
 
 
@@ -298,6 +233,76 @@ _Status_ : Current version is working, but not used so no extensive information 
 * Test speed for large DB
 
 
+***
+
+
+### External catalogs
+
+_Priority_ : Low <br>
+_Lead_ : <br>
+_Involved_ :<br> 
+_QA_ : ?<br>
+_Status_ : Mostly in catsHTM<br>
+
+* An astrometric/photometric catalog for ULTRASAT (catsHTM version)
+* DECLeS-DR9
+
+### Photometric calibration
+
+_Priority_ : Low <br>
+_Lead_ : **Simone** <br>
+_Involved_ :<br> 
+_QA_ : ? <br>
+_Status_ : Current version in imProc.calib.photometricZP<br>
+
+* A new approach for measuring the transmission.
+
+
+### Source Detection 
+
+_Priority_ : Low<br>
+_Lead_ : <br>
+_Involved_ :<br> 
+_QA_ : ?<br>
+_Status_ : Mostly exist<br>
+
+* There may be a bug when running detection simultaneously with multiple PSFs. Need to test.
+
+
+### Image Masking 
+
+_Priority_ : Low/On-demand<br>
+_Lead_ : ?<br>
+_Involved_ :<br> 
+_QA_ : <br>
+_Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
+
+* Need to add some additional functionality (e.g., the low/high gain bit, ghosts, spikes):
+* imUtil.image.doubleGain2singleGain
+* imUtil.image.singleGain2doubleGain
+* imUtil.imProc.lowHighGainUnify
+* imUtil.filter.findDiffractionSpikes
+* imUtil.mask.maskDiffractionSpikes
+
+### Master corrections (bias, flat, gain, etc.)
+
+_Priority_ : Low<br>
+_Lead_ : ?<br>
+_Involved_ :<br> 
+_QA_ : <br>
+_Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
+
+* Test the options to identify problematic bias/dark images.
+* Test the evolution of bad pixels masks.
+* Build a dark/bias management system - e.g., how to select the right dark/flat image based on Mode/ExpTime/etc.
+* Calib images DB
+* Extrapolating Dark images to different exp times.
+* Test the options to identify problematic flats.
+* Removal of stars from flat images
+* A function for star (low frequency) flat field.
+* Tools to measure gain (in imProc.instChar) - map of per pixel values (at least, for USat)
+* Non-linearity - implemented in CalibImages class, but not activated.
+* Fringing correction
 
 
 
