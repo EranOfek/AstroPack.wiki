@@ -52,8 +52,8 @@ _Involved_ : <br>
 _QA_ : ?<br>
 _Status_ : Mostly done. <br>
 
-* Functionality in the FileNames class to locate reference images by ID or field-coordinate string. Finished.
-* In FileNames - I added a property named: BasePathRef - this should be used as the base locator. Finished.
+* Functionality in the FileNames class to locate reference images by ID or field-coordinate string. - Finished.
+* In FileNames - I added a property named: BasePathRef - this should be used as the base locator.
 * DemonLAST/getRefImage - Works for single images so far.
 * Approach for Reference image versions. E.g., using the file name version. - Not yet implemented.
 * works only if coordinate string or correct field id in file name
