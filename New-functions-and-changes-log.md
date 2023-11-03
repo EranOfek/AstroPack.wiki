@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.array.init__ - Initialize an array with a given value (Mex version available to potentially speed up the process).
 * __plot.getInteractive__ - Get clicked positions (mouse, key, rect) interactively.
 * __celestial.SolarSys.anglesFromDistances__ - Given Distances between 3 bodies, return the angles.
+* __celestial.SolarSys.cart2eqAng__ - Topocentric cartesian ecliptic (or eq.) to equatorial J2000 RA, Dec.
 
 
 
