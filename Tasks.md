@@ -151,14 +151,14 @@ _Status_ : Current version in imProc.calib.photometricZP<br>
 
 _Priority_ : **High** <br>
 _Lead_ : <br>
-_Involved_ : **Nora?** <br> 
+_Involved_ : **Nora** <br> 
 _QA_ : ?<br>
-_Status_ : <br>
+_Status_ : Mostly done. <br>
 
-* Functionality in the FileNames class to locate reference images by ID or field-coordinate string.
-* In FileNames - I added a property named: BasePathRef - this should be used as the base locator
-* DemonLAST/getRefImage - under construction.
-* Approach for Reference image versions. E.g., using the file name version.
+* Functionality in the FileNames class to locate reference images by ID or field-coordinate string. Finished.
+* In FileNames - I added a property named: BasePathRef - this should be used as the base locator. Finished.
+* DemonLAST/getRefImage - Works for single images so far.
+* Approach for Reference image versions. E.g., using the file name version. - Not yet implemented.
 
 ### Approach and functionality for ungridded reference images 
 
