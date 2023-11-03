@@ -6,19 +6,23 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
-## Chen Tishler (2023 Nov 02)
-
-* Added new functions in __tools.os__: getCmdLine(), getPid(), getProcessList(), getProcessName(), updateWatchdogFile()
-* Fixes in __SnrApp__: Terminated after 8 hours, the batch file loads __python monitor__ before running the matlab process in loop
-
-
-## Eran Ofek (2023 Nov 02)
+## Eran Ofek (2023 Nov 03)
 
 * __celestial.INPOP.forceAll__ - Calculate the Sun+Planets+Moon force on a Solar System object.
 * __celestial.SolarSys.earthObserverPos__ - Earth/topocentric ecliptic position relative to the Solar System barycenter.
 * __celestial.OrbitalEl.ephemKepler__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation (like ephem, but without the integration option).
 * __tools.array.init__ - Initialize an array with a given value (Mex version available to potentially speed up the process).
 * __plot.getInteractive__ - Get clicked positions (mouse, key, rect) interactively.
+* __celestial.SolarSys.anglesFromDistances__ - Given Distances between 3 bodies, return the angles.
+
+
+
+## Chen Tishler (2023 Nov 02)
+
+* Added new functions in __tools.os__: getCmdLine(), getPid(), getProcessList(), getProcessName(), updateWatchdogFile()
+* Fixes in __SnrApp__: Terminated after 8 hours, the batch file loads __python monitor__ before running the matlab process in loop
+
+
 
 # Oct 2023
 
