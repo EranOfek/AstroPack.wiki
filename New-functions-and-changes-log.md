@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
-## Eran Ofek (2023 Nov 03)
+## Eran Ofek (2023 Nov 06)
 
 * __celestial.INPOP.forceAll__ - Calculate the Sun+Planets+Moon force on a Solar System object.
 * __celestial.SolarSys.earthObserverPos__ - Earth/topocentric ecliptic position relative to the Solar System barycenter.
@@ -15,7 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __plot.getInteractive__ - Get clicked positions (mouse, key, rect) interactively.
 * __celestial.SolarSys.anglesFromDistances__ - Given Distances between 3 bodies, return the angles.
 * __celestial.SolarSys.cart2eqAng__ - Topocentric cartesian ecliptic (or eq.) to equatorial J2000 RA, Dec.
-
+* __imProc.instCharc.fwhmPosition__ - Measure the FWHM as a function of position in AstroImage object.
 
 
 ## Chen Tishler (2023 Nov 02)
