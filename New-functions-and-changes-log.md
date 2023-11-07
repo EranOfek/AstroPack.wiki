@@ -6,6 +6,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
+
+## Sasha Krassilchtchikov (2023 Nov 07)
+
+* __db.AstroDb.insert__ - added options for bulk injection of catalog and header data
+* __pipeline.DemonLAST__ - a) added some [INF] log messages to better monitor the performance and speed; 
+b) clarified and compactified the DB part 
+
 ## Eran Ofek (2023 Nov 06)
 
 * __celestial.INPOP.forceAll__ - Calculate the Sun+Planets+Moon force on a Solar System object.
@@ -17,13 +24,10 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.SolarSys.cart2eqAng__ - Topocentric cartesian ecliptic (or eq.) to equatorial J2000 RA, Dec.
 * __imProc.instCharc.fwhmPosition__ - Measure the FWHM as a function of position in AstroImage object.
 
-
 ## Chen Tishler (2023 Nov 02)
 
 * Added new functions in __tools.os__: getCmdLine(), getPid(), getProcessList(), getProcessName(), updateWatchdogFile()
 * Fixes in __SnrApp__: Terminated after 8 hours, the batch file loads __python monitor__ before running the matlab process in loop
-
-
 
 # Oct 2023
 
@@ -32,7 +36,6 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.code.countLinesCode__ - Count lines of .m files code under some directory.
 * __celestial.INPOP.getAll__ - Get the position and velocity for all INPOP objects.
 * __celestial.SolarSys.getJPL_CloseApproachNEO__ - Get list of NEO close approaches to Earth along with their JPL ephemeris.
-
 
 ## Sasha Krassilchtchikov (2023 Oct 29)
 
