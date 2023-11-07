@@ -108,7 +108,7 @@ _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration
 
 ### Construct PSF from undersampled images
 
-_Priority_ : Med<br>
+_Priority_ : Medium <br>
 _Lead_ : <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
@@ -128,11 +128,9 @@ _Status_ : Current code in imProc.astrometry<br>
 * Explore why sometimes the algorithms do not converge
 * Explore new algorithms
 
-
-
 ### Selecting reference images using the DB
 
-_Priority_ : **Medium** <br>
+_Priority_ : Medium <br>
 _Lead_ : **Nora** <br>
 _Involved_ : <br> 
 _QA_ : ?<br>
@@ -142,10 +140,9 @@ _Status_ : not implemented, but workaround existing <br>
 * so far used a python script that generates a bash script to copy refs, many currents references have bad quality (wind shake!)
 * need to deal with different versions
 
-
 ### Approach and functionality for ungridded reference images 
 
-_Priority_ : Medium<br>
+_Priority_ : Medium <br>
 _Lead_ : <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
@@ -257,7 +254,6 @@ _Status_ : Current version in imProc.calib.photometricZP<br>
 
 * A new approach for measuring the transmission.
 
-
 ### Source Detection 
 
 _Priority_ : Low<br>
@@ -286,7 +282,7 @@ _Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
 
 ### Master corrections (bias, flat, gain, etc.)
 
-_Priority_ : Low<br>
+_Priority_ : Low <br>
 _Lead_ : ?<br>
 _Involved_ : **Enrico** <br> 
 _QA_ : <br>
@@ -304,12 +300,9 @@ _Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
 * Non-linearity - implemented in CalibImages class, but not activated.
 * Fringing correction
 
-
-
-
 ### Pipeline tools
 
-_Priority_ : Low<br>
+_Priority_ : Low <br>
 _Lead_ : <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
