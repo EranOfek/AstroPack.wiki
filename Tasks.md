@@ -11,7 +11,7 @@ In the following, we list the major components of the LAST/ULTRASAT pipeline and
 
 _Priority_ : **High**<br>
 _Lead_ : ? <br>
-_Involved_ : Enrico <br> 
+_Involved_ : **Enrico** <br> 
 _QA_ : <br>
 _Status_ : Current algorithms are ok, but biased in dense fields. This causes degradation in the limiting magnitude.<br>
 
@@ -162,7 +162,7 @@ What to interpolate? How to combine subimages? etc.
 
 _Priority_ : Medium <br>
 _Lead_ : <br>
-_Involved_ : Enrico <br> 
+_Involved_ : **Enrico** <br> 
 _QA_ : ?<br>
 _Status_ : Existing code in: imProc.transIm.imwarp (some issues), imProc.transIm.interp2wcs<br>
 
@@ -273,7 +273,7 @@ _Status_ : Mostly exist<br>
 
 _Priority_ : Low/On-demand<br>
 _Lead_ : ?<br>
-_Involved_ : Enrico <br> 
+_Involved_ : **Enrico** <br> 
 _QA_ : <br>
 _Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
 
@@ -288,7 +288,7 @@ _Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
 
 _Priority_ : Low<br>
 _Lead_ : ?<br>
-_Involved_ : Enrico <br> 
+_Involved_ : **Enrico** <br> 
 _QA_ : <br>
 _Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
 
