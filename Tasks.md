@@ -219,6 +219,14 @@ _Status_ : Current version is working, but not used so no extensive information 
 
 * Test speed for large DB
 
+### Speed optimization of the lowest-level operations 
+
+_Priority_ : Medium <br>
+_Lead_ : **Eran** <br>
+_Involved_: **Dan**, **Chen**
+_QA_ : **Dan** <br>
+_Status_ : in progress
+
 ***
 
 ### External catalogs
@@ -244,7 +252,7 @@ _Status_ : Current version in imProc.calib.photometricZP<br>
 
 ### Source Detection 
 
-_Priority_ : Low<br>
+_Priority_ : Low <br>
 _Lead_ : ? <br>
 _Involved_ : ? <br> 
 _QA_ : ? <br>
