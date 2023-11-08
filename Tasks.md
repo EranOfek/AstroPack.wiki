@@ -35,7 +35,7 @@ _Status_ : Mostly Done<br>
 
 _Priority_ : **High** <br>
 _Lead_ : **Eran** <br>
-_Involved_ : ** Sasha** <br> 
+_Involved_ : **Sasha** <br> 
 _QA_ : ?<br>
 _Status_ : Currently using old version in imProc.psf.constructPSF, new version is in imProc.psf.populatePSF<br>
 
