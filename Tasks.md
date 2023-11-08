@@ -35,14 +35,12 @@ _Status_ : Mostly Done<br>
 
 _Priority_ : **High** <br>
 _Lead_ : **Eran** <br>
-_Involved_ :<br> 
+_Involved_ : <br> 
 _QA_ : ?<br>
 _Status_ : Currently using old version in imProc.psf.constructPSF, new version is in imProc.psf.populatePSF<br>
 
 * Test
 * Implement in existing code.
-
-
 
 ### Gridded reference images
 
@@ -58,11 +56,10 @@ _Status_ : Mostly done. <br>
 * Approach for Reference image versions. E.g., using the file name version. - Not yet implemented.
 * works only if coordinate string or correct field id in file name
 
-
 ### Image subtraction
 
 _Priority_ : **High** <br>
-_Lead_ : <br>
+_Lead_ : ? <br>
 _Involved_ : **Ruslan** <br> 
 _QA_ : ?<br>
 _Status_ : Current version in: imProc.sub.properSubtraction<br>
@@ -75,9 +72,9 @@ _Status_ : Current version in: imProc.sub.properSubtraction<br>
 ### Transients detection in image subtraction
 
 _Priority_ : **High**<br>
-_Lead_ : <br>
+_Lead_ : ? <br>
 _Involved_ : **Ruslan** <br> 
-_QA_ : ?<br>
+_QA_ : ? <br>
 _Status_ : First attempt in:imProc.sources.findTransients<br>
 
 * Test
@@ -87,9 +84,8 @@ _Status_ : First attempt in:imProc.sources.findTransients<br>
 _Priority_ : **High** <br>
 _Lead_ : **Sasha** <br>
 _Involved_ : **Eran** <br>
-_QA_ : ?<br>
+_QA_ : ? <br>
 _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration version and improvement in the fitting.<be>
-
 
 * Compare: imProc.psf.constructPSF (old) with imProc.psf.populatePSF (new)
 * Compare two psf fitting algorithms: imUtil.sources.psfPhotCube (old) with imUtil.psf.psfPhot (new) which uses: imUtil.psf.psfChi2_RangeIter
@@ -100,28 +96,23 @@ _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration
 * Optional moment estimation after psf phot.
 * End-to-End code for source finding and measuring - Template in: imProc.sources.mextractor
 
-
-
 ***
-
-
 
 ### Construct PSF from undersampled images
 
 _Priority_ : Medium <br>
-_Lead_ : <br>
-_Involved_ :<br> 
-_QA_ : ?<br>
-_Status_ : Not started<br>
+_Lead_ : ? <br>
+_Involved_ : <br> 
+_QA_ : ? <br>
+_Status_ : Not started <br>
 
 * Need to derive the equations for the solution.
-
 
 ### Astrometry
 
 _Priority_ : Medium <br>
-_Lead_ : <br>
-_Involved_ :<br> 
+_Lead_ : ? <br>
+_Involved_ : ? <br> 
 _QA_ : ?<br>
 _Status_ : Current code in imProc.astrometry<br>
 
@@ -132,8 +123,8 @@ _Status_ : Current code in imProc.astrometry<br>
 
 _Priority_ : Medium <br>
 _Lead_ : **Nora** <br>
-_Involved_ : <br> 
-_QA_ : ?<br>
+_Involved_ : ? <br> 
+_QA_ : ? <br>
 _Status_ : not implemented, but workaround existing <br>
 
 * use DB to select references based on image quality and other criteria
@@ -143,8 +134,8 @@ _Status_ : not implemented, but workaround existing <br>
 ### Approach and functionality for ungridded reference images 
 
 _Priority_ : Medium <br>
-_Lead_ : <br>
-_Involved_ :<br> 
+_Lead_ : ? <br>
+_Involved_ : ? <br> 
 _QA_ : ?<br>
 _Status_ : <br>
 
@@ -158,7 +149,7 @@ What to interpolate? How to combine subimages? etc.
 ### Image registration
 
 _Priority_ : Medium <br>
-_Lead_ : <br>
+_Lead_ : ? <br>
 _Involved_ : **Enrico** <br> 
 _QA_ : ?<br>
 _Status_ : Existing code in: imProc.transIm.imwarp (some issues), imProc.transIm.interp2wcs<br>
@@ -169,22 +160,21 @@ _Status_ : Existing code in: imProc.transIm.imwarp (some issues), imProc.transIm
 ### Image coaddition
 
 _Priority_ : Medium <br>
-_Lead_ : <br>
-_Involved_ : <br> 
+_Lead_ : ? <br>
+_Involved_ : ? <br> 
 _QA_ : ? <br>
 _Status_ : Current version in imProc.stack.coadd <br>
 
-* Verify/debug weight options in existing coadd code.
+* Verify/debug weight options in existing coadd code 
 * Robustness to CR
 * Proper coaddition code (basics is in: imUtil.properCoadd.combine_proper). Need a partitioning scheme (operating on small blacks and stitch) + CR treatment
 * Undersampled image coaddition
 
-
 ### Forced photometry
 
 _Priority_ : Medium <br>
-_Lead_ : <br>
-_Involved_ :<br> 
+_Lead_ : ? <br>
+_Involved_ : ? <br> 
 _QA_ : ? <br>
 _Status_ :<br>
 
@@ -197,7 +187,7 @@ _Status_ :<br>
 _Priority_ : Medium <br>
 _Lead_ : <br>
 _Involved_ : **Yarin** <br> 
-_QA_ : ?<br>
+_QA_ : ? <br>
 _Status_ : Existing code can be improved. Many tools in MatchedSources<br>
 
 * test MatchedSources/lsqRelPhot
@@ -223,21 +213,19 @@ _Status_ : Search in individual epochs of a single visit is operational but not 
 
 _Priority_ : Medium <br>
 _Lead_ : **Sasha** <br>
-_Involved_ : <br> 
+_Involved_ : **Chen**, **Arie** <br> 
 _QA_ : ? <br>
 _Status_ : Current version is working, but not used so no extensive information on bugs.<br>
 
 * Test speed for large DB
 
-
 ***
-
 
 ### External catalogs
 
 _Priority_ : Low <br>
 _Lead_ : <br>
-_Involved_ :<br> 
+_Involved_ : ** Sasha?** <br> 
 _QA_ : ?<br>
 _Status_ : Mostly in catsHTM<br>
 
@@ -257,21 +245,20 @@ _Status_ : Current version in imProc.calib.photometricZP<br>
 ### Source Detection 
 
 _Priority_ : Low<br>
-_Lead_ : <br>
-_Involved_ :<br> 
-_QA_ : ?<br>
+_Lead_ : ? <br>
+_Involved_ : ? <br> 
+_QA_ : ? <br>
 _Status_ : Mostly exist<br>
 
 * There may be a bug when running detection simultaneously with multiple PSFs. Need to test.
 
-
 ### Image Masking 
 
 _Priority_ : Low/On-demand<br>
-_Lead_ : ?<br>
+_Lead_ : **Eran** <br>
 _Involved_ : **Enrico** <br> 
 _QA_ : <br>
-_Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
+_Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask) <br>
 
 * Need to add some additional functionality (e.g., the low/high gain bit, ghosts, spikes):
 * imUtil.image.doubleGain2singleGain
@@ -283,7 +270,7 @@ _Status_ : Many implemented (see BitDictionary, MaskImages, imProc.mask)<br>
 ### Master corrections (bias, flat, gain, etc.)
 
 _Priority_ : Low <br>
-_Lead_ : ?<br>
+_Lead_ : ? <br>
 _Involved_ : **Enrico** <br> 
 _QA_ : <br>
 _Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
@@ -303,7 +290,7 @@ _Status_ : Mostly done (in CalibImages, imProc.dark, imProc.flat)<br>
 ### Pipeline tools
 
 _Priority_ : Low <br>
-_Lead_ : <br>
+_Lead_ : **Eran** <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
 _Status_ : Current functionality in pipeline.generic<br>
@@ -315,7 +302,7 @@ _Status_ : Current functionality in pipeline.generic<br>
 ### Pipeline Managers
 
 _Priority_ : Low <br>
-_Lead_ : <br>
+_Lead_ : **Eran** <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
 _Status_ : Current version in pipeline.DemonLAST<br>
@@ -325,11 +312,11 @@ _Status_ : Current version in pipeline.DemonLAST<br>
 
 ### High level functionality
 
-_Priority_ : On-demand<br>
+_Priority_ : On-demand <br>
 _Lead_ : <br>
 _Involved_ :<br> 
-_QA_ : ?<br>
-_Status_ : Some exist<br>
+_QA_ : ? <br>
+_Status_ : Some exist <br>
 
 * DS9analysis - A new class for analysis in the ds9 environment. Add features.
 
