@@ -6,6 +6,9 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
+## Eran Ofek (2023 Nov 08)
+
+* __tools.math.stat.medianSparse__ - Calculate the median of an array using only a sub-sample of the points.
 
 ## Sasha Krassilchtchikov (2023 Nov 07)
 
