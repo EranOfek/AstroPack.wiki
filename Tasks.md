@@ -233,7 +233,7 @@ _Status_ : in progress
 
 _Priority_ : Low <br>
 _Lead_ : <br>
-_Involved_ : ** Sasha** <br> 
+_Involved_ : **Sasha** <br> 
 _QA_ : ?<br>
 _Status_ : Mostly in catsHTM<br>
 
