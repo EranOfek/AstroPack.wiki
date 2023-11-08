@@ -223,7 +223,7 @@ _Status_ : Current version is working, but not used so no extensive information 
 
 _Priority_ : Medium <br>
 _Lead_ : **Eran** <br>
-_Involved_: **Dan**, **Chen**
+_Involved_: **Dan**, **Chen** <br>
 _QA_ : **Dan** <br>
 _Status_ : in progress
 
