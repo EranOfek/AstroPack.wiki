@@ -23,11 +23,11 @@ _Status_ : Current algorithms are ok, but biased in dense fields. This causes de
 
 ### PSF class
 
-_Priority_ : **High** <br>
+_Priority_ : **Low** <br>
 _Lead_ : **Sasha** <br>
 _Involved_ :<br> 
 _QA_ : <br>
-_Status_ : Mostly Done<br>
+_Status_ : <color=red>Mostly Done</color><br>
 
 * Add functionality.
 
