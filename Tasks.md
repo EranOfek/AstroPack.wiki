@@ -10,7 +10,7 @@ In the following, we list the major components of the LAST/ULTRASAT pipeline and
 ### Background and variance estimation
 
 _Priority_ : **High**<br>
-_Lead_ : ? <br>
+_Lead_ : **Eran?** <br>
 _Involved_ : **Enrico** <br> 
 _QA_ : <br>
 _Status_ : Current algorithms are ok, but biased in dense fields. This causes degradation in the limiting magnitude.<br>
@@ -20,16 +20,6 @@ _Status_ : Current algorithms are ok, but biased in dense fields. This causes de
 * Better treatment of high-frequency variations
 * Faster algorithms
 * Multiple background estimation while doing multi-iteration PSF fitting
-
-### PSF class
-
-_Priority_ : **Low** <br>
-_Lead_ : **Sasha** <br>
-_Involved_ :<br> 
-_QA_ : <br>
-_Status_ : Mostly Done<br>
-
-* Add functionality.
 
 ### PSF estimation
 
@@ -229,6 +219,16 @@ _Status_ : in progress
 
 ***
 
+### PSF class
+
+_Priority_ : **Low** <br>
+_Lead_ : **Sasha** <br>
+_Involved_ :<br> 
+_QA_ : <br>
+_Status_ : Mostly Done<br>
+
+* Add functionality.
+
 ### External catalogs
 
 _Priority_ : Low <br>
@@ -246,7 +246,7 @@ _Priority_ : Low <br>
 _Lead_ : **Simone** <br>
 _Involved_ :<br> 
 _QA_ : ? <br>
-_Status_ : Current version in imProc.calib.photometricZP<br>
+_Status_ : Current version in imProc.calib.photometricZP <br>
 
 * A new approach for measuring the transmission.
 
