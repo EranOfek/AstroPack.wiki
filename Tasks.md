@@ -301,11 +301,11 @@ _Priority_ : Low <br>
 _Lead_ : **Eran** <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
-_Status_ : Current functionality in pipeline.generic<br>
+_Status_ : Current functionality in pipeline.generic <br>
 
 * More functionality
 * Memory efficient version 
-* Robstness to individual bad images in sequence
+* Robustness to individual bad images in sequence
 
 ### Pipeline Managers
 
@@ -313,7 +313,7 @@ _Priority_ : Low <br>
 _Lead_ : **Eran** <br>
 _Involved_ :<br> 
 _QA_ : ?<br>
-_Status_ : Current version in pipeline.DemonLAST<br>
+_Status_ : Current version in pipeline.DemonLAST <br>
 
 * Cleaning code
 * More options
