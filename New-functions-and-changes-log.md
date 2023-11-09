@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
+## Eran Ofek (2023 Nov 09)
+
+* __timeSeries.period.periodFoldedEventsBeaming__ - Search for beaming periodicity in time tagged and energy tagged photon list.
+
 ## Eran Ofek (2023 Nov 08)
 
 * __tools.math.stat.medianSparse__ - Calculate the median of an array using only a sub-sample of the points.
