@@ -27,7 +27,7 @@ _Priority_ : **Low** <br>
 _Lead_ : **Sasha** <br>
 _Involved_ :<br> 
 _QA_ : <br>
-_Status_ : <font color=#ff0000>Mostly Done</color><br>
+_Status_ : <font color=#ff0000>Mostly Done</font><br>
 
 * Add functionality.
 
