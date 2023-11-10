@@ -10,6 +10,8 @@ __Important__: When editing this page please follow the format used without chan
 
 * __timeSeries.period.periodFoldedEventsBeaming__ - Search for beaming periodicity in time tagged and energy tagged photon list.
 * __celestial.SolarSys.getJPL_ephem__ - A general purpose access to JPL horizons ephemeris.
+* __celestial.INPOP/compare2JPL__ - Compare INPOP to JPL horizons ephemeris.
+
 
 ## Eran Ofek (2023 Nov 08)
 
