@@ -6,12 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
-## Eran Ofek (2023 Nov 09)
+## Eran Ofek (2023 Nov 11)
 
 * __timeSeries.period.periodFoldedEventsBeaming__ - Search for beaming periodicity in time tagged and energy tagged photon list.
 * __celestial.SolarSys.getJPL_ephem__ - A general purpose access to JPL horizons ephemeris.
 * __celestial.INPOP/compare2JPL__ - Compare INPOP to JPL horizons ephemeris.
-
+* __celestial.OrbitalEl/ephemKeplerMultiObj__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation. This function is optimized for multi objects.
+* __celestial.OrbitalEl/ephemKeplerMultiTime__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation. This function is optimized for multi times.
+* __celestial.OrbitalEl/ephem__ - [New version] Calculate ephemerides for OrbitalEl object. This function calls ephemKeplerMultiObj or ephemKeplerMultiTime, or ephemIntegrate.
 
 
 ## Eran Ofek (2023 Nov 08)
