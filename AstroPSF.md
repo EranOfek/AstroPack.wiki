@@ -45,8 +45,13 @@ relay on getPSF
 ### Examples
 
 ```matlab
-% create an empty AstroPSF object and fill the DataPSF with a simple 2D stamp:
+% create an empty AstroPSF object and fill the DataPSF property with a simple 2D stamp:
 AP = AstroPSF; P = imUtil.kernel2.gauss; AP.DataPSF = P;
+% create an AstroPSF object with the DataPSF property immediately filled with a synthetic 2D stamp:
+AP = AstroPSF('Synthetic','gauss','GaussSigma',[3 4 0],'StampSize',[15 19]); 
+AP = AstroPSF('Synthetic','lorentzian','LorentzianGamma',2); 
+AP = AstroPSF('Synthetic','cosbell','CosbellRadii',[6 10],'StampSize',21); 
+AP = AstroPSF('Synthetic','moffat','MoffatAlphaBeta',[0.7 3]); 
 % get a radial profile of the PSF stamp:
 [R, V] = AP.radialProfile;
 % measure the moments and make an aperture photometry of the PSF:
