@@ -6,6 +6,15 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
+## Sasha Krassilchtchikov (2023 Nov 12)
+
+* __AstroPSF__ - according to a request of Yossi, added an option to fill the PSF 
+with a synthetic kernel immediately at the object's creation:<br>
+`AP = AstroPSF('Synthetic','gauss','GaussSigma',[3 4 0],'StampSize',[15 19]);` <br>
+`AP = AstroPSF('Synthetic','lorentzian','LorentzianGamma',2);` <br>
+`AP = AstroPSF('Synthetic','cosbell','CosbellRadii',[6 10],'StampSize',21);` <br>
+`AP = AstroPSF('Synthetic','moffat','MoffatAlphaBeta',[0.7 3]);` <br>
+
 ## Eran Ofek (2023 Nov 11)
 
 * __timeSeries.period.periodFoldedEventsBeaming__ - Search for beaming periodicity in time tagged and energy tagged photon list.
@@ -14,7 +23,6 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.OrbitalEl/ephemKeplerMultiObj__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation. This function is optimized for multi objects.
 * __celestial.OrbitalEl/ephemKeplerMultiTime__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation. This function is optimized for multi times.
 * __celestial.OrbitalEl/ephem__ - [New version] Calculate ephemerides for OrbitalEl object. This function calls ephemKeplerMultiObj or ephemKeplerMultiTime, or ephemIntegrate.
-
 
 ## Eran Ofek (2023 Nov 08)
 
