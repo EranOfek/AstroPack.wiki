@@ -33,7 +33,7 @@ _Status_ : Currently using old version in imProc.psf.constructPSF, new version i
 * Implement in existing code
 * for several LAST images testing showed that both versions work equally well and produce almost the same PSF, so imProc.psf.populatePSF
 can be implemented throughout the code as more modern and more sophisticated (but the name may be changed for something clearer like
-imProc.psf.buildFitEmpiricalPSF)
+imProc.psf.buildFitEmpiricalPSF) 
 * for a simulated ULTRASAT image where the PSF depends on the source spectrum, both functions tend to select only a small amount of weak objects, whose PSF looks like a Gaussian, and build PSF from them, hence it does not match a number of most interesting objects and will not be useful to make photometry: need to test imProc.sources.findMeasureSources with a substantially non-Gaussian PSF  
 
 ### Gridded reference images
