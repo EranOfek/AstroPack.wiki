@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
-## Eran Ofek (2023 Nov 15)
+## Eran Ofek (2023 Nov 17)
 
 * __MatchedSources.rdirMatchedSourcesSearch__ - (static) Recursive search for MergedMat files and return file names. The output is a structure array in which each element contains the file name per CropID.
 * __MatchedSources.readList__ - (static) Read a list of MatchedSources hdf5 files into a MatchedSources object.
