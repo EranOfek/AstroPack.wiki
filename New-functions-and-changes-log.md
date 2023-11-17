@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.INPOP/populateAll__ - Populate all INPOP tables.
 * __tools.code.newFun__ - Create a new function in existing package.
 * __celestial.SolarSys.getJPL_allOrbitalElements__ - Retrieve orbital elements as a function of time for all minor planets.
+* __tools.unitTester.testAll__ - Search and execute all the unitTest functions in AstroPack.
 
 
 
