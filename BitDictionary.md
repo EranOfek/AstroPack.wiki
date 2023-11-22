@@ -31,6 +31,10 @@ BD=BitDictionary
 
 Result = isemptyBitDict(BD)      
 
+% To show all available BitMask configuration files
+BD = BitDictionary;
+[List,Data] = BD.showDictionaries
+
 % Convert an array of bit indices to bit names
 [BitName,BitDescription,BitInd]=bitind2name(BD,[1 4;7 12])
 
