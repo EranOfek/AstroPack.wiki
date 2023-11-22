@@ -63,6 +63,19 @@ Matrix = uint32(floor(rand(100,100).*1000));
 [Flag] = findBit(BD, Matrix, {'Saturated','BiasFlaring'},'Method','any')
 ```
 
+
+Converting bit mask to flag names.
+
+```matlab
+% load the MergedCat bit mask:
+BD = BitDictionary('BitMask.MergedCat.Default');
+% convert bit mask decimal 132 to a list of bit mask names:
+L=BD.bitdec2name(132);
+% present the cell of bit mask names:
+L{1}
+```
+
+
 # The default bit mask dictionary
 
 The default bit mask dictionary is stored in the config/ directory (BitMask.Image.Default.yml) and is loaded into the Configuration object.
