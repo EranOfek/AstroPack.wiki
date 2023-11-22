@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
+## Eran Ofek (2023 Nov 22)
+
+* __BitDictionary/showDictionaries__ - Show alla avialable BitMask-related configuration files.
+
+
 ## Eran Ofek (2023 Nov 21)
 
 * __MatchedSources.rdirMatchedSourcesSearch__ - (static) Recursive search for MergedMat files and return file names. The output is a structure array in which each element contains the file name per CropID.
