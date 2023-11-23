@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2023 Nov 22)
 
-* __BitDictionary/showDictionaries__ - Show alla avialable BitMask-related configuration files.
+* __BitDictionary/showDictionaries__ - Show all avialable BitMask-related configuration files.
 
 
 ## Eran Ofek (2023 Nov 21)
