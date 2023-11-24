@@ -6,9 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
-## Eran Ofek (2023 Nov 22)
+## Eran Ofek (2023 Nov 24)
 
 * __BitDictionary/showDictionaries__ - Show all avialable BitMask-related configuration files.
+* __celestial.OrbitalEl.integrateElements__ - Convert OrbitalEl object from one epoch to another via direct integration of the target given perturbations from all major planets. This can be used to convert multiple target elements that have a common epoch into a new (scalar) epoch.
 
 
 ## Eran Ofek (2023 Nov 21)
