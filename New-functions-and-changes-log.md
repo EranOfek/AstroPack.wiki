@@ -8,8 +8,14 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2023 Nov 28)
 
-* __celestial.OrbitalEl.insertElements__ - Insert orbital elements from one object into a second object.
-* __celestial.OrbitalEl.propagate2commonEpoch__ - Propagate all orbital elements to a common epoch.
+* __celestial.OrbitalEl/insertElements__ - Insert orbital elements from one object into a second object.
+* __celestial.OrbitalEl/propagate2commonEpoch__ - Propagate all orbital elements to a common epoch.
+* __celestial.OrbitaEl/searchMinorPlanetsNearPosition__ - (fixing bugs and rewrite) Search all minor planets/comets near position on a specific date.
+* __celestial.ephem.ephemKepler__ - Calculate ephemerides for OrbitalEl object.
+* __celestial.ephem.ephemMultiObj__ - Generate multiple targets ephemeris for a single epoch by orbital integration.
+* __celestial.ephem.ephemKeplerMultiTime__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation.
+* __celestial.ephem.ephemKeplerMultiObj__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation.
+
 
 
 ## Eran Ofek (2023 Nov 24)
