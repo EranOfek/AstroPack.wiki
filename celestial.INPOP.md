@@ -25,18 +25,43 @@ You can control the data location using the 'Location' argument of the celestial
 
 # Usage
 
+The first step when using the INPOP ephemeris is to upload the INPOP table to memory. By default the 100 years table around J2000 is uploaded:
 ```matlab
-IP.populateTables('all');  % load all planets / 100 years
-IP.Constant   % get all INPOP constants
+IN=celestial.INPOP;
+% load all tables (position, velocity and TT-TDB) for all planets:
+IN.populateAll
+
+% To load only position tables:
+IN.populateTables('all');
+
+% to load only velocity tables
+I.populateTables('all','FileData','vel');
+
+% To load specific planet in specific time range:
+IN.populateTables('Mars','TimeSpan',[2451545 2451545+365]); % load data in some specific range for Mars
+
+% You can use the PopForce option to reload by force (otherwise, if table is populated will do nothing)
+IN.populateAll('PopForce',true);
+IN.populateAll('TimeSpan',[2459000, 2461000],'PopForce',true);
+```
+
+To generate psoition and velocity vector of a planet in rectangular coordinates, you can use the getPos and getVel functions:
+
+```matlab
 JD=[2414106.00,2451545]';
 % Get Eath Barycentric position, Equatorial J2000, in au
-Pos = IP.getPos('Ear',JD);   
+Pos = IN.getPos('Ear',JD);   
+
 % Get Pluto Barycentric position, Ecliptic J2000, in km
 Pos = IP.getPos('Plu',JD, 'IsEclipticOut',true, 'OutUnits','km');   
 
 % Get Venus velocity, Equatorial J2000, in au/day
 Vel = IP.getVel('Ven',JD);   
+```
 
+To get the INPOP constants:
+```matlab
+Const=IN.Constant   % get all INPOP constants
 ```
 
 ## Additional functionality
