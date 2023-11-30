@@ -15,7 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.ephem.ephemMultiObj__ - Generate multiple targets ephemeris for a single epoch by orbital integration.
 * __celestial.ephem.ephemKeplerMultiTime__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation.
 * __celestial.ephem.ephemKeplerMultiObj__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation.
-
+* moved astro.mag.meanPhotonWeightedFlux, astro.mag.transmissionMeanWave, astro.mag.transmissionPivotWave, astro.mag.transmissionEffWave from +spec to +mag
 
 
 ## Eran Ofek (2023 Nov 24)
@@ -38,7 +38,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.SolarSys.getJPL_allOrbitalElements__ - Retrieve orbital elements as a function of time for all minor planets.
 * __tools.unitTester.testAll__ - Search and execute all the unitTest functions in AstroPack.
 * __celestial.Kepler.xyz2elements__ - Convert rectangular heliocentric coo. and vel. to orbital elements.
-* moved astro.mag.meanPhotonWeightedFlux, astro.mag.transmissionMeanWave, astro.mag.transmissionPivotWave, astro.mag.transmissionEffWave from +spec to +mag
+
 
 ## Sasha Krassilchtchikov (2023 Nov 12)
 
