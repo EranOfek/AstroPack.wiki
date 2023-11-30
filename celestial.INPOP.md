@@ -45,6 +45,14 @@ IN.populateAll('PopForce',true);
 IN.populateAll('TimeSpan',[2459000, 2461000],'PopForce',true);
 ```
 
+To save on memory you can load only the lower order polynomials. The following example will load the tables only up to the 5th order polynomials (which is good enough for orbital integration on a few year's time scale)
+```matlab
+IN = celestial.INPOP;
+IN.populateTables('all','TimeSpan',[OrbEl.Epoch(1)-100, JD+100], 'MaxOrder',5);
+IN.populateTables('Sun','FileData','vel', 'MaxOrder',5);
+IN.populateTables('Ear','FileData','vel', 'MaxOrder',5);
+```
+
 To generate psoition and velocity vector of a planet in rectangular coordinates, you can use the getPos and getVel functions:
 
 ```matlab
