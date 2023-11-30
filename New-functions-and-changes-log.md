@@ -18,13 +18,13 @@ __Important__: When editing this page please follow the format used without chan
 * moved astro.mag.meanPhotonWeightedFlux, astro.mag.transmissionMeanWave, astro.mag.transmissionPivotWave, astro.mag.transmissionEffWave from +spec to +mag
 
 
+
 ## Eran Ofek (2023 Nov 24)
 
 * __BitDictionary/showDictionaries__ - Show all avialable BitMask-related configuration files.
 * __celestial.OrbitalEl.targetBaryPos__ - Target barycentric position. Calculate the target barycentric position in a rectangular J2000.0 equatorial system. The calculation can be done by solving the Kepler equation, or by direct integration of the equation of motion, under perturbations from all the planets.
 * __celestial.OrbitalEl.integrateElements__ - Convert OrbitalEl object from one epoch to another via direct integration of the target given perturbations from all major planets. This can be used to convert multiple target elements that have a common epoch into a new (scalar) epoch.
-
-
+* __astro.mag.spec2ABmag__ - Convert spectrum + transmission to AB magnitude.
 
 
 ## Eran Ofek (2023 Nov 21)
