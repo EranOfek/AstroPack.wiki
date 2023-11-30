@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2023
 
-## Eran Ofek (2023 Nov 28)
+## Eran Ofek (2023 Nov 30)
 
 * __celestial.OrbitalEl/insertElements__ - Insert orbital elements from one object into a second object.
 * __celestial.OrbitalEl/propagate2commonEpoch__ - Propagate all orbital elements to a common epoch.
@@ -25,6 +25,8 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.OrbitalEl.integrateElements__ - Convert OrbitalEl object from one epoch to another via direct integration of the target given perturbations from all major planets. This can be used to convert multiple target elements that have a common epoch into a new (scalar) epoch.
 
 
+
+
 ## Eran Ofek (2023 Nov 21)
 
 * __MatchedSources.rdirMatchedSourcesSearch__ - (static) Recursive search for MergedMat files and return file names. The output is a structure array in which each element contains the file name per CropID.
@@ -36,7 +38,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.SolarSys.getJPL_allOrbitalElements__ - Retrieve orbital elements as a function of time for all minor planets.
 * __tools.unitTester.testAll__ - Search and execute all the unitTest functions in AstroPack.
 * __celestial.Kepler.xyz2elements__ - Convert rectangular heliocentric coo. and vel. to orbital elements.
-
+* moved astro.mag.meanPhotonWeightedFlux, astro.mag.transmissionMeanWave, astro.mag.transmissionPivotWave, astro.mag.transmissionEffWave from +spec to +mag
 
 ## Sasha Krassilchtchikov (2023 Nov 12)
 
