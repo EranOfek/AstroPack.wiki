@@ -1,4 +1,72 @@
 # Planets and Minor planets ephemeris, and matching to sources
 
 This page provides examples on how to generate minor planets' ephemeris and how to match Astrocatalog objects to known asteroids.
-Before you start, it is recommended to read the <a href="">celestial.INPOP</a> and <a href="">celestial.OrbitalEl</a> pages.
+Before you start, it is recommended to read the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a> and <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl">celestial.OrbitalEl</a> pages.
+
+## Search for known Asteroid in a specific position and time
+
+The first step is to prepare a celestial.OrbitalEl object containing the orbital elements of all known asteroids.
+
+```matlab
+% Download the most updated orbital elements files from JPL for numbered asteroids, unnumbered asteroids, and comets:
+I = Installer;
+% This will download the files to ~/matlab/data/SolarSystem/MinorPlanets/
+I.install('MinorPlanets');
+
+% Install INPOP
+% load INPOP
+IN = celestial.INPOP;
+IN.populateAll;
+
+% Read the files into an OrbitalEl object:
+% The following will read all three files into 3 separate elements of the OrbitalEl object:
+OrbEl= celestial.OrbitalEl.loadSolarSystem();
+% Merge the three elements into a single element OrbitalEl object.
+% Note it is best to remove asteroids with old epochs, as their orbits are highly uncertain.
+El = merge(OrbitalEl, 'MinEpoch',2451545, 'MaxEccen',0.9999);
+
+% For the sake of the example, you can also read only the numbered asteroid list:
+El = celestial.OrbitalEl.loadSolarSystem('num');
+
+% The next step is to make sure that all the orbital elements in the list have a common epoch.
+% For the full list this may take a few hours, but for the numbered list it should take seconds: 
+El.propagate2commonEpoch('INPOP',IN);
+
+% Define the position and coordinates you would like to search:
+JD = celestial.time.julday([1 1 2023 17 57 12]);
+RA = 180.0; % deg
+Dec = 0; % deg
+% search within 1000 arcsec from specified location:
+[Result] = searchMinorPlanetsNearPosition(El, JD, RA, Dec, 1000, 'CooUnits','deg', 'SearchRadiusUnits','arcsec', 'INPOP',IN, 'ConeSearch',true);
+% The output is an AstroCatalog object with the list of asteroids found within the search radius.
+
+```
+
+## Search for known asteroids among the entries of an AstroCatalog object
+
+Given an (AC) AstroImage populated with an Astrocatalog, or an AstroCatalog, you can search the AstroCatalog for known asteroids:
+
+```matlab
+
+% Loading - see previous example for details:
+OrbEl= celestial.OrbitalEl.loadSolarSystem('num');
+OrbEl.propagate2commonEpoch;
+IN = celestial.INPOP;
+IN.populateAll;
+
+% Search, with 1" search radius
+[OnlyMP, AstCat, AC] = imProc.match.match2solarSystem(AC, 'JD',JD, 'GeoPos',[], 'OrbEl',OrbEl, 'SearchRadius',1);
+
+% OnlyMP is an AstroCatalog containing the sources selected from AC which were matched with a known asteroid.
+% a few columns are added (e.g., angular dist to asteroid and its name).
+
+% AstCat, contains the full AstroCatalog of asteroid in this search.
+% to save time you can use it in the next search (assuming the same JD), using:
+[OnlyMP, AstCat, AC1] = imProc.match.match2solarSystem(AC, 'JD',JD, 'GeoPos',[], 'AstCat',AstCat, 'SearchRadius',1);
+
+% AC is the updated AC input, with additional columns (e.g., DistMP - the distance to the nearest known asteroid; NaN if no asteroid within the search radius
+```
+
+    
+        
+    
