@@ -80,6 +80,7 @@
    * [Astrometry-related topics]
    * [Registration and coaddition](https://github.com/EranOfek/AstroPack/wiki/Registration-and-coaddition)
    * [Image subtraction and transient detection]
+   * [Asteroids ephemeris and matching to sources] (https://github.com/EranOfek/AstroPack/wiki/MinorPlanetsEphemerisAndMatch)
    
 # Celestial coordinates and mechanics
 
