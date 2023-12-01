@@ -90,6 +90,7 @@
       * [celestial.Kepler](https://github.com/EranOfek/AstroPack/wiki/celestial.Kepler)
       * [celestial.SolarSys](https://github.com/EranOfek/AstroPack/wiki/celestial.SolarSys)
       * [celestial.INPOP](https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP)
+      * [celestial.ephem]
       * [celestial.OrbitalEl](https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl)
       * [celestial.conjunctions](https://github.com/EranOfek/AstroPack/wiki/celestial.conjunctions)
       * [celestial.Targets]
