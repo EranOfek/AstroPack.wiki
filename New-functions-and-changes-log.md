@@ -11,6 +11,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.cat.getCat__ - Get only the AstroCatalog from AstroImage or AstroCatalog and populate JD.
 * __imProc.astrometry.getCooCenter__ - Get image/catalog center coordinates and radius.
 * __imProc.match.match2solarSystem__ - (rewritten) Match sources in AstroCatalog object to Solar System objects.
+* __ds9.isXPAexist__ - check if xpa is installed.
 
 # Nov 2023
 
