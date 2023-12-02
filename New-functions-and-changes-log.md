@@ -6,12 +6,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2023
 
-## Eran Ofek (2023 Dec 1)
+## Eran Ofek (2023 Dec 2)
 
 * __imProc.cat.getCat__ - Get only the AstroCatalog from AstroImage or AstroCatalog and populate JD.
 * __imProc.astrometry.getCooCenter__ - Get image/catalog center coordinates and radius.
 * __imProc.match.match2solarSystem__ - (rewritten) Match sources in AstroCatalog object to Solar System objects.
 * __ds9.isXPAexist__ - check if xpa is installed.
+* __imUtil.spec.extract.fitBackground__ - Fit background to a 2D spectral image.
 
 # Nov 2023
 
