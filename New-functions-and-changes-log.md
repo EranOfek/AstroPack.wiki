@@ -13,7 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.match.match2solarSystem__ - (rewritten) Match sources in AstroCatalog object to Solar System objects.
 * __ds9.isXPAexist__ - check if xpa is installed.
 * __imUtil.spec.extract.fitBackground__ - Fit background to a 2D spectral image.
-* __timeSeries.interp.uniformResample__ - Uniform resampling of a non-evenly spaced time series.
+* __timeSeries.interp.uniformResample__ - Uniform resampling of a non-evenly spaced time series (replacing: resample_uniform)
 
 # Nov 2023
 
