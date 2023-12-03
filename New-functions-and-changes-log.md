@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __ds9.isXPAexist__ - check if xpa is installed.
 * __imUtil.spec.extract.fitBackground__ - Fit background to a 2D spectral image.
 * __timeSeries.interp.uniformResample__ - Uniform resampling of a non-evenly spaced time series (replacing: resample_uniform)
+* __tools.os.df__ - Get disk storage status (for UNIX-like systems).
 
 # Nov 2023
 
