@@ -1,6 +1,6 @@
 # Description
 
-High-level functions for manipulation of astronomical catalogs in form of <a href="https://github.com/EranOfek/AstroPack/wiki/AstroCatalog"AstroCatalog</a> objects, or such objects that reside in <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> objects.
+High-level functions for manipulation of astronomical catalogs in form of <a href="https://github.com/EranOfek/AstroPack/wiki/AstroCatalog">AstroCatalog</a> objects, or such objects that reside in <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> objects.
 
 Additional relevant functions are available in the <a href="https://github.com/EranOfek/AstroPack/wiki/AstroTable">AstroTable</a>, AstroImage, and AstroWCS classes.
 
