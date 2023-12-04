@@ -53,7 +53,7 @@
       * [imProc.image]
       * [imProc.mask](https://github.com/EranOfek/AstroPack/wiki/imProc.mask)
       * [imProc.match](https://github.com/EranOfek/AstroPack/wiki/imProc.match)
-      * [imProc.psf]
+      * [imProc.psf](https://github.com/EranOfek/AstroPack/wiki/imProc.psf)
       * [imProc.sources](https://github.com/EranOfek/AstroPack/wiki/imProc.sources)
       * [imProc.astrometry]
       * [imProc.stack](https://github.com/EranOfek/AstroPack/wiki/imProc.stack)
