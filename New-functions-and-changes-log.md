@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2023
 
-## Eran Ofek (2023 Dec 2)
+## Eran Ofek (2023 Dec 4)
 
 * __imProc.cat.getCat__ - Get only the AstroCatalog from AstroImage or AstroCatalog and populate JD.
 * __imProc.astrometry.getCooCenter__ - Get image/catalog center coordinates and radius.
@@ -15,6 +15,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.spec.extract.fitBackground__ - Fit background to a 2D spectral image.
 * __timeSeries.interp.uniformResample__ - Uniform resampling of a non-evenly spaced time series (replacing: resample_uniform)
 * __tools.os.df__ - Get disk storage status (for UNIX-like systems).
+* __imUtil.background.modeVar_LogHist__ - Estimate the mode and variance of an array (over all dims).
+
 
 # Nov 2023
 
