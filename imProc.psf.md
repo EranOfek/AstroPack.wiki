@@ -17,5 +17,7 @@ Functions for PSF measurement in astronomical images, e.g. contained in <a href=
 % measure PSF from the sky image contained in an AstroImage object 
 % and populate the PSF property of the input AstroImage:
 AI = imProc.psf.populatePSF(AI);
+% do the same with the obsoleted method imProc.psf.constructPSF:
+AI = imProc.psf.populatePSF(AI, 'Method','old');
 ```
 
