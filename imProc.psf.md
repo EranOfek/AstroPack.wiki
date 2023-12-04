@@ -19,5 +19,9 @@ Functions for PSF measurement in astronomical images, e.g. contained in <a href=
 AI = imProc.psf.populatePSF(AI);
 % do the same with the obsoleted method imProc.psf.constructPSF:
 AI = imProc.psf.populatePSF(AI, 'Method','old');
+% Measure FWHMs of the PSFs contained in an AstroImage stack "Coadd", 
+% whose headers already contain correct values of CD1_1 and CD2_2 WCS keywords 
+% and write the measured FWHM values into the headers as 'FWHM' keywords
+imProc.psf.fwhm(Coadd);
 ```
 
