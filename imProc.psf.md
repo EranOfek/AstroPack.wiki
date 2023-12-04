@@ -14,7 +14,8 @@ Functions for PSF measurement in astronomical images, e.g. contained in <a href=
 # Selected examples
 
 ```matlab
-% measure PSF from the sky image contained in an AstroImage object and populate the PSF property of the input AstroImage:
+% measure PSF from the sky image contained in an AstroImage object 
+% and populate the PSF property of the input AstroImage:
 AI = imProc.psf.populatePSF(AI);
 ```
 
