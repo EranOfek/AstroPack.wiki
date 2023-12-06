@@ -7,20 +7,6 @@ An old version of this document is available <a href="https://docs.google.com/do
 
 In the following, we list the major components of the LAST/ULTRASAT pipeline and the tasks needed for the completion of each component.
 
-### Background and variance estimation
-
-_Priority_ : **Medium**<br>
-_Lead_ : **Eran?** <br>
-_Involved_ : **Enrico** <br> 
-_QA_ : <br>
-_Status_ : Current algorithms are ok, but biased in dense fields. This causes degradation in the limiting magnitude.<br>
-
-* mostly done with the new function **imUtil.background.modeVar_LogHist**
-* improve the existing algorithms, and think of new approaches? Is it needed? Multi-iteration may solve the problem.
-* back/var for subtraction and detection should be different.
-* Better treatment of high-frequency variations
-* Faster algorithms
-* Multiple background estimation while doing multi-iteration PSF fitting
 
 ### PSF estimation
 
@@ -92,6 +78,22 @@ _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration
 * End-to-End code for source finding and measuring - Template in: imProc.sources.mextractor
 
 ***
+
+### Background and variance estimation
+
+_Priority_ : Medium<br>
+_Lead_ : **Eran?** <br>
+_Involved_ : **Enrico** <br> 
+_QA_ : <br>
+_Status_ : Current algorithms are ok, but biased in dense fields. This causes degradation in the limiting magnitude.<br>
+
+* mostly done with the new function **imUtil.background.modeVar_LogHist**
+* improve the existing algorithms, and think of new approaches? Is it needed? Multi-iteration may solve the problem.
+* back/var for subtraction and detection should be different.
+* Better treatment of high-frequency variations
+* Faster algorithms
+* Multiple background estimation while doing multi-iteration PSF fitting
+
 
 ### Construct PSF from undersampled images
 
