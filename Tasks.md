@@ -7,22 +7,6 @@ An old version of this document is available <a href="https://docs.google.com/do
 
 In the following, we list the major components of the LAST/ULTRASAT pipeline and the tasks needed for the completion of each component.
 
-
-### PSF estimation
-
-_Priority_ : **High** <br>
-_Lead_ : **Eran** <br>
-_Involved_ : **Sasha** <br> 
-_QA_ : ?<br>
-_Status_ : Currently using old version in imProc.psf.constructPSF, new version is in imProc.psf.populatePSF<br>
-
-* Test
-* Implement in existing code
-* for several LAST images testing showed that both versions work equally well and produce almost the same PSF, so imProc.psf.populatePSF
-can be implemented throughout the code as more modern and more sophisticated (but the name may be changed for something clearer like
-imProc.psf.buildFitEmpiricalPSF) 
-* for a simulated ULTRASAT image where the PSF depends on the source spectrum, both functions tend to select only a small amount of weak objects, whose PSF looks like a Gaussian, and build PSF from them, hence it does not match a number of most interesting objects and will not be useful to make photometry: need to test imProc.sources.findMeasureSources with a substantially non-Gaussian PSF  
-
 ### Gridded reference images
 
 _Priority_ : **High** <br>
@@ -79,21 +63,26 @@ _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration
 
 ***
 
+### PSF estimation
+
+_Priority_ : Medium <br>
+_Lead_ : **Eran** <br>
+_Involved_ : **Sasha** <br> 
+_QA_ : **Sasha** <br>
+_Status_ : The new version in imProc.psf.populatePSF replaced the old one in most of the code<br>
+
 ### Background and variance estimation
 
 _Priority_ : Medium<br>
 _Lead_ : **Eran?** <br>
 _Involved_ : **Enrico** <br> 
 _QA_ : <br>
-_Status_ : Current algorithms are ok, but biased in dense fields. This causes degradation in the limiting magnitude.<br>
+_Status_ : Mostly done with the new function **imUtil.background.modeVar_LogHist** <br>
 
-* mostly done with the new function **imUtil.background.modeVar_LogHist**
-* improve the existing algorithms, and think of new approaches? Is it needed? Multi-iteration may solve the problem.
 * back/var for subtraction and detection should be different.
 * Better treatment of high-frequency variations
 * Faster algorithms
 * Multiple background estimation while doing multi-iteration PSF fitting
-
 
 ### Construct PSF from undersampled images
 
