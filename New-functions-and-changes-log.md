@@ -16,7 +16,7 @@ __Important__: When editing this page please follow the format used without chan
 * __timeSeries.interp.uniformResample__ - Uniform resampling of a non-evenly spaced time series (replacing: resample_uniform)
 * __tools.os.df__ - Get disk storage status (for UNIX-like systems).
 * __imUtil.background.modeVar_LogHist__ - Estimate the mode and variance of an array (over all dims).
-
+* __imUtil.spec.lines.xcorrLineWidth__ - Correlation coef. between data and template when the template is convolved with a filter.
 
 # Nov 2023
 
