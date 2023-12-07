@@ -18,6 +18,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.background.modeVar_LogHist__ - Estimate the mode and variance of an array (over all dims).
 * __imUtil.spec.lines.xcorrLineWidth__ - Correlation coef. between data and template when the template is convolved with a filter.
 * In: celestial.OrbitalEl.loadSolarSystem - added a 'merge' option - upload a merged OrbitalEl object with numbered, unnumbered, and comets with common epoch.
+* __DS9analysis/plotKnownAst__ - Search for known minor bodies in image coordinates and plot their positions.
 
 # Nov 2023
 
