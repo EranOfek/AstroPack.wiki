@@ -22,6 +22,8 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.OrbitalEl/desig2number__ - Convert asteroid designation to number.
 * __AstroSpec/getSkyArcsSpecLines__ - Get sky/arcs spectra and lines list DB.
 * __AstroSpec/getSpecPhotStandard__ - Get spectrum of standard star.
+* __AstroSpec/scaleWave__ - Scale wavelength axis (multiply by scale).
+
 
 
 # Nov 2023
