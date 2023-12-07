@@ -29,20 +29,23 @@ _Involved_ : **Ruslan** <br>
 _QA_ : ?<br>
 _Status_ : Current version in: imProc.sub.properSubtraction<br>
 
-* Debug existing code: imProc.sub.properSubtraction
-* Translient - test.
+* Debug existing code: imProc.sub.properSubtraction -> always ongoing
+* Translient - test -> always ongoing
+* Safely remove astrometric noise from Scorr statistic, replace through Z2 statistic
+* Revisit source noises calculation for Scorr statistic
 * Undersampled subtraction I: using multiple pixel-phase PSFs
 * Undersampled subtraction II: Matan’s algorithm.
 
 ### Transients detection in image subtraction
 
-_Priority_ : **High**<br>
-_Lead_ : ? <br>
-_Involved_ : **Ruslan** <br> 
+_Priority_ : **Medium/Low**<br>
+_Lead_ : **Ruslan** <br>
+_Involved_ : ? <br> 
 _QA_ : ? <br>
 _Status_ : First attempt in:imProc.sources.findTransients<br>
 
-* Test
+* Iterate based on needs
+* Consider upgrading Results struct to a dedicated object if structure complexity increases
 
 ### PSF photometry
 
