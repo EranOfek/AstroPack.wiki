@@ -19,6 +19,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.spec.lines.xcorrLineWidth__ - Correlation coef. between data and template when the template is convolved with a filter.
 * In: celestial.OrbitalEl.loadSolarSystem - added a 'merge' option - upload a merged OrbitalEl object with numbered, unnumbered, and comets with common epoch.
 * __DS9analysis/plotKnownAst__ - Search for known minor bodies in image coordinates and plot their positions.
+* __celestial.OrbitalEl/desig2number__ - Convert asteroid designation to number.
+
 
 # Nov 2023
 
