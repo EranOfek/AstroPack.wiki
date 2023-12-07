@@ -38,7 +38,7 @@ _Status_ : Current version in: imProc.sub.properSubtraction<br>
 
 ### Transients detection in image subtraction
 
-_Priority_ : **Medium/Low**<br>
+_Priority_ : **Medium**<br>
 _Lead_ : **Ruslan** <br>
 _Involved_ : ? <br> 
 _QA_ : ? <br>
