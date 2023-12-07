@@ -20,6 +20,7 @@ __Important__: When editing this page please follow the format used without chan
 * In: celestial.OrbitalEl.loadSolarSystem - added a 'merge' option - upload a merged OrbitalEl object with numbered, unnumbered, and comets with common epoch.
 * __DS9analysis/plotKnownAst__ - Search for known minor bodies in image coordinates and plot their positions.
 * __celestial.OrbitalEl/desig2number__ - Convert asteroid designation to number.
+* __AstroSpec/getSkyArcsSpecLines__ - Get sky/arcs spectra and lines list DB.
 
 
 # Nov 2023
