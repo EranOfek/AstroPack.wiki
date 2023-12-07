@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2023
 
-## Eran Ofek (2023 Dec 4)
+## Eran Ofek (2023 Dec 7)
 
 * __imProc.cat.getCat__ - Get only the AstroCatalog from AstroImage or AstroCatalog and populate JD.
 * __imProc.astrometry.getCooCenter__ - Get image/catalog center coordinates and radius.
