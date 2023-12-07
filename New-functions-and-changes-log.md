@@ -23,7 +23,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroSpec/getSkyArcsSpecLines__ - Get sky/arcs spectra and lines list DB.
 * __AstroSpec/getSpecPhotStandard__ - Get spectrum of standard star.
 * __AstroSpec/scaleWave__ - Scale wavelength axis (multiply by scale).
-
+* __AstroSpec/shiftWave__ - Shift wavelength axis (add a shift).
 
 
 # Nov 2023
