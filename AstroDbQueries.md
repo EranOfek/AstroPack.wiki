@@ -11,8 +11,10 @@ or
 
 # Some examples
 ```UNIX shell:
-% Query the table _coadd_images_ from the database _last_operational_ at host _last0_ 
-% and get column _filename_ where column _object_ is equal to '275-16', save query results in the text file _275-16.txt_ 
+Query the table _coadd_images_ from the database _last_operational_ at host _last0_ 
+and get column _filename_ where column _object_ is equal to '275-16', 
+save query results in the text file _275-16.txt_ 
+
 > psql -d last_operational -h last0 -p 5432 -U postgres -c "SELECT filename from coadd_images WHERE object='275-16' " > 275-16.txt
 ```
 
