@@ -24,7 +24,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroSpec/getSpecPhotStandard__ - Get spectrum of standard star.
 * __AstroSpec/scaleWave__ - Scale wavelength axis (multiply by scale).
 * __AstroSpec/shiftWave__ - Shift wavelength axis (add a shift).
-
+* __timeSeries.peaks.localMax__ - Find local maxima in 1D time series, including pre-filtering and thresholding.
 
 # Nov 2023
 
