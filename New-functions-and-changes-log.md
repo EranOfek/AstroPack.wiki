@@ -6,16 +6,8 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2023
 
-## Eran Ofek (2023 Dec 7)
+## Eran Ofek (2023 Dec 9)
 
-* __imProc.cat.getCat__ - Get only the AstroCatalog from AstroImage or AstroCatalog and populate JD.
-* __imProc.astrometry.getCooCenter__ - Get image/catalog center coordinates and radius.
-* __imProc.match.match2solarSystem__ - (rewritten) Match sources in AstroCatalog object to Solar System objects.
-* __ds9.isXPAexist__ - check if xpa is installed.
-* __imUtil.spec.extract.fitBackground__ - Fit background to a 2D spectral image.
-* __timeSeries.interp.uniformResample__ - Uniform resampling of a non-evenly spaced time series (replacing: resample_uniform)
-* __tools.os.df__ - Get disk storage status (for UNIX-like systems).
-* __imUtil.background.modeVar_LogHist__ - Estimate the mode and variance of an array (over all dims).
 * __imUtil.spec.lines.xcorrLineWidth__ - Correlation coef. between data and template when the template is convolved with a filter.
 * In: celestial.OrbitalEl.loadSolarSystem - added a 'merge' option - upload a merged OrbitalEl object with numbered, unnumbered, and comets with common epoch.
 * __DS9analysis/plotKnownAst__ - Search for known minor bodies in image coordinates and plot their positions.
@@ -28,6 +20,17 @@ __Important__: When editing this page please follow the format used without chan
 * __timeSeries.filter.filterStd__ - Calculate the 1-D std filter on equally spaced time series.
 * __imUtil.filter.xcorr1_scale_shift__ - Find best shift and scale between two time series using cross-correlation.
 
+
+## Eran Ofek (2023 Dec 5)
+
+* __imProc.cat.getCat__ - Get only the AstroCatalog from AstroImage or AstroCatalog and populate JD.
+* __imProc.astrometry.getCooCenter__ - Get image/catalog center coordinates and radius.
+* __imProc.match.match2solarSystem__ - (rewritten) Match sources in AstroCatalog object to Solar System objects.
+* __ds9.isXPAexist__ - check if xpa is installed.
+* __imUtil.spec.extract.fitBackground__ - Fit background to a 2D spectral image.
+* __timeSeries.interp.uniformResample__ - Uniform resampling of a non-evenly spaced time series (replacing: resample_uniform)
+* __tools.os.df__ - Get disk storage status (for UNIX-like systems).
+* __imUtil.background.modeVar_LogHist__ - Estimate the mode and variance of an array (over all dims).
 
 # Nov 2023
 
