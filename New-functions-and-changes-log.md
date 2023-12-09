@@ -21,7 +21,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.filter.xcorr1_scale_shift__ - Find best shift and scale between two time series using cross-correlation.
 
 
-## Eran Ofek (2023 Dec 5)
+## Eran Ofek (2023 Dec 4)
 
 * __imProc.cat.getCat__ - Get only the AstroCatalog from AstroImage or AstroCatalog and populate JD.
 * __imProc.astrometry.getCooCenter__ - Get image/catalog center coordinates and radius.
