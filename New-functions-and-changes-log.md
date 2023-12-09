@@ -26,6 +26,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroSpec/shiftWave__ - Shift wavelength axis (add a shift).
 * __timeSeries.peaks.localMax__ - Find local maxima in 1D time series, including pre-filtering and thresholding.
 * __timeSeries.filter.filterStd__ - Calculate the 1-D std filter on equally spaced time series.
+* __imUtil.filter.xcorr1_scale_shift__ - Find best shift and scale between two time series using cross-correlation.
 
 
 # Nov 2023
