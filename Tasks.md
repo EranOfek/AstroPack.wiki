@@ -55,7 +55,6 @@ _Involved_ : **Eran** <br>
 _QA_ : ? <br>
 _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration version and improvement in the fitting.<be>
 
-* Compare: imProc.psf.constructPSF (old) with imProc.psf.populatePSF (new)
 * Compare two psf fitting algorithms: imUtil.sources.psfPhotCube (old) with imUtil.psf.psfPhot (new) which uses: imUtil.psf.psfChi2_RangeIter
 * Better/robust convergence - New code in: imUtil.psf.psfChi2_RangeIter, imUtil.psf.psfChi2 - Need to test.
 * Multi-iteration PSF fitting
