@@ -5,6 +5,45 @@ Before you start, it is recommended to read the <a href="https://github.com/Eran
 
 ## Generate ephemeris of asteroids
 
+There are several ways to get asteroids ephemeris. You can either query the JPL horizons web page, or use the celestial.OrbitalEl object to calculate their position.
+The Earth position (and planetary perturbations) are calculated using the celestial.INPOP class.
+
+
+### Getting data from JPL horizons:
+
+```
+% To get a table of ephemeris for asteroid 299 - today:
+[T] = celestial.SolarSys.getJPL_ephem('299;','EPHEM_TYPE','OBSERVER','TimeScale','TT'); 
+
+% ephmeris of asteroid 9804 in some range of dates:
+% see help for many more options
+[T] = celestial.SolarSys.getJPL_ephem('299;','EPHEM_TYPE','OBSERVER','TimeScale','TT','StartTime',[1 1 2023],'StopTime',[1 2 2023]); 
+
+% To get the J2000.0 Ecliptic Cartesian barycentric positions (every 1 hr)
+T = celestial.SolarSys.getJPL_ephem('299;','EPHEM_TYPE','VECTORS','TimeScale','TT','CENTER','500@0','StartTime',[1 1 2023],'StopTime',[3 1 2023],'StepUnits','h','StepSize',1); 
+ 
+% to get heliocentric orbital elements, for today epoch
+[T] = celestial.SolarSys.getJPL_ephem('299;','EPHEM_TYPE','ELEMENTS','TimeScale','TDB');
+```
+
+Other related tools exist.
+For example, to retrieve the list of current close approaches of NEOs:
+```
+[Data,Ephem]=celestial.SolarSys.getJPL_CloseApproachNEO
+```
+
+To make some predictions of TNO occultations using the JPL ephemeris:
+```
+% The ElementsIndex 1 is for using all the numbered asteroids (By default only asteroids with semi-major axis >9 au are used):
+[Result, Table] = celestial.conjunctions.conjunctionsSearchStarMP('ElementsIndex',1,'StartDate',[1 12 2023],'EndDate',[1 1 2024]);
+```
+
+
+### Using the celestial.OrbiralEl class
+
+
+
+
 
 ## Search for known Asteroid in a specific position and time
 
