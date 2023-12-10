@@ -14,7 +14,9 @@ Two critical steps required before we perform photometric measurements are to es
 These properties are typically estimated either by:
 Measuring the (robust) mean and std in an annulus around each source.
 Measuring the background and variance in small regions of the image and interpolating in between. 
-The signal-to-noise ratio
+
+### The signal-to-noise ratio
+
 Before we discuss the details of how photometry is performed, we need to discuss the signal-to-noise ratio (S/N).
 The signal-to-noise measures the ratio between signal and noise - in other words, this is the inverse of the relative uncertainty. The relative uncertainty in magnitude units is given by
 
