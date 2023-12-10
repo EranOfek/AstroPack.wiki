@@ -6,7 +6,6 @@ Before you start, it is recommended to read the <a href="https://github.com/Eran
 ## Generate ephemeris of asteroids
 
 
-
 ## Search for known Asteroid in a specific position and time
 
 The first step is to prepare a celestial.OrbitalEl object containing the orbital elements of all known asteroids.
