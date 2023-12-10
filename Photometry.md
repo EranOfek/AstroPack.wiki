@@ -9,7 +9,7 @@ In this document, we discuss how to measure flux in 2D astronomical images, and 
 
 ## Pre-photometry processes
 
-Before we perform photometry, the image needs to go through some basic calibration processes, like bias and dark subtraction, linearization, flat-field correction, and fringe correction. These topics are covered in manuals.topic.BiasFlatCalib
+Before we perform photometry, the image needs to go through some basic calibration processes, like bias and dark subtraction, linearization, flat-field correction, and fringe correction. These topics are covered <a href="in https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration">manuals.topic.BiasFlatCalib<\a>
 Two critical steps required before we perform photometric measurements are to estimate the background level and variance of the background around the source. The background is required in order to subtract the sky contribution from the flux, while the variance is required for any source detection and error estimation.
 These properties are typically estimated either by:
 Measuring the (robust) mean and std in an annulus around each source.
