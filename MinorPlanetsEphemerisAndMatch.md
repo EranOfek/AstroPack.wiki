@@ -3,6 +3,10 @@
 This page provides examples on how to generate minor planets' ephemeris and how to match Astrocatalog objects to known asteroids.
 Before you start, it is recommended to read the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a> and <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl">celestial.OrbitalEl</a> pages.
 
+## Generate ephemeris of asteroids
+
+
+
 ## Search for known Asteroid in a specific position and time
 
 The first step is to prepare a celestial.OrbitalEl object containing the orbital elements of all known asteroids.
@@ -67,6 +71,33 @@ IN.populateAll;
 % AC is the updated AC input, with additional columns (e.g., DistMP - the distance to the nearest known asteroid; NaN if no asteroid within the search radius
 ```
 
-    
-        
+## Plotting the position of known asteroids in ds9
+
+You can use the DS9analysis tool to plot the position of known asteroids on top of a ds9 image:
+
+```matlab
+% Put your image file name here:
+FileName = 'LAST.01.02.01_20230425.184452.001_clear_185-02_000_001_002_sci_coadd_Image_1.fits';
+% create a DS9analysis object:
+D9=DS9analysis;               
+% load an image and display in frame=1 (the image will be stored in the 'Images' property.                                                            
+D9.load(FileName);
+
+% you can also load the image into a different frame:
+D9.load(FileName, 'Frames',2)
+
+% To plot the position of all known asteroids on top of the current image:
+OrbEl = celestial.OrbitalEl.loadSolarSystem('merge');  % loading this time takes time, but you have to do it once
+INPOP = celestial.INPOP;
+INPOP.populateAll;
+% Mark the positions of all known asteroids (note that the position maybe off by a few arcsec):
+[KA] = D9.plotKnownAst('OrbEl',OrbEl, 'INPOP',INPOP);
+
+% to delete the ds9 markers (regions)
+ds9.delete_region
+
+% Mark the positions of all known asteroids up to some mag limit
+[KA] = D9.plotKnownAst('OrbEl',OrbEl, 'INPOP',INPOP, 'MagLimit',21);
+``` 
+  
     
