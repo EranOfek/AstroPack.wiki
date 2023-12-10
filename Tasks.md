@@ -59,7 +59,7 @@ _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration
 * Better/robust convergence - New code in: imUtil.psf.psfChi2_RangeIter, imUtil.psf.psfChi2 - Need to test.
 * Multi-iteration PSF fitting
 * Faster
-* Need to write imUtil.psf.psfFit (a new version of imUtil.source.psfFitCube) using psfChi2_RangeIter...
+* Need to write imUtil.psf.psfFit (a new version of imUtil.source.psfFitPhot) using psfChi2_RangeIter...
 * Optional moment estimation after psf phot.
 * End-to-End code for source finding and measuring - Template in: imProc.sources.mextractor
 
