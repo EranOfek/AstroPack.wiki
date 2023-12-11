@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2023
 
-## Eran Ofek (2023 Dec 9)
+## Eran Ofek (2023 Dec 11)
 
 * __imUtil.spec.lines.xcorrLineWidth__ - Correlation coef. between data and template when the template is convolved with a filter.
 * In: celestial.OrbitalEl.loadSolarSystem - added a 'merge' option - upload a merged OrbitalEl object with numbered, unnumbered, and comets with common epoch.
@@ -20,7 +20,7 @@ __Important__: When editing this page please follow the format used without chan
 * __timeSeries.filter.filterStd__ - Calculate the 1-D std filter on equally spaced time series.
 * __imUtil.filter.xcorr1_scale_shift__ - Find the best shift and scale between two time series using cross-correlation.
 * __imUtil.spec.trace.fitTrace__ - Fit a trace position as a function of wavelength position.
-
+* __pipeline.DemonLAST/specialInstruction__ - Check for pipeline special instructions and modify arguments using new instructions.
 
 ## Eran Ofek (2023 Dec 4)
 
