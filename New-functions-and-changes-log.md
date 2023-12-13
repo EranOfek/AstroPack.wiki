@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2023 Dec 13)
 
 * Add property __Table__ to AstroTable - convert the catalog to table format.
+* __imUtil.spec.trace.linearizeTrace__ - Given an image containing a curved trace, and the trace function, generate a linearized version of the image.
 
 ## Eran Ofek (2023 Dec 11)
 
