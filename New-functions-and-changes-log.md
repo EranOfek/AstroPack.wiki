@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2023
 
+## Eran Ofek (2023 Dec 13)
+
+* Add dependent property __Table__ to AstroTable - convert the catalog to table format.
+
 ## Eran Ofek (2023 Dec 11)
 
 * __imUtil.spec.lines.xcorrLineWidth__ - Correlation coef. between data and template when the template is convolved with a filter.
