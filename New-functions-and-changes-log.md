@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2023 Dec 13)
 
-* Add dependent property __Table__ to AstroTable - convert the catalog to table format.
+* Add property __Table__ to AstroTable - convert the catalog to table format.
 
 ## Eran Ofek (2023 Dec 11)
 
