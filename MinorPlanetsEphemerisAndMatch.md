@@ -25,6 +25,15 @@ T = celestial.SolarSys.getJPL_ephem('299;','EPHEM_TYPE','VECTORS','TimeScale','T
 % to get heliocentric orbital elements, for today epoch
 [T] = celestial.SolarSys.getJPL_ephem('299;','EPHEM_TYPE','ELEMENTS','TimeScale','TDB');
 ```
+If you like to interpolate the JPL ephemeris to other dates:
+```matlab
+% get ephemeris from JPL:
+[T] = celestial.SolarSys.getJPL_ephem('299;','EPHEM_TYPE','OBSERVER','TimeScale','TT','StartTime',[1 1 2000],'StopTime',[2 1 2000],'StepSize',10,'StepUnits','m','OutType','astrocatalog'); 
+% interpolate to two new data:
+IT=T.interpCoo(2451545.6+[0;0.001],'ColJD','JDTT');
+```
+
+
 
 Other related tools exist.
 For example, to retrieve the list of current close approaches of NEOs:
@@ -37,6 +46,8 @@ To make some predictions of TNO occultations using the JPL ephemeris:
 % The ElementsIndex 1 is for using all the numbered asteroids (By default only asteroids with semi-major axis >9 au are used):
 [Result, Table] = celestial.conjunctions.conjunctionsSearchStarMP('ElementsIndex',1,'StartDate',[1 12 2023],'EndDate',[1 1 2024]);
 ```
+
+
 
 
 ### Using the celestial.OrbiralEl class
