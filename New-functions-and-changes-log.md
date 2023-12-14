@@ -6,6 +6,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2023
 
+## Eran Ofek (2023 Dec 14)
+
+* Add property __Table__ to AstroTable - convert the catalog to table format.
+* __imUtil.spec.trace.linearizeTrace__ - Given an image containing a curved trace, and the trace function, generate a linearized version of the image.
+* __imUtil.spec.extract.backStd__ - Calculate the std of the background in a 2D spectral image.
+
+
 ## Sasha Krassilchtchikov (2023 Dec 14)
 
 * a new sub-package **astro.extinction** created: <br>
@@ -16,10 +23,7 @@ __Important__: When editing this page please follow the format used without chan
 **celestial.grid.make_healpix_grid** - construct a grid of HEALPix (text file output)
 * appropriate syntax changes due to functions renaming implemented throughout the AstroPack
 
-## Eran Ofek (2023 Dec 13)
 
-* Add property __Table__ to AstroTable - convert the catalog to table format.
-* __imUtil.spec.trace.linearizeTrace__ - Given an image containing a curved trace, and the trace function, generate a linearized version of the image.
 
 ## Sasha Krassilchtchikov (2023 Dec 13)
 
