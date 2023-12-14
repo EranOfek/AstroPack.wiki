@@ -10,7 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * a new sub-package **astro.extinction** created: <br>
 **astro.spec.extinction** moved to **astro.extinction.extinction** <br>
-**astro.spec..sky_ebv** moved to **astro.extinction.sky_ebv** <br>
+**astro.spec.sky_ebv** moved to **astro.extinction.sky_ebv** <br>
 * a new sub-package **celestial.grid** created for sky tessellation functions: <br>
 **celestial.coo.tile_the_sky** moved to **celestial.grid.tile_the_sky** <br>
 * appropriate syntax changes due to functions renaming implemented throughout the AstroPack
@@ -53,6 +53,11 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.os.df__ - Get disk storage status (for UNIX-like systems).
 * __imUtil.background.modeVar_LogHist__ - Estimate the mode and variance of an array (over all dims).
 
+
+## Sasha Krassilchtchikov (2023 Dec 03)
+
+* 
+
 # Nov 2023
 
 ## Eran Ofek (2023 Nov 30)
@@ -66,7 +71,6 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.ephem.ephemKeplerMultiObj__ - Calculate ephemerides for OrbitalEl object by solving the Kepler equation.
 * moved astro.mag.meanPhotonWeightedFlux, astro.mag.transmissionMeanWave, astro.mag.transmissionPivotWave, astro.mag.transmissionEffWave from +spec to +mag
 * __astro.mag.spec2ABmag__ - Convert spectrum + transmission to AB magnitude.
-
 
 
 ## Eran Ofek (2023 Nov 24)
