@@ -25,6 +25,7 @@ __Important__: When editing this page please follow the format used without chan
 * **astro.extinction.extinctionGrid** - make a .mat object containing extinction (A_lam) for a given sky grid and filter (or frequency) 
 * **celestial.grid.statSkyGrid** - calculate statistics of a gridded value for a given sky position and radius (employs equiareal grids of HEALPix) 
 * ~matlab/AstroPack/matlab/astro/+celestial/+grid/**make_healpix_grid.py** - make a sky grid of equiareal HEALPix positions 
+* **celestial.grid.make_healpix_grid** - matlab wrapper for **make_healpix_grid.py** 
 
 ## Eran Ofek (2023 Dec 11)
 
@@ -56,7 +57,8 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2023 Dec 03)
 
-* 
+* **imProc.psf.constructPSF** is obsoleted by **imProc.psf.populatePSF** (still can be used as a non-default option of the latter).
+Appropriate call changes implemented and tested throughout the AstroPack. 
 
 # Nov 2023
 
