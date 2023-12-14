@@ -11,6 +11,7 @@ __Important__: When editing this page please follow the format used without chan
 * Add property __Table__ to AstroTable - convert the catalog to table format.
 * __imUtil.spec.trace.linearizeTrace__ - Given an image containing a curved trace, and the trace function, generate a linearized version of the image.
 * __imUtil.spec.extract.backStd__ - Calculate the std of the background in a 2D spectral image.
+* __imUtil.spec.extract.measurePSF__ - Measure line-PSF in spectral image.
 
 
 ## Sasha Krassilchtchikov (2023 Dec 14)
