@@ -13,6 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 **astro.spec.sky_ebv** moved to **astro.extinction.sky_ebv** <br>
 * a new sub-package **celestial.grid** created for sky tessellation functions: <br>
 **celestial.coo.tile_the_sky** moved to **celestial.grid.tile_the_sky** <br>
+**celestial.grid.make_healpix_grid** - construct a grid of HEALPix (text file output)
 * appropriate syntax changes due to functions renaming implemented throughout the AstroPack
 
 ## Eran Ofek (2023 Dec 13)
