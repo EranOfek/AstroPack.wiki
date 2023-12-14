@@ -6,10 +6,25 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2023
 
+## Sasha Krassilchtchikov (2023 Dec 14)
+
+* a new sub-package **astro.extinction** created: <br>
+**astro.spec.extinction** moved to **astro.extinction.extinction** <br>
+**astro.spec..sky_ebv** moved to **astro.extinction.sky_ebv** <br>
+* a new sub-package **celestial.grid** created for sky tessellation functions: <br>
+**celestial.coo.tile_the_sky** moved to **celestial.grid.tile_the_sky** <br>
+* appropriate syntax changes due to functions renaming implemented throughout the AstroPack
+
 ## Eran Ofek (2023 Dec 13)
 
 * Add property __Table__ to AstroTable - convert the catalog to table format.
 * __imUtil.spec.trace.linearizeTrace__ - Given an image containing a curved trace, and the trace function, generate a linearized version of the image.
+
+## Sasha Krassilchtchikov (2023 Dec 13)
+
+* **astro.extinction.extinctionGrid** - make a .mat object containing extinction (A_lam) for a given sky grid and filter (or frequency) 
+* **celestial.grid.statSkyGrid** - calculate statistics of a gridded value for a given sky position and radius (employs equiareal grids of HEALPix) 
+* ~matlab/AstroPack/matlab/astro/+celestial/+grid/**make_healpix_grid.py** - make a sky grid of equiareal HEALPix positions 
 
 ## Eran Ofek (2023 Dec 11)
 
