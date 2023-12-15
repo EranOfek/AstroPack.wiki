@@ -12,6 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.spec.trace.linearizeTrace__ - Given an image containing a curved trace, and the trace function, generate a linearized version of the image.
 * __imUtil.spec.extract.backStd__ - Calculate the std of the background in a 2D spectral image.
 * __imUtil.spec.extract.measurePSF__ - Measure line-PSF in spectral image.
+* __imUtil.spec.extract.fitPSF1d__ - Given a linear spectrum in a 2D image, fit the flux of a line-PSF to each wavelength.
 
 
 ## Sasha Krassilchtchikov (2023 Dec 14)
