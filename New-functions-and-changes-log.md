@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.spec.extract.measurePSF__ - Measure line-PSF in spectral image.
 * __imUtil.spec.extract.fitPSF1d__ - Given a linear spectrum in a 2D image, fit the flux of a line-PSF to each wavelength.
 * __imUtil.spec.extract.aperPhot__ - Given a linear spectrum in a 2D image, extract flux in aperture from each wavelength.
+* __imUtil.spec.waveCalib.fitWaveCalib__ - Robust polynomial fitting of pixel position and wavelength.
 
 
 ## Sasha Krassilchtchikov (2023 Dec 14)
