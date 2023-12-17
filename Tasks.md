@@ -7,20 +7,6 @@ An old version of this document is available <a href="https://docs.google.com/do
 
 In the following, we list the major components of the LAST/ULTRASAT pipeline and the tasks needed for the completion of each component.
 
-### Gridded reference images
-
-_Priority_ : **High** <br>
-_Lead_ : **Nora & Eran** <br>
-_Involved_ : <br> 
-_QA_ : ?<br>
-_Status_ : Mostly done. <br>
-
-* Functionality in the FileNames class to locate reference images by ID or field-coordinate string. - Finished.
-* In FileNames - I added a property named: BasePathRef - this should be used as the base locator.
-* DemonLAST/getRefImage - Works for single images so far.
-* Approach for Reference image versions. E.g., using the file name version. - Not yet implemented.
-* works only if coordinate string or correct field id in file name
-
 ### Image subtraction
 
 _Priority_ : **High** <br>
@@ -64,6 +50,20 @@ _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration
 * End-to-End code for source finding and measuring - Template in: imProc.sources.mextractor
 
 ***
+
+### Gridded reference images
+
+_Priority_ : Medium <br>
+_Lead_ : **Nora & Eran** <br>
+_Involved_ : <br> 
+_QA_ : ?<br>
+_Status_ : Mostly done. <br>
+
+* Functionality in the FileNames class to locate reference images by ID or field-coordinate string. - Finished.
+* In FileNames - I added a property named: BasePathRef - this should be used as the base locator.
+* DemonLAST/getRefImage - Works for single images so far.
+* Approach for Reference image versions. E.g., using the file name version. - Not yet implemented.
+* works only if coordinate string or correct field id in file name
 
 ### PSF estimation
 
