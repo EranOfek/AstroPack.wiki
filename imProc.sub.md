@@ -21,9 +21,13 @@ ZOGY formula is a simple hypothesis testing between the null hypothesis that the
 
 * Pd - The PSF of the D image.
 
-* Scorr - Corrected S image. Since S does not include source noise and astrometruc noise, Scorr is a version of S in which the source noise, or astrometric noise (or both) were propagated into its noise. Therefore, source noise, or astrometric noise artifacts should not appear in this image.
+* Scorr - Corrected S image. Since S does not include source noise and astrometruc noise, Scorr is a version of S in which the source noise, or astrometric noise (or both) was propagated into its noise. Therefore, source noise, or astrometric noise artifacts should not appear in this image.
 
-* Z2 - The Z-square translient statistics is the translient score for motion of the source in a non-particular direction. Z2 values distribute like a $\chi^{2}$-distribution with two degrees of freedom. 
+* Z2 - The Z-square translient statistics is the translient score for motion of the source in a non-particular direction. Z2 values distribute like a $\chi^{2}$-distribution with two degrees of freedom.
+
+* Z2sig - A version of the Z2 image that was converted to units of Gaussian significance.
+
+
 
 
 
