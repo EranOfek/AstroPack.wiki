@@ -105,6 +105,7 @@
       * [celestial.rigidBody]
       * [celestial.stars]
       * [celestial.proj](https://github.com/EranOfek/AstroPack/wiki/celestial.proj)
+      * [celestial.grid](https://github.com/EranOfek/AstroPack/wiki/celestial.grid)
 
 # Astrophysics
 
