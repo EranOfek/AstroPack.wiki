@@ -1,21 +1,3 @@
-{| class="wikitable sortable"
-|-
-! name
-! data
-! more data
-|-
-| cats
-| 273
-| 53
-|-
-| dogs
-| 65
-| 8,492
-|-
-| mice
-| 1,649
-| 548
-|}
 
 <script src="https://github.com/stuartlangridge/sorttable/blob/master/sorttable/sorttable.js"></script>
 
@@ -21453,4 +21435,4 @@
    <td > 
        
    <td > 
-      Collapse a 2-D image, including pre and post filtering, and peak dete
+      Collapse a 2-D image, including pr
