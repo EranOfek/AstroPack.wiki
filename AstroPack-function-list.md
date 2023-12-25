@@ -1,3 +1,6 @@
+$(window).on("load", function(){
+  // Handler when all assets (including images) are loaded
+});
 <script src="https://github.com/stuartlangridge/sorttable/blob/master/sorttable/sorttable.js"></script>
 
  <b>The table is sortable: click on a column header to sort</b> <br> Number of functions: 3900<br> Last update: 25-Dec-2023<br>
@@ -21437,6 +21440,4 @@
       Collapse a 2-D image, including pre and post filtering, and peak detection. 
 <tr> 
    <td > 
-      <a href="https://github.com/EranOfek/AstroPack/tree/dev1/matlab/image/+imUtil/+spec/+trace/fitTrace.m">fitTrace</a> 
-   <td > 
-      
+      <a href="https://github.com/EranOfek/AstroPack/tree/dev1/matlab/im
