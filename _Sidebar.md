@@ -69,6 +69,7 @@
 
   * [Spectra processing]
       * [AstroSpec class](https://github.com/EranOfek/AstroPack/wiki/AstroSpec)
+      * [imProc.spec]
 
 ### Pipelines
 
