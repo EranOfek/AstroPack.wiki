@@ -152,6 +152,8 @@ ds9.delete_region
 
 ## Forced photometry of moving target
 
+The forced photometry utilities are applicable for moving targets and examples are given <a href="">here</a>.
+
 ## Select sources near the trajectory of moving target
 
 
