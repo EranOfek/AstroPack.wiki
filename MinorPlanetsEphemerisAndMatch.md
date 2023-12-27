@@ -150,3 +150,8 @@ ds9.delete_region
 ``` 
 
 
+## Forced photometry of moving target
+
+## Select sources near the trajectory of moving target
+
+
