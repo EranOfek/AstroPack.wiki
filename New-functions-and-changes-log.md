@@ -18,7 +18,7 @@ __Important__: When editing this page please follow the format used without chan
 * __io.files.renameFile__ - Rename  file names using regular expression replacement.
 * __FITS.fpack__ - Compress FITS files using fpack.
 * __FITS.funpack__ - Uncompress FITS files using fpack
-
+* __astro.binary.predictTransit__ - Given binary ephemeris, predict the time of transits.
 
 ## Sasha Krassilchtchikov (2023 Dec 14)
 
