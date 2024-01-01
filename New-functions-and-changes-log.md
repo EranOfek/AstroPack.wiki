@@ -4,6 +4,12 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Jan 2024
+
+## Sasha Krassilchtchikov (2024 Jan 01)
+
+* __celestial.search.isPointInsidePolygon__ - A logical function to tell if a point on a sphere falls inside a given spherical polygon. Will work even if the polygon includes one of the poles, but not both poles at a time. 
+
 # Dec 2023
 
 ## Eran Ofek (2023 Dec 14)
