@@ -15,13 +15,14 @@ PSF properties:
 
 Measure image quality:           
 * imUtil.psf.fwhm_fromBank - Measure the FWHM of an image by cross corr. with a Gaussian template bank
-* imUtil.psf.image_quality - Measure the image quality as a function of position in image.
+* imUtil.psf.image_quality - Measure the image quality as a function of position in image
 
 Fit PSF:
-* imUtil.psf.fitFunPSF - Fit a composite function to a PSF stamp.
+* imUtil.psf.fitFunPSF - Fit a composite function to a PSF stamp
 
 Modify PSF:
-* imUtil.psf.psf_zeroConverge - Set the tail of the PSF to converge to zero.
+* imUtil.psf.psf_zeroConverge - Set the tail of the PSF to converge to zero
+* imUtil.psf.oversampling - Resample a PSF stamp to a different pixel scale
 
 Moments and shape:
 * imUtil.psf.mom2shape - Calculate shape (A, B, Theta, Elongation,...) from 2nd moments
@@ -111,14 +112,23 @@ PSF = imUtil.psf.specWeight( SpecSrc, RadSrc, PSFdata, ...
 ## imUtil.psf.readULTRASATlabDB 
 
 Digest the raw PSF database and produce .mat DB files for 5 resolution levels: 
-
 _ULTRASATlabPSF10.mat_, _ULTRASATlabPSF1.mat_, _ULTRASATlabPSF2.mat_, _ULTRASATlabPSF47.5.mat_, _ULTRASATlabPSF5.mat_ 
-
 NB: the .mat files are saved locally in order not to interfere with the existing versions at ../data/ULTRASAT/PSF/
 
 ```matlab
 % digest the raw PSF database and produce .mat DB files for 5 resolution levels:
 imUtil.psf.readULTRASATlabDB;
 ```
+
+## imUtil.psf.oversampling 
+Resample a PSF stamp to a different pixel scale. 
+NB:resampling changes the sum of pixels, so usually we need to re-normalize the stamp afterwards. 
+```matlab
+% resample the first stamp by the factor of 2, use the default (bilinear) interpolation,
+% resample the second stamp by the factor of 5/3, use a Lanczos interpolation
+P0 = imUtil.kernel2.gauss; P1 = imUtil.psf.oversampling(P0,1,2); 
+P0 = imUtil.kernel2.gauss; P1 = imUtil.psf.oversampling(P0,3,5,'InterpMethod','lanczos2');
+```
+
 
 
