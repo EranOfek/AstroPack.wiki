@@ -6,6 +6,7 @@ The imUtil.psf package contains functions for the creation and transformations o
 
 PSF properties:
 * imUtil.psf.quantileRadius - Measure the radius of signal containment in a PSF stamp at a given level
+* imUtil.psf.cropByQuantile - Crop a PSF stamp so that to keep only a given quantile of the total flux 
 * imUtil.psf.curve_of_growth - Calculate the curve of growth of a PSF
 * imUtil.psf.information_loss - Measure information content lost when using a modified PSF stamp instead of the original stamp
 * imUtil.psf.pseudoFWHM - Measure pseudo-FWHM width in a PSF stamp at a given flux level
@@ -40,6 +41,16 @@ is located relatively far from the center of the PSF stamp.
 ```matlab
 % Here PSF is a 2D array containing the PSF stamp and 0.5 corresponds to 50% signal containment
 Rad = imUtil.psf.quantileRadius (PSF, 0.5);
+```
+
+## imUtil.psf.cropByQuantile
+Crop a PSF stamp so that to keep only a given quantile of the total flux. The function is based on 
+**imUtil.psf.quantileRadius**. The default quantile is 0.95.
+
+```matlab
+% Here PSF is a 2D array containing the PSF stamp and 0.99 corresponds to 99% signal containment
+P = imUtil.kernel2.gauss;
+P99 = imUtil.psf.cropByQuantile(P, 0.99);
 ```
 
 ## imUtil.psf.information_loss
