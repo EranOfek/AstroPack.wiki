@@ -7,6 +7,7 @@ The imUtil.psf package contains functions for the creation and transformations o
 PSF properties:
 * imUtil.psf.quantileRadius - Measure the radius of signal containment in a PSF stamp at a given level
 * imUtil.psf.cropByQuantile - Crop a PSF stamp so that to keep only a given quantile of the total flux 
+* imUtil.psf.normPSF - Normalize a PSF stamp to 1 or to its RMS value
 * imUtil.psf.curve_of_growth - Calculate the curve of growth of a PSF
 * imUtil.psf.information_loss - Measure information content lost when using a modified PSF stamp instead of the original stamp
 * imUtil.psf.pseudoFWHM - Measure pseudo-FWHM width in a PSF stamp at a given flux level
@@ -51,6 +52,19 @@ Crop a PSF stamp so that to keep only a given quantile of the total flux. The fu
 % Here PSF is a 2D array containing the PSF stamp and 0.99 corresponds to 99% signal containment
 P = imUtil.kernel2.gauss;
 P99 = imUtil.psf.cropByQuantile(P, 0.99);
+```
+
+## imUtil.psf.normPSF
+Normalize a PSF stamp to 1 or to its RMS value.
+
+```matlab
+% Here PSF is a 2D array containing the PSF stamp. 
+% Both normalization variants are shown, normalization to 1 is the default variant.
+PSF = 10.*rand(5)
+PSF1 = imUtil.psf.normPSF(PSF)
+PSF2 = imUtil.psf.normPSF(PSF,'ReNormMethod','rms')
+sum(PSF1,'all')
+sum(PSF2,'all')
 ```
 
 ## imUtil.psf.information_loss
