@@ -116,6 +116,7 @@
       * [Spectra]
       * [Gravitational Lensing]
       * [binary]
+      * [extinction](https://github.com/EranOfek/AstroPack/wiki/astro.extinction)
       * [occultation]
       * [stars](https://github.com/EranOfek/AstroPack/wiki/astro.stars)
       * [supernova]
