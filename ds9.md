@@ -125,7 +125,22 @@ The following functions are availble:
 
 ### Load images
 
+The DS9analysis class contains AstroImage objects and display each image in its own frame.
+The Images property in the DS9analysis is an array of AstroImage objects.
+
+The following examples show how to load (and display) some AstroImage objects.
+```matlab
+% create a DS9analysis object
+D9 = DS9analysis;  
+% Load an AstroImage object AI(1) into the first frame:
+D9.load(AI(1), 1)
+
+% load an AstroImage object AI(2) into the second frame:
+D9.load(AI(2), 2)
+```
+
 ### Get pixel values
+
 
 ### Get source data
 
