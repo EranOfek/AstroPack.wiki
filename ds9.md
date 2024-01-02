@@ -139,8 +139,49 @@ D9.load(AI(1), 1)
 D9.load(AI(2), 2)
 ```
 
-### Get pixel values
+### query pixels and photometry
 
+There are several functions that allow you to inspect the value of some pixels, plot the pixels values, check bit mask values, search for the nearest star in the associated catalog, forced photometry and more.
 
-### Get source data
+Most of these functions can work either using mouse click, or specified positions, and
+the functions can work either in pixels positions or sky positions.
 
+For example, the getXY method returns the position of a point specified by the user:
+```matlab
+% To specify the point position using a mouse click:
+[X,Y, Val,~,Key,Coo] = D9.getXY()
+
+% specify the point positions by X/Y pix position:
+[X,Y, Val,~,Key,Coo] = D9.getXY([155 189],'CooSys','pix')
+
+% specify by RA/Dec:
+[X,Y, Val,~,Key,Coo] = D9.getXY([192.1123, -10.234])
+```
+
+The following examples uses mouse specified positions:
+
+```matlab
+% Measure the pixel and angular distance between two points on the image:
+R=D9.dist
+
+% using 1st moment to find the star center, and plot a radial plot around the position:
+R=D9.radial;
+
+% Calculate the moments and aperture photometry:
+[M1, M2, Aper, RADec, AI] = D9.moments;
+
+% Calculate forced PSF fitted photometry (requires the PSFData property in the AstroImage to contain the PSF):
+R=D9.forcedPhot
+
+% Get bit mask names at the clicked position:
+D9.getMask
+
+% Get background value:
+D9.getBack
+
+% Get the nearest source from the associated CatData property in the AstroImage:
+[R,Dist]=D9.near
+
+% Plot the position of known asteroids on the image:
+[KA] = D9.plotKnownAst;
+```
