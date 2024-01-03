@@ -8,7 +8,8 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2024 Jan 01)
 
-* __celestial.search.isPointInsidePolygon__ - A logical function to tell if a point on a sphere falls inside a given spherical polygon. Will work even if the polygon includes one of the poles, but not both poles at a time. 
+* __celestial.search.isPointInsidePolygon__ - A logical function to tell if a point on a sphere falls inside a given spherical polygon. Will work even if the polygon includes one of the poles, but not both poles at a time.
+* __Installer__ - added a section for MinorPlanetsCT data (merged common epoch orbital elements)
 
 # Dec 2023
 
