@@ -9,6 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Jan 03)
 
 * __plot.xy2axesPos__ - Given axis handle and X/Y positions, return the position in the axes coordinates.
+* __MatchedSources/plotRMSint__ - plot rms vs. magnitude with interactive selection of stars.
+
 
 ## Sasha Krassilchtchikov (2024 Jan 01)
 
