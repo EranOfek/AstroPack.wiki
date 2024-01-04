@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2024
 
+## Eran Ofek (2023 Dec 14)
+
+* __plot.xy2axesPos__ - Given axis handle and X/Y positions, return the position in the axes coordinates.
+
 ## Sasha Krassilchtchikov (2024 Jan 01)
 
 * __celestial.search.isPointInsidePolygon__ - A logical function to tell if a point on a sphere falls inside a given spherical polygon. Will work even if the polygon includes one of the poles, but not both poles at a time.
