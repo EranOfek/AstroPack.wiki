@@ -20,6 +20,7 @@ The tools package contains the following sub packages:
 * rand - Random numbers.
 * string - String functions.
 * struct - Struct array functions.
+* class - Class array functions.
 * table - Table functions.
 
 
