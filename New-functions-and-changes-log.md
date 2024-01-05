@@ -16,6 +16,9 @@ __Important__: When editing this page please follow the format used without chan
 * __MatchedSources/plotRMSint__ - plot rms vs. magnitude with interactive selection of stars.
 * __celestial.convert.precessCoo__ - Precess coordinates.
 * __celestial.convert.convert_ha__ - Convert HA/RA to RA/HA.
+* __celestial.INPOP.init__ (static) Create and populate celestial.INPOP object.
+
+
 
 ￼ EranOfek closed this as completed 26 minutes ago
 
