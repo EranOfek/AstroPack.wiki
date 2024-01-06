@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2024 Jan 04)
 
-* __tools.class.isempty_property__ - check if a given property of a given class matrix is empty (useful for various pipeline checks)
+* a new function __isemptyProperty__ added to the __Base__ class - check if a given property of a given class matrix is empty (useful for various pipeline checks)
 
 ## Eran Ofek (2024 Jan 03)
 
