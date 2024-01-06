@@ -21,7 +21,6 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.convert.cooResolve__ - Convert units for input coordinates or resolve object name into coordinates.
 
 
-￼ EranOfek closed this as completed 26 minutes ago
 
 ## Sasha Krassilchtchikov (2024 Jan 01)
 
