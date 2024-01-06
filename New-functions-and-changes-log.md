@@ -19,7 +19,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.INPOP.init__ - (static) Create and populate celestial.INPOP object.
 * __celestial.convert.apparentStarPos__ - Calculate apparent position of stars.
 * __celestial.convert.cooResolve__ - Convert units for input coordinates or resolve object name into coordinates.
-
+* __celestial.convert.refractedCoo__ - Apply atmospheric refraction to RA and Dec coordinates.
 
 
 ## Sasha Krassilchtchikov (2024 Jan 01)
