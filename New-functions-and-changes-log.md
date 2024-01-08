@@ -20,7 +20,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.convert.j2000_toApparent__ - Calculate the apparent position of stars.
 * __celestial.convert.cooResolve__ - Convert units for input coordinates or resolve object name into coordinates.
 * __celestial.convert.refractedCoo__ - Apply atmospheric refraction to RA and Dec coordinates.
-
+* __celestial.convert.apparent_toJ2000__ - Apparent coordinates to J2000 coordinates (approximation!).
 
 ## Sasha Krassilchtchikov (2024 Jan 01)
 
