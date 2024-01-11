@@ -34,6 +34,7 @@
       * [MatchedSources class](https://github.com/EranOfek/AstroPack/wiki/MatchedSources)
       * [FileNames](https://github.com/EranOfek/AstroPack/wiki/FileNames)
       * [FITS and ImageIO]
+      * [MovingSource](https://github.com/EranOfek/AstroPack/wiki/MovingSource)
       * [ds9 and DS9analysis](https://github.com/EranOfek/AstroPack/wiki/ds9)
 
 
