@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2024
 
+## Eran Ofek (2024 Jan 11)
+
+* __celestial.coo.invRefraction__ - Refracted altitude (apparent) to geometrical altitude (real).
+
+
 ## Sasha Krassilchtchikov (2024 Jan 04)
 
 * a new function __isemptyProperty__ added to the __Base__ class - check if a given property of a given class matrix is empty (useful for various pipeline checks)
