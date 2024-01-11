@@ -39,3 +39,28 @@ Hidden properties:
 
 # Examples
 
+```matlab
+% read all AstCrop files into MovingSources object.
+% The following command will recursively read all AstCrop files (from the LAST pipeline):
+MP=MovingSource.readFromAstCrop();
+ 
+% remove sources that are likely statis sources and NearEdge || Overlap
+FlagStatic = MP.nearStatisSrc
+FlagGood    = MP.selectByBitMask;
+MP = MP(~[FlagStatic.Flag].' & FlagGood(:));
+
+% Populate known asteroids:
+MP.PopKnownAst;
+
+% Some inspection operations:
+[Dist, Mag]=MP.nearestKnownAst;
+
+% possible unknwon asteroids
+UNK = isnan(Dist);
+
+% generate report blindly
+Report = MP.reportMPC;
+
+% blink and report
+[Report,Res] = MS.blink;
+```
