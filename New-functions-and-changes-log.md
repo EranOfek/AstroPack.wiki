@@ -19,7 +19,7 @@ __Important__: When editing this page please follow the format used without chan
 * __MovingSource/dispInfo__ - Display moving source information on screen.
 * __MovingSource/blink1__ - Display stamps along with sources, asteroid, and known minor planets positions and blink the images.
 * __MovingSource/blink__ - Interactivly loop over all moving sources with blink1.
-
+* __MovingSource/popKnownAst__ - Populate KnownAst in all elements of MovingSource object.
 
 
 ## Sasha Krassilchtchikov (2024 Jan 04)
