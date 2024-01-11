@@ -9,6 +9,17 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Jan 11)
 
 * __celestial.coo.invRefraction__ - Refracted altitude (apparent) to geometrical altitude (real).
+* __MovingSources__ - MovingSources class can be used to store detection of minor planet (or any moving) objects.
+* __MovingSource.readFromAstCrop__ - (Static) Read AstCrop structure (old format) into MovingSource object.
+* __MovingSource/nearStatisSrc__ - Check for static sources near the moving source.
+* __MovingSource/nearestKnownAst__ - Return the angular distance for the nearest known asteroid.
+* __MovingSource/selectByBitMask__ - Select elements of MovingSource object that have specific BitMask.
+* __MovingSource/selectMovingFromStamps__ - Create a catalog of the moving source position as a function of time.
+* __MovingSource/reportMPC__ - Generate MPC report for MovingSource object.
+* __MovingSource/dispInfo__ - Display moving source information on screen.
+* __MovingSource/blink1__ - Display stamps along with sources, asteroid, and known minor planets positions and blink the images.
+* __MovingSource/blink__ - Interactivly loop over all moving sources with blink1.
+
 
 
 ## Sasha Krassilchtchikov (2024 Jan 04)
