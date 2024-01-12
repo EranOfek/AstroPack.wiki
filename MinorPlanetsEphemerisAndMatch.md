@@ -3,6 +3,8 @@
 This page provides examples on how to generate minor planets' ephemeris and how to match Astrocatalog objects to known asteroids.
 Before you start, it is recommended to read the <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a> and <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl">celestial.OrbitalEl</a> pages.
 
+Another relevant class is the <a href="https://github.com/EranOfek/AstroPack/wiki/MovingSource">MovingSource</a> class.
+
 ## Generate ephemeris of asteroids
 
 There are several ways to get asteroids ephemeris. You can either query the JPL horizons web page, or use the celestial.OrbitalEl object to calculate their position.
@@ -155,5 +157,4 @@ ds9.delete_region
 The forced photometry utilities are applicable for moving targets and examples are given <a href="https://github.com/EranOfek/AstroPack/wiki/ForcedPhotometry">here</a>.
 
 ## Select sources near the trajectory of a moving target
-
 
