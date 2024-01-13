@@ -20,6 +20,7 @@ __Important__: When editing this page please follow the format used without chan
 * __MovingSource/blink1__ - Display stamps along with sources, asteroid, and known minor planets positions and blink the images.
 * __MovingSource/blink__ - Interactivly loop over all moving sources with blink1.
 * __MovingSource/popKnownAst__ - Populate KnownAst in all elements of MovingSource object.
+* __astro.spec.accretionDiskSpec__ - Calculate simplified optically thick accreation disk spectrum. (replacing: accretion_disk).
 
 
 ## Sasha Krassilchtchikov (2024 Jan 04)
