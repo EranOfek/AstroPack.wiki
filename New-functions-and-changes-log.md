@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2024
 
-## Eran Ofek (2024 Jan 11)
+## Eran Ofek (2024 Jan 14)
 
 * __celestial.coo.invRefraction__ - Refracted altitude (apparent) to geometrical altitude (real).
 * __MovingSources__ - MovingSources class can be used to store detection of minor planet (or any moving) objects.
@@ -20,8 +20,10 @@ __Important__: When editing this page please follow the format used without chan
 * __MovingSource/blink1__ - Display stamps along with sources, asteroid, and known minor planets positions and blink the images.
 * __MovingSource/blink__ - Interactivly loop over all moving sources with blink1.
 * __MovingSource/popKnownAst__ - Populate KnownAst in all elements of MovingSource object.
-* __astro.spec.accretionDiskSpec__ - Calculate simplified optically thick accreation disk spectrum. (replacing: accretion_disk).
+* __astro.spec.accretionDiskSpec__ - Calculate simplified optically thick accretion disk spectrum. (replacing: accretion_disk).
 * __tools.math.stat.std_mad__ - Std using the mean absolute deviation (mad) function.
+* __imProc.mask.maskCR__ - Find cosmic rays (CR) flag them in the mask image, and optionally remove from a catalog.
+* __imProc.mask.peak_x1_diff__ - Set bit mask and optionally remove from catalog sources with X1 position very different than XPEAK.
 
 ## Sasha Krassilchtchikov (2024 Jan 04)
 
