@@ -21,7 +21,7 @@ __Important__: When editing this page please follow the format used without chan
 * __MovingSource/blink__ - Interactivly loop over all moving sources with blink1.
 * __MovingSource/popKnownAst__ - Populate KnownAst in all elements of MovingSource object.
 * __astro.spec.accretionDiskSpec__ - Calculate simplified optically thick accreation disk spectrum. (replacing: accretion_disk).
-
+* __tools.math.stat.std_mad__ - Std using the mean absolute deviation (mad) function.
 
 ## Sasha Krassilchtchikov (2024 Jan 04)
 
