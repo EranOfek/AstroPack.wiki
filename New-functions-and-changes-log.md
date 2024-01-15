@@ -24,6 +24,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.std_mad__ - Std using the mean absolute deviation (mad) function.
 * __imProc.mask.maskCR__ - Find cosmic rays (CR) flag them in the mask image, and optionally remove from a catalog.
 * __imProc.mask.peak_x1_diff__ - Set bit mask and optionally remove from catalog sources with X1 position very different than XPEAK.
+* __MovingSource/lightCurveVariability__ - Create simple light curve for moving source.
+
 
 ## Sasha Krassilchtchikov (2024 Jan 04)
 
