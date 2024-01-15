@@ -47,7 +47,7 @@ MP=MovingSource.readFromAstCrop();
 % remove sources that are likely statis sources and NearEdge || Overlap
 FlagStatic = MP.nearStatisSrc
 FlagGood    = MP.selectByBitMask;
-MP = MP(~[FlagStatic.Flag].' & FlagGood(:));
+MP = MP(FlagStatic(:) & FlagGood(:));
 
 % Populate known asteroids:
 MP.popKnownAst;
