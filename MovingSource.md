@@ -50,7 +50,7 @@ FlagGood    = MP.selectByBitMask;
 MP = MP(~[FlagStatic.Flag].' & FlagGood(:));
 
 % Populate known asteroids:
-MP.PopKnownAst;
+MP.popKnownAst;
 
 % Some inspection operations:
 [Dist, Mag]=MP.nearestKnownAst;
