@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2024
 
+## Sasha Krassilchtchikov (2024 Jan 15)
+
+* time stamp in the MIDJD keyword of COADD images changed from median to weighted mean of the actual PROC images used to build the COADD 
+in **imProc.stack.coadd**
+
 ## Eran Ofek (2024 Jan 14)
 
 * __celestial.coo.invRefraction__ - Refracted altitude (apparent) to geometrical altitude (real).
