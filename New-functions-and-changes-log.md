@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2024
 
+## Arie Blumenzweig (2024 Jan 16)
+
+* Added systemd notication via `tools.systemd.mex.notify_ready` and `tools.systemd.mex.notify_watchdog`.  Does nothing if environment variable **`SYSTEMD`** is not set.  The systemd expects the pipeline to use `notify_watchdod` at intervals less than half an hour.
+
 ## Sasha Krassilchtchikov (2024 Jan 15)
 
 * time stamp in the MIDJD keyword of COADD images changed from median to weighted mean of the actual PROC images used to build the COADD 
