@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2024
 
+## Eran Ofek (2024 Jan 16)
+
+* __MovingSource.read__ - (Static) Read a MovingSource object from a file.
+* __MovingSource.astCrop2MovingSource__ - (Static) Convert old AstCrop structure into a MovingSource object.
+
 ## Arie Blumenzweig (2024 Jan 16)
 
 * Added systemd notication via `tools.systemd.mex.notify_ready` and `tools.systemd.mex.notify_watchdog`.  Does nothing if environment variable **`SYSTEMD`** is not set.  The systemd expects the pipeline to use `notify_watchdod` at intervals less than half an hour.
