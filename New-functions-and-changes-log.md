@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * time stamp in the MIDJD keyword of COADD images changed from median to weighted mean of the actual PROC images used to build the COADD 
 in **imProc.stack.coadd**
+* __plot.ungridded_image__ - color plot an image of Z(X,Y) when X and Y do not form a regular grid 
 
 ## Eran Ofek (2024 Jan 14)
 
