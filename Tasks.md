@@ -49,6 +49,11 @@ _Status_ : Current version in imProc.sources.psfFitPhot - Need a multi-iteration
 * Optional moment estimation after psf phot.
 * End-to-End code for source finding and measuring - Template in: imProc.sources.mextractor
 
+### New background scheme
+
+* suggestion: Global mode followed by surface fit in which the global mode constraining the surface locus.
+
+
 ***
 
 ### Gridded reference images
