@@ -42,7 +42,7 @@ Hidden properties:
 ```matlab
 % read all AstCrop files into MovingSources object.
 % The following command will recursively read all AstCrop files (from the LAST pipeline):
-MP=MovingSource.readFromAstCrop();
+MP=MovingSource.read();
  
 % remove sources that are likely statis sources and NearEdge || Overlap
 FlagStatic = MP.nearStatisSrc
