@@ -45,7 +45,7 @@ Hidden properties:
 MP=MovingSource.read();
  
 % remove sources that are likely statis sources and NearEdge || Overlap
-FlagStatic = MP.nearStatisSrc
+FlagStatic = MP.nearStaticSrc
 FlagGood    = MP.selectByBitMask;
 MP = MP(FlagStatic(:) & FlagGood(:));
 
