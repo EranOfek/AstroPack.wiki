@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2024
 
+## Sasha Krassilchtchikov (2024 Jan 17)
+
+* added several new columns to image tables defined in **db.AstroDb**
+* changed the time stamps for COADD filenames in **imProc.io.writeProduct** (now they always correspond to the JD of the first image of the relevant visit).
+
 ## Eran Ofek (2024 Jan 16)
 
 * __MovingSource.read__ - (Static) Read a MovingSource object from a file.
