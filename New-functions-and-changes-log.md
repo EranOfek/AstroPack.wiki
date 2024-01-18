@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2024
 
+## Eran Ofek (2024 Jan 18)
+
+* In ImageComponent - added an IsFFT property.
+* __AstroDiff__ - class for storing subtraction images (main file only).
+
 ## Sasha Krassilchtchikov (2024 Jan 17)
 
 * added several new columns to image tables defined in **db.AstroDb** <br>
