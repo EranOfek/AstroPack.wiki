@@ -9,6 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2024 Jan 17)
 
 * added several new columns to image tables defined in **db.AstroDb**
+NB: when a new version of LAST DB is started, we need to first create the tables manually (the pipeline daemon does not do it by itself),
+and only after that start the pipeline.
 * changed the time stamps for COADD filenames in **imProc.io.writeProduct** (now they always correspond to the JD of the first image of the relevant visit).
 
 ## Eran Ofek (2024 Jan 16)
