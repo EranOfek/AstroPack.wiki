@@ -31,7 +31,7 @@ in **imProc.stack.coadd**
 ## Eran Ofek (2024 Jan 14)
 
 * __celestial.coo.invRefraction__ - Refracted altitude (apparent) to geometrical altitude (real).
-* __MovingSources__ - MovingSources class can be used to store detection of minor planet (or any moving) objects.
+* __MovingSource__ - MovingSources class can be used to store detection of minor planet (or any moving) objects.
 * __MovingSource.readFromAstCrop__ - (Static) Read AstCrop structure (old format) into MovingSource object.
 * __MovingSource/nearStatisSrc__ - Check for static sources near the moving source.
 * __MovingSource/nearestKnownAst__ - Return the angular distance for the nearest known asteroid.
