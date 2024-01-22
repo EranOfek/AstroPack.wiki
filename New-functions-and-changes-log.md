@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2024 Jan 22)
 
-* __ds9.write_polygon_region__ - write a ds9 region file with multiple polygon lines 
+* __ds9.write_polygon_region__ - write a ds9 region file with multiple polygon lines (ds9.write_region does not produce good enough polygon files)
 
 ## Eran Ofek (2024 Jan 18)
 
