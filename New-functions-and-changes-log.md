@@ -6,12 +6,15 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2024
 
+## Sasha Krassilchtchikov (2024 Jan 22)
+
+* __ds9.write_polygon_region__ - write a ds9 region file with multiple polygon lines 
+
 ## Eran Ofek (2024 Jan 18)
 
 * In ImageComponent - added an IsFFT property.
 * __AstroDiff__ - class for storing subtraction images (main file only).
 * __pipeline.DemonLAST.prep_zSpecial__ - (static) prep a zSpecialInst.txt file from a list.
-
 
 ## Sasha Krassilchtchikov (2024 Jan 17)
 
