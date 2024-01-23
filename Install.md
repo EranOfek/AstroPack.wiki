@@ -20,7 +20,7 @@ cd AstroPack.git
 git checkout dev1
 ```
 
-# startp file
+# startup file
 
 matlab startup file allows for running a set of commands on matlab startup. MATLAB will automatically look for a startup.m file in its default search path, and execute this file.
 As part of AstroPack we maintain our recomended startup file. This file is available in: AstroPack/matlab/startup/startup.m
