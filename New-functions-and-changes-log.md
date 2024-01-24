@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2024
 
+## Arie Blumenzweig (2024 Jan 24)
+
+* Added startup for running the LAST pipeline in batch mode (`startup/startBatchLASTPipeline.m`).  Used to initiate the last-pipeline service.
+
 ## Sasha Krassilchtchikov (2024 Jan 22)
 
 * __ds9.write_polygon_region__ - write a ds9 region file with multiple polygon lines (ds9.write_region does not produce good enough polygon files)
