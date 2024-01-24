@@ -10,6 +10,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Jan 18)
 
 * __imProc.mask.maskNaN__ - Mask NaN pixels in the bit mask image.
+* __imUtil.image.normalize__ - Additive and multiplicative normalization of an image.
+
 
 ## Arie Blumenzweig (2024 Jan 24)
 
