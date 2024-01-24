@@ -14,7 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * In __ImageComponent__ - added an IsFFT property.
 * __AstroDiff__ - class for storing subtraction images (main file only).
-* __pipeline.DemonLAST.prep_zSpecial__ - (static) prep a zSpecialInst.txt file from a list.
+* __pipeline.DemonLAST.prep\_zSpecial__ - (static) prep a zSpecialInst.txt file from a list.
 
 ## Sasha Krassilchtchikov (2024 Jan 17)
 
