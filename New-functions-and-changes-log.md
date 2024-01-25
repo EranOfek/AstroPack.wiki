@@ -11,7 +11,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __imProc.mask.maskNaN__ - Mask NaN pixels in the bit mask image.
 * __imUtil.image.normalize__ - Additive and multiplicative normalization of an image.
-
+* __FileNames/selectByDate__ - Select entries by JD in some range.
 
 ## Arie Blumenzweig (2024 Jan 24)
 
