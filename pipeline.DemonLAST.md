@@ -126,3 +126,14 @@ The main function allows the user to control which data products will be saved, 
 * SaveMergedCat - A logical indicating if to write the visit merged catalog. Default is true.
 * SaveMergedMat - A logical indicating if to write the visit merged matrices (hdf5 file). Default is true.
 * SaveAsteroids - A logical indicating if to write the visit asteroid search results (mat file). Default is true.
+
+## Running as a service
+
+The pipeline should be execute as a LINUX service outside of matlab. The following commands can be used for status, start, stop.
+Note that each LAST computer should run two pipelines named last-pipeline1 and last-pipeline2.
+Do not use these commands, unless you know what you are doing.
+```matlab
+systemctl status last-pipeline1
+systemctl start last-pipeline1
+systemctl stop last-pipeline1
+```
