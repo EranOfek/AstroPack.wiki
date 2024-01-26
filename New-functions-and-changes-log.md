@@ -12,6 +12,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.mask.maskNaN__ - Mask NaN pixels in the bit mask image.
 * __imUtil.image.normalize__ - Additive and multiplicative normalization of an image.
 * __FileNames/selectByDate__ - Select entries by JD in some range.
+* __pipeline.last.pointingModel_Solve__ - Perform astrometric solution to a list of images and keep the data needed for pointing model.
+* __pipeline.last.pointingModel_Write__ - Write the results of pointingModel_Solve into a configuration file.
 
 ## Arie Blumenzweig (2024 Jan 24)
 
