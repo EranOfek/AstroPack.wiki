@@ -21,6 +21,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroDiff/estimateBackVar__ - Estimate global background and variance of New and Ref images.
 * __AstroDiff/replaceNaN__ - Replace NaN pixels in New and Ref with Back value or other value.
 * __AstroDiff/subtractionD__ - Calculate ZOGY D images and its PSF Pd.
+* __AstroDiff/subtractionS__ - Given D and Pd, populate S and S_hat.
 
 
 ## Arie Blumenzweig (2024 Jan 24)
