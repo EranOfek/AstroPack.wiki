@@ -7,13 +7,21 @@ __Important__: When editing this page please follow the format used without chan
 # Jan 2024
 
 
-## Eran Ofek (2024 Jan 18)
+## Eran Ofek (2024 Jan 26)
 
 * __imProc.mask.maskNaN__ - Mask NaN pixels in the bit mask image.
 * __imUtil.image.normalize__ - Additive and multiplicative normalization of an image.
 * __FileNames/selectByDate__ - Select entries by JD in some range.
 * __pipeline.last.pointingModel_Solve__ - Perform astrometric solution to a list of images and keep the data needed for pointing model.
 * __pipeline.last.pointingModel_Write__ - Write the results of pointingModel_Solve into a configuration file.
+* __AstroDiff__ class - A class for ZOGY and Translient image subtraction.
+* __AstroDiff/AstroDiff__ - Constructor for the AstroDiff class. Including setters/getters.
+* __AstroDiff/register__ - Register the New and Ref images in AstroDiff using their WCS.
+* __AstroDiff/estimateFnFr__ - Estimate Fn/Fr (flux matching) and return matching factors such that Fn=1.
+* __AstroDiff/estimateBackVar__ - Estimate global background and variance of New and Ref images.
+* __AstroDiff/replaceNaN__ - Replace NaN pixels in New and Ref with Back value or other value.
+* __AstroDiff/subtractionD__ - Calculate ZOGY D images and its PSF Pd.
+
 
 ## Arie Blumenzweig (2024 Jan 24)
 
