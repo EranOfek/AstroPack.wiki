@@ -157,7 +157,7 @@
 # Virtual observatory and catalogs
 
    * [Virtual observatory and catalogs]
-      * [The VO package]
+      * [The VO package](https://github.com/EranOfek/AstroPack/wiki/VO)
       * [The cats package](https://github.com/EranOfek/AstroPack/wiki/cats)
       * [The catsHTM package](https://github.com/EranOfek/AstroPack/wiki/catsHTM)
 
