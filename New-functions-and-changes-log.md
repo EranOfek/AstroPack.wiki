@@ -9,7 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2024 Jan 28)
 
 * __Installer__ - a database of Chandra ACIS PSFs (pre-generated with the MIT/MARX tool by M. Soumagnac)
-* __VO.Chandra.processChandraPSF__ - a technical tool to convert MARX PSFs into a .mat object (for each ACIS chip)
+* __VO.Chandra.processChandraPSF__ - a technical tool to convert 256 MARX PSF tables into a single .mat object (for each ACIS chip)
 * __VO.Chandra.getACIS_PSF__ - for a given position and roll angle on a given Chandra/ACIS chip, get a Chandra/ACIS PSF (at mono energy or spectrum-weighted)  
 
 ## Eran Ofek (2024 Jan 26)
