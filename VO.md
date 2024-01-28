@@ -32,7 +32,9 @@ Currently, the following sub-packages are available:
 # Examples
 
 ```matlab
-% get a MARX-simulated Chandra ACIS PSF at mono energy or spectrum-weighted
+% get a MARX-simulated Chandra/ACIS PSF at mono energy or spectrum-weighted 
+% for a given position and roll angle on a given Chandra/ACIS chip (detector), 
+% whose number is the first argument of the function:
 P = VO.Chandra.getACIS_PSF(0, 'Energy', 2.5, 'PosX', 124, 'PosY', 876); 
 %
 RollAngle = 53; 
