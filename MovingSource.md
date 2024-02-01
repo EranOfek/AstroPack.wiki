@@ -62,5 +62,5 @@ UNK = isnan(Dist);
 Report = MP.reportMPC;
 
 % blink and report
-[Report,Res] = MS.blink;
+[Report,Res] = MP.blink;
 ```
