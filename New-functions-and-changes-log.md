@@ -4,6 +4,17 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Feb 2024
+
+## Eran Ofek (2024 Feb 01)
+
+* __AstroZOGY__ - AstroZOGY was created and separated from AstroDiff.
+* __AstroZOGY/subtractionD__ - Calculate ZOGY D images and its PSF Pd.
+* __AstroZOGY/subtractionS__ - Given D and Pd, populate S and S_hat.
+* __AstroZOGY/translient__ - Apply translient image subtraction to New and Ref in AstroFiff object.
+* __AstroZOGY/knkr__ - Return kn_hat, kr_hat, kn, kr.
+* __AstroZOGY/
+
 # Jan 2024
 
 ## Sasha Krassilchtchikov (2024 Jan 28)
@@ -26,8 +37,6 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroDiff/estimateFnFr__ - Estimate Fn/Fr (flux matching) and return matching factors such that Fn=1.
 * __AstroDiff/estimateBackVar__ - Estimate global background and variance of New and Ref images.
 * __AstroDiff/replaceNaN__ - Replace NaN pixels in New and Ref with Back value or other value.
-* __AstroDiff/subtractionD__ - Calculate ZOGY D images and its PSF Pd.
-* __AstroDiff/subtractionS__ - Given D and Pd, populate S and S_hat.
 
 ## Arie Blumenzweig (2024 Jan 24)
 
