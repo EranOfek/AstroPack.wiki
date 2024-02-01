@@ -11,6 +11,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroZOGY__ - AstroZOGY was created and separated from AstroDiff.
 * __AstroZOGY/subtractionD__ - Calculate ZOGY D images and its PSF Pd.
 * __AstroZOGY/subtractionS__ - Given D and Pd, populate S and S_hat.
+* __AstroZOGY/subAsFunFn__ - Return statistics of D image as a function of Fr.
 * __AstroZOGY/translient__ - Apply translient image subtraction to New and Ref in AstroFiff object.
 * __AstroZOGY/knkr__ - Return kn_hat, kr_hat, kn, kr.
 * __AstroZOGY/__
