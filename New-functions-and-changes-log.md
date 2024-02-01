@@ -13,7 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroZOGY/subtractionS__ - Given D and Pd, populate S and S_hat.
 * __AstroZOGY/translient__ - Apply translient image subtraction to New and Ref in AstroFiff object.
 * __AstroZOGY/knkr__ - Return kn_hat, kr_hat, kn, kr.
-* __AstroZOGY/
+* __AstroZOGY/__
 
 # Jan 2024
 
