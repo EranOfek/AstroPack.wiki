@@ -24,10 +24,39 @@ git checkout dev1
 
 matlab startup file allows for running a set of commands on matlab startup. MATLAB will automatically look for a startup.m file in its default search path, and execute this file.
 As part of AstroPack we maintain our recomended startup file. This file is available in: AstroPack/matlab/startup/startup.m
-IMPORTANT: Do not modify this file.
 
-If you want to use this startup file, then copy it to the default matlab path (e.g., user dir, or ~/matlab/) and edit it.
-However, the best option is to call this startup file (with arguments) from an external startup file.
+__IMPORTANT__:
+* Do not modify this file.
+* The location of this file is not in the matlab search path.
+
+There are several options on how to use the startup file:
+
+__Recomended option__ : In your ~/matlab directory (or analog windows dir, which is in the default MATLAB path)
+create (or use your existing) startup.m file. Your startup file should include the following lines:
+```matlab
+% LINUX/MAC case:
+PWD = pwd;
+HomeDir = getenv('HOME');
+cd(sprintf('%/smatlab/AstroPack/matlab/startup/',HomeDir);
+
+% Edit if needed : the location of the AstroPack dir:
+AstroPack_BasePath = sprintf('%/smatlab/AstroPack',HomeDir);
+% Edit if needed : the location of the data dir (used by the Installer to install additional catalogs):
+AstroPack_DataPath = sprintf('%/smatlab/data',HomeDir);
+% Edit if needed : the location of the catsHTM dir (optional)
+AstroPack_CatsHTMPath = '/home/eran/catsHTM';
+
+startup('AstroPack_BasePath',AstroPack_BasePath, 'AstroPack_DataPath', AstroPack_DataPath, 'AstroPack_CatsHTMPath', AstroPack_CatsHTMPath);
+cd(PWD)
+
+% This code can be adapted to Windows by changing the relevant dir names.
+```
+
+Other options:
+1. Build your own startup file
+2. Copy the AstroPack startup file to your matlab dir and edit.
+
+
 The startup main function is to:
 * Add several AstroPack directories to the search path (using the addpath command).
 * Set the default axes fonts and their size.
