@@ -120,13 +120,21 @@ To calculate the ephemeris for a Geocentric or Topocentric observer:
 OrbEl = celestial.OrbitalEl.loadSolarSystem([],9804);
 JD = celestial.time.julday([9 9 2021]);
 % Generate ephemeris for a Geocentric observer, for a single asteroid at multiple times:
-Cat = ephem(OrbEl, JD +(1:1:100)');
+% using Kepler equation
+Cat = celestial.ephem.ephemKepler(OrbEl, JD +(1:1:100)');
 
 % load all numbered asteroids:
 OrbEl = celestial.OrbitalEl.loadSolarSystem('num');
 RAD = 180./pi;
 % Calculate ephemeris for all asteroids at a given time for a topocentric observer:
-CatE = ephem(OrbEl, JD, 'GeoPos',[35./RAD 30./RAD 415],'MaxIterLT',2,'IncludeMag',false);
+% using Kepler equation:
+CatE = celestial.ephem.ephemKepler(OrbEl, JD, 'GeoPos',[35./RAD 30./RAD 415],'MaxIterLT',2,'IncludeMag',false);
+
+% There are several function for direct integration (much more accurate).
+% For example, for multiple object at a single time:
+OrbEl = celestial.OrbitalEl.loadSolarSystem('merge');
+JD = 2460000;
+Result = celestial.ephem.ephemKeplerMultiObj(OrbEl, JD)
 
 ```
 
