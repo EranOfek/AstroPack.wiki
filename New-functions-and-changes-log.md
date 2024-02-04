@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroZOGY/translient__ - Apply translient image subtraction to New and Ref in AstroFiff object.
 * __AstroZOGY/knkr__ - Return kn_hat, kr_hat, kn, kr.
 * __AstroZOGY/subtractionScorr__ - Calculate the ZOGY Scorr statistics - S corrected for source noise and astrometric noise.
+* __io.files.dirDir__ - dir function for directories only without '..' and '.'.
 
 
 # Jan 2024
