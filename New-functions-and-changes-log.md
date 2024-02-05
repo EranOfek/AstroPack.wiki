@@ -18,6 +18,8 @@ __Important__: When editing this page please follow the format used without chan
 * __io.files.dirDir__ - dir function for directories only without '..' and '.'.
 * __pipeline.DemonLAST/moveRaw2New_AndDeleteProc__ - Move raw images back to new/ dir and delete the proc/ dir.
 * __imProc.dark.isBiasDark__ - Check and validate that a set of images in an AstroImage object are bias or dark images.
+* __pipeline.DemonLAST/checkMasterDark__ - Check if MasterDark image is good.
+* __pipeline.DemonLAST/checkMasterFlat__ - Check if MasterFlat image is good.
 
 
 # Jan 2024
