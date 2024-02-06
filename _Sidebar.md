@@ -32,6 +32,7 @@
       * [AstroTable class](https://github.com/EranOfek/AstroPack/wiki/AstroTable)
       * [AstroCatalog class](https://github.com/EranOfek/AstroPack/wiki/AstroCatalog)
       * [MatchedSources class](https://github.com/EranOfek/AstroPack/wiki/MatchedSources)
+      * [AstroZOGY class](https://github.com/EranOfek/AstroPack/wiki/AstroZOGY)
       * [FileNames](https://github.com/EranOfek/AstroPack/wiki/FileNames)
       * [FITS and ImageIO]
       * [MovingSource](https://github.com/EranOfek/AstroPack/wiki/MovingSource)
