@@ -3,7 +3,7 @@
 The imUtil.properSub package contains basic function for proper image subtraction (<a href="https://ui.adsabs.harvard.edu/abs/2016ApJ...830...27Z/abstract">Zacky, Ofek, and Gal-Yam 2016</a>; hereafter ZOGY).
 
 The tools implement the basic ZOGY routines as well as the Translient algorithm (in prep.).
-The high level functions are available as part as the <a href="https://github.com/EranOfek/AstroPack/wiki/AstroZOGY">AstroZOGY</a> class.
+More information, as well as a description of the high-level class for image subtraction, is available in the <a href="https://github.com/EranOfek/AstroPack/wiki/AstroZOGY">AstroZOGY</a> class page.
 
 A common feature of almost all functions is that they can work on cube image inputs, in which the image index is in the 3rd dimension. In this case, the output will be calculated for each image in the cube.
 
