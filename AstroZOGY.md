@@ -27,9 +27,9 @@ Here we assume that the images are registered and flux-matched.
 
 We would like to seperate between the following two hypothesis:
 
-$\mathcal{H}_0 & : \vec{q}=\vec{p}$
+$H_0 : \vec{q}=\vec{p}$
 
-$\mathcal{H}_1 & : \vec{q}\neq \vec{p}$
+$H_1 : \vec{q}\neq \vec{p}$
 
 
 
