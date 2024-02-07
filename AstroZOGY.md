@@ -18,9 +18,18 @@ and in turn, leads to false alarms in transient detection;
 
 Our model for the reference image ($R$) and the new image ($N$) is given by:
 
-$R = (T + \alpha_r\delta_{\vec{q}})\otimes P_r + \epsilon_r, \label{eq:model_R}$
+$R = (T + \alpha_r\delta_{\vec{q}})\otimes P_r + \epsilon_r$
 
-$N = (T + \alpha_n\delta_{\vec{p}})\otimes P_n + \epsilon_n. \label{eq:model_N}$
+$N = (T + \alpha_n\delta_{\vec{p}})\otimes P_n + \epsilon_n$
+
+Here $P$ denotes the PSF, $\epsilon$ is i.i.d. noise, $\delta$ is the Dirac delta function at position $\vec{p}$ or $\vec{q}$.
+Here we assume that the images are registered and flux-matched.
+
+We would like to seperate between the following two hypothesis:
+
+$\mathcal{H}_0 & : \vec{q}=\vec{p}$
+
+$\mathcal{H}_1 & : \vec{q}\neq \vec{p}$
 
 
 
