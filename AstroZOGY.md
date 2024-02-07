@@ -17,10 +17,10 @@ and in turn, leads to false alarms in transient detection;
 
 
 Our model for the reference image ($R$) and the new image ($N$) is given by:
-\begin{eqnarray}
-R = (T + \alpha_r\delta_{\vec{q}})\otimes P_r + \epsilon_r, \label{eq:model_R}\\
-N = (T + \alpha_n\delta_{\vec{p}})\otimes P_n + \epsilon_n. \label{eq:model_N}
-\end{eqnarray}
+
+$R = (T + \alpha_r\delta_{\vec{q}})\otimes P_r + \epsilon_r, \label{eq:model_R}$
+
+$N = (T + \alpha_n\delta_{\vec{p}})\otimes P_n + \epsilon_n. \label{eq:model_N}$
 
 
 
