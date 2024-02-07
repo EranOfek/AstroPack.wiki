@@ -2,10 +2,26 @@
 
 AstroZOGY (inherits from AstroDiff, which by itself inherits from <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a>), is a container for the New and Ref images as well the ZOGY D image.
 
-## Background to ZOGY
+## ZOGY Background
 
 
-## Background to Translient
+## Translient Background
+
+Translient (Translational transient) is a hypothesis-testing method for detecting source motion between a reference and new images.
+Detection and measurement of sub-pixel motions of sources in astronomical images 
+is required for two major science cases: 
+(i) Detecting motion due to any kind of astrometric noise, or astrophysical motion,
+that leads to subtraction artifacts seen in image differencing methods,
+and in turn, leads to false alarms in transient detection;
+(ii) Measuring astrophysical motion.
+
+
+Our model for the reference image ($R$) and the new image ($N$) is given by:
+\begin{eqnarray}
+R = (T + \alpha_r\delta_{\vec{q}})\otimes P_r + \epsilon_r, \label{eq:model_R}\\
+N = (T + \alpha_n\delta_{\vec{p}})\otimes P_n + \epsilon_n. \label{eq:model_N}
+\end{eqnarray}
+
 
 
 # AstroDiff and AstroZOGY
