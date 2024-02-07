@@ -33,7 +33,7 @@ $H_1 : \vec{q}\neq \vec{p}$
 
 In <a href="">Springer et al. (2024)</a> we use the Neyman-Pearson lemma to derive the Translient statistics:
 
-$Z^2(x, y) = \vert\vert\Im\left\{ \mathcal{F}^{-1} \left[\frac{4\pi\vec{k}}{m}\frac{\bar{\widehat{P}}_n \bar{\widehat{P}}_r(\widehat{P}_n\widehat{R} - \widehat{P}_r \widehat{N}{|\widehat{P}_r|^2\sigma_n^2 + |\widehat{P}_n|^2\sigma_r^2} \right] \right\} \vert\vert^2$
+$Z^2(x, y) = \vert\vert Im \left\{ F^{-1} \left[\frac{4\pi\vec{k}}{m}\frac{\bar{\widehat{P}}_n \bar{\widehat{P}}_r(\widehat{P}_n\widehat{R} - \widehat{P}_r \widehat{N}{|\widehat{P}_r|^2\sigma_n^2 + |\widehat{P}_n|^2\sigma_r^2} \right] \right\} \vert\vert^2$
 
 
 # AstroDiff and AstroZOGY
