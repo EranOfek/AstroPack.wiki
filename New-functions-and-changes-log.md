@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2024
 
-## Eran Ofek (2024 Feb 01)
+## Eran Ofek (2024 Feb 08)
 
 * __AstroZOGY__ - AstroZOGY was created and separated from AstroDiff.
 * __AstroZOGY/subtractionD__ - Calculate ZOGY D images and its PSF Pd.
@@ -20,7 +20,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.dark.isBiasDark__ - Check and validate that a set of images in an AstroImage object are bias or dark images.
 * __pipeline.DemonLAST/checkMasterDark__ - Check if MasterDark image is good.
 * __pipeline.DemonLAST/checkMasterFlat__ - Check if MasterFlat image is good.
-
+* __timeSeries.period.period_nufft__ - Normalized classical power spectrum calculated using nufft. Return results are equivalent to period_normnl, but much faster.
 
 # Jan 2024
 
