@@ -33,7 +33,8 @@ $H_1 : \vec{q}\neq \vec{p}$
 
 In <a href="">Springer et al. (2024)</a> we use the Neyman-Pearson lemma to derive the Translient statistics $Z^{2}$.
 
-$Z^{2} = \vert\vert \widehat{Z}   \vert\vert^{2}$
+$Z^{2} = \vert\vert \Im \left\{ F^{-1} \left[  \right} \right]   \widehat{Z}   \vert\vert^{2}$
+
 
 
 
