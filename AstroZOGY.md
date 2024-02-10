@@ -69,9 +69,9 @@ Additional AstroImage properties are listed in the AstroImage class page.
 
 Numerical properties containing additional information:
  
-* Fn
-* Fr
-* Fd
+* Fn - Flux normalization factor for the New image. By default, this is set to 1 (i.e., Ref is scaled to New). The getter of this function will populate it (and Fr) using the zero-point information from the header. The zero point header keyword is defined as an input arguments of the estimateFnFr function. By default the header keyword name in which the zero point is searched is 'PH_ZP' and it is assumed to be in units of magnitudes.
+* Fr - Flux normalization factor for the Ref image.
+* Fd - 
 * BackN
 * BackR
 * VarN
