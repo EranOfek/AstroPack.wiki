@@ -26,15 +26,40 @@ Taking the Fourier transform (denoted by hat) of this expression, one can write 
 
 $\widehat{k} = \frac{\widehat{N}}{\widehat{R}} $
 
-Alternatively, this is equivalent to writing a system of linear equations for $k$.
+The main problem with the last expression is that it is numerically unstable (i.e., de-convolution). In other words, it involves division by zero at low frequencies, where $\widehat{R}$ approaches to zero.
+Alarad and Lupton (1998) and Bramich (2006) solved this problem by regularizing the problem.
+For example, Alard and Lupton forced the $k$ kernel to be a linear combination of Gaussians and solved for it using linear least squares, 
+while Bramich used linear least squares to find the pixelized $k$ in a finite stamp.
 
+Gal-Yam (2002) proposed a different solution:
 
+$N \otimes P_{r} - R \otimes P_{n} \approx 0$.
 
+The nice feature of this solution is that it does not involve de-convolution, and its anti-symmetric (i.e., the assumption that $P_{r}$ is sharper, compared to $P_{n}$, in all axes, can be relaxed).
+In fact, one can see that there are an infinite number of solutions to this problem of the form:
+$N \otimes k_{n} - R \otimes k_{r} \approx 0$.
 
+Where, for each $k_{n}$ one can find an appropriate $k_{r}$.
 
+These methods suffer from several issues:
+(1) They lack proof of optimality - i.e., it is not clear which method is better.
+(2) The classical methods are not anti-symmetric. I.e., one can not exchange the role of $R$ and $N$.
+(3) The error propagation suggested by these methods was partial. This results in an underestimation of the noise in the subtraction image.
+(4) Except for the Gal-Yam method, these methods are numerically unstable, which may cause subtraction artifacts.
+(5) Except for the Gal-Yam method, these methods require linear least squares which is slow.
 
 
 ## ZOGY
+
+In Zackay et al. (2016; ZOGY) formalism, the problem of transient detection is approached via simple hypothesis testing, for which an optimal solution is known (Neyman & Pearson 1934) - specifically, the likelihood ratio test.
+
+Specifically, we are interested in separating between the two following hypotheses:
+For both hypotheses: $R= T\otimes P_{r} + \epsilon_{r}$.
+
+$H_0 : N = T\otimes P_{n} + \epsilon_{n}$,
+
+$H_1 : N = T\otimes P_{n} + \alpha \delta_{q} \otimes P_{n} + \epsilon_{n}$.
+
 
 
 ## Translient
@@ -57,7 +82,7 @@ $N = (T + \alpha_n\delta_{\vec{p}})\otimes P_n + \epsilon_n$
 Here $P$ denotes the PSF, $\epsilon$ is i.i.d. noise, $\delta$ is the Dirac delta function at position $\vec{p}$ or $\vec{q}$.
 Here we assume that the images are registered and flux-matched.
 
-We would like to seperate between the following two hypothesis:
+We would like to separate the following two hypotheses:
 
 $H_0 : \vec{q}=\vec{p}$
 
