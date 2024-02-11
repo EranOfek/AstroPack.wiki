@@ -11,7 +11,7 @@ Here $T$ is the true image of the sky, which is generally unknown,
 $\otimes$ is the convolution operator,
 $F$ is the flux normalization of the images,
 $P_{n}$ and $P_{r}$ is the PSF of the New and Reference images, respectively,
-and $\epslion$ corresponds to the noise.
+and $\epsilon$ corresponds to the noise.
 For simplicity, we will assume the noise is Gaussian and independent and identically distributed (i.i.d.).
 This assumption is usually correct in the background-noise-dominated regime, and later on we will discuss this assumption some more.
 
