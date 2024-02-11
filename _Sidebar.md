@@ -17,6 +17,7 @@
 * [Introduction to image processing]
    * [Dark & Flat calibration](https://github.com/EranOfek/AstroPack/wiki/Dark-and-Flat-calibration)
    * [Photometry](https://github.com/EranOfek/AstroPack/wiki/Photometry)
+   * [Image Subtraction](https://github.com/EranOfek/AstroPack/wiki/Image-Subtraction)
 
 ### Image processing classes
 
