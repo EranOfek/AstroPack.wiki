@@ -1,5 +1,37 @@
 # Introduction
 
+Image subtraction (differencing) is the method of choice for the detection of transients, variability, or motion, in the presence of a complicated background (e.g., galaxies, blended stars). We will refer to the pair of images we would like to subtract as New ($N$) and Reference ($R$).
+The image formation model is given by:
+
+$N = F_{n} T \otimes P_{n} + \epsilon_{n}$
+
+$R = F_{r} T \otimes P_{r} + \epsilon_{r}$
+
+Here $T$ is the true image of the sky, which is generally unknown,
+$\otimes$ is the convolution operator,
+$F$ is the flux normalization of the images,
+$P_{n}$ and $P_{r}$ is the PSF of the New and Reference images, respectively,
+and $\epslion$ corresponds to the noise.
+For simplicity, we will assume the noise is Gaussian and independent and identically distributed (i.i.d.).
+This assumption is usually correct in the background-noise-dominated regime, and later on we will discuss this assumption some more.
+
+For simplicity, we will assume that the images are background subtraction, and they were flux normalized such that $F_{n}=F_{r}=1$.
+Since in many case the PSF of the two images is not identical, simple subtraction of the two images is not useful.
+
+One of the first solutions to this problem was suggested by Phillips et al. - assuming that the PSF of the Reference image is sharper than the PSF of the New image over all axes, then we can look for a kernel $k$ that convolved with $R$ will mimic the appearance of $N$, such that:
+
+$N - R\otimes k \approx 0$.
+
+Taking the Fourier transform (denoted by hat) of this expression, one can write a simple expression for $k$:
+
+$\widehat{k} = \frac{\widehat{N}}{\widehat{R}} $
+
+Alternatively, this is equivalent to writing a system of linear equations for $k$.
+
+
+
+
+
 
 
 ## ZOGY
