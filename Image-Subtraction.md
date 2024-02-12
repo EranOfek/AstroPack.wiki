@@ -58,7 +58,14 @@ For both hypotheses: $R= T\otimes P_{r} + \epsilon_{r}$.
 
 $H_0 : N = T\otimes P_{n} + \epsilon_{n}$,
 
-$H_1 : N = T\otimes P_{n} + \alpha \delta_{q} \otimes P_{n} + \epsilon_{n}$.
+$H_1 : N = T\otimes P_{n} + \alpha \delta_{q} \otimes P_{n} + \epsilon_{n}$,
+
+where $\delta_{q}$ is a delta function at position $q$ (the new source we are interested in detecting),
+and $\alpha$ is the source flux.
+Although there are two free parameters ($q$ and $\alpha$), the hypothesis is simple (see ZOGY for details).
+The likelihood is function is given by:
+
+$L(q,\alpha) = \frac{ P(N, R\vert H_{0} }{ P(N, R\vert H_{1}} $
 
 
 
