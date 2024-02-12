@@ -65,7 +65,11 @@ and $\alpha$ is the source flux.
 Although there are two free parameters ($q$ and $\alpha$), the hypothesis is simple (see ZOGY for details).
 The likelihood is function is given by:
 
-$L(q,\alpha) = \frac{ P(N, R\vert H_{0} }{ P(N, R\vert H_{1}} $
+$L(q,\alpha) = \frac{ P(N, R\vert H_{0}) }{ P(N, R\vert H_{1})} $.
+
+After some algebra (see ZOGY, Appendix A), we can write, the optimal statistics for source detection:
+
+
 
 
 
