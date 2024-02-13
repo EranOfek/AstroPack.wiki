@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2024
 
-## Eran Ofek (2024 Feb 08)
+## Eran Ofek (2024 Feb 13)
 
 * __AstroZOGY__ - AstroZOGY was created and separated from AstroDiff.
 * __AstroZOGY/subtractionD__ - Calculate ZOGY D images and its PSF Pd.
