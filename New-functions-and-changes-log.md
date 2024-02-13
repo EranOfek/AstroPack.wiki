@@ -24,7 +24,7 @@ __Important__: When editing this page please follow the format used without chan
 * __Component/insertPropVal__ - Insert a value in property for all elements of object.
 * __timeSeries.stat.searchFlares__ - Search flares and eclipses in equally spaced time series.
 * __MatchedSiurces/searchFlares__ - Search flares using timeSeries.stat.searchFlares.
-
+* __pipeline.DemonLAST/prepListOfProcVisits__ - Prepare a list of all processed visits.
 
 # Jan 2024
 
