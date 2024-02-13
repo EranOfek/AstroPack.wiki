@@ -21,6 +21,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.DemonLAST/checkMasterDark__ - Check if MasterDark image is good.
 * __pipeline.DemonLAST/checkMasterFlat__ - Check if MasterFlat image is good.
 * __timeSeries.period.period_nufft__ - Normalized classical power spectrum calculated using nufft. Return results are equivalent to period_normnl, but much faster.
+* __Component/insertPropVal__ - Insert a value in property for all elements of object.
 
 # Jan 2024
 
