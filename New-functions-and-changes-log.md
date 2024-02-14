@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2024
 
+## Sasha Krassilchtchikov (2024 Feb 14)
+
+* __astro.extinction.sky_ebv_new__ - a new Galactic extinction map of Gontcharov et al. (astro-ph:2402.06474) <br>
+**NB**: to use it, one'd need to copy the database and its interface function to ~/matlab/data/+cats/+maps/ 
+
 ## Eran Ofek (2024 Feb 13)
 
 * __AstroZOGY__ - AstroZOGY was created and separated from AstroDiff.
