@@ -34,6 +34,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.find.findListsOfConsecutiveTrue__ - Given a vector of logicals, return a cell array of all lists of consecutive true found in the vector.
 * __MatchedSources/countNotNanEpochs__ - Count the number of not NaN epochs per source.
 * __timeSeries.period.getFreq__ - Given times, get a frequency vector, over which it is recommended to search for periodicity.
+* __AstroDiff/cutouts__ - Create cutouts of images around coordinates.
+
 
 # Jan 2024
 
