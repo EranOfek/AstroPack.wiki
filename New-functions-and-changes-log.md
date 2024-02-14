@@ -25,6 +25,9 @@ __Important__: When editing this page please follow the format used without chan
 * __timeSeries.stat.searchFlares__ - Search flares and eclipses in equally spaced time series.
 * __MatchedSiurces/searchFlares__ - Search flares using timeSeries.stat.searchFlares.
 * __pipeline.DemonLAST/prepListOfProcVisits__ - Prepare a list of all processed visits.
+* __tools.find.findListsOfConsecutiveTrue__ - Given a vector of logicals, return a cell array of all lists of consecutive true found in the vector.
+
+
 
 # Jan 2024
 
