@@ -35,7 +35,7 @@ __Important__: When editing this page please follow the format used without chan
 * __MatchedSources/countNotNanEpochs__ - Count the number of not NaN epochs per source.
 * __timeSeries.period.getFreq__ - Given times, get a frequency vector, over which it is recommended to search for periodicity.
 * __AstroDiff/cutouts__ - Create cutouts of images around coordinates.
-
+* __MovingSource/summary__ - Get summary for all the moving sources.
 
 # Jan 2024
 
