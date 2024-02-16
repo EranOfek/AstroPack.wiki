@@ -69,7 +69,7 @@ $L(q,\alpha) = \frac{ P(N, R\vert H_{0}) }{ P(N, R\vert H_{1})} $.
 
 After some algebra (see ZOGY, Appendix A), we can write, the optimal statistics for source detection:
 
-$ \widehat{S} = \widehat{\frac{1}{\alpha} L} = \frac{}{} $
+$ \widehat{S} = \widehat{\frac{1}{\alpha} L} = \frac{1}{1}$
 
 
 
