@@ -73,7 +73,7 @@ $\widehat{S} = \widehat{\frac{1}{\alpha} L} = \widehat{D} \bar{\widehat{P}}_{D}$
 
 Where $D$ (the proper subtraction image) is given by:
 
-$D= \frac{\widehat{P}_{R} \widehat{N} - \widehat{P}_{N} \widehat{R} }{\sqrt{ \sigma^{2}_{N} |\widehat{P}_{R}^{2}| + \sigma^{2}_{R} |\widehat{P}_{N}^{2}|  }}
+$D= \frac{\widehat{P}_{R} \widehat{N} - \widehat{P}_{N} \widehat{R} }{\sqrt{ \sigma^{2}_{N} \vert\widehat{P}_{R}\vert^{2} + \sigma^{2}_{R} \vert\widehat{P}_{N}\vert^{2}  }}
 
 
 
