@@ -71,6 +71,9 @@ After some algebra (see ZOGY, Appendix A), we can write, the optimal statistics 
 
 $\widehat{S} = \widehat{\frac{1}{\alpha} L} = \widehat{D} \bar{\widehat{P}}_{D}$
 
+Where $D$ (the proper subtraction image) is given by:
+
+$D= \frac{\widehat{P}_{R} \widehat{N} - \widehat{P}_{N} \widehat{R} }{\sqrt{ \sigma^{2}_{N} |\widehat{P}_{R}^{2}| + \sigma^{2}_{R} |\widehat{P}_{N}^{2}|  }}
 
 
 
