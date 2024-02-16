@@ -78,7 +78,7 @@ $D=\frac{\widehat{P}_{r} \widehat{N} - \widehat{P}_{n} \widehat{R}}{\sqrt{\sigma
 
 and the PSF of the difference image:
 
-$\widehat{P}_{D} = \frac{\widehat{P}\_{r}\widehat{P}\_{n}}{\sqrt{\sigma_{n}^{2} |\widehat{P}\_{r}|^{2} + \sigma_{r}^{2} |\widehat{P}\_{n}|^{2}}}$
+$\widehat{P}_{D} = \frac{\widehat{P}_r\widehat{P}_n}{\sqrt{\sigma_{n}^{2} |\widehat{P}_r|^{2} + \sigma_{r}^{2} |\widehat{P}_n|^{2}}}$
 
 $\widehat{P}_{D} = \frac{\widehat{P}\widehat{P}}{1}$
 
