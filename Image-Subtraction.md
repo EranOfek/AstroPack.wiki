@@ -80,7 +80,7 @@ and the PSF of the difference image:
 
 $\widehat{P}_{D} = \frac{\widehat{P_r}\widehat{P_n}}{\sqrt{\sigma_{n}^{2} |\widehat{P_r}|^{2} + \sigma_{r}^{2} |\widehat{P_n}|^{2}}}$
 
-$\widehat{P}_{D} = \frac{\hat{P_{n}}\hat{P_{r}}}{1}$
+$\widehat{P}_{D} = \frac{\hat{P} _n\hat{P} _r}{1}$
 
 
 
