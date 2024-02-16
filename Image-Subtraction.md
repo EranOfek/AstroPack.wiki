@@ -81,7 +81,18 @@ and the PSF of the difference image:
 
 $\widehat{P} _D = \frac{\widehat{P} _r \widehat{P} _n}{\sqrt{\sigma_{n}^{2} |\widehat{P} _r |^{2} + \sigma_{r}^{2} |\widehat{P} _n |^{2}}}$
 
+### Properties of $D$ and $S$
 
+$D$ and $S$ have several important properties:
+
+* They are numerically stable (no devision by zero), due to the fact that the denominator in their expressions converging to zero faster than their numerator.
+* They are anti-symmetric - i.e., one can exchange the role of $R$ and $N$ and get the same value with the opposite sign.
+* The pair $D$ and $P_D$ are sufficient statistics, meaning that they can be used for any statistical question on the difference between $R$ and $N$ without lose of information.
+* $S$ is the optimal statistics for source detection under the following assumptions: (i) the image is in the background-noise dominated regime; (ii) The registration and flux matching are perfect; and (iii) the PSFs of $N$ and $R$ are known.
+* Since the expressions for $D$ and $S$ involve only simple operators and the fast Fourier transform, their calculation is very fast.
+
+
+### Problems with the assumptions
 
 
 ## Translient
