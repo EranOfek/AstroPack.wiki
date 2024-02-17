@@ -156,6 +156,6 @@ $Z^{2}$ distributed like $\chi^{2}$ distribution with two degrees of freedom.
 
 Therefore, Translient provides an optimal method to tell if some subtraction artifact is due to flux variability or due to motion.
 This can be achived by comparing $S^{2}+1$ to $Z^{2}$ (i.e., $Z^{2} distributed like $\chi^{2}$ distribution with two degrees of freedom, while $S^{2}$ distributed like $\chi^{2}$ distribution with one degree of freedom).
-If $Z^{2}>S^{2}+1$, then the motion model for the source is more likely, while if $Z^{2}<S^{2}+1$, then the flux variability/transient model is more likely.
+If $Z^{2}>S^{2}+1$, then the motion model for the source is more likely, while if $S^{2}+1>Z^{2}$, then the flux variability/transient model is more likely.
 In other words, the Translient algorithm provides a solution to the non-perfect registration of astronomical images.
 
