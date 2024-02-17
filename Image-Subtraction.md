@@ -113,11 +113,9 @@ In practice, the breakdown of this assumption is unavoidable for several reasons
 typically larger than the measurement error due to the Poisson noise. Furthermore, these shifts 
 are correlated within the $<1$\,arcmin-size isoplanatic patch, meaning that in practice 
 the stars' positions are shifted, (almost) randomly, with respect to their mean position.
-(e.g., \citealt{Lindegren1980_AtmosphericScintilation_GroundBasedAstrometry, Shao+Colavita1992_AtmosphericScintilation_GroundBasedAstrometry, Ofek2019_Astrometry_Code}).
 (ii) Color refraction in the atmosphere or in a telescope, along with the variance of stars' colors, 
 introduces variations in the relative positions of stars,
-as a function of the airmass or the focal plane position, respectively 
-(see e.g., \citealt{Zackay+2016_ZOGY_ImageSubtraction}).
+as a function of the airmass or the focal plane position, respectively.
 (iii) Poisson errors are limiting the accuracy of image registration;
 and 
 (iv) Proper motion of astrophysical objects. 
