@@ -74,7 +74,7 @@ $\widehat{S} = \widehat{\frac{1}{\alpha} L} = \widehat{D} \bar{\widehat{P}}_{D}$
 Here $S$ is given by a matched filtering between two terms,
 where $D$ (the proper subtraction image) is given by:
 
-$\widehat{D}=\frac{\widehat{P} _{r} \widehat{N} - \widehat{P} _{n} \widehat{R}}{\sqrt{\eta}}$
+$\widehat{D}=\frac{\widehat{P} _{r} \widehat{N} - \widehat{P} _{n} \widehat{R}}{\sqrt{\sigma _{n}^{2} \vert\widehat{P} _{r}\vert ^{2} + \sigma _{r}^{2} \vert\widehat{P} _{n}\vert ^{2}}}$
 
 where
 $\eta = \sigma _{n}^{2} \vert\widehat{P} _{r}\vert ^{2} + \sigma _{r}^{2} \vert\widehat{P} _{n}\vert ^{2}$
