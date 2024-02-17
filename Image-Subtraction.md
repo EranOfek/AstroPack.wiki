@@ -91,10 +91,37 @@ $D$ and $S$ have several important properties:
 * Since the expressions for $D$ and $S$ involve only simple operators and the fast Fourier transform, their calculation is very fast.
 
 
-### Problems with the assumptions
+### Violation of the assumptions
+
+ZOGY, and for that matter all the past image subtraction methods, relies on several assumptions:
+
+* The images are Nyquist sampled. For most practical cases, the requirement is that the pixel scale is smaller than about FWHM/2.35.
+* The noise in the $R$ and $N$ images is Gaussian and i.i.d. This assumption is valid only in the background-noise-dominated case. For most astronomical images, this assumption is correct almost everywhere in the image, with the exception of bright stars (i.e., whose flux is larger than the variance of the background).
+* The flux matching is accurately known and the images are flux-matched.
+* The New and Reference image has the same wavelength response. Breakup of this assumption, due to e.g., atmosphere, will lead to the effective violation of the flux matching assumption.
+* The images are perfectly registered.
+* The PSF of the New and Reference images are accurately known.
+
+In the following sections, we discuss some solutions to some of the major problems listed here.
 
 
-## Translient
+## Translient and non-perfect registration
+
+Image subtraction methods assume perfect registration.
+In practice, the breakdown of this assumption is unavoidable for several reasons:
+(i) For ground-based observations atmospheric scintillation shifts the position of stars by an amount
+typically larger than the measurement error due to the Poisson noise. Furthermore, these shifts 
+are correlated within the $<1$\,arcmin-size isoplanatic patch, meaning that in practice 
+the stars' positions are shifted, (almost) randomly, with respect to their mean position.
+(e.g., \citealt{Lindegren1980_AtmosphericScintilation_GroundBasedAstrometry, Shao+Colavita1992_AtmosphericScintilation_GroundBasedAstrometry, Ofek2019_Astrometry_Code}).
+(ii) Color refraction in the atmosphere or in a telescope, along with the variance of stars' colors, 
+introduces variations in the relative positions of stars,
+as a function of the airmass or the focal plane position, respectively 
+(see e.g., \citealt{Zackay+2016_ZOGY_ImageSubtraction}).
+(iii) Poisson errors are limiting the accuracy of image registration;
+and 
+(iv) Proper motion of astrophysical objects. 
+
 
 Translient (Translational transient) is a hypothesis-testing method for detecting source motion between a reference and new images.
 Detection and measurement of sub-pixel motions of sources in astronomical images 
@@ -127,6 +154,8 @@ $Z^{2} = \vert\vert \Im ( F^{-1} [ \frac{4\pi\vec{k}}{m}\frac{\bar{\widehat{P}}_
 Here $\Im$ is the imaginary-part function, $F^{-1}$ is the invers Fourier Transform operator, and $\sigma^{2}$ is the image variance.
 $Z^{2}$ distributed like $\chi^{2}$ distribution with two degrees of freedom.
 
-
-
+Therefore, Translient provides an optimal method to tell if some subtraction artifact is due to flux variability or due to motion.
+This can be achived by comparing $S^{2}+1$ to $Z^{2}$ (i.e., $Z^{2} distributed like $\chi^{2}$ distribution with two degrees of freedom, while $S^{2}$ distributed like $\chi^{2}$ distribution with one degree of freedom).
+If $Z^{2}>S^{2}+1$, then the motion model for the source is more likely, while if $Z^{2}<S^{2}+1$, then the flux variability/transient model is more likely.
+In other words, the Translient algorithm provides a solution to the non-perfect registration of astronomical images.
 
