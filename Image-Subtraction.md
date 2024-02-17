@@ -157,3 +157,24 @@ This can be achived by comparing $S^{2}+1$ to $Z^{2}$ (i.e., $Z^{2} distributed 
 If $Z^{2}>S^{2}+1$, then the motion model for the source is more likely, while if $S^{2}+1>Z^{2}$, then the flux variability/transient model is more likely.
 In other words, the Translient algorithm provides a solution to the non-perfect registration of astronomical images.
 
+# Source noise
+
+The assumption that the image is background-noise-dominated is, in most cases, a good assumption. The reason for this is that in optical surveys the flux of the source is smaller than the variance of the background.
+Even for bright transients, this assumption is harmless because the transient will still be detected at high significance (but the significance will be biased).
+However, if we would like to detect the variability of bright sources, then we must account for the source noise.
+
+Here, instead of using the ZOGY propagation of source-noise, we suggest another approach.
+For each transient found in $S$ (i.e., local maxima or minima in $S$), we can correct the value of $S$ for the source noise.
+This correction is roughly given by 
+
+$S_{corr} \approx \frac{S}{1 + 2f_{n}/(\sigma_{n}^{2} \eta)}$
+
+where $f_{n}$ is the flux of the source in $N$ image, $\sigma_{n}^{2}$ is the variance of the background in the $N$ image,
+and $\eta$ is given by
+
+$\eta = \sqrt{ \sum{ P_{n}^{2} }}$
+
+
+
+
+
