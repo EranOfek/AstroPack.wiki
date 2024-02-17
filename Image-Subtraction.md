@@ -76,14 +76,9 @@ where $D$ (the proper subtraction image) is given by:
 
 $\widehat{D}=\frac{\widehat{P} _{r} \widehat{N} - \widehat{P} _{n} \widehat{R}}{\sqrt{\sigma _{n}^{2} \vert\widehat{P} _{r}\vert ^{2} + \sigma _{r}^{2} \vert\widehat{P} _{n}\vert ^{2}}}$
 
-where
-$\eta = \sigma _{n}^{2} \vert\widehat{P} _{r}\vert ^{2} + \sigma _{r}^{2} \vert\widehat{P} _{n}\vert ^{2}$
-
-$\widehat{D}=\frac{\widehat{P} _{r} \widehat{N} - \widehat{P} _{n} \widehat{R}}{\sqrt{\eta}}$
-
 and the PSF of the difference image:
 
-$\widehat{P} _D = \frac{\widehat{P} _r \widehat{P} _n}{\sqrt{\sigma_{n}^{2} |\widehat{P} _r |^{2} + \sigma_{r}^{2} |\widehat{P} _n |^{2}}}$
+$\widehat{P} _D = \frac{\widehat{P} _r \widehat{P} _n}{\sqrt{\sigma _{n}^{2} \vert\widehat{P} _{r}\vert ^{2} + \sigma _{r}^{2} \vert\widehat{P} _{n}\vert ^{2}}}$
 
 ### Properties of $D$ and $S$
 
