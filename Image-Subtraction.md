@@ -77,7 +77,7 @@ where $D$ (the proper subtraction image) is given by:
 $\widehat{D}=\frac{\widehat{P} _{r} \widehat{N} - \widehat{P} _{n} \widehat{R}}{\sqrt{\eta}}$
 
 where
-$\eta = \sigma_{n}^{2} \vert\widehat{P} _{r}\vert^{2} + \sigma_{r}^{2} \vert\widehat{P} _{n}\vert^{2}$
+$\eta = \sigma_{n}^{2} \vert\widehat{P} _{r}\vert ^{2} + \sigma_{r}^{2} \vert\widehat{P} _{n}\vert ^{2}$
 
 $\widehat{D}=\frac{\widehat{P} _{r} \widehat{N} - \widehat{P} _{n} \widehat{R}}{\sqrt{\eta}}$
 
