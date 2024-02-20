@@ -6,6 +6,25 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2024
 
+## Ruslan Konno (2024 Feb 20)
+
+* __AstroDiff/findTransients__ - searches for transients candidates in AstroDiff after subtraction
+* __AstroDiff/matchSolarSystemCat__ - matches found transients candidates to solar system objects
+* __AstroDiff/matchMergedCat__ - matches found transients candidates to merged catalog
+* __AstroDiff/matchGalaxyCat__ - matches found transients candidates to galaxy catalog
+* __AstroDiff/matchStarCat__ - matches found transients candidates to star catalog
+* __AstroDiff/matchTransients2Cats__ - matches found transients candidates to catalogs by calling AstroDiff/matchSolarSystemCat, AstroDiff/matchMergedCat, AstroDiff/matchGalaxyCat, and AstroDiff/matchStarCat
+* __AstroDiff/measureTransients__ - measures additional properties of transients candidates based on subtraction method
+* __AstroDiff/flagNonTransients__ - flags transients candidates that are likely not real transients
+* __AstroDiff/findMeasureTransients__ - calls AstroDiff/findTransients, AstroDiff/matchTransients2Cats, AstroDiff/measureTransients, and AstroDiff/flagNonTransients
+* __AstroDiff/separateNonTransients__ - returns two catalogs by separiting likely non-real transients from the rest, one catalog has transients and the other has non-transients
+* __AstroDiff/removeNonTransients__ - removes transients candidates that are likely not real from the AstroDiff
+
+* __imProc.sub.findTransients__ - searches for transients candidates in AstroDiff after subtraction
+* __imProc.sub.measureTransients__ - measures additional properties of transients candidates based on subtraction method
+* __imProc.sub.flagNonTransients__ - flags transients candidates that are likely not real transients
+* __imUtil.properSub.processStatMap__ - retrieves peak statistics values from a statistics map around given positions
+
 ## Sasha Krassilchtchikov (2024 Feb 14)
 
 * __astro.extinction.sky_ebv_new__ - a new Galactic extinction map of Gontcharov et al. (astro-ph:2402.06474) <br>
