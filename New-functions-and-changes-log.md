@@ -9,6 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Feb 21)
 
 * __imProc.cat.insertCol__ - Insert columns to an AstroCatalogs in AstroImage.
+* lcUtil.fitPolyHyp moved to __MatchedSources/fitPolyHyp__
+
 
 ## Ruslan Konno (2024 Feb 20)
 
