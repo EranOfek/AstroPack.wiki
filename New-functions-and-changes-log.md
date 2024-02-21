@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2024
 
+## Eran Ofek (2024 Feb 21)
+
+* __imProc.cat.insertCol__ - Insert columns to an AstroCatalogs in AstroImage.
+
 ## Ruslan Konno (2024 Feb 20)
 
 * __AstroDiff/findTransients__ - searches for transients candidates in AstroDiff after subtraction
