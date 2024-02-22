@@ -18,6 +18,7 @@ For downloading the JPL orbital elements you can use the Installer class:
 ```matlab
 I = Installer;
 I.install('MinorPlanets');
+I.install('MinorPlanetsCT');
 ```
 
 By default, the orbital elements files will be stored in the ~/matlab/data/SolarSys/MinorPlanets/ directory.
@@ -53,6 +54,8 @@ Each property contains a vector or array in which different rows refer to differ
 In the following, we cover some of the available methods and show some examples of how to use them:
 
 ## Loading the JPL orbital elements of minor planets and comets.
+
+In order to load all the known minor planets and comets.
 ```matlab
 E=celestial.OrbitalEl.loadSolarSystem;
 ```
@@ -60,6 +63,13 @@ In this specific case, the object E will contain 3 elements:
 1. Orbital elements of numbered minor planets.
 2. Orbital elements of unnumbered minor planets.
 3. Orbital elements of comets.
+
+However, in these lists the objects does not have a common epoch.
+For the function that uses orbital integration over multiple object simoltanously, a common epoch is needed.
+In order to load such a list, you can use:
+```matlab
+E=celestial.OrbitalEl.loadSolarSystem('merge');
+```
 
 ## Utilities
 
