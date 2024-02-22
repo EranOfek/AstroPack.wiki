@@ -14,7 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __imProc.cat.insertCol__ - Insert columns to an AstroCatalogs in AstroImage.
 * lcUtil.fitPolyHyp moved to __MatchedSources/fitPolyHyp__
-
+* __tools.math.stat.std_outlier1__ - Std with a single outlier removal if found outside the expected range.
 
 ## Ruslan Konno (2024 Feb 20)
 
