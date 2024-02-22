@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2024
 
+## Sasha Krassilchtchikov (2024 Feb 22)
+
+* __ultrasat.scheduleAllSkySurvey__ - given a sky grid, start time, and time constraints, make a survey schedule 
+
 ## Eran Ofek (2024 Feb 21)
 
 * __imProc.cat.insertCol__ - Insert columns to an AstroCatalogs in AstroImage.
