@@ -65,17 +65,27 @@ The first step is to prepare a celestial.OrbitalEl object containing the orbital
 ```matlab
 % Download the most updated orbital elements files from JPL for numbered asteroids, unnumbered asteroids, and comets:
 I = Installer;
-% This will download the files to ~/matlab/data/SolarSystem/MinorPlanets/
-I.install('MinorPlanets');
+% This will download the 3 files to ~/matlab/data/SolarSystem/MinorPlanets/
+% numbered asteroids, unnumbered, comets:
+I.install('MinorPlanets'); 
+% and ~/matlab/data/SolarSystem/MinorPlanetsCT/
+% which include a single list of numbered and selected unnumbered asteroids with a common epoch:
+I.install('MinorPlanetsCT');
+
 
 % Install INPOP
-% load INPOP
-IN = celestial.INPOP;
-IN.populateAll;
+I.install('INPOP');
+
+% load and populate INPOP
+IN = celestial.INPOP.init;
 
 % Read the files into an OrbitalEl object:
-% The following will read all three files into 3 separate elements of the OrbitalEl object:
-OrbEl= celestial.OrbitalEl.loadSolarSystem();
+% The following will read all the common epoch asteroids:
+OrbEl= celestial.OrbitalEl.loadSolarSystem('merge');
+
+% alternatively, read all the 3 files (numbered, unnumbered, comets):
+OrbEl= celestial.OrbitalEl.loadSolarSystem
+
 % Merge the three elements into a single element OrbitalEl object.
 % Note it is best to remove asteroids with old epochs, as their orbits are highly uncertain.
 El = merge(OrbitalEl, 'MinEpoch',2451545, 'MaxEccen',0.9999);
@@ -83,9 +93,21 @@ El = merge(OrbitalEl, 'MinEpoch',2451545, 'MaxEccen',0.9999);
 % For the sake of the example, you can also read only the numbered asteroid list:
 El = celestial.OrbitalEl.loadSolarSystem('num');
 
-% The next step is to make sure that all the orbital elements in the list have a common epoch.
+% The next step is to ensure that all the orbital elements in the list have a common epoch.
 % For the full list this may take a few hours, but for the numbered list it should take seconds: 
 El.propagate2commonEpoch('INPOP',IN);
+
+```
+
+Next, we will perform the search. 
+The accuracy of asteroids ephemeris depends on the method of calculation.
+By solving the Kepler equation, the accuracy may degrade very fast if the time at which the coordinates are evaluated
+is far away from the epoch of the orbital elements.
+Typically, the accuracy may degrade to the level of a few arcsecond after 100 days.
+Therefore, in the function __celestial.OrbitalEl/searchMinorPlanetsNearPosition__, the search is done in two steps. In the first step, we calculate the position of all the asteroids specified in the OrbitalEl object using the Kepler equation.
+Next, for all the asteroids found within the search radius plus a search buffer from the search position, we evaluate their position using direct integration of the orbit. This provides more accurate coordinates.
+
+```matlab
 
 % Define the position and coordinates you would like to search:
 JD = celestial.time.julday([1 1 2023 17 57 12]);
