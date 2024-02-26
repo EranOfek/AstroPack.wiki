@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2024 Feb 22)
 
 * __ultrasat.scheduleAllSkySurvey__ - given a sky grid, start time, and time constraints, make a survey schedule 
+* __AstroHeader.writeCSVforBulkInjection__ - a new function to dump an array of headers to a .csv file so that they match the structure of a particular table in a DB (without a precise match bulk injection from csv often fails)
 
 ## Eran Ofek (2024 Feb 21)
 
