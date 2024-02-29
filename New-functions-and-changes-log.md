@@ -8,6 +8,20 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2024
 
+## Ruslan Konno (2024 Feb 29)
+
+* __AstroDiff/splitNonTransients__ - New name of __AstroDiff/splitNonTransients__
+* __AstroDiff/displayTransients__ - Displays transient candidates from CatData over new, ref, difference and other images using ds9
+* __AstroDiff/cutoutTransients__ - New name of __AstroDiff/cutouts__
+* __AstroDiff/matchSolarSystemCat__ - removed
+* __AstroDiff/matchMergedCat__ - removed
+* __AstroDiff/matchGalaxyCat__ - removed
+* __AstroDiff/matchStarCat__ - removed
+* __AstroDiff/matchTransients2Cats__ - removed
+* __imProc.match.match2Galaxies__ Matches AstroCatalog entries to galaxies using PGC and GLADE catalogs
+* __imProc.match.match2Stars__ Matches AstroCatalog entries to stars using GAIA catalogs
+* __imUtil.properSub.findNearestPeakSig__ - New name of __imUtil.properSub.processStatMap__
+
 ## Sasha Krassilchtchikov (2024 Feb 22)
 
 * __ultrasat.scheduleAllSkySurvey__ - given a sky grid, start time, and time constraints, make a survey schedule 
