@@ -10,7 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Ruslan Konno (2024 Feb 29)
 
-* __AstroDiff/splitNonTransients__ - New name of __AstroDiff/splitNonTransients__
+* __AstroDiff/splitNonTransients__ - New name of __AstroDiff/separateNonTransients__
 * __AstroDiff/displayTransients__ - Displays transient candidates from CatData over new, ref, difference and other images using ds9
 * __AstroDiff/cutoutTransients__ - New name of __AstroDiff/cutouts__
 * __AstroDiff/matchSolarSystemCat__ - removed
