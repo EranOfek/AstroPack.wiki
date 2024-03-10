@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2024
 
+## Sasha Krassilchtchikov (2024 Mar 10)
+
+* __astro.extinction.sky_ebv__ - included an option to apply the Shlafly & Finkbeiner (2011) recalibration to the classical E(B-V) of Schlegel, Finkbeiner, and Davis (1998) and made it default (otherwise, use 'Recalibrate',false)
+
 # Feb 2024
 
 ## Ruslan Konno (2024 Feb 29)
