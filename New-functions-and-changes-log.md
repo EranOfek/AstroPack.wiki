@@ -9,7 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2024 Mar 10)
 
 * __astro.extinction.sky_ebv__ - included an option to apply the Shlafly & Finkbeiner (2011) recalibration to the classical E(B-V) of Schlegel, Finkbeiner, and Davis (1998) and made it default (otherwise, use 'Recalibrate',false)
-* __astro.extinction.extinction__ - included an option to use the Fitzpatrick (1999) reddening law instead of that by Cardelli, Clayton, Mathis (1989); still the CCM law is kept the default 
+* __astro.extinction.extinction__ - included an option to use the Fitzpatrick (1999) reddening law instead of that by Cardelli, Clayton, Mathis (1989); still the CCM law is kept the default (for the new option use 'Model','F99')
 
 # Feb 2024
 
