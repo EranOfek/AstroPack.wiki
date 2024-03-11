@@ -17,7 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __astro.extinction.sky_ebv__ - included an option to apply the Shlafly & Finkbeiner (2011) recalibration to the classical E(B-V) of Schlegel, Finkbeiner, and Davis (1998) and made it default (otherwise, use 'Recalibrate',false)
 * __astro.extinction.extinction__ - included an option to use the Fitzpatrick (1999) reddening law instead of that by Cardelli, Clayton, and Mathis (1989); still the CCM law is kept the default (for the new option use 'Model','F99')
-* __celestial.grid.get_healpix_numbers__ - a new function to get HEALPIX pixel numbers from sky coordinates and the HEALPIX resolution parameter (npix); the output is a text file with pixel numbers in a column 
+* __celestial.grid.get_healpix_numbers__ - a new function to get HEALPIX pixel numbers from sky coordinates and the HEALPIX resolution parameter (npix); the output is a text file with pixel numbers in a row 
 
 # Feb 2024
 
