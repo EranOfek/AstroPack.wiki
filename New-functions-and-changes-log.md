@@ -12,6 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Mar 11)
 
 * __SearchMatchedSources__ - A class for searching and inspecting variable stars in MatchedSources object. Including multiple methods.
+* __pipeline.DemonLAST/findAllVisits__ - Going over all processed image dir and return a catalog of visits.
 
 ## Sasha Krassilchtchikov (2024 Mar 10)
 
