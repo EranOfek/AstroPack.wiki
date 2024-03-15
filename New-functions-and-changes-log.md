@@ -14,7 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __SearchMatchedSources__ - A class for searching and inspecting variable stars in MatchedSources object. Including multiple methods.
 * __pipeline.DemonLAST/findAllVisits__ - Going over all processed image dir and returning a catalog of visits.
 * __MovingSource/isKnownAstPopulated__ - Return true is KnownAst is populated.
-
+* __MovingSource/findUniqueAsteroidNames__ - Return a list of unique asteroid names with their appearance in the MovingSource object.
 
 
 ## Sasha Krassilchtchikov (2024 Mar 10)
