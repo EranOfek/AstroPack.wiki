@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.DemonLAST/findAllVisits__ - Going over all processed image dir and returning a catalog of visits.
 * __MovingSource/isKnownAstPopulated__ - Return true is KnownAst is populated.
 * __MovingSource/findUniqueAsteroidsByNames__ - Return a list of unique asteroid names with their appearance in the MovingSource object.
+* __MovingSource/calcPosCommonTime__ - Return a table of MovingSource position projected at a common time.
 
 
 ## Sasha Krassilchtchikov (2024 Mar 10)
@@ -22,7 +23,6 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.extinction.sky_ebv__ - included an option to apply the Shlafly & Finkbeiner (2011) recalibration to the classical E(B-V) of Schlegel, Finkbeiner, and Davis (1998) and made it default (otherwise, use 'Recalibrate',false)
 * __astro.extinction.extinction__ - included an option to use the Fitzpatrick (1999) reddening law instead of that by Cardelli, Clayton, and Mathis (1989); still the CCM law is kept the default (for the new option use 'Model','F99')
 * __celestial.grid.get_healpix_numbers__ - a new function to get HEALPIX pixel numbers from sky coordinates and the HEALPIX resolution parameter (npix); the output is a text file with pixel numbers in a row 
-* __MovingSource/calcPosCommonTime__ - Return a table of MovingSource position projected at a common time.
 
 
 # Feb 2024
