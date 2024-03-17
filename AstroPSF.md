@@ -17,10 +17,6 @@ AstroPSF is a container for multi-dimensional point spread functions (PSFs) of e
 * FluxContainmentRadius -- a quantile radius of some default PSF stamp
 * Nstars -- the number of stars employed to build the PSF stamp 
 
-% ## Constructor
-% ## Setters and getters
-% ## Static methods
-
 ## Methods
 
 * getPSF -- the most basic function used to obtain a PSF stamp from an AstroPSF object and a set of parameters; many of other class functions
