@@ -17,7 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __MovingSource/findUniqueAsteroidsByNames__ - Return a list of unique asteroid names with their appearance in the MovingSource object.
 * __MovingSource/calcPosCommonTime__ - Return a table of MovingSource position projected at a common time.
 * __pipeline.DemonLAST/removeUnderlineFromFileName__ - Remove underline from file name and fix header.
-
+* __MovingSource/selectGoodCand__ - Select good asteroid candidates and classify to types.
 
 ## Sasha Krassilchtchikov (2024 Mar 10)
 
