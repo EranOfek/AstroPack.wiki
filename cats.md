@@ -57,7 +57,7 @@ Important: when you load a catalog, it is uploaded to your output variable (F in
 You can search the catalogs directly using the upload command. For example, search the FIRST catalog around RA=180 deg, Dec=10 deg with a search radius of 1800 arcsec:
 
 ```matlab
-F=cats.radio.FIRST(180,10,3600)
+F=cats.radio.FIRST(180,10,1800)
 ```
 
 Note this command returns an AstCat object with the objects found in the search radius. However, in addition, the full catalog is uploaded into a session variable named in this example FIRST.
