@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2024
 
-## Eran Ofek (2024 Mar 15)
+## Eran Ofek (2024 Mar 22)
 
 * __SearchMatchedSources__ - A class for searching and inspecting variable stars in MatchedSources object. Including multiple methods.
 * __pipeline.DemonLAST/findAllVisits__ - Going over all processed image dir and returning a catalog of visits.
@@ -16,6 +16,8 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.DemonLAST/removeUnderlineFromFileName__ - Remove underline from file name and fix header.
 * __MovingSource/selectGoodCand__ - Select good asteroid candidates and classify to types.
 * __MovingSource/psfFitExtended__ - Fit PSF and extended PSF to all stamps and search for extended sources.
+* __pipeline.last.SearchMatchedSources/searchOrphans__ - Search orphans in MatchedSources object.
+
 
 ## Sasha Krassilchtchikov (2024 Mar 10)
 
