@@ -17,7 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __MovingSource/selectGoodCand__ - Select good asteroid candidates and classify to types.
 * __MovingSource/psfFitExtended__ - Fit PSF and extended PSF to all stamps and search for extended sources.
 * __pipeline.last.SearchMatchedSources/searchOrphans__ - Search orphans in MatchedSources object.
-
+* __tools.interp.increaseCurveDensityByLocalInterp__ - Increase the sampling density of some 2D curve.
 
 ## Sasha Krassilchtchikov (2024 Mar 10)
 
