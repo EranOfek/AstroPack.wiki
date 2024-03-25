@@ -16,6 +16,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.DemonLAST/removeUnderlineFromFileName__ - Remove underline from file name and fix header.
 * __MovingSource/selectGoodCand__ - Select good asteroid candidates and classify to types.
 * __MovingSource/psfFitExtended__ - Fit PSF and extended PSF to all stamps and search for extended sources.
+* __MatchedSources/searchOrphans__ - Search orphans in MatchedSources object.
 * __pipeline.last.SearchMatchedSources/searchOrphans__ - Search orphans in MatchedSources object.
 * __tools.interp.increaseCurveDensityByLocalInterp__ - Increase the sampling density of some 2D curve.
 * __celestial.coo.funOnCosDir__ - Given Lon/Lat, apply a function on the cosined and convert back to Lon/Lat.
