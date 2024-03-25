@@ -19,7 +19,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.SearchMatchedSources/searchOrphans__ - Search orphans in MatchedSources object.
 * __tools.interp.increaseCurveDensityByLocalInterp__ - Increase the sampling density of some 2D curve.
 * __celestial.coo.funOnCosDir__ - Given Lon/Lat, apply a function on the cosined and convert back to Lon/Lat.
-
+* __imUtil.asteroids.orphansOnStreak__ - Given a list of orphans, search for events with the same epoch that are on a straight line.
 
 ## Sasha Krassilchtchikov (2024 Mar 10)
 
