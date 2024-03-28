@@ -28,6 +28,7 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.extinction.extinction__ - included an option to use the Fitzpatrick (1999) reddening law instead of that by Cardelli, Clayton, and Mathis (1989); still the CCM law is kept the default (for the new option use 'Model','F99')
 * __celestial.grid.get_healpix_numbers__ - a new function to get HEALPIX pixel numbers from sky coordinates and the HEALPIX resolution parameter (npix); the output is a text file with pixel numbers in a row 
 * __plot.skyCircles__ - plot sky circles of given radii for a given set of circle centers (on the existing "flat" sky plot)
+* __plot.skyEllipses__ - plot sky ellipses of given semi-major axes, angles, and excentricities for a given set of ellipse centers (on the existing "flat" sky plot)
 
 # Feb 2024
 
