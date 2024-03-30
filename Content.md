@@ -24,11 +24,9 @@ tools.code.listClasses
 
 ## List of packages
 Packages are typically contain sub-packages. For example, the +imProc package contains several sub-packages like +astrometry, +flat, +dark, and more.
-* manuals - A package containing LiveEditor documentation (including this document).
 * astro -  Utilities for binary stars, cosmology, GRBs, lensing, microlensing, magnitudes, occultations, spectra, stars, and supernovas.
 * telescope - Function for observatories, S/N calculations, and aberrated wavefronts simulations.
 * celestial - Celestial coordinates, Earth, Solar System ephemerides, meteors, scheduling, time, and more.
-* TimeDelay - Functions for measuring time delays based on the Springer & Ofek methods.
 * timeseries - Time series analysis.
 * plot - Plotting functions.
 * ultrasat - ULTRASAT-related utilities.
