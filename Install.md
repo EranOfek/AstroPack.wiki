@@ -66,9 +66,9 @@ The startup main function is to:
 
 ## compile mex files
 
-AstroPack contains several mex files (MATLAB executable). These function requires compilation, which may be platform specific. 
-By default the code is compiled on a linux 64-bit machine.
-If needed, after instellation, or update, it is recomended to recompile the code. This is possible using a single command:
+AstroPack contains several mex files (MATLAB executable). These functions are pre-compiled but in some cases they may require re-compilation, which may be platform specific. 
+By default the code is compiled on a linux 64-bit and windows machines.
+If needed, after installation, or update, it is recommended to recompile the code. This is possible using a single command:
 
 ```matlab
 Installer.compileAllMex
@@ -77,8 +77,8 @@ Installer.compileAllMex
 # Data files
 
 Some functionality of AstroPack depends on additional data files. Some of these data files are updated constantly, or are very large, and therefore are not distributed with AstroPack.
-Examples for external data files includes:
-* The +cats catalog package - a package of intermidiate size astronomical catalogs (about 54GB).
+Examples for external data files include:
+* The +cats catalog package - a package of intermediate size astronomical catalogs (about 54GB).
 * Orbital elements of minor planets.
 * VSOP87 planetary theory.
 * IERS earth orientation and time files.
