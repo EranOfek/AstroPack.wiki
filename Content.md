@@ -40,14 +40,14 @@ Packages are typically contain sub-packages. For example, the +imProc package co
 
 ## List of high-level classes
 
-* AstroImage - A container class for astronomical images including the image, background, variance, mask image, source catalog, WCS, PSF, and more.
-* AstroTable - A container class for catalogs.
-* AstroCatalog - A container class for catalogs containing 2D coordinates.
-* MatchedSources - A container class for matices of matched sources (i.e., matrix of properties of all sources over all epochs).
-* celestial.OrbitalEl - Orbital elements container class.
+* <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> - A container class for astronomical images including the image, background, variance, mask image, source catalog, WCS, PSF, and more.
+* <a href="https://github.com/EranOfek/AstroPack/wiki/AstroTable">AstroTable</a> - A container class for catalogs.
+* <a href="https://github.com/EranOfek/AstroPack/wiki/AstroCatalog">AstroCatalog</a> - A container class for catalogs containing 2D coordinates.
+* <a href="https://github.com/EranOfek/AstroPack/wiki/MatchedSources">MatchedSources</a> - A container class for matices of matched sources (i.e., matrix of properties of all sources over all epochs).
+* <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl">celestial.OrbitalEl</a> - Orbital elements container class.
 * AstroSpec - A container class for astronomical spectra.
 * AstroTransmission - A container class for astronomical transmission (filters).
-* CalibImages - A container class for calibration images (bias, dark, flat, frienge).
+* <a href="https://github.com/EranOfek/AstroPack/wiki/CalibImages">CalibImages</a> - A container class for calibration images (bias, dark, flat, frienge).
 Typically, the classes contains all the basic functionality (e.g., binary operators, crop, etc.) on the data, while the advance functionality (e.g., photometry, astrometry, flat) is available in the related packages (e.g., +imProc).
 
 ## Low Level classes
