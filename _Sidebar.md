@@ -47,19 +47,20 @@
       * [imUtil.psf](https://github.com/EranOfek/AstroPack/wiki/imUtil.psf) 
       * [imUtil.properSub](https://github.com/EranOfek/AstroPack/wiki/imUtil.properSub)
    * [The imProc package](https://github.com/EranOfek/AstroPack/wiki/imProc)
-      * [imProc.stat](https://github.com/EranOfek/AstroPack/wiki/imProc.stat)
+      * [imProc.astrometry]
       * [imProc.background](https://github.com/EranOfek/AstroPack/wiki/imProc.background)
       * [imProc.calib](https://github.com/EranOfek/AstroPack/wiki/imProc.calib)
       * [imProc.cat](https://github.com/EranOfek/AstroPack/wiki/imProc.cat)
       * [imProc.dark](https://github.com/EranOfek/AstroPack/wiki/imProc.dark)
       * [imProc.flat](https://github.com/EranOfek/AstroPack/wiki/imProc.flat)
+      * [imProc.header](https://github.com/EranOfek/AstroPack/wiki/imProc.header)
       * [imProc.image]
       * [imProc.mask](https://github.com/EranOfek/AstroPack/wiki/imProc.mask)
       * [imProc.match](https://github.com/EranOfek/AstroPack/wiki/imProc.match)
       * [imProc.psf](https://github.com/EranOfek/AstroPack/wiki/imProc.psf)
-      * [imProc.sources](https://github.com/EranOfek/AstroPack/wiki/imProc.sources)
-      * [imProc.astrometry]
+      * [imProc.sources](https://github.com/EranOfek/AstroPack/wiki/imProc.sources)     
       * [imProc.stack](https://github.com/EranOfek/AstroPack/wiki/imProc.stack)
+      * [imProc.stat](https://github.com/EranOfek/AstroPack/wiki/imProc.stat)
       * [imProc.trans](https://github.com/EranOfek/AstroPack/wiki/imProc.trans)
       * [imProc.transIm](https://github.com/EranOfek/AstroPack/wiki/imProc.transIm)
       * [imProc.sub](https://github.com/EranOfek/AstroPack/wiki/imProc.sub)
