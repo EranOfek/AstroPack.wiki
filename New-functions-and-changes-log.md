@@ -4,9 +4,18 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Apr 2024
+
+## Eran Ofek (2024 Apr 02)
+
+* __io.files.save__ - save function to avoid Transparency violation error. Use in parfor.
+
+
+
+
 # Mar 2024
 
-## Eran Ofek (2024 Mar 22)
+## Eran Ofek (2024 Mar 28)
 
 * __SearchMatchedSources__ - A class for searching and inspecting variable stars in MatchedSources object. Including multiple methods.
 * __pipeline.DemonLAST/findAllVisits__ - Going over all processed image dir and returning a catalog of visits.
