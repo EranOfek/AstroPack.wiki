@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2024
 
+## Ruslan Konno (2024 Apr 10)
+
+* __imUtil.filter.gabor2d__ Gets a Gabor filter with different wavelengths in x- and y-directions.
+* __imUtil.filter.gaborFromPSF__ Derives a Gabor filter banks based local frequency minima in a PSF.
+* __AstroDiff/matchfilterGabor__ - Derives a S/N matched filter image for Gabor filter(s). Useful in identifying sinusoidal patterns in difference image, i.e., ringing artifacts.
+
 ## Eran Ofek (2024 Apr 02)
 
 * __io.files.save__ - save function to avoid Transparency violation error. Use in parfor.
