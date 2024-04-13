@@ -145,7 +145,7 @@ $H_0 : \vec{q}=\vec{p}$
 
 $H_1 : \vec{q}\neq \vec{p}$
 
-In <a href="">Springer et al. (2024)</a> we use the Neyman-Pearson lemma to derive the Translient statistics $Z^{2}$.
+In <a href="https://ui.adsabs.harvard.edu/abs/2024arXiv240309771S/abstract">Springer et al. (2024)</a> we use the Neyman-Pearson lemma to derive the Translient statistics $Z^{2}$.
 
 $Z^{2} = \vert\vert \Im ( F^{-1} [ \frac{4\pi\vec{k}}{m}\frac{\bar{\widehat{P}}_n \bar{\widehat{P}}_r(\widehat{P}_n\widehat{R} - \widehat{P}_r \widehat{N})}{|\widehat{P}_r|^2\sigma_n^2 + |\widehat{P}_n|^2\sigma_r^2} ] ) \vert\vert^{2}$.
 
