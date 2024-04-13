@@ -45,6 +45,7 @@ Packages are typically contain sub-packages. For example, the +imProc package co
 * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroCatalog">AstroCatalog</a> - A container class for catalogs containing 2D coordinates.
 * <a href="https://github.com/EranOfek/AstroPack/wiki/MatchedSources">MatchedSources</a> - A container class for matices of matched sources (i.e., matrix of properties of all sources over all epochs).
 * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.OrbitalEl">celestial.OrbitalEl</a> - Orbital elements container class.
+* <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a> - INPOP ephemeris class.
 * AstroSpec - A container class for astronomical spectra.
 * AstroTransmission - A container class for astronomical transmission (filters).
 * <a href="https://github.com/EranOfek/AstroPack/wiki/CalibImages">CalibImages</a> - A container class for calibration images (bias, dark, flat, frienge).
