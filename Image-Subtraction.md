@@ -51,7 +51,7 @@ These methods suffer from several issues:
 
 ## ZOGY
 
-In Zackay et al. (2016; ZOGY) formalism, the problem of transient detection is approached via simple hypothesis testing, for which an optimal solution is known (Neyman & Pearson 1934) - specifically, the likelihood ratio test.
+In <a href="https://ui.adsabs.harvard.edu/abs/2016ApJ...830...27Z/abstract">Zackay et al. (2016)</a> [ZOGY] formalism, the problem of transient detection is approached via simple hypothesis testing, for which an optimal solution is known (Neyman & Pearson 1934) - specifically, the likelihood ratio test.
 
 Specifically, we are interested in separating between the two following hypotheses:
 For both hypotheses: $R= T\otimes P_{r} + \epsilon_{r}$.
