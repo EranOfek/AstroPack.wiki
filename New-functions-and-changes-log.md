@@ -5,7 +5,9 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 __Important__: When editing this page please follow the format used without changes 
 
 # Apr 2024
+## Ruslan Konno (2024 Apr 14)
 
+* __imUtil.kernel2.gabor2d__ Moved from __imUtil.filter.gabor2d__
 ## Ruslan Konno (2024 Apr 10)
 
 * __imUtil.filter.gabor2d__ Gets a Gabor filter with different wavelengths in x- and y-directions.
