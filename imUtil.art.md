@@ -6,7 +6,7 @@ The imUtil.art package contains functions for generating artificial astronomical
 
 * imUtil.art.injectArtSrc
 * imUtil.art.directInjectSources
-* imUtil.art.directStamps
+* imUtil.art.injectStamps
 
 ## imUtil.art.injectArtSrc
 
