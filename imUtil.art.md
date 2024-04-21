@@ -34,7 +34,7 @@ Image1 = imUtil.art.directInjectSources (Image0, Cat, Scaling, PSF);
 ## imUtil.art.injectStamps
 
 Make an artificial sky image from input source stamps and background. Optionally add noise and/or subtract the newly constructed image from another one ('Args.InputImage') or add to it. The mandatory inputs are a cube of PSF stamps (M x M x N objects) or a cell array of PSF stamps (for the case the PSF size varies), and an array of source fluxes (in counts). 
-The output is a 2D array containing the resulting sky image and (optionally) a sum or difference of the 'Args.InputImage' and the constructed artificial sky image.rassilchtchikov (2024 Apr) 
+The output is a 2D array containing the resulting sky image and (optionally) a sum or difference of the 'Args.InputImage' and the constructed artificial sky image.
 
 ```matlab
 Im = imUtil.art.injectStamps(XY,PSF,F,'Back',200.);
