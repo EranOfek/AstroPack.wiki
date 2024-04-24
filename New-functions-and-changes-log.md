@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2024 Apr 21)
 
 * __imUtil.art.injectStamps__ - a new function to make an artificial sky image from input source stamps, fluxes, and (optional) background 
+* __tools.code.updateParFromConfig__ - update function arguments from a given configuration file (read as singleton)  
 
 ## Ruslan Konno (2024 Apr 14)
 
