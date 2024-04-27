@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2024
 
+## Eran Ofek (2024 Apr 27)
+
+* __tools.math.stat.distCorr__ - Calculate the distance correaltaion and covariance (independeny test).
+
+
 ## Sasha Krassilchtchikov (2024 Apr 21)
 
 * __imUtil.art.injectStamps__ - a new function to make an artificial sky image from input source stamps, fluxes, and (optional) background 
