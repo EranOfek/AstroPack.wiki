@@ -8,8 +8,10 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2024 Apr 27)
 
-* __tools.math.stat.distCorr__ - Calculate the distance correlation and covariance (independeny test).
-* __tools.math.stat.stdBias_c4__ - Return the c4 bias in std due to finte sample size.
+* __tools.math.stat.distCorr__ - Calculate the distance correlation and covariance (independent test).
+* __tools.math.stat.stdBias_c4__ - Return the c4 bias in std due to finite sample size.
+* __timeSeries.filter.topHatStd__ - A moving mean/median filter normalized to the global mean and by the local std.
+
 
 ## Sasha Krassilchtchikov (2024 Apr 21)
 
