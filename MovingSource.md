@@ -44,13 +44,25 @@ Hidden properties:
 % The following command will recursively read all AstCrop files (from the LAST pipeline):
 MP=MovingSource.read();
  
-% remove sources that are likely statis sources and NearEdge || Overlap
+# Populate known asteroid information
+MP.popKnownAst;
+
+# Select good candidates
+FC = MP.selectGoodCand;
+
+% For example, known asteroids are flagged in:
+FC.FlagKnownGoodCand
+% while good candidates with unknown asteroids are in:
+FC.FlagUnknownGoodCand
+
+
+% Alternatively, it is possible to run the basic building blocks of 
+% selectKnownCand speratly.
+% remove sources that are likely static sources and NearEdge || Overlap
 FlagStatic = MP.nearStaticSrc
 FlagGood    = MP.selectByBitMask;
 MP = MP(FlagStatic(:) & FlagGood(:));
 
-% Populate known asteroids:
-MP.popKnownAst;
 
 % Some inspection operations:
 [Dist, Mag]=MP.nearestKnownAst;
