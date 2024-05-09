@@ -10,8 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __tools.math.stat.distCorr__ - Calculate the distance correlation and covariance (independent test).
 * __tools.math.stat.stdBias_c4__ - Return the c4 bias in std due to finite sample size.
-* __timeSeries.filter.topHatStd__ - A moving mean/median filter normalized to the global mean and by the local std.
-
+* __timeSeries.filter.runMeanFilter__ - Apply a running mean top-hat filter to data and normalize results by std.
 
 ## Sasha Krassilchtchikov (2024 Apr 21)
 
