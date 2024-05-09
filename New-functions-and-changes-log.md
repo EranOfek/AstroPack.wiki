@@ -4,13 +4,19 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# May 2024
+
+## Eran Ofek (2024 May 9)
+
+* __timeSeries.filter.runMeanFilter__ - Apply a running mean top-hat filter to data and normalize results by std.
+
+
 # Apr 2024
 
 ## Eran Ofek (2024 Apr 27)
 
 * __tools.math.stat.distCorr__ - Calculate the distance correlation and covariance (independent test).
 * __tools.math.stat.stdBias_c4__ - Return the c4 bias in std due to finite sample size.
-* __timeSeries.filter.runMeanFilter__ - Apply a running mean top-hat filter to data and normalize results by std.
 
 ## Sasha Krassilchtchikov (2024 Apr 21)
 
