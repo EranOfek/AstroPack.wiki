@@ -6,9 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2024
 
-## Eran Ofek (2024 May 9)
+## Eran Ofek (2024 May 15)
 
 * __timeSeries.filter.runMeanFilter__ - Apply a running mean top-hat filter to data and normalize results by std.
+* __pipeline.last.coaddVisits__ - Coadd multiple LAST visits of a single field.
 
 
 # Apr 2024
