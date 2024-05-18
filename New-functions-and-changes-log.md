@@ -12,6 +12,8 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.coaddVisits__ - Coadd multiple LAST visits of a single field.
 * __imProc.stack.coaddHeader__ - A utility function for preparing a header of a coadd image from an AstroImage array.
 * __imProc.stack.coaddW__ - Weighted Stack/Coadd images in AstroImage object, based on measured Back, Var, and ZP.
+* celestial.coo.sphere_dist_fast - The code now uses the haverside formula - faster and more stable.
+
 
 # Apr 2024
 
