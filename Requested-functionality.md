@@ -26,14 +26,6 @@ __Assigned__ :
 
 ## Speed up
 
-### tools.math.ode.rkn1210 / for matrices
-
-__Requested by__ : Eran
-__Priority__ : Medium
-__Assigned__ : 
-
-tools.math.ode.rkn1210 works on vectors. Required a matrix version (e.g., like ode45).
-
 ### exp of cube
 
 __Requested by__ : Eran
@@ -47,6 +39,24 @@ functions:
 * Result = tools.array.mex.expCubeNorm_double(Cube, Mult, Norm)
 * Result = tools.array.mex.expCubeNorm(Cube, Mult, Norm)
 * Embed in existing code.
+
+### tools.math.ode.rkn1210 / for matrices
+
+__Requested by__ : Eran
+__Priority__ : Medium
+__Assigned__ : 
+
+tools.math.ode.rkn1210 works on vectors. Required a matrix version (e.g., like ode45).
+
+### imUtil.cut.image2cutouts faster version
+
+__Requested by__ : Eran
+__Priority__ : Medium
+__Assigned__ : 
+
+
+imUtil.cut.image2cutouts already use a mex code. Check if possible to expedite it using SIMD  and multi-threading.
+
 
 ### Faster 2D interpolation
 
