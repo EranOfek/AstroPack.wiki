@@ -11,17 +11,18 @@ __Priority__ : High
 __Assigned__ : Sasha, Eran
 
 A high-level function for multi-iteration PSF fitting.
-Add extended PSFs and delta function.
-
-(1) Extract PSF; (2) search and fit SN>30; (3) subtract; (4) search and fit the rest.
 
 Functions:
-(1) injectStamps
-(2) add bit mask for "in halo of bright star"
-(3) start-to-end function
+* injectStamps
+* add bit mask for "in halo of bright star"
+* start-to-end function that populate: Back, Var, Mask, PSF, and Cat.
+(1) Extract PSF; (2) search and fit SN>30; (3) subtract; (4) search and fit the rest; (5) Search also delta fun/extended sources.
 
+### Lanczos interpolation function
 
-
+__Requested by__ : Eran
+__Priority__ : Low
+__Assigned__ : 
 
 ## Speed up
 
@@ -39,12 +40,36 @@ __Requested by__ : Eran
 __Priority__ : Medium
 __Assigned__ : Dharv
 
-functions:
-Result = tools.array.mex.expCubeNorm_single(Cube, Mult, Norm)
-Result = tools.array.mex.expCubeNorm_double(Cube, Mult, Norm)
-Result = tools.array.mex.expCubeNorm(Cube, Mult, Norm)
+Calculate exp(Cube*Mult).*Norm
 
-to calculate exp(Cube*Mult).*Norm
+functions:
+* Result = tools.array.mex.expCubeNorm_single(Cube, Mult, Norm)
+* Result = tools.array.mex.expCubeNorm_double(Cube, Mult, Norm)
+* Result = tools.array.mex.expCubeNorm(Cube, Mult, Norm)
+* Embed in existing code.
+
+### Faster 2D interpolation
+
+__Requested by__ : Eran
+__Priority__ : Medium
+__Assigned__ : 
+
+Splinter:
+https://github.com/bgrimstad/splinter
+is a fast 2D interpolation code that we can use - we can consider the following improvements:
+
+* A version for single arrays and double arrays.
+* Extending to nearest interpolation for single, double, uint16, uint32, int16, in32.
+* Check if it is possible to make it faster by using multi-threading, SIMD, BLAS and other tricks.
+
+
+### Fast parallel 1D interpolation
+
+Consider using: 
+https://www.mathworks.com/matlabcentral/fileexchange/70015-fastinterpcol-fast-1d-interpolation-along-column-dimension
+
+In existing code.
+
 
 ### Sphere dist 
 
@@ -58,13 +83,12 @@ Or use taylor approx.
 
 ### Chi2 on cubes with flags
 
-### Interp2 mex add nearest
-
-### Lanczos 2d interp
-
 ### Cutouts improvement
 
 ### Fft shift improvement
+
+imUtil.trans.shift_fft 
+
 In all but last iterations can we use a smaller psf with fit radius?
 
 ### Corr2  on a cube of filters
