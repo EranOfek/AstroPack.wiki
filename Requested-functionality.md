@@ -29,7 +29,7 @@ __Assigned__ :
 ### tools.math.ode.rkn1210 / for matrices
 
 __Requested by__ : Eran
-__Priority__ : Low
+__Priority__ : Medium
 __Assigned__ : 
 
 tools.math.ode.rkn1210 works on vectors. Required a matrix version (e.g., like ode45).
