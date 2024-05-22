@@ -80,6 +80,24 @@ https://www.mathworks.com/matlabcentral/fileexchange/70015-fastinterpcol-fast-1d
 
 In existing code.
 
+### Fft shift improvement
+
+__Requested by__ : Eran
+__Priority__ : Medium
+__Assigned__ : 
+
+imUtil.trans.shift_fft is the most important bottleneck for high galactic latitude fields.
+
+Specifically, most of its run time is spent on two lines:
+```
+SX = ifft(fft(Image, [], 2).*KernelX, [], 2);
+ShiftedImage = real(ifft(fft(SX, [], 1).*KernelY, [], 1);
+```
+Note that Image, KernelX, KernelY are cubes!
+
+Since MATLAB already uses FFTW and BLAS it will be hard to improve, but if someone has an idea please suggest...
+
+
 
 ### Sphere dist 
 
@@ -95,7 +113,6 @@ Or use taylor approx.
 
 ### Cutouts improvement
 
-### Fft shift improvement
 
 imUtil.trans.shift_fft 
 
