@@ -97,6 +97,13 @@ Note that Image, KernelX, KernelY are cubes!
 
 Since MATLAB already uses FFTW and BLAS it will be hard to improve, but if someone has an idea please suggest...
 
+### isempty_cell
+__Requested by__ : Eran
+__Priority__ : Low
+__Assigned__ : 
+
+The tools.cell.isempty_cell function is slow. Can we expedite?
+
 
 
 ### Sphere dist 
