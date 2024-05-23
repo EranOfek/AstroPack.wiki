@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2024
 
+## Eran Ofek (2024 May 23)
+
+* __MatchedSources/plotLC__ - Plot LC of individual source in MatchedSources object.
+
+
 ## Eran Ofek (2024 May 15)
 
 * __timeSeries.filter.runMeanFilter__ - Apply a running mean top-hat filter to data and normalize results by std.
