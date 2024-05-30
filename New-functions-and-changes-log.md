@@ -6,10 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2024
 
-## Eran Ofek (2024 May 23)
+## Eran Ofek (2024 May 30)
 
 * __MatchedSources/plotLC__ - Plot LC of individual source in MatchedSources object.
-
+* __MatchedSources/corrFields__ - Calculate the correlation between two Data fields of each source.
 
 ## Eran Ofek (2024 May 15)
 
