@@ -10,6 +10,9 @@ __Important__: When editing this page please follow the format used without chan
 
 * __MatchedSources/plotLC__ - Plot LC of individual source in MatchedSources object.
 * __MatchedSources/corrFields__ - Calculate the correlation between two Data fields of each source.
+* __MatchedSources/setBadPhotToNan__ - set to NaN photometry with bad flags.
+
+
 
 ## Eran Ofek (2024 May 15)
 
