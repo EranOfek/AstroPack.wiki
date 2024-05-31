@@ -6,11 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2024
 
-## Eran Ofek (2024 May 30)
+## Eran Ofek (2024 May 31)
 
 * __MatchedSources/plotLC__ - Plot LC of individual source in MatchedSources object.
 * __MatchedSources/corrFields__ - Calculate the correlation between two Data fields of each source.
 * __MatchedSources/setBadPhotToNan__ - set to NaN photometry with bad flags.
+* __MatchedSources/runMeanFilter__ - Apply a running mean top-hat filter to data and normalize results by std.
 
 
 
