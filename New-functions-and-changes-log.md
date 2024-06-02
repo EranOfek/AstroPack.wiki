@@ -9,7 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2024 Jun 2)
 
 * __imUtil.art.injectStamps__ - replaced by several smaller-size functions (see below)
-* __imUtil.art.injectArtSrc__ and __imUtil.art.directInjectSources -- as a bit ULTRASAT-specfic and not employed elsewhere, moved inside __ultrasat.usim__ ; their general functionality is now available included into the new __imUtil.art__ functions listed below
+* __imUtil.art.injectArtSrc__ and __imUtil.art.directInjectSources__ -- as a bit ULTRASAT-specfic and not employed elsewhere, moved inside __ultrasat.usim__ ; their general functionality is now available included into the new __imUtil.art__ functions listed below
 * __imUtil.psf.shift_resample_rotate__ - resample a PSF stack / cell array downto Oversampling = 1, make it odd-sized, rotate, and shift
 * __imUtil.art.createSourceCube__ - given a list of source positions, their fluxes, and a cube / cell array of their PSFs, build a cube / cell array of fluxed PSF stamps, optionally rescaled, rotated, made odd-sized, and shifted to whole pixel positions
 * __imUtil.art.injectSources__ - inject odd-sized fluxed source images (PSFs) prepared with __imUtil.art.createSourceCube__ into whole pixel positions of an image 
