@@ -4,6 +4,19 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# June 2024
+
+## Sasha Krassilchtchikov (2024 Jun 2)
+
+* __imUtil.art.injectStamps__ - replaced by several smaller-size functions (see below)
+* __imUtil.art.injectArtSrc__ - as a bit ULTRASAT-specfic and not employed elsewhere, moved inside __ultrasat.usim__ ; its general functionality now available with the new __imUtil.art__ functions listed below
+* __imUtil.psf.shift_resample_rotate__ - resample a PSF stack / cell array downto Oversampling = 1, make it odd-sized, rotate, and shift
+* __imUtil.art.createSourceCube__ - given a list of source positions, their fluxes, and a cube / cell array of their PSFs, build a cube / cell array of fluxed PSF stamps, optionally rescaled, rotated, made odd-sized, and shifted to whole pixel positions
+* __imUtil.art.injectSources__ - inject odd-sized fluxed source images (PSFs) prepared with __imUtil.art.createSourceCube__ into whole pixel positions of an image 
+* __imUtil.art.addBackground__ - add single-valued or per pixel background to an image or subtract it
+* __imUtil.art.addNoise__ - apply normal or poisson noise to an image of source counts (not count rates!) 
+* __imUtil.art.unitTest__ - test some of the __imUtil.art__ functions 
+
 # May 2024
 
 ## Eran Ofek (2024 May 31)
@@ -13,8 +26,6 @@ __Important__: When editing this page please follow the format used without chan
 * __MatchedSources/setBadPhotToNan__ - set to NaN photometry with bad flags.
 * __MatchedSources/runMeanFilter__ - Apply a running mean top-hat filter to data and normalize results by std.
 
-
-
 ## Eran Ofek (2024 May 15)
 
 * __timeSeries.filter.runMeanFilter__ - Apply a running mean top-hat filter to data and normalize results by std.
@@ -23,7 +34,6 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.stack.coaddW__ - Weighted Stack/Coadd images in AstroImage object, based on measured Back, Var, and ZP.
 * celestial.coo.sphere_dist_fast - The code now uses the haverside formula - faster and more stable.
 * __sphere_dist_fast_threshDist__ - Fast spherical angular distance calculation with distance threshold (no calculation above threshold).
-
 
 # Apr 2024
 
