@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Jun 3)
 
 * __pipeline.DemonLAST.findAllVisitsDir__ - (Static) Get all proc visits directories under some base path.
+* __MatchedSurces.readAndAnalyze__ - (Static) Read MatchedSources files from a list an execute an analysis function.
 
 
 ## Sasha Krassilchtchikov (2024 Jun 2)
