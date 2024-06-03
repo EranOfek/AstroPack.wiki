@@ -19,7 +19,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.art.injectArtSrc__ and __imUtil.art.directInjectSources__ -- as a bit ULTRASAT-specfic and not employed elsewhere, moved inside __ultrasat.usim__ ; their general functionality is now available included into the new __imUtil.art__ functions listed below
 * __imUtil.psf.shift_resample_rotate__ - resample a PSF stack / cell array downto Oversampling = 1, make it odd-sized, rotate, and shift
 * __imUtil.art.createSourceCube__ - given a list of source positions, their fluxes, and a cube / cell array of their PSFs, build a cube / cell array of fluxed PSF stamps, optionally rescaled, rotated, made odd-sized, and shifted to whole pixel positions
-* __imUtil.art.injectSources__ - inject odd-sized fluxed source images (PSFs) prepared with __imUtil.art.createSourceCube__ into whole pixel positions of an image 
+* __imUtil.art.injectSources__ - inject odd-sized fluxed source images (PSFs) prepared with __imUtil.art.createSourceCube__ into whole pixel positions of an image; NB: the previous version of __imUtil.art.injectSources__ written by N. Segev is now kept an a side option ('Method','NS') 
 * __imUtil.art.addBackground__ - add single-valued or per pixel background to an image or subtract it
 * __imUtil.art.addNoise__ - apply normal or poisson noise to an image of source counts (not count rates!) 
 * __imUtil.art.unitTest__ - test some of the __imUtil.art__ functions 
