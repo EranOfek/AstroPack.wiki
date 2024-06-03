@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # June 2024
 
+## Eran Ofek (2024 Jun 3)
+
+* __pipeline.DemonLAST.findAllVisitsDir__ - (Static) Get all proc visits directories under some base path.
+
+
 ## Sasha Krassilchtchikov (2024 Jun 2)
 
 * __imUtil.art.injectStamps__ - replaced by several smaller-size functions (see below)
