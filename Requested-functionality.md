@@ -57,6 +57,13 @@ __Assigned__ :
 
 imUtil.cut.image2cutouts already use a mex code. Check if possible to expedite it using SIMD  and multi-threading.
 
+### Fast median on array
+
+The fast_median function calculates the median of an entire array faster than the median.
+We need tools.math.stat.fastMedian that work on the dimension of the array and also can ignore NaNs.
+
+In addition, inspect the fast_median C code and see if it can be expedited.
+
 
 ### Faster 2D interpolation
 
