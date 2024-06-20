@@ -4,6 +4,11 @@ Priority options: low, medium, high, urgent
 
 ## New functionality
 
+## Matched source analysis
+Light cureve
+Statistics
+
+
 ### BJD
 Full implenetation needed (UTC -> TDB), in both AstroCatalog and AstroImage and PhotonEvents.
 
