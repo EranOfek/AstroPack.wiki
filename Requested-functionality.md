@@ -4,6 +4,9 @@ Priority options: low, medium, high, urgent
 
 ## New functionality
 
+### BJD
+Full implenetation needed (UTC -> TDB), in both AstroCatalog and AstroImage and PhotonEvents.
+
 ### Multi-iteration PSF fitting
 
 __Requested by__ : Eran
