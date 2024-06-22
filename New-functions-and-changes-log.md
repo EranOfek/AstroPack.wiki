@@ -9,7 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Jun 19)
 
 * __telescope.sn.sn_det_psf__ - Calculate S/N for detection of a Gaussian PSF.
-
+* __telescope.sn.sn2flux__ - Convert S/N for dtection to Flux, given background and PSF.
 
 ## Sasha Krassilchtchikov (2024 Jun 13)
 
