@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # June 2024
 
+## Eran Ofek (2024 Jun 19)
+
+* __telescope.sn.sn_det_psf__ - Calculate S/N for detection of a Gaussian PSF.
+
+
 ## Sasha Krassilchtchikov (2024 Jun 13)
 
 * __imProc.art.injectSources__ - inject/subtract source images at given pixel positions of an AstroImage
