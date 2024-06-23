@@ -10,6 +10,8 @@ __Important__: When editing this page please follow the format used without chan
 
 * __telescope.sn.sn_det_psf__ - Calculate S/N for detection of a Gaussian PSF.
 * __telescope.sn.sn2flux__ - Convert S/N for dtection to Flux, given background and PSF.
+* __imUtil.properSub.dSdF__ - Calculate the dS/dFn (Fr=1) derivative for ZOGY subtraction.
+* __AstroZOGY/get.DSDFn__ - Getter for the dS/dFn (Fr=1) derivative for ZOGY subtraction.
 
 ## Sasha Krassilchtchikov (2024 Jun 13)
 
