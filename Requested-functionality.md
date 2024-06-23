@@ -4,8 +4,8 @@ Priority options: low, medium, high, urgent
 
 ## New functionality
 
-## Matched source analysis
-Light cureve
+### Matched source analysis
+Light cureves
 Statistics
 
 
