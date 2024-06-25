@@ -26,6 +26,12 @@ Functions:
 * start-to-end function that populate: Back, Var, Mask, PSF, and Cat.
 (1) Extract PSF; (2) search and fit SN>30; (3) subtract; (4) search and fit the rest; (5) Search also delta fun/extended sources.
 
+### constructPSF - expedite
+
+Can we skip the moment estimation in constructPSF and use values obtained from findMeasureSources?
+Likely related to multi iteration PSF fitting
+
+
 ### Lanczos interpolation function
 
 __Requested by__ : Eran
@@ -71,6 +77,7 @@ The fast_median function calculates the median of an entire array faster than th
 We need tools.math.stat.fastMedian that work on the dimension of the array and also can ignore NaNs.
 
 In addition, inspect the fast_median C code and see if it can be expedited.
+
 
 
 ### Faster 2D interpolation
