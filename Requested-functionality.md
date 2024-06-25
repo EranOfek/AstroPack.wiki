@@ -87,6 +87,9 @@ is a fast 2D interpolation code that we can use - we can consider the following 
 * Extending to nearest interpolation for single, double, uint16, uint32, int16, in32.
 * Check if it is possible to make it faster by using multi-threading, SIMD, BLAS and other tricks.
 
+### mfind_bin - faster version
+
+We have a mex version but it is not identical in output to mfind_bin (NaN treatment).
 
 ### Fast parallel 1D interpolation
 
