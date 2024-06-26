@@ -12,6 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __telescope.sn.sn2flux__ - Convert S/N for dtection to Flux, given background and PSF.
 * __imUtil.properSub.dSdF__ - Calculate the dS/dFn (Fr=1) derivative for ZOGY subtraction.
 * __AstroZOGY/get.DSDFn__ - Getter for the dS/dFn (Fr=1) derivative for ZOGY subtraction.
+* __celestial.INPOP.ecliptic_2eqJ2000__ - (Static) Rotate [X;Y;Z] Ecliptic coordinates to Equatorial J2000 coordinates.
 
 ## Sasha Krassilchtchikov (2024 Jun 13)
 
