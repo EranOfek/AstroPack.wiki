@@ -122,6 +122,10 @@ Note that Image, KernelX, KernelY are cubes!
 
 Since MATLAB already uses FFTW and BLAS it will be hard to improve, but if someone has an idea please suggest...
 
+For additional FFT implementations - check out:
+https://dsp.stackexchange.com/questions/24375/fastest-implementation-of-fft-in-c
+
+
 ### isempty_cell
 __Requested by__ : Eran
 __Priority__ : Low
