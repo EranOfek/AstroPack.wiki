@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # June 2024
 
+## Ruslan Konno (2024 Jun 27)
+
+* __pipeline.last.runTransientsPipe__ - Run the transients search, takes in a visit directory, performs subtraction and transients search
+
 ## Eran Ofek (2024 Jun 19)
 
 * __telescope.sn.sn_det_psf__ - Calculate S/N for detection of a Gaussian PSF.
