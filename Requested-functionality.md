@@ -129,10 +129,19 @@ https://dsp.stackexchange.com/questions/24375/fastest-implementation-of-fft-in-c
 ### isempty_cell
 __Requested by__ : Eran
 __Priority__ : Low
-__Assigned__ : 
+__Assigned__ : Dan
 
 The tools.cell.isempty_cell function is slow. Can we expedite?
 
+__DONE__
+
+### isnan_cell
+
+__Requested by__ : Eran
+__Priority__ : Low
+__Assigned__ : Dan
+
+The tools.cell.isnan_cell function is slow. Can we expedite?
 
 
 ### Sphere dist 
