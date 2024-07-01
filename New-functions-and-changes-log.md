@@ -4,6 +4,13 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# July 2024
+
+## Eran Ofek (2024 Jun 19)
+
+* __imUtil.properSub.dSdPn__ - Calculate the dS/dP_n (Fn=Fr=1) derivative for ZOGY subtraction.
+
+
 # June 2024
 
 ## Ruslan Konno (2024 Jun 27)
