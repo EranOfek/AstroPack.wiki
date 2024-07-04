@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Jun 19)
 
 * __imUtil.properSub.dSdPn__ - Calculate the dS/dP_n (Fn=Fr=1) derivative for ZOGY subtraction.
+* AstroZOGY changes: (1) added S\_delta, S\_ext properties to store the S image for delta function and extended PSF.
 
 
 # June 2024
