@@ -6,10 +6,12 @@ Priority options: low, medium, high, urgent
 
 ### Reference images
 
-* For each new subimage use all the overlapping reference images
+* Check that the whole sky is covered by reference subimages from the AllSS; if some of survey subimages was not produced (due to some bad quality/conditions), need to reobserve 
 
 * How to index reference images? 
-Define appropriate Nside for the reference image radius and use ringing scheme HEALPix Ipix? 
+Define appropriate Nside for the whole set according to the reference image radius and use ringing scheme HEALPix Ipix numbers? 
+
+* For each new subimage use all the overlapping reference subimages, even if some of them cover a relatively small part of it
 
 ### Matched source analysis
 Light curves
