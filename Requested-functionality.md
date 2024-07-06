@@ -4,13 +4,21 @@ Priority options: low, medium, high, urgent
 
 ## New functionality
 
+### Reference images
+
+* For each new subimage use all the overlapping reference images
+
+* How to index reference images? 
+Define appropriate Nside for the reference image radius and use ringing scheme HEALPix Ipix? 
+
 ### Matched source analysis
-Light cureves
+Light curves
 Statistics
 
 
 ### BJD
-Full implenetation needed (UTC -> TDB), in both AstroCatalog and AstroImage and PhotonEvents.
+
+Full implementation needed (UTC -> TDB), in both AstroCatalog and AstroImage and PhotonEvents.
 
 ### Multi-iteration PSF fitting
 
