@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __imUtil.properSub.dSdPn__ - Calculate the dS/dP_n (Fn=Fr=1) derivative for ZOGY subtraction.
 * AstroZOGY changes: (1) added S\_delta, S\_ext properties to store the S image for delta function and extended PSF; (2) modify AstroZOGY/subtractionS; (3) Added new arguments; (4) populate S_ext and S_delta.
+* __io.files.WaitForNewFile__ class - A class for fast recursive search of files with some criteria, including files created after some reference file. Including several methods.
 
 
 # June 2024
