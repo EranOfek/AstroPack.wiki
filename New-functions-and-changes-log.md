@@ -12,6 +12,9 @@ __Important__: When editing this page please follow the format used without chan
 * AstroZOGY changes: (1) added S\_delta, S\_ext properties to store the S image for delta function and extended PSF; (2) modify AstroZOGY/subtractionS; (3) Added new arguments; (4) populate S_ext and S_delta.
 * __io.files.WaitForNewFile__ class - A class for fast recursive search of files with some criteria, including files created after some reference file. Including several methods.
 * __io.files.findFiles__ - Find files using various criteria (UNIX only).
+* __tools.timeStamp.getTimeStamp__ - Get time stamp for now.
+* __tools.timeStamp.writeMsg__ - Write Msg with time stamp to file.
+* __tools.timeStamp.readMsgFile__ - Read msessages and time stamps from file.
 
 
 # June 2024
