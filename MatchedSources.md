@@ -118,15 +118,21 @@ In the following example, load MatchedSources objects stored as hdf5 files. Thes
 ```matlab
 % load LAST MatchedSources files stored in hdf5 files:
 % The following command will read ALL the MergedMat files under the current
-% directory. Note all these files should belong to a single field:
-MS = MatchedSources.read_rdir('*_sci_merged_MergedMat_*.hdf5')
+% directory and matching a certain FileTemplate. Note all these files should belong to a single field:
+
+L = MatchedSources.rdirMatchedSourcesSearch('FileTemplate','*_sci_merged_MergedMat_*.hdf5');
+MS = MatchedSources.readList(L);
+
 ```
 
-Alternatively you can use:
-```matlab
-MS=MatchedSources.read_rdir('OrderPart','CropID');
-```
+
 This will generate an array of MatchedSOurces object in which different columns represents different CropID (i.e., sub images).
+
+Alternatively you can specify the CropID:
+```matlab
+L = MatchedSources.rdirMatchedSourcesSearch('FileTemplate','*_sci_merged_MergedMat_*.hdf5','CropID',[15]);
+MS = MatchedSources.readList(L);
+```
 
 Next, you can merge all the sources in each sub image (CropID) by coordinates. In the following example the first entry MS(1,1) is used as a reference:
 ```matlab
