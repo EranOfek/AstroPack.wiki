@@ -6,12 +6,11 @@ Priority options: low, medium, high, urgent
 
 ### Reference images
 
-* Check that the whole sky is covered by reference subimages from the AllSS; if some of survey subimages was not produced (due to some bad quality/conditions), need to reobserve 
-
-* How to index reference images? 
-Define appropriate Nside for the whole set according to the reference image radius and use ringing scheme HEALPix Ipix numbers? 
-
-* For each new subimage use all the overlapping reference subimages, even if some of them cover a relatively small part of it
+* Define a sub-image size - e.g., 256x256 (300x300 after overlap).
+* Define reference images grid size - e.g., 256x256 (500x500 after overlap)
+* For each new image, check for all sections that are fully contained within the reference images sub-image grid.
+* Question: what is the efficiency of this process in terms of the fraction of images/pixels that will not be used for reference construction? Very rough estimate of 70% efficiency.
+ 
 
 ### Matched source analysis
 Light curves
