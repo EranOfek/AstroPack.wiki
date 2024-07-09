@@ -17,6 +17,13 @@ Define appropriate Nside for the whole set according to the reference image radi
 Light curves
 Statistics
 
+### DB access
+
+__Requested by__ : Eran
+__Priority__ : High
+__Assigned__ : Sasha, Chen
+
+
 
 ### BJD
 
