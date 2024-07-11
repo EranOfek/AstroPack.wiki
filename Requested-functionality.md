@@ -8,10 +8,11 @@ Priority options: low, medium, high, urgent
 
 * Define a sub-image size - e.g., 256x256 (300x300 after overlap).
 * Define reference images grid size - e.g., 256x256 (500x500 after overlap)
-* For each new image, check for all sections that are fully contained within the reference images sub-image grid. <br/>
-Do we have any tools for this? A straightforward solution would be taking a sufficiently fine (sub)grid of HEALPix and check which of them fall into each of the images. However, at 0.2 pix scale = 0.25 arcsec for LAST, Nside = 2^20 = 1048576 => N = 12 * (2^20)^2 ~ 10^13 points on the sphere -- way too much! 
-* Question: what is the efficiency of this process in terms of the fraction of images/pixels that will not be used for reference construction? Very rough estimate of 70% efficiency.
- 
+* For each new image, check for all sections that are fully contained within the reference images sub-image grid.
+* Question: what is the efficiency of this process in terms of the fraction of images/pixels that will not be used for reference construction? Very rough estimate of 70% efficiency. 
+* Have we got any tools for this? <br/>
+A straightforward solution would be taking a sufficiently fine (sub)grid of HEALPix and check which of them fall into each of the images. However, at 0.2 pix scale = 0.25 arcsec for LAST, Nside = 2^20 = 1048576 => N = 12 * (2^20)^2 ~ 10^13 points on the sphere -- way too much! <br/>
+Another approach could be first to work on a coarser grid of Nside = 10, N = 12 * (2^10)^2 ~ 10^7 points of ~ 3.5 arcmin resolution. As soon as all the refs are built, look which of the grid points fall into each of the refs and make a table where 2-4 grid points are assigned for each of them. Given a new image, first find all the refs whose grid points are the neighbors of the new's grid points (or the same). Then remap all the found refs to the pixel grid of the new and do the difference (also very slow?). Or, alternatively, if we are not willing to work with relatively small intersections, we may choose some set of points from the border of a rectangle centered of the new's center (say, 180 x 180 pix => border line = 720 pixels, take 12 of them, i.e. 3 on each side) and look if each of these points is inside one of the pre-selected refs. After that work only with refs that contain one of such points.
 
 ### Matched source analysis
 Light curves
