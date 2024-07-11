@@ -8,7 +8,7 @@ Priority options: low, medium, high, urgent
 
 * Define a sub-image size - e.g., 256x256 (300x300 after overlap).
 * Define reference images grid size - e.g., 256x256 (500x500 after overlap)
-* For each new image, check for all sections that are fully contained within the reference images sub-image grid. </br>
+* For each new image, check for all sections that are fully contained within the reference images sub-image grid. <br/>
 Do we have any tools for this? An straightforward solution would be taking a sufficiently fine (sub)grid of HEALPix (say, at 0.2 pix scale = 0.25 arcsec for LAST, so nside = 1048576 -- too much?) and check which of them fall into each of the images?
 * Question: what is the efficiency of this process in terms of the fraction of images/pixels that will not be used for reference construction? Very rough estimate of 70% efficiency.
  
