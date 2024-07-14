@@ -53,12 +53,12 @@ Likely related to multi iteration PSF fitting
 
 * Master configuration file in LAST.Pipeline.<FunName>.yml
 * Separate pipeline to several steps:
-* Read images and test validity. Log bad images + move to failed dir.
-* Analyze individual images (option to dit it by sub-image order).
-* Merge catalogs of individual images (consider removing the FITS table).
-* Coadd images
-* Image subtraction pipeline.
-* Each step will be in its own try/catch and will send failed images to failed dir + log file.
+* Read images and test validity. Log bad images + move to failed dir. __pipeline.generic.readAndQualify__
+* Analyze individual images (option to dit it by sub-image order). Also, check the quality of images and decide if to continue with the analysis. __pipeline.generic.multiRaw2proc__
+* Merge catalogs of individual images (consider removing the FITS table). __pipeline.generic.mergeCat__
+* Coadd images. __pipeline.generic.procCoadd__
+* Image subtraction pipeline. __pipeline.generic.transientsDetection__
+* Each step will be in its own try/catch and will send failed images to failed dir + log file. __treatFailure__
 
  
 
