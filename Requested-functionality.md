@@ -53,8 +53,14 @@ Likely related to multi iteration PSF fitting
 
 * Master configuration file in LAST.Pipeline.<FunName>.yml
 * Separate pipeline to several steps:
-- Read images and test validity. Log bad images + move to failed.
-- 
+* Read images and test validity. Log bad images + move to failed dir.
+* Analyze individual images (option to dit it by sub-image order).
+* Merge catalogs of individual images (consider removing the FITS table).
+* Coadd images
+* Image subtraction pipeline.
+* Each step will be in its own try/catch and will send failed images to failed dir + log file.
+
+ 
 
 ### Lanczos interpolation function
 
