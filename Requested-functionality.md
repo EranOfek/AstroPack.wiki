@@ -49,6 +49,12 @@ Functions:
 Can we skip the moment estimation in constructPSF and use values obtained from findMeasureSources?
 Likely related to multi iteration PSF fitting
 
+### New pipeline scheme
+
+* Master configuration file in LAST.Pipeline.<FunName>.yml
+* Separate pipeline to several steps:
+- Read images and test validity. Log bad images + move to failed.
+- 
 
 ### Lanczos interpolation function
 
