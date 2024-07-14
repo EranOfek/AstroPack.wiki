@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # July 2024
 
-## Eran Ofek (2024 Jul 04)
+## Eran Ofek (2024 Jul 14)
 
 * __imUtil.properSub.dSdPn__ - Calculate the dS/dP_n (Fn=Fr=1) derivative for ZOGY subtraction.
 * AstroZOGY changes: (1) added S\_delta, S\_ext properties to store the S image for delta function and extended PSF; (2) modify AstroZOGY/subtractionS; (3) Added new arguments; (4) populate S_ext and S_delta.
@@ -15,7 +15,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.timeStamp.getTimeStamp__ - Get time stamp for now.
 * __tools.timeStamp.writeMsg__ - Write Msg with time stamp to file.
 * __tools.timeStamp.readMsgFile__ - Read msessages and time stamps from file.
-
+* __telescope.Scheduler__ - A new class to replace __celestial.Targets__, including many new functions.
+* __pipeline.generic.readAndQualify__ - Read a set of images into AstroImage, update their headers, and check quality.
 
 # June 2024
 
