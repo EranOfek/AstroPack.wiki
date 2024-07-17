@@ -18,6 +18,7 @@ __Important__: When editing this page please follow the format used without chan
 * __telescope.Scheduler__ - A new class to replace __celestial.Targets__, including many new functions.
 * __pipeline.generic.readAndQualify__ - Read a set of images into AstroImage, update their headers, and check quality.
 * __pipeline.last.cleanVisitsVer__ - Clean visits in LAST archive according to their version (e.g., remove all non v0 versions').
+* __pipeline.last.prepVisitCat__ - Prepare a local catalog of visits, or update the visits catalog.
 
 # June 2024
 
