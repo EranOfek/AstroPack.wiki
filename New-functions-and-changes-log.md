@@ -19,6 +19,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.generic.readAndQualify__ - Read a set of images into AstroImage, update their headers, and check quality.
 * __pipeline.last.cleanVisitsVer__ - Clean visits in LAST archive according to their version (e.g., remove all non v0 versions').
 * __pipeline.last.prepVisitCat__ - Prepare a local catalog of visits, or update the visits catalog.
+* __celestial.coo.findInBox__ - Given a list of corners of multiple fields, check if a given coordinate (scalar) is within these fields.
 
 # June 2024
 
