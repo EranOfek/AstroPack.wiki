@@ -15,8 +15,7 @@ We recommend installing AstroPack in the user ~matlab directory (although this i
 
 ```bash
 git clone https://github.com/EranOfek/AstroPack
-mv AstroPack AstroPack.git
-cd AstroPack.git
+cd AstroPack
 git checkout dev1
 ```
 
@@ -93,7 +92,7 @@ I.seeAvailableData
 Next, you can install a data set using its DataName - e.g.,
 ```matlab
 I = Installer;
-I.install('earthGravity');
+I.install('EarthGravity');
 I.install('MinorPlanets');
 I.install('cats');
 ```
