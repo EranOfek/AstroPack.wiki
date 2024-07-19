@@ -32,10 +32,13 @@ Definitions:
 Requirements: 
 * Database type agnostic
 * Record class: Hold record/s
-   * A file name containing CSV
-   * A file name containing FITS binary table (future)
-   * A structure array containing the record/s
-   * A table containing the record/s
+   * Property: Data:
+      - A file name containing CSV
+      - A file name containing FITS binary table (future)
+      - A structure array containing the record/s
+      - A table containing the record/s
+   * Property: DataOrigin: file name of origin record
+   * Methods:
       - read_csv('OutType','struct')
       - read_fits('OutType','struct')
       - read_hdf5('OutType','struct')
@@ -50,7 +53,7 @@ Requirements:
        - openDb
        - closeDb
        - insert(Record, TableName)
-       - Record = query(Query, TableName)
+       - Record = query(QueryString, TableName)
 
 
 
