@@ -56,10 +56,29 @@ Likely related to multi iteration PSF fitting
 * Read images and test validity.
      * __pipeline.generic.readAndQualify__ (done but not tested)
      * Log bad images + move to failed dir. 
-* Analyze individual images (option to do it by sub-image order). Also, check the quality of images and decide if to continue with the analysis. __pipeline.generic.multiRaw2proc__
-* Merge catalogs of individual images (consider removing the FITS table). __pipeline.generic.mergeCat__
-* Coadd images. __pipeline.generic.procCoadd__
-* Image subtraction pipeline. __pipeline.generic.transientsDetection__
+* Analyze individual images
+     * To be implemented in: __pipeline.generic.multiRaw2proc__
+     * dedark, deflat, de-overscan, gain, linearity (using CalibImages)
+     * optional: break image to sub images
+     * Estimate background and variance - consider use a scalar estimator (see below)
+     * Initial star finding (SN>30) and PSF estimation
+     * Check if a minimum number of stars were detected, and FWHM is reasonable. If not, do not continue, prep msg, and set Status to false.
+     * Multi-iteration PSF fitting, consider modifying the variance image after each iteration by adding the subtracted star to the variance image. In this case, in the next iteration, the variance will take into account the source noise.
+     * In each step xcorr with delta fun, PSF + extended PSF.
+     * Main parameters of multi-iteration PSF fitting:
+         - List of SN steps (e.g., 100, 30, 5)
+     * Output: XPEAK, YPEAK, PEAK_VAL, X1, Y1, [X2, Y2, XY], [APER_1/2/3], PSF phot (including FLUX, MAG, ERR, SN), FLAGS
+     * Future optional: spikes detection
+     * Perform astrometry
+     * Add astrometry to catalog 
+* Merge catalogs of individual images (consider removing the FITS table).
+     * __pipeline.generic.mergeCat__
+     * Generate merged matrices in HDF5 and optional matched table in FITS table.
+* Coadd images.
+     * __pipeline.generic.procCoadd__
+     * Require improved coaddition code
+* Image subtraction pipeline.
+     * __pipeline.generic.transientsDetection__
 * Each step will be in its own try/catch and will send failed images to failed dir + log file. __treatFailure__
 
  
