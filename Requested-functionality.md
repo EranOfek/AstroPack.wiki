@@ -24,6 +24,35 @@ __Requested by__ : Eran
 __Priority__ : High
 __Assigned__ : Sasha, Chen
 
+Definitions:
+* DB - A set of several tables
+* Record - a line in a table
+* Column - a column in a table
+
+Requirements: 
+* Database type agnostic
+* Record class: Hold record/s
+   * A file name containing CSV
+   * A file name containing FITS binary table (future)
+   * A structure array containing the record/s
+   * A table containing the record/s
+      - read_csv('OutType','struct')
+      - read_fits('OutType','struct')
+      - read_hdf5('OutType','struct')
+      - write('OutType','csv'|'fits'|'hdf5')
+      - readAstro(AstroObject, Args)
+          - AstrObject can be: AstroCatalog|AstroHeader|AstroImage|AstroDiff|AstroZOGY|MatchedSources
+          - Args.ReadElement - In case of object containing bith AstroHeader and AstroCatalog, specify which one to read: 'header'|'catalog'
+* DB class
+   * DB Type: Postgress|ClickHouse
+   * Default Table
+   * ColumnsOutFun [ColumnOutName, ColumnInName, FunctionHandle]
+       - openDb
+       - closeDb
+       - insert(Record, TableName)
+       - Record = query(Query, TableName)
+
+
 
 
 ### BJD
