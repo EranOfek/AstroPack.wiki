@@ -35,8 +35,10 @@ Requirements:
    * Property: Data:
       - A file name containing CSV
       - A file name containing FITS binary table (future)
+Q: Are these the names of the files where the data will be dumped in the future?
       - A structure array containing the record/s
       - A table containing the record/s
+Q: What do we need a structure array for? It seems that a table would fit both headers and catalogs?
    * Property: DataOrigin: file name of origin record
    * Methods:
       - read_csv('OutType','struct')
