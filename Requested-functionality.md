@@ -77,7 +77,20 @@ Functions:
 * injectStamps
 * add bit mask for "in halo of bright star"
 * start-to-end function that populate: Back, Var, Mask, PSF, and Cat.
-(1) Extract PSF; (2) search and fit SN>30; (3) subtract; (4) search and fit the rest; (5) Search also delta fun/extended sources.
+    * Populate background and variance (imProc.background.background)
+    * Find sources with S/N>ThresholdPSF (=30) (imUtil.sources.findSources) Use Gaussian + Delta.
+    * Remove CR
+    * Use sources to extract PSF (imUtil.psf.constructPSF ???)
+    * Multi itearation PSF fitting with
+        * Arguments: Threshold=[100 30 5]
+        * In each iteration
+            - Measure background, unless remeasureBack=false (not in 1st iteration)
+            - Measure Var, or construct Var by adding previous iteration subtracted star to Var map.
+            - Find sources using PSF, PSF+delta+extended PSF
+            - Measure sources properties
+            - Subtract stars
+            - go to next iteration
+
 
 ### constructPSF - expedite
 
