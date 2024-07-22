@@ -57,8 +57,9 @@ Q: What do we need a structure array for? It seems that a table would fit both h
        - insert(Record, TableName)
        - Record = query(QueryString, TableName)
 
+## Light curves
 
-
+* Do we need a separate matlab class for light curves or they will be just a FITS product of a DB query?
 
 ### BJD
 
