@@ -198,6 +198,7 @@ is a fast 2D interpolation code that we can use - we can consider the following 
 We have a mex version but it is not identical in output to mfind_bin (NaN treatment).
 
 new version of __tools.find.mfind_bin__ is available - x11-x14 faster. Need to test in real pipeline.
+Default of UseMex is false.
 
 
 
@@ -271,8 +272,11 @@ Or use taylor approx.
 
 ### Cutouts improvement
 
+New version (much faster) imUtil.cut.mex.mex_cutout2.cpp
+Test some more, ask for more efficient version, and implement.
 
-imUtil.trans.shift_fft 
+
+### imUtil.trans.shift_fft 
 
 In all but last iterations can we use a smaller psf with fit radius?
 
