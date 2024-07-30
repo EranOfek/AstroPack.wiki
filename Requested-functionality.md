@@ -197,6 +197,10 @@ is a fast 2D interpolation code that we can use - we can consider the following 
 
 We have a mex version but it is not identical in output to mfind_bin (NaN treatment).
 
+new version of __tools.find.mfind_bin__ is available - x11-x14 faster. Need to test in real pipeline.
+
+
+
 ### Fast parallel 1D interpolation
 
 Consider using: 
@@ -224,6 +228,14 @@ Since MATLAB already uses FFTW and BLAS it will be hard to improve, but if someo
 For additional FFT implementations - check out:
 https://dsp.stackexchange.com/questions/24375/fastest-implementation-of-fft-in-c
 
+### tools.array.conditionalReplace
+
+Function that do: M(A>B)=V.
+
+__DONE but not implemented__ 3-4 times faster.
+
+Need to implement in imUtil.image.moment2
+
 
 ### isempty_cell
 __Requested by__ : Eran
@@ -234,6 +246,7 @@ The tools.cell.isempty_cell function is slow. Can we expedite?
 
 __DONE__
 
+
 ### isnan_cell
 
 __Requested by__ : Eran
@@ -242,6 +255,7 @@ __Assigned__ : Dan
 
 The tools.cell.isnan_cell function is slow. Can we expedite?
 
+__DONE__
 
 ### Sphere dist 
 
