@@ -13,6 +13,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.array.conditionalReplace__ - Perform an operation of the type: M(A>B)=V, where M and A are arrays, using mex.
 * tools.cell.isempty_cell - A much faster mex version. Now mex is used by default.
 * tools.cell.isnan_cell - A much faster mex version. Now mex is used by default.
+* __tools.hist.histcounts2regular_mex__ - Fast 2D histogram in a regular grid (mex).
+
 
 
 
