@@ -15,7 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * tools.cell.isnan_cell - A much faster mex version. Now mex is used by default.
 * tools.find.mfind_bin__ - Add mex option (faster) based on Dan's work.
 * __tools.hist.histcounts2regular_mex__ - Fast 2D histogram in a regular grid (mex).
-
+* __tools.math.geometry.pitagoras__ - Pitagorian distance sqrt(X.^2+Y.^2) using mex.
 
 
 
