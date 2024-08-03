@@ -17,6 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.hist.histcounts2regular_mex__ - Fast 2D histogram in a regular grid (mex).
 * __tools.math.geometry.pitagoras__ - Pitagorian distance sqrt(X.^2+Y.^2) using mex.
 * __tools.array.sumInRange__ - Approximate summation of all elements that are not NaN and between MinVal and MaxVal (mex).
+* __tools.array.sum2InRange__ - Sum of squares of an array for all values that are not NaN and between MinVal and MaxVal (mex).
 
 
 
