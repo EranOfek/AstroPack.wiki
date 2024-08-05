@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # August 2024
 
-## Eran Ofek (2024 Aug 2)
+## Eran Ofek (2024 Aug 5)
 
 * __imUtil.interp.interp2nearest_mex__ - Fast (mex) 2D nearest interpolation for output grid defined by row and column vectors.
 * __tools.math.stat.median1__ - Fast median of a vector without ignoring NaNs, using mex.
@@ -22,7 +22,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.hist.mex.histcounts1regular_mex__ - 1D histogram of a single/double vector in a regular, equally spaced, grid (fast mex).
 * __tools.find.mex.findSmallerFirst__ - Find the index of the first element in an array which is smaller then some value (fast mex).
 * __tools.find.mex.findLargerFirst__ - Find the index of the first element in an array which is larger then some value (fast mex).
-
+* __tools.array.cropMat__ - Crop matrix using mex code. In some cases this is faster. Depands on size and type.
 
 
 
