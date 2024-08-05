@@ -18,7 +18,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.geometry.pitagoras__ - Pitagorian distance sqrt(X.^2+Y.^2) using mex.
 * __tools.array.sumInRange__ - Approximate summation of all elements that are not NaN and between MinVal and MaxVal (mex).
 * __tools.array.sum2InRange__ - Sum of squares of an array for all values that are not NaN and between MinVal and MaxVal (mex).
-* __tools.find.mex.find_mex__ - Find values in an array (fast mex version of find).
+* __tools.find.mex.findEqual__ - Find values in an array (fast mex version of find).
 * __tools.hist.mex.histcounts1regular_mex__ - 1D histogram of a single/double vector in a regular, equally spaced, grid (fast mex).
 
 
