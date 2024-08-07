@@ -9,7 +9,7 @@ Priority options: low, medium, high, urgent
 * Define a sub-image size - e.g., 256x256 (300x300 after overlap) <br/>
 
 If we believe that the ULTRASAT PSF does not change too much between each 2 points of the 25-point grid in radius, we
-can set a sub-image size to be 512 pixels with 45 pixels overlap: 2 * (512-45) + 9 * (512-90) = 4732, while the size of the tile is 4738, but we can just ignore the outer corner of 6 x 6 pixels. 
+can set a sub-image size to be 512 pixels with 45 pixels overlap: 2 * (512-45) + 9 * (512-90) = 4732, while the size of the tile is 4738, but we can just ignore the outer corner of 6 x 6 pixels. Thus we will have 11 x 11 = 121 sub-images per tile (484 sub-images per exposure). 
 
 * Define reference images grid size - e.g., 256x256 (500x500 after overlap)
 * For each new image, check for all sections that are fully contained within the reference images sub-image grid.
