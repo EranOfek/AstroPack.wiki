@@ -24,7 +24,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.find.mex.findLargerFirst__ - Find the index of the first element in an array which is larger then some value (fast mex).
 * __tools.array.cropMat__ - Crop matrix using mex code. In some cases this is faster. Depands on size and type.
 * __tools.math.filter.mex.conv1__ - 1D convolution (fast mex implementation).
-
+* __tools.array.mex.countNaN__ - Count the number of NaN in an array (fast mex function).
 
 
 
