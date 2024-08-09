@@ -26,6 +26,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.filter.mex.conv1__ - 1D convolution (fast mex implementation).
 * __tools.array.mex.countNaN__ - Count the number of NaN in an array (fast mex function).
 * __tools.array.mex.countVal__ - Count the number of times Value appears in an array (fast mex). [Replacing an old slower version].
+* __tools.math.stat.mex.minmax__ - Calculate the min and max of an array of any dimension in one pass (fast mex).
+
 
 
 
