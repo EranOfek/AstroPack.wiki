@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # August 2024
 
-## Eran Ofek (2024 Aug 5)
+## Eran Ofek (2024 Aug 9)
 
 * __imUtil.interp.interp2nearest_mex__ - Fast (mex) 2D nearest interpolation for output grid defined by row and column vectors.
 * __tools.math.stat.median1__ - Fast median of a vector without ignoring NaNs, using mex.
