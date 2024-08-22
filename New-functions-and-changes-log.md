@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # August 2024
 
-## Eran Ofek (2024 Aug 12)
+## Eran Ofek (2024 Aug 22)
 
 * __imUtil.interp.interp2nearest_mex__ - Fast (mex) 2D nearest interpolation for output grid defined by row and column vectors.
 * __tools.math.stat.median1__ - Fast median of a vector without ignoring NaNs, using mex.
@@ -28,8 +28,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.array.mex.countVal__ - Count the number of times Value appears in an array (fast mex). [Replacing an old slower version].
 * __tools.math.stat.mex.minmax__ - Calculate the min and max of an array of any dimension in one pass (fast mex).
 * __tools.array.mex.squeezeSumCubeMatNorm__ - Fast mex for the operation: squeeze(sum(WInt.*MatXcen,[1 2],'omitnan')).*Norm.
-
-
+* __tools.math.stat.mex.meanStdSum_2Dcols_IgnoreNaN__ - Calculate mean std, and sum of a 2D matrix, over first dimensions, ignoring NaNs (fast mex).
+* __tools.math.stat.mex.meanStdSum_AllDim_IgnoreNaN__ - Calculate mean std, and sum of an array, over all dimensions, ignoring NaNs (fast mex).
 
 
 
