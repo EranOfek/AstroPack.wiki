@@ -30,6 +30,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.array.mex.squeezeSumCubeMatNorm__ - Fast mex for the operation: squeeze(sum(WInt.*MatXcen,[1 2],'omitnan')).*Norm.
 * __tools.math.stat.mex.meanStdSum_2Dcols_IgnoreNaN__ - Calculate mean std, and sum of a 2D matrix, over first dimensions, ignoring NaNs (fast mex).
 * __tools.math.stat.mex.meanStdSum_AllDim_IgnoreNaN__ - Calculate mean std, and sum of an array, over all dimensions, ignoring NaNs (fast mex).
+* celestial.INPOP/getPos - Expediting its speed for single evaluation, by pre-calculating Tstart, Tend, Tmid.
 
 
 
