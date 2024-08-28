@@ -32,6 +32,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.mex.meanStdSum_AllDim_IgnoreNaN__ - Calculate mean std, and sum of an array, over all dimensions, ignoring NaNs (fast mex).
 * celestial.INPOP/getPos - Expediting its speed for single evaluation, by pre-calculating Tstart, Tend, Tmid.
 * __tools.math.stat.mex.squeezeStdCube_Dim12__ - Fast mex for squeeze(mean(A,[1 2],'omitnan')) and squeeze(std(A,0,[1 2],'omitnan'))
+* __tools.array.mex.squeezeSumAmultB_Dim12__ - A fast mex for calculating: squeez(sum(A.*B,[1 2])).*Norm.
+* imUtil.image.moment2 - Added UseMex option using: tools.math.stat.mex.squeezeStdCube_Dim12 and tools.array.mex.squeezeSumAmultB_Dim12
 
 
 
