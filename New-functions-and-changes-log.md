@@ -9,7 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Aug 26)
 
 * __imUtil.interp.interp2nearest_mex__ - Fast (mex) 2D nearest interpolation for output grid defined by row and column vectors.
-* __tools.math.stat.median1__ - Fast median of a vector without ignoring NaNs, using mex.
+* __tools.math.stat.mex.median1__ - Fast median of a vector without ignoring NaNs, using mex.
 * __tools.array.conditionalReplace__ - Perform an operation of the type: M(A>B)=V, where M and A are arrays, using mex.
 * tools.cell.isempty_cell - A much faster mex version. Now mex is used by default.
 * tools.cell.isnan_cell - A much faster mex version. Now mex is used by default.
