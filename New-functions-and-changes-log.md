@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2024 Sep 2)
 
-* __telescope.Scheduler/isNewNight - Check if new night
+* __telescope.Scheduler/isNewNight__ - Check if new night
 * __telescope.Scheduler/timeSinceSunSet__ - Time (days) since last Sunset.
 
 
