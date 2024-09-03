@@ -4,6 +4,14 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# September 2024
+
+## Eran Ofek (2024 Sep 2)
+
+* __telescope.Scheduler/isNewNight - Check if new night
+* __telescope.Scheduler/timeSinceSunSet__ - Time (days) since last Sunset.
+
+
 # August 2024
 
 ## Eran Ofek (2024 Aug 26)
