@@ -1,7 +1,7 @@
 # General
 
 AstroPack is a general-purpose package for astronomy & astrophysics using MATLAB. AstroPack contains a large number of classes and functions image analysis, celestial coordinates and ephemeris, astrophysics and cosmology, databases, and general utilities.
-It is recommended to start by reading the manuals. Main and manuals. Install documentation.
+It is recommended to start by reading the manuals.Main and manuals.Install documentation.
 
 # Basic structure of the toolbox
 
