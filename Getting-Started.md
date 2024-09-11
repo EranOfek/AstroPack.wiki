@@ -116,7 +116,7 @@ There are several packages that are used for image processing:
 * imProc - Advance functionality that can operate on AstroImage and AstroCatalog objects. This includes, background estimation, source detection, astrometry, calibration, and many more.
 * lcUtil - Advance functionality that can operate on MatchedSources objects (e.g., relative photometry).
 * imUtil - Low-level image reduction functionality that can operate directly on matrices (not objects). For modularity, all the high-level functionality are implemented in this package. 
-* pipeline - This package contains high-level scripts that perform some sort of full image analysis. For example, reducing as ingle image for start to end, or reducing a list of images.
+* pipeline - This package contains high-level scripts that perform some sort of full image analysis. For example, reducing a single image from start to end, or reducing a list of images.
 
 ## Spectra reduction and analysis
 TBD
