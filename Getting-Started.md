@@ -129,7 +129,7 @@ Functions related to time series analyses can be found in the following packages
 * TimeDelay - functionality for searching and measuring for time delays for photometric and photometric-astrometric time series (following Springer & Ofek 2021a,b).
 
 ## Virtual Observatory and catalogs
-Excess to some online astronomical databases is available using the VO package.
+Access to some online astronomical databases is available using the VO package.
 Sub packages in VO include:
 * Chandra
 * CoRoT
