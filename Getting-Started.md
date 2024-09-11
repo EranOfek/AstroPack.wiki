@@ -161,7 +161,7 @@ Sub packages in VO include:
 ## Local large catalogs (catsHTM)
 
 The <a href="https://github.com/EranOfek/AstroPack/wiki/catsHTM">catsHTM</a> static class (Sougmanac & Ofek 2018) is a format for storing large astronomical catalogs (e.g., billions of lines) in order to provide fast coordinate access (e.g., fast cone searches).
-catsHTM was designed for cases in which very fast access is required and sql-like queries (especially over the net) are too slow.
+catsHTM was designed for cases in which very fast access is required and SQL-like queries (especially over the net) are too slow.
 catsHTM includes functionality to access these catalogs.
 Use the Installer class to download the catalogs.
 
