@@ -98,7 +98,7 @@ Additional functionality ia available in the TimeDelay package. This package pro
 The static class <a href="https://github.com/EranOfek/AstroPack/wiki/constant">constant</a> allows to access physical, astrophysical and astronomical constants. The user can load a specific constant in either cgs (default) or SI system, or upload all constants to the workspace or into a structure. See help constant for details and examples.
 Unit conversions is mainly available in the static class <a href="https://github.com/EranOfek/AstroPack/wiki/convert">convert</a>, where some additional conversion tools are available in the celestial.time package.
 
-## Telescopes & siignal-to-noise
+## Telescopes & signal-to-noise
 The telescope package contains functions related to telescope optics, observatories, and signal-to-noise calculations.
 The following subpacakage are available:
 * telescope.obs - Observability tools (see also celestial.Targets)
