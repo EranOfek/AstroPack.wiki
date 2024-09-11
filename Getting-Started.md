@@ -111,6 +111,7 @@ The following high-level classes are available:
 * <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> - A high-level class for storing image arrays and their meta data. AstroIormage contains properties that are of some more basic classes (like ImageComponent, AstroPSF, AstroCatalog, AstroHeader, etc.). AstroImage provides basic functionality on images like some operators, catalog, header, and PSF access.
 * CalibImages - A high-level class for storing calibration images (bias, dark, flat, fringe). It includes functionality to generate calibration images, as well as the processImage method that uses the calibration images and apply them to a set of science images.
 * MatchedSources - A high-level class for storing matrices (matrix per property like, RA, Mag, etc.) of epochs vs. sources. Functionality includes relative calibration, matching, and more.
+
 There are several packages that are used for image processing:
 * imProc - Advance functionality that can operate on AstroImage and AstroCatalog objects. This includes, background estimation, source detection, astrometry, calibration, and many more.
 * lcUtil - Advance functionality that can operate on MatchedSources objects (e.g., relative photometry).
