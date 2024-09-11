@@ -71,7 +71,7 @@ celestial.coo - Functions to manipulate celestial coordinates, including coordin
 * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.proj">celestial.proj</a> - Map projections.
 * celestial.scheduling - Observations scheduling (see also the celestial.Targets class).
 * celestial.search - Coordinate search.
-* celestial.SolarSys - Solar System ephemeris, including Sun Moon, Planets, Jovian satellites, Saturn rings, Moon phase, rise and set, etc. (eee also <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a> class)
+* celestial.SolarSys - Solar System ephemeris, including Sun Moon, Planets, Jovian satellites, Saturn rings, Moon phase, rise and set, etc. (see also <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a> class)
 * celestial.time - Time conversion and manipulation including Julian day and sidereal time.
 and classes:
 * <a href="https://github.com/EranOfek/AstroPack/wiki/celestial.INPOP">celestial.INPOP</a> - A class to download, read, and use the (https://www.imcce.fr/inpop) planetary ephmeris. This can be used for accurate positional predictions of Solar System bodies.
