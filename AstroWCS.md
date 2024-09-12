@@ -35,7 +35,7 @@ Also, it currently does not support WCSAXES>2.
 * ProjClass -- Projection class, e.g., 'Zenithal'
 * CooName -- a cell array of Corrdinate names, e.g., 'RA', 'Dec'
 
-For the next paramters, see definitions in Calabretta & Greisen 2002, \aap, 395, 1077. doi:10.1051/0004-6361:20021327:
+For the following paramters, see definitions in Calabretta & Greisen 2002, \aap, 395, 1077. doi:10.1051/0004-6361:20021327:
 * AlphaP -- Celestial longitude of the native pole
 * DeltaP -- Celestial latitude of the native pole
 * PhiP -- Native Longitude of the Celestial Pole
