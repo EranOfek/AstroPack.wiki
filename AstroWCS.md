@@ -1,9 +1,13 @@
 # PAGE UNDER CONSTRUCTION
 
 # Description
-**Class Hierarchy: Base -> Component -> AstroPSF**
+**Class Hierarchy: Base -> Component -> AstroWCS**
 
-AstroPSF is a container for multi-dimensional point spread functions (PSFs) of emission sources, i.e. normalized images of point-like sky objects seen under various observation conditions with various telescopes and detectors. The class also provides basic functionality for PSF data manipulation.
+AstroWCS is a container for astronomical World Coordinate System (WCS) data. The class also provides basic functionality for WCS data manipulation.
+
+AstroWCS currently suports only the following projection types: TAN, TAN-SIP, TPV.
+Also, it currently dow not support WCSAXES>2.
+
 
 ## Properties
 
