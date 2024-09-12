@@ -121,6 +121,35 @@ AW = AstroWCS([2 2]);
 Im_name = 'FOCx38i0101t_c0f.fits';
 AH = AstroHeader(Im_name);
 AW = AstroWCS.header2wcs(AH);
+
+% convert xy to sky and back
+PX = rand(1,100) * AH.Key.NAXIS1;
+PY = rand(1,100) * AH.Key.NAXIS2; 
+[Alpha, Delta]  = AW.xy2sky(PX,PY);
+[PX1,PY1]  = AW.sky2xy(Alpha,Delta);
+
+% cropWCS
+AW = AstroWCS.header2wcs(AH);
+[Alpha, Delta]  = AW.xy2sky(PX,PY);
+AW = AW.cropWCS([1,AH.Key.NAXIS1,1,AH.Key.NAXIS2],'centerCRPIX',true);
+[Alpha2, Delta2]  = AW.xy2sky(PX,PY);
+
+% construct a AstroWCS from Header with TPV projection
+Im_name = 'WD0548-001_2457842_215821_Clear_meter.fits';
+AH = AstroHeader(Im_name);
+AW = AstroWCS.header2wcs(AH);
+
+% Construct AstroWCS from Tran2D
+TC=Tran2D; 
+TC.symPoly; TC.ParX = ones(1,13);TC.ParY = ones(1,13);
+TC.polyCoef; TC.polyRep;
+NAXIS = 2; CRPIX(1,:) = [1.0 1.0]; CRVAL(1,:) = [0.0 0.0];
+CD = eye(2); CTYPE(1,:) = {'RA---TPV' 'DEC--TPV'}; CUNIT(1,:) = {'deg' 'deg'};
+AW = AstroWCS.tran2wcs(TC,'NAXIS',NAXIS,'CRPIX',CRPIX,'CRVAL',CRVAL,'CD',CD,'CTYPE',CTYPE,'CUNIT',CUNIT);
+
+% Construct/update AstroHeader from AstroWCS
+AH1 = AW.wcs2header;           
+AH = AW.wcs2header(AH);
 ```
 
 More examples can be found in **AstroWCS.unitTest** (https://github.com/EranOfek/AstroPack/blob/dev1/matlab/image/%40AstroWCS/unitTest.m).
