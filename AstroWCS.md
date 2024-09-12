@@ -1,5 +1,3 @@
-# PAGE UNDER CONSTRUCTION
-
 # Description
 **Class Hierarchy: Base -> Component -> AstroWCS**
 
