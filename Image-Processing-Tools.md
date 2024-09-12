@@ -24,7 +24,7 @@ Among these are:
 * The <a href="https://github.com/EranOfek/AstroPack/wiki/AstroPSF">AstroPSF</a> class - Data container for PSFs.
 * The <a href="https://github.com/EranOfek/AstroPack/wiki/AstroWCS">AstroWCS</a> class - Data container for WCS and astrometric solutions.
 * The <a href="https://github.com/EranOfek/AstroPack/wiki/MatchedSources">MatchedSource</a> class - Data container for matched catalogs (i.e., epoch vs source) and light curves.
-* The <a href="https://github.com/EranOfek/AstroPack/wiki/FileNames">FileNames</a> class - Container for image names in the LAST/ULTRASAT foramt.
+* The <a href="https://github.com/EranOfek/AstroPack/wiki/FileNames">FileNames</a> class - Container for image names in the LAST/ULTRASAT format.
 * The <a href="https://github.https://github.com/EranOfek/AstroPack/wiki/PhotonsList">PhotonList</a> class - A data container for photon-tagged astronomical images.
 * The <a href="https://github.https://github.com/EranOfek/AstroPack/wiki/CalibImages">CalibImages</a> class - A data container and utilities for bias, dark, flat, fringe, non-linearity, image calibration.
 
