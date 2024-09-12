@@ -27,10 +27,8 @@ Also, it currently does not support WCSAXES>2.
 * CRPIX -- Reference pixel
 * CRVAL -- World coordinates of the reference pixel
 * CD -- Linear projection matrix
-
 * PV -- Struct of projection distortion
 * RevPV -- Struct of reverse projection distortion
-
 * ProjType -- Projection type, e.g., 'TAN', 'TAN-SIP', 'TPV'
 * ProjClass -- Projection class, e.g., 'Zenithal'
 * CooName -- a cell array of Corrdinate names, e.g., 'RA', 'Dec'
@@ -43,7 +41,6 @@ For the following paramters, see definitions in Calabretta & Greisen 2002, \aap,
 * Delta0 -- Celestial latitude of the fiducial point
 * Phi0 -- Native longitude of the fiducial point
 * Theta0 -- Native latitude of the fiducial point
-
 * Tran2D -- Objcet of an astrometric transformation class
 
 Parameters for quality of solution:
