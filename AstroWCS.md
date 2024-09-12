@@ -138,4 +138,4 @@ T = 3500; Sp = AstroSpec.blackBody(2000:11000,T);
 Pw4 = AP.specWeightedPSF('Pos',{'PosX',6},'Wave',Sp.Wave,'Spec',Sp.Flux');
 ```
 
-More examples can be found in **AstroPSF.unitTest** (https://github.com/EranOfek/AstroPack/blob/dev1/matlab/image/%40AstroPSF/unitTest.m).
+More examples can be found in **AstroWCS.unitTest** (https://github.com/EranOfek/AstroPack/blob/dev1/matlab/image/%40AstroWCS/unitTest.m).
