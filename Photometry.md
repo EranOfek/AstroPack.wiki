@@ -31,7 +31,7 @@ One can define two types of S/N:
 It is clear that:
 
 
-$\Big(\frac{S}{N}\Big)_{\rm det}\ge\Big(\frac{S}{N}\Big)_{\rm meas}$
+$\Big(\frac{S}{N}\Big)_{\rm det}$ \ge $\Big(\frac{S}{N}\Big)_{\rm meas}$
 
 For photometry using CCD or CMOS detectors, the typical terms are:
 
