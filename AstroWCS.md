@@ -115,7 +115,12 @@ Functions related to sky2xy:
 
 ```matlab
 % construct an empty AstroWCS
-    AW = AstroWCS([2 2]);
+AW = AstroWCS([2 2]);
+
+% construct a AstroWCS from AstroHeader with full TAN projection
+Im_name = 'FOCx38i0101t_c0f.fits';
+AH = AstroHeader(Im_name);
+AW = AstroWCS.header2wcs(AH);
 ```
 
 More examples can be found in **AstroWCS.unitTest** (https://github.com/EranOfek/AstroPack/blob/dev1/matlab/image/%40AstroWCS/unitTest.m).
