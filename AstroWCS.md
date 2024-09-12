@@ -114,45 +114,8 @@ Functions related to sky2xy:
 ### Examples
 
 ```matlab
-% create an empty AstroPSF object and fill the DataPSF property with a simple 2D stamp:
-AP = AstroPSF; P = imUtil.kernel2.gauss; AP.DataPSF = P;
-% create an AstroPSF object with the DataPSF property immediately filled with a synthetic 2D stamp:
-AP = AstroPSF('Synthetic','gauss','GaussSigma',[3 4 0],'StampSize',[15 19]); 
-AP = AstroPSF('Synthetic','lorentzian','LorentzianGamma',2); 
-AP = AstroPSF('Synthetic','cosbell','CosbellRadii',[6 10],'StampSize',21); 
-AP = AstroPSF('Synthetic','moffat','MoffatAlphaBeta',[0.7 3]); 
-% get a radial profile of the PSF stamp:
-[R, V] = AP.radialProfile;
-% measure the moments and make an aperture photometry of the PSF:
-[M1,M2,Aper] = moment2(AP,'moment2Args',{'Momradius',4,'Annulus',[3, 4]});
-% a multi-D example involving a database of ULTRASAT PSFs:
-% load the ULTRASAT PSFs as AP.DataPSF
-I = Installer; PSF_db = sprintf('%s%s%g%s',I.getDataDir('ULTRASAT_PSF'),'/ULTRASATlabPSF5.mat'); ReadDB = struct2cell ( io.files.load_check(PSF_db) ); PSFdata = ReadDB{2}; 
-AP.DataPSF = PSFdata;
-% two additional PSF dimensions:
-AP.DimVals{1} = 2000:100:11000;
-AP.DimVals{2} = linspace(0,10,25);
-% get the default ``average'' stamp (at mean the radius and the mean wavelength):  
-Pg1 = AP.getPSF;
-% get the stamp at the default radius and at the given wavelength:
-Pg2 = AP.getPSF('PsfArgs',{'Wave',2210});
-% get the stamp at the given position in the radius-wavelength space:
-Pg3 = AP.getPSF('PsfArgs',{'Wave',3550,'PosX',5.5});
-% the same with the interpolation method 'linear' instead of the default 'nearest neighbor':
-Pg3 = AP.getPSF('PsfArgs',{'Wave',3550,'PosX',5.5},'InterpMethod','linear');
-% get a cube of PSFs at the given set of wavelengths:
-Pg4 = AP.getPSF('PsfArgs',{'Wave',[2210 3400 6800]}); 
-% resample the output PSF stamp to the given value of oversampling:    
-Pg5 = AP.getPSF('Oversampling',5,'PsfArgs',{'Wave',2500,'PosX',7});
-% make a spectrum-weighted PSF with the default (flat) spectrum:
-Pw1 = AP.specWeightedPSF;
-% the same at the given radius instead of the mean radius:
-Pw2 = AP.specWeightedPSF('Pos',{'PosX',2});
-% weight the PSF with the spectrum given as an explicit grid:
-Pw3 = AP.specWeightedPSF('Pos',{'PosX',6},'Wave',[2000 3000 4000 5000],'Spec',[0.5 1 1 0.3]);
-% weight the PSF with a blackbody spectrum of the given temperature T on defined on the given wavelength grid:
-T = 3500; Sp = AstroSpec.blackBody(2000:11000,T);
-Pw4 = AP.specWeightedPSF('Pos',{'PosX',6},'Wave',Sp.Wave,'Spec',Sp.Flux');
+% construct an empty AstroWCS
+    AW = AstroWCS([2 2]);
 ```
 
 More examples can be found in **AstroWCS.unitTest** (https://github.com/EranOfek/AstroPack/blob/dev1/matlab/image/%40AstroWCS/unitTest.m).
