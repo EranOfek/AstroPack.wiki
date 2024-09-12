@@ -30,8 +30,7 @@ One can define two types of S/N:
 2. S/N for a measurement process $(S/N)_{meas}$ - This is the S/N for a measurement of some property of the source (like total flux). Here, the denominator should include all the noise terms that may affect the flux of the source, including the flux of the source itself.
 It is clear that:
 
-
-$\Big(\frac{S}{N}\Big)_{\rm det}$ $\ge$ $\Big(\frac{S}{N}\Big)_{\rm meas}$
+$\Big(\frac{S}{N}\Big)_{\rm det} \ge \Big(\frac{S}{N}\Big)_{\rm meas}$
 
 For photometry using CCD or CMOS detectors, the typical terms are:
 
