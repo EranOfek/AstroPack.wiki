@@ -4,9 +4,10 @@
 **Class Hierarchy: Base -> Component -> AstroWCS**
 
 AstroWCS is a container for astronomical World Coordinate System (WCS) data. The class also provides basic functionality with WCS data such as pixel coordinates to/from sky coordinates conversion.
-% See the follwoing papers for general definitions:
-%       Greisen & Calabretta 2002, \aap, 395, 1061. doi:10.1051/0004-6361:20021326
-%       Calabretta & Greisen 2002, \aap, 395, 1077. doi:10.1051/0004-6361:20021327
+
+See the follwoing papers for general definitions:
+* Greisen & Calabretta 2002, \aap, 395, 1061. doi:10.1051/0004-6361:20021326
+* Calabretta & Greisen 2002, \aap, 395, 1077. doi:10.1051/0004-6361:20021327
 
 AstroWCS currently suports only the following projection types: TAN, TAN-SIP, TPV.
 
