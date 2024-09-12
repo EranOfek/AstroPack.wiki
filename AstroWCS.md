@@ -57,24 +57,42 @@ Why is this here? In principle this can be located in Tran2D. However, Tran2D de
 
 ## Methods
 
-* getPSF -- the most basic function used to obtain a PSF stamp from an AstroPSF object and a set of parameters; many of other class functions
-relay on getPSF 
+Main functions:
+* AstroWCS - Basic constructor for AstroWCS class. User should usually use AstroWCS.header2wcs or AstroWCS.tran2wcs
 
-* specWeightedPSF -- produce a spectrum-weighted PSF of a single-element AstroPSF object
-* isemptyPSF -- сheck if PSFData is empty
-* fitFunPSF -- fit a composite function to a PSF stamp and replace it
-* curve_of_growth -- calculate a curve of growth of a PSF 
-* moment2 -- calculate the moments and aperture photometry of all PSF stamps in an AstroPSF object
-* fwhm -- calculate the FWHM of a PSF using the curve of growth
-* radialProfile -- extract a radial profile from an AstroPSF object 
-* images2cube -- transform an array of AstroPSF into a cube of PSFs
-* padShift -- pad a PSF with zeros and shift its center
-* full2stamp -- given a PSF contained in a full-size image, generate a stamp of the PSF
-* suppressEdges -- multiply the PSF by edge suppressing function (e.g., cosbell)
-* normPSF -- normalize a PSF so that its sum is 1
-* even2odd -- rescale a PSF so that the stamp size becomes odd in both directions
-* surface -- plot a PSF using matlab surface function
-* plotRadialProfile -- plot radial profiles of the input AstroPSF objects
+* header2wcs - Create and populate an AstroWCS object from an AstroHeader object
+* tran2wcs - Create and populate an AstroWCS object from a Tran2D object
+* wcs2header - Convert AstroWCS object to new AstroHeader object or update an existing AstroHeader object
+* wcs2keyCell - Create a cell array of WCS fields from AstroWCS object
+
+* sky2xy - Convert celestial coordinates to pixel coordinates
+* xy2sky - Convert pixel coordinates to celestial coordinates
+
+Low-level functions:
+* alphadelta2phitheta - Convert celestial coordinates to native coordinates
+* backwardDistortion - Apply reverse (i.e. backward) distortion to X,Y coordinates using the PV sturcture
+* build_CD - Construct the CD matrix from AstroHeader. Either directly CD matrix, or PC+CDELT, or CDELT
+* build_PV_from_Header - Construct a PV (distoration) structure from AstroHeader.
+* build_PV_from_Tran2D - Construct a PV (distoration) structure from Tran2D object.
+* build_TANSIP_from_Header - Construct a PV or RevPV structure from AstroHeader with TAN-SIP projection.
+* build_TPV_from_Header - Construct a PV (distoration) structure from AstroHeader with TPV projection.
+* celestial2native - Convert celestial coordinates to native coordinates
+* copyElement - Custom copy of object properties Called from copy() of matlab.mixin.Copyable decendents
+* fill_TANSIP_KeyNames - Fill TANSIP keynames in a PV (or RevPV) structure.
+* fill_TPV_KeyNames - Fill TPV keynames in a PV (distoration) structure.
+* forwardDistortion - Apply distortion to X,Y coordinates using the PV sturcture
+* interm2native - Project intermediate coordinates to native coordinates
+* interm2pix - Convert intermediate pixel coordinates to pixel coordinates, if requested also include distortion
+* native2celestial - Convert native coordinates to celestial coordinates
+* native2interm - Project native coordinates to intermediate coordinates
+* phitheta2alphadelta - Convert naitive coordinates (Phi,Theta) to celestial coordinates (alpha,delta)
+* pix2interm - Convert pixel coordinates (P) to intermediate coordinates (X), if requested also include distortion
+* polyTPVdef - Return a table of TPV polynomial definition 
+* populateSucess - Populate the sucess flag in the AstroWCS object The success flag indicate if the WCS solution and residuals are reasnoble.
+* populate_projMeta - Populate projection metadata (Alpha0,Delta0,AlphaP,DeltaP,Phi0,Theta0,PhiP)
+* read_ctype - Read Obj.CTYPE to populate the fields: ProjType, ProjClass, CooName, and CUNIT (if empty or nan)
+* read_radesys_equinox - Read from AstroHeader the RADESYS and EQUINOX. If any are missing fill with deafults.
+* set.ResFit - setter for ResFit - will automatically populate related properties
 
 ### Examples
 
