@@ -54,7 +54,7 @@ Why is this here? In principle this can be located in Tran2D. However, Tran2D de
 
 ## Methods
 
-**Main functions:
+**Main functions:**
 * AstroWCS -- Basic constructor for AstroWCS class. User should usually use AstroWCS.header2wcs or AstroWCS.tran2wcs
 * header2wcs -- Create and populate an AstroWCS object from an AstroHeader object
 * tran2wcs -- Create and populate an AstroWCS object from a Tran2D object
@@ -72,7 +72,7 @@ Why is this here? In principle this can be located in Tran2D. However, Tran2D de
 * cooImage -- Return the image center and corners coordinates
 * plotRMS -- plot RMS vs. magnitude plot for astrometric solution
 
-**Low-level functions:
+**Low-level functions:**
 General:
 * populate_projMeta -- Populate projection metadata (Alpha0,Delta0,AlphaP,DeltaP,Phi0,Theta0,PhiP)
 * populateSucess -- Populate the sucess flag in the AstroWCS object The success flag indicate if the WCS solution and residuals are reasnoble.
