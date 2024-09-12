@@ -59,12 +59,10 @@ Why is this here? In principle this can be located in Tran2D. However, Tran2D de
 
 Main functions:
 * AstroWCS - Basic constructor for AstroWCS class. User should usually use AstroWCS.header2wcs or AstroWCS.tran2wcs
-
 * header2wcs - Create and populate an AstroWCS object from an AstroHeader object
 * tran2wcs - Create and populate an AstroWCS object from a Tran2D object
 * wcs2header - Convert AstroWCS object to new AstroHeader object or update an existing AstroHeader object
 * wcs2keyCell - Create a cell array of WCS fields from AstroWCS object
-
 * sky2xy - Convert celestial coordinates to pixel coordinates
 * xy2sky - Convert pixel coordinates to celestial coordinates
 
