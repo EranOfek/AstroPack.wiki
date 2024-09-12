@@ -5,7 +5,7 @@
 
 AstroWCS is a container for astronomical World Coordinate System (WCS) data. The class also provides basic functionality for WCS data manipulation.
 
-AstroWCS currently suports only the following projection types: TAN, TAN-SIP, TPV.
+AstroWCS currently suports only the following projection types: TAN, TAN-SIP, TPV.\\
 Also, it currently dow not support WCSAXES>2.
 
 
