@@ -3,7 +3,10 @@
 # Description
 **Class Hierarchy: Base -> Component -> AstroWCS**
 
-AstroWCS is a container for astronomical World Coordinate System (WCS) data. The class also provides basic functionality for WCS data manipulation.
+AstroWCS is a container for astronomical World Coordinate System (WCS) data. The class also provides basic functionality with WCS data such as pixel coordinates to/from sky coordinates conversion.
+% See the follwoing papers for general definitions:
+%       Greisen & Calabretta 2002, \aap, 395, 1061. doi:10.1051/0004-6361:20021326
+%       Calabretta & Greisen 2002, \aap, 395, 1077. doi:10.1051/0004-6361:20021327
 
 AstroWCS currently suports only the following projection types: TAN, TAN-SIP, TPV.
 
@@ -12,17 +15,44 @@ Also, it currently does not support WCSAXES>2.
 
 ## Properties
 
-* DataPSF -- multi-D data cube with PSF image stamps (X,Y) in the first two dimensions
-* DataVar -- variance of the PSF stamps
-* Oversampling -- pixel oversampling in X and Y (may be different) 
-* FunPSF -- PSF-generating function, e.g., Map = Fun(Data, X,Y, Color, Flux)
-* DimName -- a cell array with the names of DataPSF dimensions over 2 (the default set is {'Wave', 'PosX', 'PosY', 'PixPhaseX', 'PixPhaseY'})
-* DimVals -- a cell array with the desired PSF stamp coordinates in the upper dimensions of DataPSF
-* InterpMethod -- a cell array of interpolation methods applied over each of the DataPSF dimensions
-* StampSize -- the desired PSF stamp size in X and Y 
-* FWHM -- a FWHM of some default PSF stamp
-* FluxContainmentRadius -- a quantile radius of some default PSF stamp
-* Nstars -- the number of stars employed to build the PSF stamp 
+* NAXIS -- Number of axes
+* WCSAXES -- WCS dimensionality
+* CTYPE -- a cell array of WCS projection type, e.g., 'RA---TAN', 'RA-TAN-SIP', 'RA---TPV'
+* CUNIT -- a cell array of Axis units, e.g., 'deg'
+* RADESYS -- Astrometric system, e.g., 'ICRS'
+* LONPOLE -- Native Longitude of the Celestial Pole
+* LATPOLE -- Native Latitude of the Celestial Pole
+* EQUINOX
+* CRPIX -- Reference pixel
+* CRVAL -- World coordinates of the reference pixel
+* CD -- Linear projection matrix
+
+* PV -- Struct of projection distortion
+* RevPV -- Struct of reverse projection distortion
+
+* ProjType -- Projection type, e.g., 'TAN', 'TAN-SIP', 'TPV'
+* ProjClass -- Projection class, e.g., 'Zenithal'
+* CooName -- a cell array of Corrdinate names, e.g., 'RA', 'Dec'
+
+% See definitions in Calabretta & Greisen 2002, \aap, 395, 1077. doi:10.1051/0004-6361:20021327
+* AlphaP -- Celestial longitude of the native pole
+* DeltaP -- Celestial latitude of the native pole
+* PhiP -- Native Longitude of the Celestial Pole
+* Alpha0 -- Celestial longitude of the fiducial point
+* Delta0 -- Celestial latitude of the fiducial point
+* Phi0 -- Native longitude of the fiducial point
+* Theta0 -- Native latitude of the fiducial point
+
+* Tran2D -- Objcet of an astrometric transformation class
+
+Parameters for quality of solution:
+* Success -- boolean, is astrometry solution reasnoable?
+* ErrorOnMean -- assymptotic-rms/sqrt(Ngood)
+* AssymRMS -- assymptotic-rms
+* AssymRMS -- number of good matches used for the solution
+* Additonal parameters: Resid, RefMag, RefColor, SrcX, SrcY, ResFit (structure with additional information. % setter will attempt to populate the other properties)
+
+Why is this here? In principle this can be located in Tran2D. However, Tran2D describes only part of the full transformaion.
 
 ## Methods
 
