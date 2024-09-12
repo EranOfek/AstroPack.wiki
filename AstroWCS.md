@@ -54,40 +54,61 @@ Why is this here? In principle this can be located in Tran2D. However, Tran2D de
 
 ## Methods
 
-Main functions:
-* AstroWCS - Basic constructor for AstroWCS class. User should usually use AstroWCS.header2wcs or AstroWCS.tran2wcs
-* header2wcs - Create and populate an AstroWCS object from an AstroHeader object
-* tran2wcs - Create and populate an AstroWCS object from a Tran2D object
-* wcs2header - Convert AstroWCS object to new AstroHeader object or update an existing AstroHeader object
-* wcs2keyCell - Create a cell array of WCS fields from AstroWCS object
-* sky2xy - Convert celestial coordinates to pixel coordinates
-* xy2sky - Convert pixel coordinates to celestial coordinates
+###Main functions:
+* AstroWCS -- Basic constructor for AstroWCS class. User should usually use AstroWCS.header2wcs or AstroWCS.tran2wcs
+* header2wcs -- Create and populate an AstroWCS object from an AstroHeader object
+* tran2wcs -- Create and populate an AstroWCS object from a Tran2D object
+* xrayHeader2wcs -- Read X-Ray telescope/mission header into WCS object
+* wcs2header -- Convert AstroWCS object to new AstroHeader object or update an existing AstroHeader object
+* wcs2keyCell -- Create a cell array of WCS fields from AstroWCS object
+* cropWCS -- Update AstroWCS for a cropped region
+* sky2xy -- Convert celestial coordinates to pixel coordinates
+* xy2sky -- Convert pixel coordinates to celestial coordinates
+* xy2refxy -- Given X, Y coordinates in an image, convert to X,Y in reference coordinate system, by using WCS info of both images to tranlstae XY to refXY.
+* xy2refxyDisp -- Calculate the displacement field D between current image to refernce image, by using WCS info of both images to tranlstae XY to refXY.
+* getScale -- Get pixel scale from CD matrix
+* addCornersCoo2header -- Add RA/Dec of image corners to header
+* isSkyCooInImage -- Check if RA/Dec are within image footprint (CCDSEC)
+* cooImage -- Return the image center and corners coordinates
+* plotRMS -- plot RMS vs. magnitude plot for astrometric solution
 
-Low-level functions:
+###Low-level functions:
+General:
+* populate_projMeta -- Populate projection metadata (Alpha0,Delta0,AlphaP,DeltaP,Phi0,Theta0,PhiP)
+* populateSucess -- Populate the sucess flag in the AstroWCS object The success flag indicate if the WCS solution and residuals are reasnoble.
+* set.ResFit -- setter for ResFit - will automatically populate related properties
+* polyTPVdef -- Return a table of TPV polynomial definition 
+* polyTPVstruct -- Return a struct of TPV polynomial definition
+* copyElement - Custom copy of object properties Called from copy() of matlab.mixin.Copyable decendents
+
+Functions helping to construct AstroWCS from AstroHeader:
+* read_ctype -- Read Obj.CTYPE to populate the fields: ProjType, ProjClass, CooName, and CUNIT (if empty or nan)
+* read_radesys_equinox -- Read from AstroHeader the RADESYS and EQUINOX. If any are missing fill with deafults.
+* build_CD -- Construct the CD matrix from AstroHeader. Either directly CD matrix, or PC+CDELT, or CDELT
+* build_PV_from_Header -- Construct a PV (distoration) structure from AstroHeader.
+* build_TPV_from_Header -- Construct a PV (distoration) structure from AstroHeader with TPV projection.
+* build_TANSIP_from_Header - Construct a PV or RevPV structure from AstroHeader with TAN-SIP projection.
+
+Functions helping to construct AstroWCS from Tran2D:
+* build_PV_from_Tran2D - Construct a PV (distoration) structure from Tran2D object.
+* fill_TPV_KeyNames - Fill TPV keynames in a PV (distoration) structure.
+* fill_TANSIP_KeyNames - Fill TANSIP keynames in a PV (or RevPV) structure.
+
+Functions related to xy2sky:
+* pix2interm -- Convert pixel coordinates (P) to intermediate coordinates (X), if requested also include distortion
+* interm2native -- Project intermediate coordinates to native coordinates
+* native2celestial -- Convert native coordinates to celestial coordinates
+* phitheta2alphadelta - Convert naitive coordinates (Phi,Theta) to celestial coordinates (alpha,delta)
+* forwardDistortion - Apply distortion to X,Y coordinates using the PV sturcture
+
+Functions related to sky2xy:
+* celestial2native -- Convert celestial coordinates to native coordinates
+* native2interm -- Project native coordinates to intermediate coordinates
+* interm2pix -- Convert intermediate pixel coordinates to pixel coordinates, if requested also include distortion
 * alphadelta2phitheta - Convert celestial coordinates to native coordinates
 * backwardDistortion - Apply reverse (i.e. backward) distortion to X,Y coordinates using the PV sturcture
-* build_CD - Construct the CD matrix from AstroHeader. Either directly CD matrix, or PC+CDELT, or CDELT
-* build_PV_from_Header - Construct a PV (distoration) structure from AstroHeader.
-* build_PV_from_Tran2D - Construct a PV (distoration) structure from Tran2D object.
-* build_TANSIP_from_Header - Construct a PV or RevPV structure from AstroHeader with TAN-SIP projection.
-* build_TPV_from_Header - Construct a PV (distoration) structure from AstroHeader with TPV projection.
-* celestial2native - Convert celestial coordinates to native coordinates
-* copyElement - Custom copy of object properties Called from copy() of matlab.mixin.Copyable decendents
-* fill_TANSIP_KeyNames - Fill TANSIP keynames in a PV (or RevPV) structure.
-* fill_TPV_KeyNames - Fill TPV keynames in a PV (distoration) structure.
-* forwardDistortion - Apply distortion to X,Y coordinates using the PV sturcture
-* interm2native - Project intermediate coordinates to native coordinates
-* interm2pix - Convert intermediate pixel coordinates to pixel coordinates, if requested also include distortion
-* native2celestial - Convert native coordinates to celestial coordinates
-* native2interm - Project native coordinates to intermediate coordinates
-* phitheta2alphadelta - Convert naitive coordinates (Phi,Theta) to celestial coordinates (alpha,delta)
-* pix2interm - Convert pixel coordinates (P) to intermediate coordinates (X), if requested also include distortion
-* polyTPVdef - Return a table of TPV polynomial definition 
-* populateSucess - Populate the sucess flag in the AstroWCS object The success flag indicate if the WCS solution and residuals are reasnoble.
-* populate_projMeta - Populate projection metadata (Alpha0,Delta0,AlphaP,DeltaP,Phi0,Theta0,PhiP)
-* read_ctype - Read Obj.CTYPE to populate the fields: ProjType, ProjClass, CooName, and CUNIT (if empty or nan)
-* read_radesys_equinox - Read from AstroHeader the RADESYS and EQUINOX. If any are missing fill with deafults.
-* set.ResFit - setter for ResFit - will automatically populate related properties
+
+
 
 ### Examples
 
