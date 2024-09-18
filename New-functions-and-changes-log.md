@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # September 2024
 
+## Sasha Krassilchtchikov (2024 Sep 18)
+
+* __imUtil.trans.shift_fft - added a new (non-default!) algorithm with Gaussian smoothing and zero-padding in the frequency domain in order to filter out parasite high frequency noise
+
 ## Eran Ofek (2024 Sep 2)
 
 * __telescope.Scheduler/isNewNight__ - Check if new night
@@ -42,9 +46,6 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.mex.squeezeStdCube_Dim12__ - Fast mex for squeeze(mean(A,[1 2],'omitnan')) and squeeze(std(A,0,[1 2],'omitnan'))
 * __tools.array.mex.squeezeSumAmultB_Dim12__ - A fast mex for calculating: squeez(sum(A.*B,[1 2])).*Norm.
 * imUtil.image.moment2 - Added UseMex option using: tools.math.stat.mex.squeezeStdCube_Dim12 and tools.array.mex.squeezeSumAmultB_Dim12
-
-
-
 
 # July 2024
 
