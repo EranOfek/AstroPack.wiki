@@ -12,9 +12,8 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2024 Sep 18)
 
-
-* __imProc.sources.unitTest__ - a test case for __imProc.sources.mextractor__
 * __imProc.sources.mextractor__ - a first working version of multi-iteration PSF fitting complex (iteratively find and measure objects in a stack of AstroImages)
+* __imProc.sources.unitTest__ - a test case for __imProc.sources.mextractor__
 * __imUtil.trans.shift_fft__ - added a new (non-default!) algorithm with Gaussian smoothing and zero-padding in the frequency domain in order to filter out parasite high frequency noise
 
 ## Eran Ofek (2024 Sep 2)
