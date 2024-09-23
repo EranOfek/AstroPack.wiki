@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # September 2024
 
+## Sasha Krassilchtchikov (2024 Sep 23)
+
+* __telescope.obs.optimal_route__ - Optimize order of visits to a set of sky points in terms of distance 
+
 ## Eran Ofek (2024 Sep 19)
 
 * __imUtil.image.findMaxNearPos__ - Given an image and list of coordinates, find max values near the list of positions.
