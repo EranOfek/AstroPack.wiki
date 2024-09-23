@@ -7,13 +7,51 @@ An old version of this document is available <a href="https://docs.google.com/do
 
 In the following, we list the major components of the LAST/ULTRASAT pipeline and the tasks needed for the completion of each component.
 
+
+### DB
+
+_Priority_ : Medium <br>
+_Lead_ : **Sasha** <br>
+_Involved_ : **Chen**, **Arie** <br> 
+_QA_ : ? <br>
+_Status_ : DEsign is required.<br>
+
+Ready:
+* imProc.header.headers2table - convert headers to table, including operators and column name modifications.
+* imUtil.ccdsec.ccdsecStr2num - convert CCDSEC strings to numbers.
+
+Tools:
+* db.util.createUniqueKey
+
+Classes:
+* class: db.Db
+    * properties
+       * DbType - 'postgress'|'clickhouse'
+       * DbName
+       * User - can be a function handle that brings user/pass
+       * Pass
+    * methods:
+       * open(self, Args.DbName, Args.User, Args.Pass)
+       * close(self)
+       * insert(self, Data=table|matrix, Args.Method='single'|'bulk', Args.ColName)
+       * createTable(self, Args.TableName, Args.ColName, Args.ColType, Args.ColPrKey)
+       * query(self, Query=string, OutType=table|matrix|AstroCatalog)
+       * delete(self, PrKeys)
+       * replace(self, PrKeys, ColName, ColValue, ColName, ColValue,...)
+ 
+1. Note there is no need to Record, Query, etc. classes at this point.
+2. Note that the inset works only with table/matrix input (no Astro classes) - in the future we may add another layer.
+
+
+
+
 ### Image subtraction
 
 _Priority_ : **High** <br>
-_Lead_ : ? <br>
+_Lead_ : ? **Ruslan** <br>
 _Involved_ : **Ruslan** <br> 
 _QA_ : ?<br>
-_Status_ : Current version in: imProc.sub.properSubtraction<br>
+_Status_ : Mostly done<br>
 
 * Debug existing code: imProc.sub.properSubtraction -> always ongoing
 * Translient - test -> always ongoing
@@ -28,7 +66,7 @@ _Priority_ : **Medium**<br>
 _Lead_ : **Ruslan** <br>
 _Involved_ : ? <br> 
 _QA_ : ? <br>
-_Status_ : First attempt in:imProc.sources.findTransients<br>
+_Status_ : First version is running<br>
 
 * Iterate based on needs
 * Consider upgrading Results struct to a dedicated object if structure complexity increases
@@ -202,15 +240,6 @@ _Status_ : Search in individual epochs of a single visit is operational but not 
 * Test report generation and submit report: imUtil.asteroids.generateReportMPC
 * Streak detection
 
-### DB
-
-_Priority_ : Medium <br>
-_Lead_ : **Sasha** <br>
-_Involved_ : **Chen**, **Arie** <br> 
-_QA_ : ? <br>
-_Status_ : Current version is working, but not used so no extensive information on bugs.<br>
-
-* Test speed for large DB
 
 ### Speed optimization of the lowest-level operations 
 
