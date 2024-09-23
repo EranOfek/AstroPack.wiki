@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Sep 19)
 
 * __imUtil.image.findMaxNearPos__ - Given an image and list of coordinates, find max values near the list of positions.
+* __imUtil.ccdsec.ccdsecStr2num__ - Convert CCDSEC in string format to [Xmin, Xmax, Ymin, Ymax] matrix.
 
 ## Sasha Krassilchtchikov (2024 Sep 18)
 
