@@ -16,6 +16,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.ccdsec.ccdsecStr2num__ - Convert CCDSEC in string format to [Xmin, Xmax, Ymin, Ymax] matrix.
 * __imUtil.header.headers2table__ - Export headers in AstroHeader/AstroImage into a table.
 * timeSeries.period.period_fitfourier - updated with new capabilities.
+* __MatchedSources/match2AstroCatalog__ - Match sources in MatchedSources object to sources in AstroCatalog.
 
 ## Sasha Krassilchtchikov (2024 Sep 18)
 
