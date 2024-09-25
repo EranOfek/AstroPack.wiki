@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.image.findMaxNearPos__ - Given an image and list of coordinates, find max values near the list of positions.
 * __imUtil.ccdsec.ccdsecStr2num__ - Convert CCDSEC in string format to [Xmin, Xmax, Ymin, Ymax] matrix.
 * __imUtil.header.headers2table__ - Export headers in AstroHeader/AstroImage into a table.
+* timeSeries.period.period_fitfourier - updated with new capabilities.
 
 ## Sasha Krassilchtchikov (2024 Sep 18)
 
