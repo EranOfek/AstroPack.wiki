@@ -33,8 +33,8 @@ Classes:
     * methods:
        * open(self, Args.DbName, Args.User, Args.Pass)
        * close(self)
-       * insert(self, Data=table|matrix, Args.Method='single'|'bulk', Args.ColName)
-       * createTable(self, Args.TableName, Args.ColName, Args.ColType, Args.ColPrKey)
+       * insert(self, Data=table|matrix, TableName, Args.Method='single'|'bulk', Args.ColName)
+       * createTable(self, TableName, Args.ColName, Args.ColType, Args.ColPrKey)
        * query(self, Query=string, OutType=table|matrix|AstroCatalog)
        * delete(self, PrKeys)
        * replace(self, PrKeys, ColName, ColValue, ColName, ColValue,...)
