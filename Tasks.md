@@ -33,8 +33,8 @@ Classes:
     * methods:
        * open(self, Args.DbName, Args.User, Args.Pass)
        * close(self)
-       * insert(self, Data=table|matrix, TableName, Args.Method='single'|'bulk', Args.ColName) <\br>
-           The bulk insert method should include mandatory filtering by the names of the columns actually existing in the particular table, otherwise, it will fail. This can be done by **db.AstroDb.getListOfTableColumns ** followed by **imProc.header.writeCSVforBulkInjection** .
+       * insert(self, Data=table|matrix, TableName, Args.Method='single'|'bulk', Args.ColName) <br>
+           The bulk insert method should include mandatory filtering by the names of the columns actually existing in the particular table, otherwise, it will fail. This can be done by **db.AstroDb.getListOfTableColumns** followed by **imProc.header.writeCSVforBulkInjection** .
 
        * createTable(self, TableName, Args.ColName, Args.ColType, Args.ColPrKey)
        * query(self, Query=string, OutType=table|matrix|AstroCatalog)
