@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2024 Sep 23)
 
 * __telescope.obs.optimal_route__ - Optimize order of visits to a set of sky points in terms of distance 
+* __imProc.art.simulateImage__ - Simulate a sky image from source PSF and source magnitude distribution in the field 
 
 ## Eran Ofek (2024 Sep 19)
 
