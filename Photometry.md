@@ -34,9 +34,9 @@ $\Big(\frac{S}{N}\Big)_{\rm det} \ge \Big(\frac{S}{N}\Big)_{\rm meas}$
 
 For photometry using CCD or CMOS detectors, the typical terms are:
 
-$\Big(\frac{S}{N}\Big)_{\rm det} = \frac{Ft}{\sqrt{aBAt + aDt + aR^{2}}}$
+$\Big(\frac{S}{N}\Big)_{\rm det} = \frac{FAt}{\sqrt{aBAt + aDt + aR^{2}}}$
 
-$\Big(\frac{S}{N}\Big)_{\rm meas} = \frac{Ft}{\sqrt{FAt + aBAt + aDt + aR^{2}}}$
+$\Big(\frac{S}{N}\Big)_{\rm meas} = \frac{FAt}{\sqrt{FAt + aBAt + aDt + aR^{2}}}$
 
 Here $F$ is the flux of the source, $t$ is the exposure time, $B$ is the background level per unit time, $D$ is the same as the background but for the dark current contribution, $R$ is the readout noise, $A$ is the effective collecting area of the telescope, and $a$ is the area of the source (e.g., in pixels). For a Gaussian PSF $a=4\pi\sigma^{2}$, where $\sigma$ is the Gaussian sigma-width.
 The square root in the denominator is due to the fact that we assume that the noise is Poisson and the photons are not correlated (i.e., the std of a Poisson random variable is given by its square root).
