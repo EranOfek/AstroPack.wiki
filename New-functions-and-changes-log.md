@@ -4,6 +4,12 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# October 2024
+
+## Eran Ofek (2024 Oct 1)
+
+* __tools.bit.bitEncode__ - Encode values as bits in integer
+
 # September 2024
 
 ## Eran Ofek (2024 Sep 30)
