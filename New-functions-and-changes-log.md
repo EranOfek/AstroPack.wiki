@@ -6,18 +6,34 @@ __Important__: When editing this page please follow the format used without chan
 
 # September 2024
 
-## Sasha Krassilchtchikov (2024 Sep 23)
-
-* __telescope.obs.optimal_route__ - Optimize order of visits to a set of sky points in terms of distance 
-* __imProc.art.simulateImage__ - Simulate a sky image from source PSF and source magnitude distribution in the field 
-
-## Eran Ofek (2024 Sep 19)
+## Eran Ofek (2024 Sep 30)
 
 * __imUtil.image.findMaxNearPos__ - Given an image and list of coordinates, find max values near the list of positions.
 * __imUtil.ccdsec.ccdsecStr2num__ - Convert CCDSEC in string format to [Xmin, Xmax, Ymin, Ymax] matrix.
 * __imUtil.header.headers2table__ - Export headers in AstroHeader/AstroImage into a table.
 * timeSeries.period.period_fitfourier - updated with new capabilities.
 * __MatchedSources/match2AstroCatalog__ - Match sources in MatchedSources object to sources in AstroCatalog.
+* new __celestial.healpix__ package
+* __celestial.healpix.ang2pix__ - Convert lon/lat to the index of the nearest healpix pixel.
+* __celestial.healpix.coneSearch__ - cone search for healpix pixels.
+* __celestial.healpix.isInside__ - Check if a given point (Lon, Lat) is inside a specified HEALPix pixel.
+* __celestial.healpix.nPix__ - Return the number of pixels in healpix given its Nside.
+* __celestial.healpix.uniqueId2pix__ - Convert healpix unique Id to Nside and pixel index.
+* __celestial.healpix.pixRadius__ - Return the healpix radius, given its NSide. 
+* __celestial.healpix.pixBoundries__ - Return healpix pixel boundries corners.
+* __celestial.healpix.pix2uniqueId__ - Return healpix unique Id from Nside and pixel index.
+* __celestial.healpix.pix2ang__ - Return the lon/lat of the centers of the healpix pixels given their index.
+* __celestial.healpix.mex.pix2ang_nested__ - pix2ang/nested.
+* __celestial.healpix.mex.pix2ang_ring__ - pix2ang/ring.
+* __celestial.healpix.mex.ang2pix_nested__ - ang2pix/nested.
+* __celestial.healpix.mex.ang2pix_ring__ - ang2pix/ring.
+
+
+## Sasha Krassilchtchikov (2024 Sep 23)
+
+* __telescope.obs.optimal_route__ - Optimize order of visits to a set of sky points in terms of distance 
+* __imProc.art.simulateImage__ - Simulate a sky image from source PSF and source magnitude distribution in the field 
+
 
 ## Sasha Krassilchtchikov (2024 Sep 18)
 
