@@ -44,6 +44,19 @@ Classes:
 1. Note there is no need to Record, Query, etc. classes at this point.
 2. Note that the inset works only with table/matrix input (no Astro classes) - in the future we may add another layer.
 
+'''matlab
+
+properties
+   DbType   % 'postgress'|'clickhouse'
+   DbName
+   User
+   Password
+   Host
+   Port
+end
+
+
+'''
 
 
 
