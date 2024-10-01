@@ -19,6 +19,7 @@ _Status_ : DEsign is required.<br>
 Ready:
 * imProc.header.headers2table - convert headers to table, including operators and column name modifications.
 * imUtil.ccdsec.ccdsecStr2num - convert CCDSEC strings to numbers.
+* tools.bit.bitEncode - Encode values as bits in integer (mex).
 
 Tools:
 * db.util.createUniqueKey
