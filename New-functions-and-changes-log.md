@@ -9,6 +9,9 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Oct 1)
 
 * __tools.bit.bitEncode__ - Encode values as bits in integer
+* __tools.string.sprintf2string__ - Given an array of numbers (or chars) create a string array using sprintf formatting.
+
+
 
 # September 2024
 
