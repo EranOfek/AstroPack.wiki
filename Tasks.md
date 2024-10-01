@@ -44,7 +44,7 @@ Classes:
 1. Note there is no need to Record, Query, etc. classes at this point.
 2. Note that the inset works only with table/matrix input (no Astro classes) - in the future we may add another layer.
 
-'''matlab
+```matlab
 
 properties
    DbType   % 'postgress'|'clickhouse'
@@ -55,8 +55,36 @@ properties
    Port
 end
 
+methods
+   function insertClickHouseBulk(TableName, Data, Args)
+       % Insert table to DB using bulk insertion
+       %    Data is either CSV file or table object.
+       %    Write the table to CSV file
+       %    Insert CSV to DB
 
-'''
+   end
+
+   function insertClickHouseKeyVal(TableName, Data)
+       % Insert data to DB line by line
+       %    Data is a table object
+       
+   end
+
+   function queryClickHouse(SelectString, Args)
+
+   end
+
+   function deleteClickHouse(SelectString, Args)
+ 
+   end
+
+   function updateClickHouse(SelectString, Key, Val, Args)
+
+   end
+
+end
+
+```
 
 
 
