@@ -106,13 +106,16 @@ The FileNames class contains the following properties
 * SubDir
 * BasePath
 * BasePathRef
-* Path
+* Path - If not empty, then it will be used instead of the BasePath
 BasePathIncludeProjName - A logical indicating if the BasePath includes the project name.
 AddSubDir - A logical indicating if to add the \<SubDir\> to the path name.
 * TimeZone - Default is 2 [hr].
 
 All the properties representing literals are strings.
 However, their setters can accept numeric values and can convert them to strings.
+
+Note that if 'Path' is provided then it will be used instead of the 'BasePath'.
+So prior to generating path, you may want to set the value of Path to "".
 
 Additional hidden properties:
 
@@ -205,149 +208,113 @@ A.getProp('Type')
 A.getProp('Product',[1 2])
 ```
 
+## Time manipulation
+
+The Time string contains the file name Time. However, it can be converted from/to JD.
+A few examples:
+```matlab
+A=AstroFileName('LAST.01.*fits','Path','.');
+
+% to generate a vector of JD from the Time property (note that this will not populate the JD property):
+A.julday
+
+% One can populate the JD property:
+A.JD = 2451545;
+% and then to use it to populate the Time string:
+A.julday2time
+
+% get the SunAlt for the time:
+A.sunAlt
+```
+
 ## Select and sort file names
 
+```matlab
+A=AstroFileName('LAST.01.*fits','Path','.');
+% sort by JD
+A.sortBy('JD')
+% sort by 'Product'
+A.sortBy('Product')
+
+% To select (or reorder) entries of a single element object using indices or logical flags:
+A.reorderEntries([2 1])  % I.e., select entry 2 and 1 only
+
+% To search all entries that have a specific literal value:
+% The following will return a new AstroFileName with file names for which Type=raw
+A.selectByPropVal('Type','raw');
+
+% Select Times/JD in range:
+A.selectByDate(2451545, 2460000)
+```
 
 
 ## Generate file names and path
 
+The most important functionality is the construction of file names and path names, from the literals in the object:
+```matlab
+% Generate a string array of file names:
+A.genFile
+
+% Generate a string array of file names from selected entries (by index or logical flags):
+F.genFile([1 2])
+
+% Generate file names, but replace the Product literal with "Image" and Filter by "".
+A.genFile([], 'Product','Image', 'Filter',"")
+
+% Generate a single element string array of path (based on the first file name):
+A.genPath
+
+% Generate path for all file names:
+% NOTE that if the Path property is not empty, then it will be used as is:
+A.Path = "";  % you may want to suppress the Path property so that the BasePath will be used.
+A.genPath([])
+
+% You can also generate specific directory types:
+A.genPath(1,'PathType','new')
+A.genPath(1,'PathType','proc')
+A.genPath(1,'PathType','raw')
+A.genPath(1,'PathType','failed')
+A.genPath(1,'PathType','calib')
+A.genPath(1,'PathType','ref')
+
+% Generate a full file name including path:
+A.genFull
+
+% Generate a full file name for selected entries and replace literals:
+A.genFull([1 2], 'genFileArgs',{'Product','PSF'})
+
+% Generate a matrix of strings array
+% raws per each file name entry and column for each product entry (default products are: "Image", "Mask", "PSF", "Cat")
+A.genProducts
+% or selected products:
+A.genProducts([],'OutProduct',{'PSF','Image'}, 'AddPath',false)
+
 
 ## Group file names
 
+A few grouping functions are available. These functions get a single object AstroFileName and may generate a vector of AstroFileName objects.
+You can either group images taken at sucessive times, by their Counter value, or group by large time gaps between the file names JD:
+
+```matlab
+[~, A]=A.groupByCounter;
+[~, A]=A.groupByTimeGaps;
+```
 
 ## Headers
 
+You can read properties from header, or write properties to headers using:
+```matlab
+A.write2header(AH)
+A.readFromHeader(AH)
+```
 
 ## Move, copy, delete
 
-
-
-
-
-
-
-
-
-
-
-## Generating a FileNames object 
-
-The generateFromFileName method can be used in two modes:
-
-To generate a FileNames object of files that exist (with wild cards) in the current directory, you can use
+To delete, move, copy files from one dir to another you can use the **moveImages** method.
+A few eaxmples:
 ```matlab
-FN=FileNames.generateFromFileName('LAST*.fits');
+ProcPath = A.genPath(1, 'PathType','proc');
+A.moveImages('Operator','move', 'DestPath',ProcPath)
+% See help for more options
 ```
 
-However, if you want to run it on a string of file names that do not exist (no wild cards are allowed), then you have to use
-a cell array input:
-```matlab
-FN=FileNames.generateFromFileName('LAST.01.03.02_20230626.171715.051_clear_____twflat_proc_Image_1.fits');
-```
-
-
-## Additional Static methods
-
-Given a file name, you can get the value of one of the sub string using:
-```matlab
-% Get the value of ProjName
-FileNames.getValFromFileName('LAST.01.02.01_20221229.212126.937_clear_050+09_050_001_001_sci_raw_Image_1.fits','ProjName');
-```
-
-## File and path generation
-
-* genFile - Generate file names.
-* genPath - generare file paths.
-* genFull - Generate full paths.
-* nextSubDir - Find next numerical SubDir, by increasing the largest SubDir number by 1.
-
-### Examples:
-
-```matlab
-FN = FileNames.generateFromFileName('LAST*.fits');
-% The output is a cell array of file names:
-List = genFile(FN)
-% the same as before, but put 'proc' in the Level field:
-List = genFile(FN,[], 'Level','proc');
-% The second input argument can be used for selected file indices - e.g., return the 3rd file name:
-List = genFile(FN,3, 'Level','proc');
-
-
-
-Dir = genPath(FN)
-Dir = genPath(FN, 1, 'AddSubDir',false)
-Dir = genPath(FN, [], 'BasePath','/home/eran/archive');
-Dir = genPath(FN, 1, 'FullPath','/home/eran/archive/LAST');
-
-Full = genFull(FN);
-Full = genFill(FN, 2, 'Product','Mask', 'FullPath','/home/eran/archive/LAST');
-```
-
-
-
-
-## Utilities
-
-
-The following utility methods are available:
-
-For validation:
-
-* validateType
-* validateLevel
-* validateProduct
-* validate
-
-For time and JD:
-
-* julday - get JD
-* jd2str - convert JD to string
-* validTimes - Return a vector of logical indicating if Time argument is valid.
-
-
-Read write from header:
-
-* readFromHeader - Attempt to read properties from <a href="https://github.com/EranOfek/AstroPack/wiki/AstroImage">AstroImage</a> image header.
-* writeToHeader - Write properties to AstroImage image header.
-* updateForAstroImage - Update an FileNames object using the headers of AstroImage.
-
-
-Sort and select:
-* reorderEntries - Reorder/select all the entries in FileNames object.
-* sortByJD - Sort entries in FileNames object by JD.
-
-Path related:
-* getDateDir - Return date directory name from file name properties
-
-
-Selection and grouping:
-* getProp - get property (all or single by index).
-* sunAlt - Calculate Sun Altitude for images in FileNames object.
-* selectBy - Select entries that have proprty value of some value or in some range.
-* groupByCounter - Group entries according to running counter groups.
-* groupByTimeGaps - Group FileNames images by groups separated by some time gaps.
-* selectLastJD - Return index of image with largest JD.
-* findFirstLast - find image, of some product type, with latest/earliest JD
-
-General tools:
-* nfiles - Return number of files in a FileNames object.
-* moveImages - move/delete images specified by FileNames object.
-* updateIfNotEmpty - Update FileNames properties if provided and not empty.
-
-
-### Examples
-
-```matlab
-FN = FileNames.generateFromFileName('LAST*.fits');
-% Get vector of JD of all images
-getProp(FN, 'Time')
-% Get the JD for the 3rd image
-getProp(FN, 'Time',3)
-% get the product
-getProp(FN, 'Product)
-
-% Select FileNames with Product=Image and do not create a new object:
-NFN = selectBy(FN, 'Product','Image', 'CreateNewObj',false)
-% Select all images for which Level is not equal raw (create a new object):
-NFN = selectBy(FN, 'Level','raw', 'SelectNotVal',true)
-```
