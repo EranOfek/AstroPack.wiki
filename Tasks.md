@@ -47,14 +47,15 @@ Classes:
 3. Note that when table object is used chars should be specified as string array and not as cell arrays.
 
 ```matlab
+classdef db.Db < Component
 
 properties
    DbType   % 'postgress'|'clickhouse'
    DbName
    User
-   Password
+   Password = [];  % if empty, then use the PasswordsManager class to find and populate the password
    Host
-   Port
+   Port = 9000;
 end
 
 methods
