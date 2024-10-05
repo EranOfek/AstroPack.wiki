@@ -20,7 +20,7 @@ The file name format is therefore:
 \<ProjName\>\_YYYYMMDD.HHMMSS.FFF\_\<filter\>\_\<FieldID\>\_\<counter\>\_\<CCDID\>\_\<CropID\>\_\<type\>\_\<level\>.\<sublevel\>\_\<product\>\_\<version\>.\<FileType\>
 
 For example:
-USAT_20210909.123456.789_clear_M31_001_2_12_sci_raw_Image_ver1.fits
+USAT_20210909.123456.789_clear_M31_001_2_12_sci_raw_Image_1.fits
 
 If some sub-string is not relevant to the file, then it appears as an empty string.
 In this case, two (or more) successive underlines (e.g., "\_\_") will appear in the file name.
