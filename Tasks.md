@@ -43,7 +43,8 @@ Classes:
        * replace(self, PrKeys, ColName, ColValue, ColName, ColValue,...)
  
 1. Note there is no need to Record, Query, etc. classes at this point.
-2. Note that the inset works only with table/matrix input (no Astro classes) - in the future we may add another layer.
+2. Note that the inset works only with table/matrix input (no Astro classes) - in the future, we may add another layer.
+3. Note that when table object is used chars should be specified as string array and not as cell arrays.
 
 ```matlab
 
@@ -59,10 +60,14 @@ end
 methods
    function insertClickHouseBulk(TableName, Data, Args)
        % Insert table to DB using bulk insertion
-       %    Data is either CSV file or table object.
+       %    Data is either CSV file name or table object.
+       %    Steps:
        %    Write the table to CSV file
        %    Insert CSV to DB
 
+   end
+
+   function insertPostGressBulk(TableName, Data, Args)
    end
 
    function insertClickHouseKeyVal(TableName, Data)
@@ -71,16 +76,30 @@ methods
        
    end
 
+   function insertPostGressKeyVal(TableName, Data)
+   end
+
    function queryClickHouse(SelectString, Args)
+       % Execute select
+       % Output is a table object
 
    end
 
+   function queryPostGress(SelectString, Args)
+   end
+
    function deleteClickHouse(SelectString, Args)
- 
+   
+   end
+
+   function deletePostGress(SelectString, Args)
    end
 
    function updateClickHouse(SelectString, Key, Val, Args)
 
+   end
+
+   function updatePostGress(SelectString, Key, Val, Args)
    end
 
 end
