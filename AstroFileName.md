@@ -134,6 +134,8 @@ Additional hidden properties:
 
 ## Constructor
 
+The constructor can be use to create an empty object, read file names in a directory, or parse file names.
+A few examples:
 ```matlab
 A = AstroFileName([2 4]);  % create an empty object with 2x4 elements
 
@@ -159,11 +161,52 @@ A = AstroFileName(T, 'ReadJD',true, 'JD2Time',true)
 
 ## Manipulating the properties
 
+The ProjName can be composed of several sub-literals separated by dot.
+The first sub-literal is a string while the rest may be numeric values that will be converted to strings.
+This fact can be used to populate the ProjName is a more convenient way:
+```matlab
+A=AstroFileName(1);
+% For example, instead of using:
+A.ProjName="LAST.01.01.01";
+% you can achieve the same goal using:
+A.ProjName={"LAST",1,1,1}
+```
+
+Although all the literals are saved as strings, some of them can be populated by numerical values that will be converted to strings.
+For example:
+```matlab
+A.Counter = [1 2 3];
+% is equivalent to:
+A.Counter = ["001";"002";003"];
+
+% In a similar way:
+A.Version = 1;
+A.CCDID = 1;  % will be converted to string using the FormatCCDID property
+A.CropID = 1; % will be converted to string using the FormatCropID property
+A.FieldID = 1; % will be converted to string using the FormatFieldID property
+```
+
+The literal content may be either a single-element string array or a multi-element string array.
+However, when file names are generated, all the single-element string array will be converted (using repmat) to the length of the Time property.
+The literals are always kept as a column vectors.
 
 ## General utilities
 
+To count the number of file names in each element of the AstroFileName object (i.e., the number of elements in the Time property), you can use:
+```matlab
+AstroFileName.nFiles
+```
+
+To read the content of a literal property:
+```matlab
+A=AstroFileName('LAST.01.*fits','Path','.');
+A.getProp('Type')
+% Alternatively, you can read specific file name indices:
+A.getProp('Product',[1 2])
+```
 
 ## Select and sort file names
+
 
 
 ## Generate file names and path
