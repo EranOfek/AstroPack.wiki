@@ -310,7 +310,7 @@ A.readFromHeader(AH)
 
 ## Move, copy, delete
 
-To delete, move, copy files from one dir to another you can use the **moveImages** method.
+To delete, move, copy files from one dir to another you can use the _moveImages_ method.
 A few eaxmples:
 ```matlab
 ProcPath = A.genPath(1, 'PathType','proc');
