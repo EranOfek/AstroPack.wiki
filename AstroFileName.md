@@ -150,7 +150,7 @@ A = AstroFileName.dir('LAST.01.*fits');
 % read specific file names
 A = AstroFileName("LAST.01.08.02_20240109.143054.460_clear_001+30_001_001_001_sci_raw_Image_1_fits")
 
-% read from a table: 
+% read from a table (or similarly from an AstroCatalog object):
 % If the input is a table, then attempt to populate the
 % file names based on the table columns (e.g., if the
 % table has a 'CropID' column, then its content will
