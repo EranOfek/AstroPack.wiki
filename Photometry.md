@@ -57,7 +57,7 @@ $F_{\rm lim} = \sqrt{4\pi}\Big(\frac{S}{N}\Big) B^{1/2} \sigma (A_{\rm eff} t_{\
 
 We can also calculate the S/N for source measurments (see derivation in [Zackay & Ofek 2017a](https://ui.adsabs.harvard.edu/abs/2017ApJ...836..187Z/abstract)) of a Gaussian PSF:
 
-$(S/N)^{2}_{\rm meas} = FA_{\rm eff}t - 2\pi\sigma^{2} Bt \ln{(1+\frac{FA_{\rm eff}}{2\pi \sigma^{2}B})}$
+$(S/N)^{2}_{\rm meas} = F A_{\rm eff} t - 2\pi\sigma^{2} Bt \ln{(1+\frac{F A_{\rm eff}}{2\pi \sigma^{2}B})}$
 
 ### The optimal way to do photometry
 An important question is what is the best way to do photometry? Should we sum the counts in some aperture? or do some weighted summation of the flux? Specifically, we are looking for a method that will maximize the S/N for measurements. Under the simplified assumption that the PSF shape (or the shape of the source) is exactly known, and its position is known, the answer is that one needs to give each pixel a different weight. For a Gaussian noise and in the limit that the background dominates the noise, the optimal weighting function is the shape of the PSF. However, when the source noise dominates the noise, the answer is a top-hat function (similar to what is done in aperture photometry).
