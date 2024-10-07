@@ -11,7 +11,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.bit.bitEncode__ - Encode values as bits in integer
 * __tools.string.sprintf2string__ - Given an array of numbers (or chars) create a string array using sprintf formatting.
 * __tools.table.table_cell2string__ - Given a table object, convert columns in cell array format to strings
-
+* __AstroFileName__ - New class for managing file names and paths (to replace FileNames)
+* __db.Db__ - New db class to access and manipulate ClickHouse DB.
 
 
 # September 2024
