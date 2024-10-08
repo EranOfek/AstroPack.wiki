@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # October 2024
 
-## Eran Ofek (2024 Oct 1)
+## Eran Ofek (2024 Oct 8)
 
 * __tools.bit.bitEncode__ - Encode values as bits in integer
 * __tools.string.sprintf2string__ - Given an array of numbers (or chars) create a string array using sprintf formatting.
@@ -14,7 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroFileName__ - New class for managing file names and paths (to replace FileNames)
    * AstroFileName, findFirstLast, genFile, genFull, genPath, genProducts, genRefPath, generateSubDir, getDateDir, groupByCounter, groupByTimeGaps, isemptyFile, julday, julday2time, juldayFun, moveImages, nFiles, readFromHeader, reorderEntries, selectByDate, selectByPropVal, selectLastJD, selectNearest2JD, setTestData, sortBy, sortByFunJD, sunAlt, validTimes, validate, write2header
 * __db.Db__ - New db class to access and manipulate ClickHouse DB.
-
+* __timeSeries.period.period_fitfourier_getH__ - Construct a design matrix for time series, harmonies, polynomials and constants to use for fitting a periodicity.
 
 # September 2024
 
