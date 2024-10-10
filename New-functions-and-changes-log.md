@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # October 2024
 
+## Eran Ofek (2024 Oct 10)
+
+* __pipeline.DemonLAST__ - introduced options to re-reduce individual raw images and custom sets of raw images outside of the standard LAST directory structure 
+
 ## Eran Ofek (2024 Oct 8)
 
 * __tools.bit.bitEncode__ - Encode values as bits in integer
