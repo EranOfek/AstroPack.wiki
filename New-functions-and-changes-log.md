@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # October 2024
 
-## Eran Ofek (2024 Oct 10)
+## Sasha (2024 Oct 10)
 
 * __pipeline.DemonLAST__ - introduced options to re-reduce individual raw images and custom sets of raw images outside of the standard LAST directory structure 
 
@@ -19,6 +19,8 @@ __Important__: When editing this page please follow the format used without chan
    * AstroFileName, findFirstLast, genFile, genFull, genPath, genProducts, genRefPath, generateSubDir, getDateDir, groupByCounter, groupByTimeGaps, isemptyFile, julday, julday2time, juldayFun, moveImages, nFiles, readFromHeader, reorderEntries, selectByDate, selectByPropVal, selectLastJD, selectNearest2JD, setTestData, sortBy, sortByFunJD, sunAlt, validTimes, validate, write2header
 * __db.Db__ - New db class to access and manipulate ClickHouse DB.
 * __timeSeries.period.period_fitfourier_getH__ - Construct a design matrix for time series, harmonies, polynomials and constants to use for fitting a periodicity.
+* celestial.time.barycentricJD - adding options for input time in various time scales (UTC|TT|TDB).
+
 
 # September 2024
 
