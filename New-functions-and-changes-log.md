@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # October 2024
 
-## Sasha (2024 Oct 10)
+## Sasha Krassilchtchikov (2024 Oct 10)
 
 * __pipeline.DemonLAST__ - introduced options to re-reduce individual raw images and custom sets of raw images outside of the standard LAST directory structure 
 
