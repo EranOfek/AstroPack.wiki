@@ -121,11 +121,19 @@ D.main('RegenCalib',true);
 ```
 
 The main function allows the user to control which data products will be saved, which is done using the following arguments:
+
 * SaveEpochProduct - A cell array of products to write for the single image (epoch) data. To save all the data use: {'Image','Mask','Cat','PSF'}. Default is  {[],[],'Cat'} (i.e., saving only the Catalog data.
 * SaveVisitProduct - A cell array of products to write for the coadd image (visit) data. Default is {'Image','Mask','Cat','PSF'}.
 * SaveMergedCat - A logical indicating if to write the visit merged catalog. Default is true.
 * SaveMergedMat - A logical indicating if to write the visit merged matrices (hdf5 file). Default is true.
 * SaveAsteroids - A logical indicating if to write the visit asteroid search results (mat file). Default is true.
+
+The main function can be told to work on a non-standard directory containing "new" RAW images once it is called with the argument:
+
+* 'NonStandardNew', 'non-standard new dir'
+
+This is useful for specific data reprocessing and debugging. It is recommended that such an off-site run be carried out with
+('UpdateStatusFile', true) in order the processing results are not automatically inserted into the database and uploaded to the storage of standard products. If the data to be reprocessed is already in the packed/archived form, the main can be run with ('UnpackRaw', true) and, optionally, ('RepackRaw', true) flags.
 
 ## Running as a service
 
