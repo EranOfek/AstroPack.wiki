@@ -20,7 +20,7 @@ __Important__: When editing this page please follow the format used without chan
 * __db.Db__ - New db class to access and manipulate ClickHouse DB.
 * __timeSeries.period.period_fitfourier_getH__ - Construct a design matrix for time series, harmonies, polynomials and constants to use for fitting a periodicity.
 * celestial.time.barycentricJD - adding options for input time in various time scales (UTC|TT|TDB).
-
+* __imProc.db.generateImageID__ - Generate image 'unique' ID and store it in the header.
 
 # September 2024
 
