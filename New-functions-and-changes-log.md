@@ -9,7 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2024 Oct 10)
 
 * __pipeline.DemonLAST__ - introduced options to re-reduce individual raw images and custom sets of raw images outside of the standard LAST directory structure [new flags: 'NonStandardNew= '' ('non-standard new dir'), 'UpdateStatusFile' = true, 'UnpackRaw' = false, 'RepackRaw' = false] 
-* __imProc.psf.fwhm__ - changed the default step size for imUtil.psf.curve_of_growth to 0.5 [pix]  
+* __imProc.psf.fwhm__ - changed the default Step size for imUtil.psf.curve_of_growth to 0.5 [pix] (with Step = 1 for best LAST seeing FWHM was undetermined or overestimated by ~ 10%)  
 
 ## Eran Ofek (2024 Oct 8)
 
