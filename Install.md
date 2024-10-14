@@ -36,12 +36,12 @@ create (or use your existing) startup.m file. Your startup file should include t
 % LINUX/MAC case:
 PWD = pwd;
 HomeDir = getenv('HOME');
-cd(sprintf('%/smatlab/AstroPack/matlab/startup/',HomeDir);
+cd(sprintf('%s/matlab/AstroPack/matlab/startup/',HomeDir));
 
 % Edit if needed : the location of the AstroPack dir:
-AstroPack_BasePath = sprintf('%/smatlab/AstroPack',HomeDir);
+AstroPack_BasePath = sprintf('%s/matlab/AstroPack',HomeDir);
 % Edit if needed : the location of the data dir (used by the Installer to install additional catalogs):
-AstroPack_DataPath = sprintf('%/smatlab/data',HomeDir);
+AstroPack_DataPath = sprintf('%s/matlab/data',HomeDir);
 % Edit if needed : the location of the catsHTM dir (optional)
 AstroPack_CatsHTMPath = '/home/eran/catsHTM';
 
