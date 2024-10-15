@@ -145,3 +145,43 @@ systemctl status last-pipeline1
 systemctl start last-pipeline1
 systemctl stop last-pipeline1
 ```
+
+
+
+## Manipulating DemonLAST Directories
+
+The `pipeline.DemonLAST` class provides flexible directory handling for processing images. Below is a guide on modifying key directories:
+
+### 1. Loading the DemonLAST Object
+```
+D = pipeline.DemonLAST;
+```
+This initializes the object, which includes properties like BasePath, NewPath, CalibPath, and others.
+
+### 2. Changing the BasePath
+Updating the BasePath changes where data is stored and processed. Related paths (e.g., NewPath, CalibPath) are updated automatically:
+
+```
+D.BasePath = '/last05e/data1/archive/LAST.01.05.01_re';
+```
+### 3. Customizing CalibPath
+To ensure the pipeline uses the standard calibration directory:
+```
+D.DefCalibPath = '/last05e/data1/archive/LAST.01.05.01/calib';
+```
+### 4. Modifying the NewPath
+Redirect the pipeline to a different directory for raw images:
+```
+D.DefNewPath = '/last05e/data1/archive/LAST.01.05.01/newY';
+```
+Execute the pipeline, once the directories are configured:
+
+```
+D.main();
+```
+
+Processed data will be saved under the configured BasePath with the structure:
+
+```
+/<NewBasePath>/YYYY/MM/DD/proc/
+```
