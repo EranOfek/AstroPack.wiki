@@ -22,6 +22,9 @@ __Important__: When editing this page please follow the format used without chan
 * __timeSeries.period.period_fitfourier_getH__ - Construct a design matrix for time series, harmonies, polynomials and constants to use for fitting a periodicity.
 * celestial.time.barycentricJD - adding options for input time in various time scales (UTC|TT|TDB).
 * __imProc.db.generateImageID__ - Generate image 'unique' ID and store it in the header.
+* __AstroFileName/insertWildCards__ - Generate file names with wild cards at specific literals.
+* __AstroFileName/findImagesOfVisit__ - Given a single image name, find in the current dir all images in the same visit.
+
 
 # September 2024
 
