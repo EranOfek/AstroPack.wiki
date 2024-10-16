@@ -24,6 +24,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.db.generateImageID__ - Generate image 'unique' ID and store it in the header.
 * __AstroFileName/insertWildCards__ - Generate file names with wild cards at specific literals.
 * __AstroFileName/findImagesOfVisit__ - Given a single image name, find in the current dir all images in the same visit.
+* __astro.atmosphere.rayleighScattering__ - Approximate Rayleigh Scattering absorption in the earth's atmosphere as a function of wavelength
 
 
 # September 2024
