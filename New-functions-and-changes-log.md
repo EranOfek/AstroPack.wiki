@@ -6,6 +6,16 @@ __Important__: When editing this page please follow the format used without chan
 
 # October 2024
 
+## Eran Ofek (2024 Oct 16)
+
+* celestial.time.barycentricJD - adding options for input time in various time scales (UTC|TT|TDB).
+* __imProc.db.generateImageID__ - Generate image 'unique' ID and store it in the header.
+* __AstroFileName/insertWildCards__ - Generate file names with wild cards at specific literals.
+* __AstroFileName/findImagesOfVisit__ - Given a single image name, find in the current dir all images in the same visit.
+* __astro.atmosphere.rayleighScattering__ - Approximate Rayleigh Scattering absorption in the earth's atmosphere as a function of wavelength
+* __astro.atmosphere.aerosolScattering__ - Approximate Aerosol Scattering absorption in the Earth's atmosphere as a function of wavelength
+
+
 ## Sasha Krassilchtchikov (2024 Oct 10)
 
 * __pipeline.DemonLAST__ - introduced options to re-reduce individual raw images and custom sets of raw images outside of the standard LAST directory structure [new flags: 'NonStandardNew= '' ('non-standard new dir'), 'UpdateStatusFile' = true, 'UnpackRaw' = false, 'RepackRaw' = false] 
@@ -20,12 +30,6 @@ __Important__: When editing this page please follow the format used without chan
    * AstroFileName, findFirstLast, genFile, genFull, genPath, genProducts, genRefPath, generateSubDir, getDateDir, groupByCounter, groupByTimeGaps, isemptyFile, julday, julday2time, juldayFun, moveImages, nFiles, readFromHeader, reorderEntries, selectByDate, selectByPropVal, selectLastJD, selectNearest2JD, setTestData, sortBy, sortByFunJD, sunAlt, validTimes, validate, write2header
 * __db.Db__ - New db class to access and manipulate ClickHouse DB.
 * __timeSeries.period.period_fitfourier_getH__ - Construct a design matrix for time series, harmonies, polynomials and constants to use for fitting a periodicity.
-* celestial.time.barycentricJD - adding options for input time in various time scales (UTC|TT|TDB).
-* __imProc.db.generateImageID__ - Generate image 'unique' ID and store it in the header.
-* __AstroFileName/insertWildCards__ - Generate file names with wild cards at specific literals.
-* __AstroFileName/findImagesOfVisit__ - Given a single image name, find in the current dir all images in the same visit.
-* __astro.atmosphere.rayleighScattering__ - Approximate Rayleigh Scattering absorption in the earth's atmosphere as a function of wavelength
-* __astro.atmosphere.aerosolScattering__ - Approximate Aerosol Scattering absorption in the Earth's atmosphere as a function of wavelength
 
 # September 2024
 
