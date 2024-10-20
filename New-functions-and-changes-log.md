@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroFileName/findImagesOfVisit__ - Given a single image name, find in the current dir all images in the same visit.
 * __astro.atmosphere.rayleighScattering__ - Approximate Rayleigh Scattering absorption in the earth's atmosphere as a function of wavelength
 * __astro.atmosphere.aerosolScattering__ - Approximate Aerosol Scattering absorption in the Earth's atmosphere as a function of wavelength
+* __telescope.Scheduler.demon__ - (Static) Execute scheduler in listening mode.
 
 
 ## Sasha Krassilchtchikov (2024 Oct 10)
