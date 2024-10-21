@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.atmosphere.rayleighScattering__ - Approximate Rayleigh Scattering absorption in the earth's atmosphere as a function of wavelength
 * __astro.atmosphere.aerosolScattering__ - Approximate Aerosol Scattering absorption in the Earth's atmosphere as a function of wavelength
 * __telescope.Scheduler.demon__ - (Static) Execute scheduler in listening mode.
+* __celestial.coo.mex.hadec2azalt__ - Convert HA/Dec to Az/Alt (fast mex version).
 
 
 ## Sasha Krassilchtchikov (2024 Oct 10)
