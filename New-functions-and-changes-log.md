@@ -16,6 +16,9 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.atmosphere.aerosolScattering__ - Approximate Aerosol Scattering absorption in the Earth's atmosphere as a function of wavelength
 * __telescope.Scheduler.demon__ - (Static) Execute scheduler in listening mode.
 * __celestial.coo.mex.hadec2azalt__ - Convert HA/Dec to Az/Alt (fast mex version).
+* __celestial.coo.mex.haversine_ScalarArray__ - Spherical distance using the havesine formula (fast mex).
+* __celestial.coo.mex.haversineApprox_ScalarArray__ - Small distance approximation for spherical distance (fast mex).
+* __celestial.coo.mex.haversineThresh_ScalarArray__ - Above threshold spherical distance using the havesine formula (fast mex).
 
 
 ## Sasha Krassilchtchikov (2024 Oct 10)
