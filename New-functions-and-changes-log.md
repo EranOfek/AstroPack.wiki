@@ -19,7 +19,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.coo.mex.haversine_ScalarArray__ - Spherical distance using the havesine formula (fast mex).
 * __celestial.coo.mex.haversineApprox_ScalarArray__ - Small distance approximation for spherical distance (fast mex).
 * __celestial.coo.mex.haversineThresh_ScalarArray__ - Above threshold spherical distance using the havesine formula (fast mex).
-
+* tools.math.stat.rstd - Added two new (faster) algorithms. The default remains the same, but please consider switching to Algo=1
 
 ## Sasha Krassilchtchikov (2024 Oct 10)
 
