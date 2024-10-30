@@ -24,8 +24,8 @@ __Important__: When editing this page please follow the format used without chan
 * __db.util.read_xls2tableFormat__ - Read xls file containing DB table definitions and prepare structure.
 * __db.Db.table2csv__ - (Static) Convert table to csv file.
 * __db.Db/insertCharDump__ - Insert entries in table object into ClickHouse table using char dump (direct insert).
-* __db.Db/insertCsv__ - Insert table object or csv file into ClickHouse table using csv format inser (bulk).
-
+* __db.Db/insertCsv__ - Insert table object or csv file into ClickHouse table using csv format insert (bulk).
+* __imProc.db.insertCatalog__ - Insert catalogs in AstroImage to DB.
 
 ## Sasha Krassilchtchikov (2024 Oct 10)
 
