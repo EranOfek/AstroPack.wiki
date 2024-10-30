@@ -22,6 +22,7 @@ __Important__: When editing this page please follow the format used without chan
 * tools.math.stat.rstd - Added two new (faster) algorithms. The default remains the same, but please consider switching to Algo=1
 * __imProc.db.insertImages__ - Insert images (headers) to DB.
 * __db.util.read_xls2tableFormat__ - Read xls file containing DB table definitions and prepare structure.
+* __db.table2csv__ - (Static) Convert table to csv file.
 
 
 ## Sasha Krassilchtchikov (2024 Oct 10)
