@@ -4,6 +4,13 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# November 2024
+
+## Eran Ofek (2024 Nov 3)
+
+* __getJPL_smallBodyByCoo__ - Search for small bodies near position and time using JPL horizons.
+
+
 # October 2024
 
 ## Eran Ofek (2024 Oct 30)
