@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Nov 3)
 
 * __getJPL_smallBodyByCoo__ - Search for small bodies near position and time using JPL horizons.
+* __imUtil.psf.fwhm_fromACF__ - Estimate FWHM using the auto-correlation function.
 
 
 # October 2024
