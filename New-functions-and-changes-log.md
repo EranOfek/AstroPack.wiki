@@ -11,6 +11,7 @@ __Important__: When editing this page please follow the format used without chan
 * __getJPL_smallBodyByCoo__ - Search for small bodies near position and time using JPL horizons.
 * __imUtil.psf.fwhm_fromACF__ - Estimate FWHM using the auto-correlation function.
 * __telescope.Scheduler/plot__ - plot a sky map with fields position in Aitoff projection.
+* __tools.string.convert2strings__ - Convert numeric or char array to strings array and remove trailing/leading spaces.
 
 # October 2024
 
