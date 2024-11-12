@@ -16,6 +16,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.galaxies.isInsideSMC__ - Check if coordinates is within the SMC footprints.
 * __tools.table.table2cellOfCols__ - Convert a table into a cell array of columns which are numeric vectors.
 * pipeline.last package - reorganization and sub-packages.
+* __AstroFileName.fileTemplate__ - (Static) Generate (a single) file template name with optional wild cards based on specific literals.
 
 # October 2024
 
