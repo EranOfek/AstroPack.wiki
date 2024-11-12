@@ -17,6 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.table.table2cellOfCols__ - Convert a table into a cell array of columns which are numeric vectors.
 * pipeline.last package - reorganization and sub-packages.
 * __AstroFileName.fileTemplate__ - (Static) Generate (a single) file template name with optional wild cards based on specific literals.
+* __AstroFileName.dirLiteral__ - (Static) dir-like function with user-provided literals that returns a populated AstroFileName.
 
 # October 2024
 
