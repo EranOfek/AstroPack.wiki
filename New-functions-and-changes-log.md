@@ -14,7 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.string.convert2strings__ - Convert numeric or char array to strings array and remove trailing/leading spaces.
 * __celestial.galaxies.isInsideLMC__ - Check if coordinates is within the LMC footprints.
 * __celestial.galaxies.isInsideSMC__ - Check if coordinates is within the SMC footprints.
-
+* __tools.table.table2cellOfCols__ - Convert a table into a cell array of columns which are numeric vectors.
 
 # October 2024
 
