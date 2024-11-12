@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.galaxies.isInsideLMC__ - Check if coordinates is within the LMC footprints.
 * __celestial.galaxies.isInsideSMC__ - Check if coordinates is within the SMC footprints.
 * __tools.table.table2cellOfCols__ - Convert a table into a cell array of columns which are numeric vectors.
+* pipeline.last package - reorganization and sub-packages.
 
 # October 2024
 
