@@ -19,6 +19,8 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroFileName.fileTemplate__ - (Static) Generate (a single) file template name with optional wild cards based on specific literals.
 * __AstroFileName.dirLiteral__ - (Static) dir-like function with user-provided literals that returns a populated AstroFileName.
 * __AstroFileName/repProp__ - Make sure that the length of all FIELDS and PATH_FIELDS is the same by repmat these fields.
+
+
 # October 2024
 
 ## Eran Ofek (2024 Oct 30)
