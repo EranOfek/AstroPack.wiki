@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __tools.math.geometry.integralShiftedGaussianInCircle__ - calculate the integral of a 2-D Gaussian within a circle shifted from the Gaussian center.
 * __telescope.spec.fracOfLightWavelengthInFiber__ - Calculate the effect of color refraction on the spectrum using circular slit (fiber).
+* __io.files.deleteZeroSizeFiles__ - Delete from current directory files with zero size.
 
 
 ## Eran Ofek (2024 Nov 12)
