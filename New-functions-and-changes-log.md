@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2024 Nov 18)
 
 * __tools.class.char2int64__ - convert int64 values written to char (for the needs of a FITS header) back to int64 (for the needs of the DB) 
+* __FITS.correctHeader__ - check and correct headers of FITS files in a given directory according to a list of keywords and values 
 
 ## Eran Ofek (2024 Nov 14)
 
