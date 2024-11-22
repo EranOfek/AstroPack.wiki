@@ -30,10 +30,13 @@ Hidden properties
 * RA - Access and modify J2000 RA in the targets table.
 * Dec - Access and modify J2000 Dec in the targets table.
 * TotalExpTime - Total exposure time (Nexp*ExpTime) per target.
-* NightVisibility
-* NightSunSet    = [];
-* NightSunRise   = [];
-* TimeRes        = 5./1440;
+
+The following are populated by the popNightVisibility function:
+
+* NightVisibility - (FFU) A matrix of night visibility. Line per target. Column per time.
+* NightSunSet - SunSet.
+* NightSunRise - SunRise.
+* TimeRes - Time resolution for visibility calculations. Default is 5./1440.
 
 Hidden, dependent properties:
 
