@@ -60,12 +60,53 @@ Hidden, dependent properties:
 
 Additional hidden properties
 
-* ColRA  = 'RA';
-* ColDec = 'Dec';
-* ColFieldName = 'FieldName';   
-* ColKeep = {'Priority','NightCounter','GlobalCounter','LastJD'}; 
+* ColRA - Name of column containing J2000 RA. Default is 'RA'.
+* ColDec - Name of column containing J2000 Dec. Default is 'Dec'.
+* ColFieldName - Name of column containing FieldName Default is 'FieldName'.
+* ColKeep - Columns to keep when using loadTable merge and merge_replace options. See loadTable for details. Default is {'Priority','NightCounter','GlobalCounter','LastJD'}.
 
 ## Columns list
+
+The targets table contains by default the following columns.
+Some of the columns are optional, and additional columns may be added.
+Some of the columns are used for the cadence and priority calculations, which is described in the Cadence and prioritization section.
+
+* "FieldName" - Field Name string.
+* "RA" - J2000 RA [deg].
+* "Dec" - J2000 Dec [deg].
+* "MinAlt" - Min. Alt [deg]. Default is 15.
+* "MaxAlt" - Max. Alt [deg]. Default is 90+eps.
+* "MaxHA" - Max. abs value of HA [deg]. Default is 120.
+* "MountNum" - Mount number. If NaN, then MountNum is not used when assigning targets. Default is NaN.
+* "Nexp" - Number of exposures. Default is 20.
+* "ExpTime" - Exp. Time per exposure. Default is 20 [s].
+* "BasePriority" - Base priority. Minimum priority for the target. Default is 0.1.
+* "Priority" - Not used. FFU.
+* "NightCounter" - Counter specifying the number of times the target was observed, so far, during the night. Use the increaseCounter method to increase its value.
+* "MaxNightCounter" - Not used. Default is NaN.
+* "GlobalCounter" - Global counter specifying the total number of times the target was observed, so far. Use the increaseCounter method to increase its value.
+* "MaxCounter" - Max. number of times to observe the target. Default is Inf.
+* "LastJD" - JD of latest observation. Use the increaseCounter method to increase its value.
+* "CadenceMethod" - Not used.
+* "StartJD" - Min. JD to observe target. Default is 0.
+* "StopJD" - Max. JD to observe target. Default is Inf.
+* "Cadence" - Multi-night cadence [day] to observe the target. Default is 0.7.
+* "WeightHigh" - 
+* "WeightLow"
+* "CadenceRiseTime"
+* "WeightDecayTime"
+* "NightCadence"
+* "NightWeightHigh"
+* "NightWeightLow"
+* "NightCadenceRiseTime"
+* "NightWeightDecayTime"
+* "MaxNightN" - Max. number of times to observe the target per night. Default is 8.
+* "MinMoonDist"
+* "MinVisibility"
+* "ExtraPriorityHA"
+* "MinHA1"
+* "MaxHA1"
+
 
 
 ## Static Methods
@@ -78,6 +119,9 @@ Additional hidden properties
 * dispatchTargetToUnit - send targets to unit. (Designed for LAST operations).
 
 ## Methods
+
+
+## Cadence and prioritization
 
 
 ## Examples
