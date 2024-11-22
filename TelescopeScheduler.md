@@ -40,23 +40,23 @@ The following are populated by the popNightVisibility function:
 
 Hidden, dependent properties:
 
-* FieldName
-* LST
-* HA
-* EclLon
-* EclLat
-* GalLon
-* GalLat
-* Az
-* Alt
-* AirMass
-* ParAng
-* GalExt
-* SunAz
-* SunAlt
-* MoonAz
-* MoonAlt
-* MoonPhase
+* FieldName - FieldName in targets list.
+* LST - Current LST.
+* HA - Current HA of targets (use getHA to calculate HA for specific JD).
+* EclLon - Ecl. Lon. of targets.
+* EclLat - Ecl. Lat. of targets.
+* GalLon - Gal. Lon. of targets.
+* GalLat - Gal. Lon. of targets.
+* Az - Current Azimuth of targets.
+* Alt - Current Altitude of targets.
+* AirMass - Current Hardie airmass of targets. 
+* ParAng - Current Parallactic Angle of targets.
+* GalExt - Galactic extinction [E(B-V)] of targets.
+* SunAz - Current Sun Az.
+* SunAlt - Current Sun Alt.
+* MoonAz - Current Moon Az.
+* MoonAlt - Current Moon Alt.
+* MoonPhase - Current Moon Phase.
 
 Additional hidden properties
 
