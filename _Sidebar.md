@@ -147,7 +147,8 @@
 
 # Telescopes
 
-   * [Telescopes](https://github.com/EranOfek/AstroPack/wiki/Telescopes)
+   * [Telescope](https://github.com/EranOfek/AstroPack/wiki/Telescopes)
+      * [telescope.Scheduler (telescope Scheduling class)](https://github.com/EranOfek/AstroPack/wiki/TelescopeScheduler)
    * [ULTRASAT](https://github.com/EranOfek/AstroPack/wiki/ULTRASAT)
       * [image simulator (wrapper)](https://github.com/EranOfek/AstroPack/wiki/simulate_ULTRASAT_image)
       * [image simulator](https://github.com/EranOfek/AstroPack/wiki/usim)
