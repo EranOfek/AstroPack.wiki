@@ -1,0 +1,81 @@
+# telescope.Scheduler
+
+A class for telescope and observatory scheduling tools. The class enables managing observing lists including their selection and observation properties, tools to calculate visibility, select targets, and simulate observations.
+
+This class uses variables in deg or days units.
+
+## Properties
+
+Important properties
+
+* ListName - Optional list name.
+* JD - JD, this can be user-specified (see UseRealTime property). Return current time JD.
+* List - List of targets. This is an AstroCatalog that contains a table object. The table contains a long list of columns which are describes in the columns list section.
+* UseRealTime - A logical indicating if to use real time. If false, then use user specified time, if the user did not updated the JD property, then JD will be empty.
+
+Additional properies:
+
+* Defaults - Structure containing default columns value (see Columns list section).
+* MaxSunAlt - Max. Sun altitude. Default is -11.5 (use +90 to ignore Sun).
+* MinSunDist - Min. Sun angular distance for target visibility. Default is 30 deg.
+* CadenceMethodMap - Cadence method mapping. Currently only periodic is supported. Do not touch.
+* AltConstraints - A two-column matrix of [Az, Alt] constraints. Default is [0 15; 90 15; 180 15; 270 15; 360 15].
+* MountAltConstraints - An optional AltConstraints per mount. A structure array in which each element contains a 'Con' field with [Az, Alt].
+* MoonConstraints - Moon angular distance constraints. A two-column matrix of [Moon Illum. frac, Ang. Dist]. Default is [0 0; 0.1 1; 0.2 1; 0.3 1; 0.4 2; 0.5 3; 0.6 5;0.7 10;0.8 15; 0.9 30; 1.0 30].
+* GeoPos - Geodetic position of observatory [Lon, Lat, Height(m)]. Default is [35.041201 30.053014 415].
+* FileName - Optional file name.
+
+Hidden properties
+
+* RA
+* Dec
+* TotalExpTime
+* NightVisibility
+* NightSunSet    = [];
+* NightSunRise   = [];
+* TimeRes        = 5./1440;
+
+Hidden, dependent properties:
+
+* FieldName
+* LST
+* HA
+* EclLon
+* EclLat
+* GalLon
+* GalLat
+* Az
+* Alt
+* AirMass
+* ParAng
+* GalExt
+* SunAz
+* SunAlt
+* MoonAz
+* MoonAlt
+* MoonPhase
+
+Additional hidden properties
+
+* ColRA  = 'RA';
+* ColDec = 'Dec';
+* ColFieldName = 'FieldName';   
+* ColKeep = {'Priority','NightCounter','GlobalCounter','LastJD'}; 
+
+## Columns list
+
+
+## Static Methods
+
+* radec2deg - convert RA,Dec to deg.
+* getHA - Calculate Hour Angle.
+* read2table - Read file (mat, csv) or data into a table object
+* demon - Execute scheduler in listening mode. This method execute the telescope.Scheduler in an infinite loop. In each loop, check if a new ToO file exists, and if so load it. Look for new target for mount and send it to mount. The communication with mounts is done using a user provided functions. (Designed for LAST operations).
+* unitsAskingTargets - poll the Mailbox (here the Redis cache on localhost by default), and return the number of the units which have asked for a target, together with the JD of their request. The results are sorted from oldest to newest. (Designed for LAST operations).
+* dispatchTargetToUnit - send targets to unit. (Designed for LAST operations).
+
+## Methods
+
+
+## Examples
+
