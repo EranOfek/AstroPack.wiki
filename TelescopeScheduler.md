@@ -27,9 +27,9 @@ Additional properies:
 
 Hidden properties
 
-* RA
-* Dec
-* TotalExpTime
+* RA - Access and modify J2000 RA in the targets table.
+* Dec - Access and modify J2000 Dec in the targets table.
+* TotalExpTime - Total exposure time (Nexp*ExpTime) per target.
 * NightVisibility
 * NightSunSet    = [];
 * NightSunRise   = [];
