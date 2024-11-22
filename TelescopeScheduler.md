@@ -90,22 +90,39 @@ Some of the columns are used for the cadence and priority calculations, which is
 * "CadenceMethod" - Not used.
 * "StartJD" - Min. JD to observe target. Default is 0.
 * "StopJD" - Max. JD to observe target. Default is Inf.
+
+The cadence has two time scales. Long-cadence which is used to specify cadence over time scales larger than a day, and nightly cadence that is used to specify the cadence of multiple observations taken at the same night.
+The default cadence function has a Fermi-function shape.
+First it rises from BasePriority to WeightHigh/WeightLow, at time of Cadence/NightCadence after the last observations (LastJD). The function rises on time scale of CadenceRiseTime/NightCadenceRiseTime.
+Next, the function decays on time scale of WeightDecayTime/NightWeightDecayTime to the level of WeightLow/NightWeightLow.
+
+Long-cadence parameters:
+
 * "Cadence" - Multi-night cadence [day] to observe the target. Default is 0.7.
-* "WeightHigh" - 
-* "WeightLow"
-* "CadenceRiseTime"
-* "WeightDecayTime"
-* "NightCadence"
-* "NightWeightHigh"
-* "NightWeightLow"
-* "NightCadenceRiseTime"
-* "NightWeightDecayTime"
+* "WeightHigh" - WeightHigh in Fermi-function weight. Default 1.1.
+* "WeightLow" - WeightLow in Fermi-function weight. Default 1.0.
+* "CadenceRiseTime" - The time scale on which the priority increase from BasePriority to WeightHigh. Default is 0.2.
+* "WeightDecayTime" - The time scale on which the priority decay from WeightHigh to WeightLow. Default is 10.
+
+Nightly-cadence parameters:
+
+* "NightCadence" - Night cadence [day] to observe the target. Default is 1./24.
+* "NightWeightHigh" - WeightHigh in Fermi-function weight. Default 1.5.
+* "NightWeightLow" - WeightLow in Fermi-function weight. Default 1.4.
+* "NightCadenceRiseTime" - The time scale on which the priority increase from BasePriority to NightWeightHigh. Default is 0.005.
+* "NightWeightDecayTime" - The time scale on which the priority decay from NightWeightHigh to NightWeightLow. Default is -100.
 * "MaxNightN" - Max. number of times to observe the target per night. Default is 8.
-* "MinMoonDist"
-* "MinVisibility"
-* "ExtraPriorityHA"
-* "MinHA1"
-* "MaxHA1"
+
+Additional constraints:
+
+* "MinMoonDist" - Min. Moon angular distance. If -1, then use MoonConstraints property. Default is -1.
+* "MinVisibility" - Minumum time of visibility from first obseravtion of the night. I.e., the target need to be observable for at least this time. Default is 2./24.
+
+For the first observation during the night, you can increase the priority above the calculated weight if the target is in the HA range of MinHA1 and MaxHA1. This allow the user to maximize the obsevations of minimum airmass targets.
+
+* "ExtraPriorityHA" - Default is 0.2.
+* "MinHA1" - Default is -2./24.
+* "MaxHA1" - Default is -1./24.
 
 
 
@@ -115,10 +132,11 @@ Some of the columns are used for the cadence and priority calculations, which is
 * getHA - Calculate Hour Angle.
 * read2table - Read file (mat, csv) or data into a table object
 * demon - Execute scheduler in listening mode. This method execute the telescope.Scheduler in an infinite loop. In each loop, check if a new ToO file exists, and if so load it. Look for new target for mount and send it to mount. The communication with mounts is done using a user provided functions. (Designed for LAST operations).
-* unitsAskingTargets - poll the Mailbox (here the Redis cache on localhost by default), and return the number of the units which have asked for a target, together with the JD of their request. The results are sorted from oldest to newest. (Designed for LAST operations).
+* unitsAskingTargets - poll the Mailbox (here the Redis cache on localhost by default), and return the number of the units that have asked for a target, together with the JD of their request. The results are sorted from oldest to newest. (Designed for LAST operations).
 * dispatchTargetToUnit - send targets to unit. (Designed for LAST operations).
 
 ## Methods
+
 
 
 ## Cadence and prioritization
