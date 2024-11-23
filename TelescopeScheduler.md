@@ -156,6 +156,12 @@ Target selecttion:
 * _getTarget_ - Get properties of selected targets by index or target name
 * _selectTarget_ - Select best target for observation
 
+Targets search:
+
+* _searchFieldName_ - Search target list by FieldName (exact or substring).
+* _coneSearch_ - Search indices of targets in list by coordinates
+
+
 Visibility plots
 
 * _dailyObservability_ - Daily observability plot for target
@@ -202,22 +208,86 @@ Aux:
 
 ### Running LAST pipeline
 
+To run the LAST pipeline you need to execute on last0.
+This is done automatically, so under normal circumstances you are not suppose to execute this command:
+```matlab
+telescope.Scheduler.demon;
+```
+
+In order to inject a ToO, create a ToO file an put it in:
+last0:/home/ocs/Scheduler/
+
+Use the ToO template file.
+
 ### Looking for a target
 
 Looking for target by name:
 ```matlab
+Ind=S.searchFieldName(1000)
+Ind=S.searchFieldName('1000') 
+Ind=S.searchFieldName('1000','Exact',true) 
 ```
 
 Looking for target by coordinates
 ```matlab
+Ind=S.coneSearch(100,-20,1e4)
+Ind=S.coneSearch('10:10:10','-20:10:30',1e4)
 ```
-
 
 ### How to schedule a target: Regular cadence observations
 
+To change the default cadence property of a target, first load the targets table mat file
+
+```matlab
+S = telescope.Scheduler;
+S.loadTable('TargetList.mat');
+```
+
+Now you can edit the list. First, identify the target index you are interested in (using e.g., _coneSearch_, or _searchFiledName_).
+Next, change the parameters of interests. For example, to increase the _BasePriority_:
+```
+Ind = S.searchFieldName(1000);
+S.List.Catalog.BasePriority(Ind) = 0.3;
+```
+
+To change the minimum visibility at the time of first observation:
+Next, change the parameters of interests. For example, to increase the _BasePriority_:
+```
+Ind = S.searchFieldName(1000);
+S.List.Catalog.MinVisibility(Ind) = 1./24;
+```
+etc.
+
+After done save the modified target list:
+```
+S.save('TargetList.mat');
+
 ### How to schedule a target: Critical time observations
+
+To schedule a critical time observations:
+1. Create your target or use the existing target:
+2. Set the StartJD and StopJD to be in the needed JD range.
+3. If needed, change other parameters like the cadence parameters and _BasePriority_.
 
 ### Targets visibility
 
 Given a target in the target list. First look for the target index.
+```matlab
+Ind=S.searchFieldName(1000)
+```
 
+Plot nightly visibility for today:
+```
+S.dailyObservability(1000)
+```
+
+Plot nightly visibility for user-defined date:
+```
+S.dailyObservability(1000,[1 1 2000])
+```
+
+Plot yearly observability:
+
+```
+S.yearlyObservability(1000)
+```
