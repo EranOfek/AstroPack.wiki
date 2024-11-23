@@ -299,4 +299,7 @@ Plot yearly observability:
 ```
 S.yearlyObservability(1000)
 ```
-![Alt Text](https://raw.githubusercontent.com/EranOfek/AstroPack/dev1/wiki_images/YearlyObs.jpg)
+The ouput is something like this:
+![Yearly observability plot for a target. Default airmass limits (dashed lines) are for airmass 2](https://raw.githubusercontent.com/EranOfek/AstroPack/dev1/wiki_images/YearlyObs.jpg)
+
+<img src="https://raw.githubusercontent.com/EranOfek/AstroPack/dev1/wiki_images/YearlyObs.jpg" alt="Diagram" width="400">
