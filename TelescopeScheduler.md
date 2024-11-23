@@ -164,6 +164,10 @@ Visibility plots
 * _yearlyObservability_ - Yearly observability plot for target
 * _plot_ - plot a sky map with fields position in Aitoff projection.
 
+Simulations:
+
+* _simulate_ - Simulate scheduler and target selection.
+
 Check Status:
 
 * _sunAlt_ - Return Sun geometric Alt and Az [no refraction] (Static)
@@ -265,6 +269,13 @@ To schedule a critical time observations:
 1. Create your target or use the existing target:
 2. Set the StartJD and StopJD to be in the needed JD range.
 3. If needed, change other parameters like the cadence parameters and _BasePriority_.
+
+### Simulate observations
+
+Given the target list you can simulate observations using:
+```matlab
+TS=S.simulate;
+```
 
 ### Targets visibility
 
