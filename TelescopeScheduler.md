@@ -125,10 +125,6 @@ For the first observation during the night, you can increase the priority above 
 * "MaxHA1" - Default is -1./24.
 
 
-
-## Static Methods
-
-
 ## Methods
 
 ### Important high level methods
