@@ -293,6 +293,11 @@ Plot nightly visibility for user-defined date:
 ```
 S.dailyObservability(1000,[1 1 2000])
 ```
+The output is something like this:
+
+<img src="https://raw.githubusercontent.com/EranOfek/AstroPack/dev1/wiki_images/DailyObs.jpg" alt="Daily observability for target." width="400">
+
+
 
 Plot yearly observability:
 
@@ -300,4 +305,5 @@ Plot yearly observability:
 S.yearlyObservability(1000)
 ```
 The output is something like this:
+
 <img src="https://raw.githubusercontent.com/EranOfek/AstroPack/dev1/wiki_images/YearlyObs.jpg" alt="Yearly observability plot for a target. Default airmass limits (dashed lines) are for airmass 2" width="400">
