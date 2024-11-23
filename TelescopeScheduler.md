@@ -261,6 +261,7 @@ etc.
 After done save the modified target list:
 ```
 S.save('TargetList.mat');
+```
 
 ### How to schedule a target: Critical time observations
 
