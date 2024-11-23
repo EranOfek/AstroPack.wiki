@@ -200,3 +200,11 @@ Aux:
 
 ## Examples
 
+### Running LAST pipeline
+
+### How to schedule a target: Regular cadence observations
+
+### How to schedule a target: Critical time observations
+
+### targets visibility
+
