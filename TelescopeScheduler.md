@@ -202,9 +202,22 @@ Aux:
 
 ### Running LAST pipeline
 
+### Looking for a target
+
+Looking for target by name:
+```matlab
+```
+
+Looking for target by coordinates
+```matlab
+```
+
+
 ### How to schedule a target: Regular cadence observations
 
 ### How to schedule a target: Critical time observations
 
-### targets visibility
+### Targets visibility
+
+Given a target in the target list. First look for the target index.
 
