@@ -299,3 +299,4 @@ Plot yearly observability:
 ```
 S.yearlyObservability(1000)
 ```
+![Alt Text](https://raw.githubusercontent.com/EranOfek/AstroPack/main/wiki_images/YearlyObs.jpg)
