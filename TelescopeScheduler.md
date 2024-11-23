@@ -137,6 +137,13 @@ For the first observation during the night, you can increase the priority above 
 
 ## Methods
 
+### Important high level methods
+
+
+### Additional (mostly internals) methods
+
+
+* _injectDefaultColumns_ - Inject or replace the column in List with the default values
 
 
 ## Cadence and prioritization
