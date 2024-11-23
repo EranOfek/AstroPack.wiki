@@ -38,7 +38,7 @@ The following are populated by the popNightVisibility function:
 * _NightSunRise_ - SunRise.
 * _TimeRes_ - Time resolution for visibility calculations. Default is 5./1440.
 
-Hidden, dependent properties:
+Hidden, dependent properties (useful for target selection):
 
 * _FieldName_ - FieldName in targets list.
 * _LST_ - Current LST.
