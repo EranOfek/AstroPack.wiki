@@ -8,62 +8,62 @@ This class uses variables in deg or days units.
 
 Important properties
 
-* ListName - Optional list name.
-* JD - JD, this can be user-specified (see UseRealTime property). Return current time JD.
-* List - List of targets. This is an AstroCatalog that contains a table object. The table contains a long list of columns which are describes in the columns list section.
-* UseRealTime - A logical indicating if to use real time. If false, then use user specified time, if the user did not updated the JD property, then JD will be empty.
+* _ListName_ - Optional list name.
+* _JD_ - JD, this can be user-specified (see UseRealTime property). Return current time JD.
+* _List_ - List of targets. This is an AstroCatalog that contains a table object. The table contains a long list of columns which are described in the columns list section.
+* _UseRealTime_ - A logical indicating if to use real time. If false, then use user specified time, if the user did not updated the JD property, then JD will be empty.
 
 Additional properies:
 
-* Defaults - Structure containing default columns value (see Columns list section).
-* MaxSunAlt - Max. Sun altitude. Default is -11.5 (use +90 to ignore Sun).
-* MinSunDist - Min. Sun angular distance for target visibility. Default is 30 deg.
-* CadenceMethodMap - Cadence method mapping. Currently only periodic is supported. Do not touch.
-* AltConstraints - A two-column matrix of [Az, Alt] constraints. Default is [0 15; 90 15; 180 15; 270 15; 360 15].
-* MountAltConstraints - An optional AltConstraints per mount. A structure array in which each element contains a 'Con' field with [Az, Alt].
-* MoonConstraints - Moon angular distance constraints. A two-column matrix of [Moon Illum. frac, Ang. Dist]. Default is [0 0; 0.1 1; 0.2 1; 0.3 1; 0.4 2; 0.5 3; 0.6 5;0.7 10;0.8 15; 0.9 30; 1.0 30].
-* GeoPos - Geodetic position of observatory [Lon, Lat, Height(m)]. Default is [35.041201 30.053014 415].
-* FileName - Optional file name.
+* _Defaults_ - Structure containing default columns value (see Columns list section).
+* _MaxSunAlt_ - Max. Sun altitude. Default is -11.5 (use +90 to ignore Sun).
+* _MinSunDist_ - Min. Sun angular distance for target visibility. Default is 30 deg.
+* _CadenceMethodMap_ - Cadence method mapping. Currently only periodic is supported. Do not touch.
+* _AltConstraints_ - A two-column matrix of [Az, Alt] constraints. Default is [0 15; 90 15; 180 15; 270 15; 360 15].
+* _MountAltConstraints_ - An optional AltConstraints per mount. A structure array in which each element contains a 'Con' field with [Az, Alt].
+* _MoonConstraints_ - Moon angular distance constraints. A two-column matrix of [Moon Illum. frac, Ang. Dist]. Default is [0 0; 0.1 1; 0.2 1; 0.3 1; 0.4 2; 0.5 3; 0.6 5;0.7 10;0.8 15; 0.9 30; 1.0 30].
+* _GeoPos_ - Geodetic position of observatory [Lon, Lat, Height(m)]. Default is [35.041201 30.053014 415].
+* _FileName_ - Optional file name.
 
 Hidden properties
 
-* RA - Access and modify J2000 RA in the targets table.
-* Dec - Access and modify J2000 Dec in the targets table.
-* TotalExpTime - Total exposure time (Nexp*ExpTime) per target.
+* _RA_ - Access and modify J2000 RA in the targets table.
+* _Dec_ - Access and modify J2000 Dec in the targets table.
+* _TotalExpTime_ - Total exposure time (Nexp*ExpTime) per target.
 
 The following are populated by the popNightVisibility function:
 
-* NightVisibility - (FFU) A matrix of night visibility. Line per target. Column per time.
-* NightSunSet - SunSet.
-* NightSunRise - SunRise.
-* TimeRes - Time resolution for visibility calculations. Default is 5./1440.
+* _NightVisibility_ - (FFU) A matrix of night visibility. Line per target. Column per time.
+* _NightSunSet_ - SunSet.
+* _NightSunRise_ - SunRise.
+* _TimeRes_ - Time resolution for visibility calculations. Default is 5./1440.
 
 Hidden, dependent properties:
 
-* FieldName - FieldName in targets list.
-* LST - Current LST.
-* HA - Current HA of targets (use getHA to calculate HA for specific JD).
-* EclLon - Ecl. Lon. of targets.
-* EclLat - Ecl. Lat. of targets.
-* GalLon - Gal. Lon. of targets.
-* GalLat - Gal. Lon. of targets.
-* Az - Current Azimuth of targets.
-* Alt - Current Altitude of targets.
-* AirMass - Current Hardie airmass of targets. 
-* ParAng - Current Parallactic Angle of targets.
-* GalExt - Galactic extinction [E(B-V)] of targets.
-* SunAz - Current Sun Az.
-* SunAlt - Current Sun Alt.
-* MoonAz - Current Moon Az.
-* MoonAlt - Current Moon Alt.
-* MoonPhase - Current Moon Phase.
+* _FieldName_ - FieldName in targets list.
+* _LST_ - Current LST.
+* _HA_ - Current HA of targets (use getHA to calculate HA for specific JD).
+* _EclLon_ - Ecl. Lon. of targets.
+* _EclLat_ - Ecl. Lat. of targets.
+* _GalLon_ - Gal. Lon. of targets.
+* _GalLat_ - Gal. Lon. of targets.
+* _Az_ - Current Azimuth of targets.
+* _Alt_ - Current Altitude of targets.
+* _AirMass_ - Current Hardie airmass of targets. 
+* _ParAng_ - Current Parallactic Angle of targets.
+* _GalExt_ - Galactic extinction [E(B-V)] of targets.
+* _SunAz_ - Current Sun Az.
+* _SunAlt_ - Current Sun Alt.
+* _MoonAz_ - Current Moon Az.
+* _MoonAlt_ - Current Moon Alt.
+* _MoonPhase_ - Current Moon Phase.
 
 Additional hidden properties
 
-* ColRA - Name of column containing J2000 RA. Default is 'RA'.
-* ColDec - Name of column containing J2000 Dec. Default is 'Dec'.
-* ColFieldName - Name of column containing FieldName Default is 'FieldName'.
-* ColKeep - Columns to keep when using loadTable merge and merge_replace options. See loadTable for details. Default is {'Priority','NightCounter','GlobalCounter','LastJD'}.
+* _ColRA_ - Name of column containing J2000 RA. Default is 'RA'.
+* _ColDec_ - Name of column containing J2000 Dec. Default is 'Dec'.
+* _ColFieldName_ - Name of column containing FieldName Default is 'FieldName'.
+* _ColKeep_ - Columns to keep when using loadTable merge and merge_replace options. See loadTable for details. Default is {'Priority','NightCounter','GlobalCounter','LastJD'}.
 
 ## Columns list
 
@@ -128,26 +128,75 @@ For the first observation during the night, you can increase the priority above 
 
 ## Static Methods
 
-* radec2deg - convert RA,Dec to deg.
-* getHA - Calculate Hour Angle.
-* read2table - Read file (mat, csv) or data into a table object
-* demon - Execute scheduler in listening mode. This method execute the telescope.Scheduler in an infinite loop. In each loop, check if a new ToO file exists, and if so load it. Look for new target for mount and send it to mount. The communication with mounts is done using a user provided functions. (Designed for LAST operations).
-* unitsAskingTargets - poll the Mailbox (here the Redis cache on localhost by default), and return the number of the units that have asked for a target, together with the JD of their request. The results are sorted from oldest to newest. (Designed for LAST operations).
-* dispatchTargetToUnit - send targets to unit. (Designed for LAST operations).
 
 ## Methods
 
 ### Important high level methods
 
+Generate target lists, load and save:
 
-### Additional (mostly internals) methods
+* _generateRegularGrid_ - Generate a regular grid of targets using tile_the_sky.
+* _loadTable_ - Read file (mat, csv) or data, and merge it into an existing telescope.Scheduler object.
+* _populateMountAltConstraints_ - populate MountAltConstraints.
+* _save_ - save the Targets object as a MAT file.
+
+Running LAST scheduler demon:
+
+* _demon_ - (Static method) Execute scheduler in listening mode. This method executes the telescope.Scheduler in an infinite loop. In each loop, check if a new ToO file exists, and if so load it. Look for new target for mount and send it to mount. The communication with mounts is done using a user provided functions.
+
+* Visibility:
+
+* _isVisible_ - Check if targets are visible given all their specified criteria
+* _leftVisibilityTime_ - Left visibility time for all targets
+
+Target selecttion:
+
+* _increaseCounter_ - Increase Global/Night counters for target
+* _initNightCounter_ - Set NightCounter to 0 for all targets
+* _getTarget_ - Get properties of selected targets by index or target name
+* _selectTarget_ - Select best target for observation
+
+Visibility plots
+
+* _dailyObservability_ - Daily observability plot for target
+* _yearlyObservability_ - Yearly observability plot for target
+* _plot_ - plot a sky map with fields position in Aitoff projection.
+
+Check Status:
+
+* _sunAlt_ - Return Sun geometric Alt and Az [no refraction] (Static)
+* _earthShadow_ - Calculate the J2000.0 equatorial coordinates of the Earth shadow at a given height
 
 
-* _injectDefaultColumns_ - Inject or replace the column in List with the default values
+### Additional (mostly internal) methods
+
+* _injectDefaultColumns_ - Inject or replace the column in List with the default values.
+* _serviceTargetRequests_ - Treat target requests posted (currently, only via the redis Mailbox)
+* _unitsAskingTargets_ - poll the Mailbox (here the Redis cache on localhost by default), and return the number of the units which have aske for a target, together with the JD of their request. The results are sorted from oldest to newest
+* _dispatchTargetToUnit_ - Aux fun.
+* _radec2deg_ - (Static) convert RA,Dec to deg.
+* _getHA_ - (Static) Calculate Hour Angle.
+* _read2table_ - (Static) Read file (mat, csv) or data into a table object
+* _popNightVisibility_ - Populate the NightVisibility matrix indicating the visibility of each source as a function of time from SunSet to SunRise
+* _nextSunHorizon_ - look for next Sun horizon crossing (including refraction)
 
 
-## Cadence and prioritization
+Constraints related functions
 
+* _checkAltConstraints_ - Check Alt of targets agains the AltConstraints property.
+* _checkMoonConstraints_ - Check Moon distance of targets against the MoonConstraints property (distance/illumination).
+* _applyColumnConstraints_ - Apply for each column in List, its appropriate constraints
+* _timeSinceSunSet_ - Time (days) since last Sunset.
+* _isNewNight_ - Check if new night
+
+Weight-related functions:
+
+* _weight_ - Calculate priority weight (without visibility) for periodic cadence
+* _fermiExpWeight_ - Fermi-rise exp-decay weight function for cadence priority
+
+Aux:
+
+* _radec2name_ - given RA/Dec [deg] generate names in cell array %03d+%02d
 
 ## Examples
 
