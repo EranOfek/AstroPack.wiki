@@ -20,8 +20,10 @@ __Important__: When editing this page please follow the format used without chan
 * __io.files.deleteZeroSizeFiles__ - Delete from current directory files with zero size.
 * __imUtil.psf.fwhm_fromMoments__ - Estimate the FWHM of stars in image by finding stars and measuring their 2nd moment.
 * __telescope.Scheduler/populateMountAltConstraints__ - populate MountAltConstraints.
-* __searchFieldName__ - Search target list by FieldName (exact or substring).
-* __coneSearch__ - Search indices of targets in list by coordinates
+* __telescope.Scheduler/searchFieldName__ - Search target list by FieldName (exact or substring).
+* __telescope.Scheduler/coneSearch__ - Search indices of targets in list by coordinates
+* __telescope.geometry.obstractionModelLAST__ - Construct and plot enclosure and telescope obstraction model for LAST
+
 
 ## Eran Ofek (2024 Nov 12)
 
