@@ -6,14 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # November 2024
 
-## Sasha Krassilchtchikov (2024 Nov 18)
-
-* __tools.class.char2int64__ - convert int64 values written as char (as FITS headers cannot be int64) back to int64 (for the needs of the DB) 
-* __FITS.correctHeader__ - check and correct headers of FITS files in a given directory according to a list of keywords and values 
-* __pipeline.LAST.correctFITShead__ - a wrapper to run __FITS.correctHeader__ in a tree of archive directories
-* __pipeline.LAST.insertArchiveImages2DB__ - scan a tree of LAST archive data and insert image header data into a database with the help of db.Db class tools 
-
-## Eran Ofek (2024 Nov 14)
+## Eran Ofek (2024 Nov 25)
 
 * __tools.math.geometry.integralShiftedGaussianInCircle__ - calculate the integral of a 2-D Gaussian within a circle shifted from the Gaussian center.
 * __telescope.spec.fracOfLightWavelengthInFiber__ - Calculate the effect of color refraction on the spectrum using circular slit (fiber).
@@ -24,6 +17,14 @@ __Important__: When editing this page please follow the format used without chan
 * __telescope.Scheduler/coneSearch__ - Search indices of targets in list by coordinates
 * __telescope.geometry.obstractionModelLAST__ - Construct and plot enclosure and telescope obstraction model for LAST
 * __io.files.read_pkl__ - Read python pkl files into matlab.
+
+## Sasha Krassilchtchikov (2024 Nov 18)
+
+* __tools.class.char2int64__ - convert int64 values written as char (as FITS headers cannot be int64) back to int64 (for the needs of the DB) 
+* __FITS.correctHeader__ - check and correct headers of FITS files in a given directory according to a list of keywords and values 
+* __pipeline.LAST.correctFITShead__ - a wrapper to run __FITS.correctHeader__ in a tree of archive directories
+* __pipeline.LAST.insertArchiveImages2DB__ - scan a tree of LAST archive data and insert image header data into a database with the help of db.Db class tools 
+
 
 ## Eran Ofek (2024 Nov 12)
 
