@@ -6,6 +6,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # November 2024
 
+## Sasha Krassilchtchikov (2024 Nov 25)
+
+* celestial.search.isPointInsidePolygon - now can be used with a list of sky points
+* __ultrasat.tools.extinction__ - get FOV-averaged A_U values for a list of sky points
+* __ultrasat.tools.getFOVcorners__ - given the aimpoint, get the 4 x 2 matrix of sky coordinates of the FOV corners (w/account of the gap)
+* __ultrasat.tools.getFOVcircle__ - given the aimpoint, get the 300 x 2 matrix of sky coordinates of the 7.19 deg circle around it 
+
 ## Eran Ofek (2024 Nov 25)
 
 * __tools.math.geometry.integralShiftedGaussianInCircle__ - calculate the integral of a 2-D Gaussian within a circle shifted from the Gaussian center.
