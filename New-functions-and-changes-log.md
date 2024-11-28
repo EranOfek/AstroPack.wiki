@@ -24,6 +24,9 @@ __Important__: When editing this page please follow the format used without chan
 * __telescope.Scheduler/coneSearch__ - Search indices of targets in list by coordinates
 * __telescope.geometry.obstractionModelLAST__ - Construct and plot enclosure and telescope obstraction model for LAST
 * __io.files.read_pkl__ - Read python pkl files into matlab.
+* __tools.math.fun.vShape__ - Construct a V shape function.
+* __imUtil.psf.fitVshape__ - Fit a V-shape function with two free parameters: MinX, MinY
+
 
 ## Sasha Krassilchtchikov (2024 Nov 18)
 
