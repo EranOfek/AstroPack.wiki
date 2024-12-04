@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # December 2024
 
+## Eran Ofek (2024 Dec 04)
+
+* __AstroHeader/deleteComment__ - Delete all comments from the header, or empty comments.
+
 ## Sasha Krassilchtchikov (2024 Dec 01)
 
 * __ultrasat.measureLabPSF__ - measure basic PSF properties in a single-source ULTRASAT image (mainly for use by ELOP)
