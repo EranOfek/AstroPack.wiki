@@ -10,7 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __AstroHeader/deleteComment__ - Delete all comments from the header, or empty comments.
 * __telescope.Scheduler/selectRows__ - Select rows from Scheduler target list.
-
+* __telescope.Scheduler/fieldsCoverHealpix__ - Given a list of healpix pixels, return the indices of target fields that contains the healpix pixels.
 
 ## Sasha Krassilchtchikov (2024 Dec 01)
 
