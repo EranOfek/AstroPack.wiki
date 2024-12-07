@@ -9,6 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2024 Dec 04)
 
 * __AstroHeader/deleteComment__ - Delete all comments from the header, or empty comments.
+* __telescope.Scheduler/selectRows__ - Select rows from Scheduler target list.
+
 
 ## Sasha Krassilchtchikov (2024 Dec 01)
 
