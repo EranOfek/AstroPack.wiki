@@ -236,6 +236,17 @@ Ind=S.coneSearch(100,-20,1e4)
 Ind=S.coneSearch('10:10:10','-20:10:30',1e4)
 ```
 
+Looking fir field IDs that covers a specific coordinate:
+```matlab
+find(S.cooInField(352.59,1.88))
+```
+
+Looking for field IDs that cover specific healpix pixels:
+```matlab
+F=find(S.fieldsCoverHealpix(2.^16,[100;101;200]))
+```
+
+
 ### How to schedule a target: Regular cadence observations
 
 To change the default cadence property of a target, first load the targets table mat file
