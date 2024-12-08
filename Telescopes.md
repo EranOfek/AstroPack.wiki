@@ -4,7 +4,7 @@ The telescope package contains tools for: signal-to-noise calculations, speckle 
 
 ## Classes
 
-* <a href="">telescope.Scheduler</a>Scheduler class with target selection, observability tools, and real-time target selection.
+* <a href="telescope.Scheduler">telescope.Scheduler</a> - Scheduler class with target selection, observability tools, and real-time target selection.
 
 ## Packages
 
