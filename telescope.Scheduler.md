@@ -156,6 +156,8 @@ Targets search:
 
 * _searchFieldName_ - Search target list by FieldName (exact or substring).
 * _coneSearch_ - Search indices of targets in list by coordinates
+* _cooInField_ - Search for fields that contain a list of coordinates
+* _fieldsCoverHealpix_ - Given a list of healpix pixels, return the indices of target fields that contains the healpix pixels.
 
 
 Visibility plots
