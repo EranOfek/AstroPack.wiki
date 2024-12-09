@@ -5,7 +5,9 @@
 **Class Hierarchy: Base -> Component -> PhotonsList**
 
 
-PhotonsList is a class that can be used to store photon time-tagged images (i.e., events list). PhotonsLis objects are arrays and may contain multiple events lists (images). The class includes the basic functionality for working with event lists.
+PhotonsList is a class that can be used to store photon time-tagged images (i.e., events list). PhotonsLis objects are arrays and may contain multiple event lists (images). The class includes the basic functionality for working with event lists.
+
+Additional tools that are in the packages: _imUtil.poissNoise_.
 
 # Properties
 
@@ -29,4 +31,11 @@ PhotonsList is a class that can be used to store photon time-tagged images (i.e.
 
 # Methods
 
+* _getCol_ - get the content of a column in the photon list table.
+* _readPhotonsList1_ - Read time-tagged photons list from a FITS file into a PhotonsList object. Read also the header and WCS from the header.
+* _events2image_ - Generate an image (by binning) from a list of [X,Y] positions.
+* _nphotons_ - count photons in an image, including photons in good images.
+* _populateBadTimes_ - Identify bad times and populate the bad times property.
+* _removeBadTimes_ - Remove bad times from PhotonsList.
+* _selectEnergy_ - Select photons within some energy ranges.
 
