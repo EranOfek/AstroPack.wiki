@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # December 2024
 
+## Sasha Krassilchtchikov (2024 Dec 11)
+
+* __pipeline.LAST.insertArchiveCatalogs2DB__ - scan a tree of LAST archive data and insert catalog data into a database with the help of db.Db class tools
+
 ## Eran Ofek (2024 Dec 04)
 
 * __AstroHeader/deleteComment__ - Delete all comments from the header, or empty comments.
