@@ -5,6 +5,7 @@
 * [List of all functions, classes, and methods](https://github.com/EranOfek/AstroPack/wiki/AstroPack-function-list)
 * [startup file](https://github.com/EranOfek/AstroPack/wiki/startup)
 * [configuration files](https://github.com/EranOfek/AstroPack/wiki/Configuration)
+* [PasswordsManager](https://github.com/EranOfek/AstroPack/wiki/PasswordsManager)
 * [New functions and changes log](https://github.com/EranOfek/AstroPack/wiki/New-functions-and-changes-log)
 * [Pipeline tasks](https://github.com/EranOfek/AstroPack/wiki/Tasks)
 * [Requested Functionality](https://github.com/EranOfek/AstroPack/wiki/Requested-functionality)
