@@ -30,6 +30,11 @@ Next, connect to the DB:
 D.Conn;
 ```
 
+when finished, disconnect using:
+```matlab
+D.disconnect
+```
+
 Optionally, you can use a specific DB:
 ```matlab
 D.useDB('last');
