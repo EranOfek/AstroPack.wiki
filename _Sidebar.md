@@ -43,6 +43,7 @@
 
    * Databases
       * [db.Db class](https://github.com/EranOfek/AstroPack/wiki/db.Db)
+      * [db.Db query examples](https://github.com/EranOfek/AstroPack/wiki/db.DbQueryExamples)
 
 
 
