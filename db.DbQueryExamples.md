@@ -1,7 +1,7 @@
 # db.Db query examples
 
 Here we provide some SQL query examples using the <a href="https://github.com/EranOfek/AstroPack/wiki/db.Db">db.Db</a> class.
-More examples, related to DB management and record insertion are provided in the <a/a href="https://github.com/EranOfek/AstroPack/wiki/db.Db">class wiki page</a>.
+More examples, related to DB management and record insertion are provided in the <a href="https://github.com/EranOfek/AstroPack/wiki/db.Db">class wiki page</a>.
 
 # Basic connection
 
@@ -18,7 +18,7 @@ and <a href="https://github.com/EranOfek/AstroPack/wiki/Configuration">Configura
 For example you can edit the properties using e.g.,
 ```matlab
 D.User = {"LASTDB_Root","default"};  % will read User/Pass from configuration file.
-D.User = "default"; % set it to a specific user name
+D.User = "last_user"; % set it to a specific user name 
 ```
 
 Next, connect to the DB:
