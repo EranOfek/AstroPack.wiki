@@ -90,4 +90,5 @@ T=D.query("SELECT COUNT(*) FROM last.visit_images WHERE fwhm<2");
 Compound searches:
 ```matlab
 T=D.query("SELECT * FROM last.visit_images WHERE fieldid LIKE '1200%' AND fwhm<3 AND limmag>20");
+T=D.query("SELECT * FROM last.visit_images WHERE fieldid LIKE '1200%' AND fwhm<3 AND limmag>20 AND camnum=1 AND cropid=10");
 ```
