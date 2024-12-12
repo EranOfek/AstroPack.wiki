@@ -16,7 +16,7 @@ __Important__: When editing this page please follow the format used without chan
 * db.Db - Adding PasswordsManager treatment (using getter for the Password property).
 * __db.Db/disconnect__ - db disconnect.
 * __db.Db/delete__ - db destractor.
-* __db.util.genWhereClause__ - Generate SQL WHERE clause from constraints
+* __db.Db.genWhereClause__ - (Static) Generate SQL WHERE clause from constraints.
 
 
 ## Sasha Krassilchtchikov (2024 Dec 11)
