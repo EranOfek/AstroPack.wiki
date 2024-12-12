@@ -73,5 +73,12 @@ T=D.query("SELECT * FROM last.visit_images WHERE fieldid LIKE '1000%'");
 T=D.query("SELECT * FROM last.visit_images WHERE POSITION(fieldid, '1000')>0");
 ```
 
+Numeric searches - count the number of images with FWHM<2 arcsec:
+```matlab
+T=D.query("SELECT COUNT(*) FROM last.visit_images WHERE fwhm<2");
+```
 
-
+Compound searches:
+```matlab
+T=D.query("SELECT * FROM last.visit_images WHERE fieldid LIKE '1200%' AND fwhm<3 AND limmag>20");
+```
