@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # December 2024
 
-## Eran Ofek (2024 Dec 11)
+## Eran Ofek (2024 Dec 12)
 
 * __PasswordsManager/getAllData__ - Get the content of the Passwords.yml file.
 * __PasswordsManager/getProjects__ - Get the list of all project names stored in the Passwords.yml file.
@@ -14,6 +14,9 @@ __Important__: When editing this page please follow the format used without chan
 * __PasswordsManager/toStruct__ - Convert the Passwords.yml to a structure array of passwords.
 * __PasswordsManager/getUserPassword__ - Get User/Pass for specific project and user.
 * db.Db - Adding PasswordsManager treatment (using getter for the Password property).
+* __db.Db/disconnect__ - db disconnect.
+* __db.Db/delete__ - db destractor.
+* __db.util.genWhereClause__ - Generate SQL WHERE clause from constraints
 
 
 ## Sasha Krassilchtchikov (2024 Dec 11)
