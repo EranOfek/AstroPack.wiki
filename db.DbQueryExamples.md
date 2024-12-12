@@ -17,8 +17,12 @@ and <a href="https://github.com/EranOfek/AstroPack/wiki/Configuration">Configura
 
 For example you can edit the properties using e.g.,
 ```matlab
-D.User = {"LASTDB_Root","default"};  % will read User/Pass from configuration file.
+D.User = {"LASTDB_Root","default"};  % will read User/Pass from a configuration file
+```
+or set the user and password explicitly:
+```
 D.User = "last_user"; % set it to a specific user name 
+D.Password ="<the password of the last_user>"; set the password
 ```
 
 Next, connect to the DB:
