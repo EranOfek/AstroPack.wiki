@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # December 2024
 
-## Eran Ofek (2024 Dec 12)
+## Eran Ofek (2024 Dec 13)
 
 * __PasswordsManager/getAllData__ - Get the content of the Passwords.yml file.
 * __PasswordsManager/getProjects__ - Get the list of all project names stored in the Passwords.yml file.
@@ -17,7 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __db.Db/disconnect__ - db disconnect.
 * __db.Db/delete__ - db destractor.
 * __db.Db.genWhereClause__ - (Static) Generate SQL WHERE clause from constraints.
-
+* __db.Db.genQuery__ - (Static) Generate an SQL query programmatically from constructs.
 
 ## Sasha Krassilchtchikov (2024 Dec 11)
 
