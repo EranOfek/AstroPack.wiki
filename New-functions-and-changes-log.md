@@ -18,7 +18,7 @@ __Important__: When editing this page please follow the format used without chan
 * __db.Db/delete__ - db destractor.
 * __db.Db.genWhereClause__ - (Static) Generate SQL WHERE clause from constraints.
 * __db.Db.genQuery__ - (Static) Generate an SQL query programmatically from constructs.
-* __imUtil.maks.maskByPos__ -  Generate a logicals mask of good pixels based on ranges of positions to ignore.
+* __imUtil.mask.maskByPos__ -  Generate a logicals mask of good pixels based on ranges of positions to ignore.
 
 
 ## Sasha Krassilchtchikov (2024 Dec 11)
