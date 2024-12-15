@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # December 2024
 
+## Yossi Shvartzvald (2024 Dec 15)
+
+* __ultrasat.tools.calcSlew__ -  Calculate ULTRASAT's slew time between targets. Including verification of trajecory distance from Sun/Moon/Earth
+
 ## Eran Ofek (2024 Dec 14)
 
 * __PasswordsManager/getAllData__ - Get the content of the Passwords.yml file.
