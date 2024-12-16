@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # December 2024
 
+
+## Eran Ofek (2024 Dec 16)
+
+* __pipeline.last.queryDB.table2path__ - Given table with entries from last_visits DB table, prep full path + file nemaes to images.
+* __pipeline.last.queryDB.loadTable__ - Given a table output from last_visits query, load all the data products belonging to some Level/Product.
+
 ## Yossi Shvartzvald (2024 Dec 15)
 
 * __ultrasat.tools.calcSlew__ -  Calculate ULTRASAT's slew time between targets. Including verification of trajecory distance from Sun/Moon/Earth
