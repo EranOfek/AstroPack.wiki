@@ -7,10 +7,11 @@ __Important__: When editing this page please follow the format used without chan
 # December 2024
 
 
-## Eran Ofek (2024 Dec 16)
+## Eran Ofek (2024 Dec 17)
 
 * __pipeline.last.queryDB.table2path__ - Given table with entries from last_visits DB table, prep full path + file nemaes to images.
 * __pipeline.last.queryDB.loadTable__ - Given a table output from last_visits query, load all the data products belonging to some Level/Product.
+* __pipeline.last.quality.checkCoordinatesFieldID__ - Given a table of images queried from DB, check that the coordinates and fieldid are consistent with the master fieldid table.
 
 ## Yossi Shvartzvald (2024 Dec 15)
 
