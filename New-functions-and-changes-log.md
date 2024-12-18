@@ -13,6 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.queryDB.loadTable__ - Given a table output from last_visits query, load all the data products belonging to some Level/Product.
 * __pipeline.last.quality.checkCoordinatesFieldID__ - Given a table of images queried from DB, check that the coordinates and fieldid are consistent with the master fieldid table.
 * __pipeline.last.queryDB.coo2fieldid__ - Convert RA/Dec to LAST fieldid, CamNum, CropID that contains the coordinate.
+* __db.Db.genCooBoxConstraints__ - Generate approximate constraints for a coordinates box search, taking into account poles and RA zero crossings.
 
 ## Yossi Shvartzvald (2024 Dec 15)
 
