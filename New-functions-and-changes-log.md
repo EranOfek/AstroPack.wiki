@@ -14,10 +14,11 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.quality.checkCoordinatesFieldID__ - Given a table of images queried from DB, check that the coordinates and fieldid are consistent with the master fieldid table.
 * __pipeline.last.queryDB.coo2fieldid__ - Convert RA/Dec to LAST fieldid, CamNum, CropID that contains the coordinate.
 * __db.Db.genCooBoxConstraints__ - Generate approximate constraints for a coordinates box search, taking into account poles and RA zero crossings.
+* __io.files.uncompress__ - Uncompress gzip/bzip2/fz files, with an option to keep/delete compressed files.
 
 ## Yossi Shvartzvald (2024 Dec 15)
 
-* __ultrasat.tools.calcSlew__ -  Calculate ULTRASAT's slew time between targets. Including verification of trajecory distance from Sun/Moon/Earth
+* __ultrasat.tools.calcSlew__ -  Calculate ULTRASAT's slew time between targets. Including verification of trajectory distance from Sun/Moon/Earth
 
 ## Eran Ofek (2024 Dec 14)
 
