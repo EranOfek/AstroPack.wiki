@@ -52,21 +52,21 @@ Packages are typically contain sub-packages. For example, the +imProc package co
 Typically, the classes contains all the basic functionality (e.g., binary operators, crop, etc.) on the data, while the advance functionality (e.g., photometry, astrometry, flat) is available in the related packages (e.g., +imProc).
 
 ## Low Level classes
-* AstroHeader
-* AstroPSF
-* AstroWCS
+* <a href="https://github.com/EranOfek/AstroPack/wiki/AstroHeader">AstroHeader</a>
+* <a href="https://github.com/EranOfek/AstroPack/wiki/AstroPSF">AstroPSF</a>
+* <a href="https://github.com/EranOfek/AstroPack/wiki/AstroWCS">AstroWCS</a>
 * BackImage
 * FITS
 * ImageIO
 * ImageComponent
-* PhotonsList
+* <a href="https://github.com/EranOfek/AstroPack/wiki/PhotonsList">PhotonsList</a>
 * SciImage
 * Tran2D
 * VarImage
 * VirtImage 
 * Component
 * Base
-* Configuration
+* <a href="https://github.com/EranOfek/AstroPack/wiki/Configuration">Configuration</a>
 * ComponentMap
 * LogFile
 * MsgLogger
