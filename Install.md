@@ -67,7 +67,7 @@ The startup main function is to:
 
 AstroPack contains several mex files (MATLAB executable). These functions are pre-compiled but in some cases they may require re-compilation, which may be platform specific. 
 By default the code is compiled on a linux 64-bit and windows machines.
-If needed, after installation, or update, it is recommended to recompile the code. This is possible using a single command:
+Do not compile the code unless you have to.
 
 ```matlab
 Installer.compileAllMex
@@ -88,6 +88,8 @@ In order to see the available external data files:
 I = Installer; % create an Installer object
 I.seeAvailableData
 ```
+
+In the future, the <a href="https://github.com/EranOfek/AstroPack/wiki/catsHTM">catsHTM</a> file may be available via the Installer.
 
 Next, you can install a data set using its DataName - e.g.,
 ```matlab
