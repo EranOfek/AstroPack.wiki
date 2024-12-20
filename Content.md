@@ -1,6 +1,6 @@
 # Content
 
-AstroPack is a general-purpose package for astronomy & astrophysics using MATLAB. AstroPack contains a large number of classes and functions for:
+AstroPack (aka MAATv2) is a general-purpose package for astronomy & astrophysics using MATLAB. AstroPack contains a large number of classes and functions for:
 
 * Image reduction and analysis - including image calibration, mask images, background estimation, source finding and measurements, astrometry, image coaddition, image subtraction, photometric calibration, relative photometry, catalog matching, and more.
 * Celestial coordinates & ephemeris - Coordinates conversion and manipulation, Solar System ephemerides including INPOP ephemeris, time manipulation, targets selection, HTM, and sky maps
