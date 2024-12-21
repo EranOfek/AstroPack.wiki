@@ -28,38 +28,8 @@ __Requested by__ : Eran
 __Priority__ : High
 __Assigned__ : Sasha, Chen
 
-Definitions:
-* DB - A set of several tables
-* Record - a line in a table
-* Column - a column in a table
+___DONE___ - see _db.Db_ and _pipeline.last_
 
-Requirements: 
-* Database type agnostic
-* Record class: Hold record/s
-   * Property: Data:
-      - A file name containing CSV
-      - A file name containing FITS binary table (future) <br/>
-Q: Are these the names of the files where the data will be dumped in the future? <br/>
-      - A structure array containing the record/s
-      - A table containing the record/s <br/>
-Q: What do we need a structure array for? It seems that a table would fit both headers and catalogs? <br/>
-   * Property: DataOrigin: file name of origin record
-   * Methods:
-      - read_csv('OutType','struct')
-      - read_fits('OutType','struct')
-      - read_hdf5('OutType','struct')
-      - write('OutType','csv'|'fits'|'hdf5')
-      - readAstro(AstroObject, Args)
-          - AstrObject can be: AstroCatalog|AstroHeader|AstroImage|AstroDiff|AstroZOGY|MatchedSources
-          - Args.ReadElement - In case of object containing bith AstroHeader and AstroCatalog, specify which one to read: 'header'|'catalog'
-* DB class
-   * DB Type: Postgress|ClickHouse
-   * Default Table
-   * ColumnsOutFun [ColumnOutName, ColumnInName, FunctionHandle]
-       - openDb
-       - closeDb
-       - insert(Record, TableName)
-       - Record = query(QueryString, TableName)
 
 ## Light curves
 
@@ -68,6 +38,8 @@ Q: What do we need a structure array for? It seems that a table would fit both h
 ### BJD
 
 Full implementation needed (UTC -> TDB), in both AstroCatalog and AstroImage and PhotonEvents.
+
+___DONE___ - _celestial.time.barycentricJD_ is ready. Populated in DB level.
 
 ### Multi-iteration PSF fitting
 
