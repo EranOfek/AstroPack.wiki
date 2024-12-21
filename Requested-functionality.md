@@ -242,7 +242,7 @@ Compare: delta dec
 Use: sincos
 Or use Taylor approx.
 
-___DONE___ - _celestial.coo.mex.haversine_
+___DONE___ - _celestial.coo.mex.haversine_ but not implemented.
 
 ### Aper phot
 
