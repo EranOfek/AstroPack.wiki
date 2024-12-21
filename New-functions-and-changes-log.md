@@ -7,7 +7,7 @@ __Important__: When editing this page please follow the format used without chan
 # December 2024
 
 
-## Eran Ofek (2024 Dec 18)
+## Eran Ofek (2024 Dec 21)
 
 * __pipeline.last.queryDB.table2path__ - Given table with entries from last_visits DB table, prep full path + file nemaes to images.
 * __pipeline.last.queryDB.loadTable__ - Given a table output from last_visits query, load all the data products belonging to some Level/Product.
@@ -15,6 +15,9 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.queryDB.coo2fieldid__ - Convert RA/Dec to LAST fieldid, CamNum, CropID that contains the coordinate.
 * __db.Db.genCooBoxConstraints__ - Generate approximate constraints for a coordinates box search, taking into account poles and RA zero crossings.
 * __io.files.uncompress__ - Uncompress gzip/bzip2/fz files, with an option to keep/delete compressed files.
+* __pipeline.last.coadd.coadd__ - Coadd LAST images by coordinates or fieldid/camnum/cropid.
+* __pipeline.last.queryDB.searchVisits__ - Search LAST visits by coordinates or fieldid/camnum/cropid.
+
 
 ## Yossi Shvartzvald (2024 Dec 15)
 
