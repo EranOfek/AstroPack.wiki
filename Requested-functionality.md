@@ -240,7 +240,9 @@ for small angles
 Strategy
 Compare: delta dec
 Use: sincos
-Or use taylor approx.
+Or use Taylor approx.
+
+___DONE___ - _celestial.coo.mex.haversine_
 
 ### Aper phot
 
