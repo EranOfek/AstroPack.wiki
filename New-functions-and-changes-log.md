@@ -17,7 +17,10 @@ __Important__: When editing this page please follow the format used without chan
 * __io.files.uncompress__ - Uncompress gzip/bzip2/fz files, with an option to keep/delete compressed files.
 * __pipeline.last.coadd.coadd__ - Coadd LAST images by coordinates or fieldid/camnum/cropid.
 * __pipeline.last.queryDB.searchVisits__ - Search LAST visits by coordinates or fieldid/camnum/cropid.
-* __plot.plotLineHoriz__ - Plot horizontal line over current axis
+* __plot.plotLineHoriz__ - Plot the horizontal line over current axis
+* __plot.colorMarkerOrder__ - Generate a set of colors and marker types for plotting
+
+
 
 ## Yossi Shvartzvald (2024 Dec 15)
 
