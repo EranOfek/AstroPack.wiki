@@ -21,7 +21,7 @@ __Important__: When editing this page please follow the format used without chan
 * __plot.colorMarkerOrder__ - Generate a set of colors and marker types for plotting
 * __celestial.healpix.nRing__ - Number of rings in healpix.
 * __celestial.healpix.latitudeRings__ - Return a vector of the latitudes of healpix rings, and the number of pixels in each ring.
-
+* __celestial.time.isUTC__ - (Linux only) Check if the computer time zone is UTC.
 
 ## Yossi Shvartzvald (2024 Dec 15)
 
