@@ -7,7 +7,7 @@ __Important__: When editing this page please follow the format used without chan
 # December 2024
 
 
-## Eran Ofek (2024 Dec 23)
+## Eran Ofek (2024 Dec 27)
 
 * __pipeline.last.queryDB.table2path__ - Given table with entries from last_visits DB table, prep full path + file nemaes to images.
 * __pipeline.last.queryDB.loadTable__ - Given a table output from last_visits query, load all the data products belonging to some Level/Product.
@@ -22,6 +22,9 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.healpix.nRing__ - Number of rings in healpix.
 * __celestial.healpix.latitudeRings__ - Return a vector of the latitudes of healpix rings, and the number of pixels in each ring.
 * __celestial.time.isUTC__ - (Linux only) Check if the computer time zone is UTC.
+* __pipeline.last.path.constructRefDir__ - Construct references image directory in LAST or storage machines.
+
+
 
 ## Yossi Shvartzvald (2024 Dec 15)
 
