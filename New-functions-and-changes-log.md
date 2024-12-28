@@ -24,6 +24,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.time.isUTC__ - (Linux only) Check if the computer time zone is UTC.
 * __pipeline.last.path.constructRefDir__ - Construct references image directory in LAST or storage machines.
 * __plot.ZoomInset__ - A class for create and control a zoom inset in existing Figure.
+* __plot.ginputKeyboard_ - Click on figure using mouse and keyboard, and get position and keyboard value.
 
 Need to test:
 * __pipeline.last.coadd.findReference__ - Find reference images based on fieldid, camnum, cropid.
