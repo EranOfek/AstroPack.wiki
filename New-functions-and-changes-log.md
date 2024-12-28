@@ -23,6 +23,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.healpix.latitudeRings__ - Return a vector of the latitudes of healpix rings, and the number of pixels in each ring.
 * __celestial.time.isUTC__ - (Linux only) Check if the computer time zone is UTC.
 * __pipeline.last.path.constructRefDir__ - Construct references image directory in LAST or storage machines.
+* __plot.ZoomInset__ - A class for create and control a zoom inset in existing Figure.
 
 Need to test:
 * __pipeline.last.coadd.findReference__ - Find reference images based on fieldid, camnum, cropid.
