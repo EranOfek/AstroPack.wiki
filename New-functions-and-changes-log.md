@@ -7,7 +7,7 @@ __Important__: When editing this page please follow the format used without chan
 # December 2024
 
 
-## Eran Ofek (2024 Dec 28)
+## Eran Ofek (2024 Dec 29)
 
 * __pipeline.last.queryDB.table2path__ - Given table with entries from last_visits DB table, prep full path + file nemaes to images.
 * __pipeline.last.queryDB.loadTable__ - Given a table output from last_visits query, load all the data products belonging to some Level/Product.
@@ -27,6 +27,7 @@ __Important__: When editing this page please follow the format used without chan
 * __plot.ginputKeyboard__ - Click on figure using mouse and keyboard, and get position and keyboard value.
 * __imUtil.spec.waveCalib.interactiveWaveCalib__ - Interactive wavelength calibration by line marking.
 * __imUtil.spec.waveCalib.fitWaveCalib__ - Robust polynomial fitting of pixel position and wavelength.
+* __tools.math.fit.fitLinearPoisson__ - Fit a linear model to data with Poisson noise (e.g., counts).
 
 Need to test:
 * __pipeline.last.coadd.findReference__ - Find reference images based on fieldid, camnum, cropid.
