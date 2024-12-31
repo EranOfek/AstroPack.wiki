@@ -28,8 +28,6 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.spec.waveCalib.interactiveWaveCalib__ - Interactive wavelength calibration by line marking.
 * __imUtil.spec.waveCalib.fitWaveCalib__ - Robust polynomial fitting of pixel position and wavelength.
 * __tools.math.fit.fitLinearPoisson__ - Fit a linear model to data with Poisson noise (e.g., counts).
-
-Need to test:
 * __pipeline.last.coadd.findReference__ - Find reference images based on fieldid, camnum, cropid.
 * __AstroImage.readProducts__ - (static) Read all products associated with an image.
 * __pipeline.last.coadd.loadReference__ - Load LAST reference image.
