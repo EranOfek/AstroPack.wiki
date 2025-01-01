@@ -4,8 +4,16 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
-# December 2024
+# January 2025
 
+## Sasha Krassilchtchikov (2025 Jan 1)
+
+* __pipeline.last.insertDB.insertArchiveImages2DB__ - scan a tree of archive data and insert visit-level (coadd) image data into a DB 
+* __pipeline.last.insertDB.insertArchiveCatalogs2DB__ - scan a tree of archive data and insert individual catalog data into a DB 
+* __pipeline.last.insertDB.insertArchiveCoaddCatalogs2DB__ - scan a tree of archive data and insert visit-level (coadd) catalog data into a DB 
+* __pipeline.last.insertDB.insertArchiveAsteroids2DB__ - scan a tree of archive data and insert visit-level (coadd) asteroid data into a DB
+
+# December 2024
 
 ## Eran Ofek (2024 Dec 29)
 
