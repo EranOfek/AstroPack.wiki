@@ -6,6 +6,9 @@ __Important__: When editing this page please follow the format used without chan
 
 # January 2025
 
+## Eran Ofek (2025 Jan 1)
+* __imUtil.spec.waveCalib.matchLines_Scale__ - Given a list of observed and reference lines, estimate the wavelength calibration scale between the two lists.
+
 ## Sasha Krassilchtchikov (2025 Jan 1)
 
 * __pipeline.last.insertDB.insertArchiveImages2DB__ - scan a tree of archive data and insert visit-level (coadd) image data into a DB 
