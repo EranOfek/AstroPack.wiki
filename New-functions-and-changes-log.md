@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.spec.waveCalib.matchLines__ - Given a reference and new line lists, find the best scale and shift and match the lines.
 * __celestial.healpix.pixelSons_nested__ - Given a nested pixel index, returns the 4 pixels in the next Nside level.
 * celestial.healpix.coneSearchRecur - name changed (previously: celestial.healpix.coneSearch) some improvements, but this function is now not recommended (as it is a factor of 4 slower).
-* __celestial.healpix.coneSearchFast__ - cone search for healpix pixels (fast version).
+* __celestial.healpix.coneSearch__ - cone search for healpix pixels (fast version).
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
 
