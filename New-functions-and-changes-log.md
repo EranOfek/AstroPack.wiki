@@ -13,6 +13,12 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.healpix.pixelSons_nested__ - Given a nested pixel index, returns the 4 pixels in the next Nside level.
 * celestial.healpix.coneSearchRecur - name changed (previously: celestial.healpix.coneSearch) some improvements, but this function is now not recommended (as it is a factor of 4 slower).
 * __celestial.healpix.coneSearch__ - cone search for healpix pixels (fast version).
+* __imProc.spec.trace.traceByCollapse__ - Find, fit and linazrize traces from spectra in an AstroImage, and output a SpecTrace object.
+* __imUtil.spec.trace.traceByCollapse__ - previously: imUtil.spec.trace.trace
+* __SpecTrace__ class.
+* __SpecTrac/setTrace__ - Set a trace into the SpecTrace object.
+
+
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
 
