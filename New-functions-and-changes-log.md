@@ -17,7 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.spec.trace.traceByCollapse__ - previously: imUtil.spec.trace.trace
 * __SpecTrace__ class.
 * __SpecTrac/setTrace__ - Set a trace into the SpecTrace object.
-
+* __tools.cell.cellcell2mat_nan__ - Convert array of cells of cells to numric array.
 
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
