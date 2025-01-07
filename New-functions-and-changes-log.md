@@ -18,7 +18,7 @@ __Important__: When editing this page please follow the format used without chan
 * __SpecTrace__ class.
 * __SpecTrac/setTrace__ - Set a trace into the SpecTrace object.
 * __tools.cell.cellcell2mat_nan__ - Convert array of cells of cells to numric array.
-* tools.array.unique_count - now works also on strings.
+* tools.array.unique_count - now works also on strings and use several algorithms. Default algorithm is orders of magnitude faster.
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
 
