@@ -100,5 +100,29 @@ max(abs(a-b))
 
 ### 
 
+# Searche and find
+
+### tools.find.mfind_bin (binary search on multiple columns)
+
+### tools.find.mex.findEqual
+
+find the indices of values in array equal to some value.
+
+For arrays with more than 10,000 elements this function is x2 faster than find.
+For smaller array it is slower compared with find.
+
+```
+A=rand(1e6,1);
+A(1e5)=2;     
+tic;for J=1:1:1e3, IM=find(A==2); end, toc
+tic;for J=1:1:1e3, IM=tools.find.mex.findEqual(A,2); end, toc
+```
+
+# Cells
+
+### tools.cell.isempty_cell
+
+### tools.cell.isnan_cell
+
 # Celestial coordinates
 
