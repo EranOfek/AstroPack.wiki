@@ -30,7 +30,38 @@ tic; for I=1:1e5, bb=sum(a==2); end, toc
 
 ### tools.array.sumInRange
 
+_tools.array.sumInRange_ uses _tools.array.mex.sumInRange_ to sum all values overall dimensions in an array that their value is in some range.
+I.e.,
+```
+F=~isnan(A) & A>0.25 & A<0.75; S1=sum(A(F),'all'); N1=sum(F,'all');
+```
+
+For arrays with more than a few thousands elements, this function is x3 times faster than matlab
+```
+A=rand(1700,1700);
+tic;for I=1:1:100, [S,N]=tools.array.sumInRange(A,0.25,0.75); end,toc
+tic; for I=1:1:100, F=~isnan(A) & A>0.25 & A<0.75; S1=sum(A(F),'all'); N1=sum(F,'all'); end,toc
+[N1-N]
+[S1-S]
+```
+
 ### tools.array.sum2InRange
+
+_tools.array.sum2InRange_ uses _tools.array.mex.sum2InRange_ to sum the squares of all values overall dimensions in an array that their value is in some range.
+I.e.,
+```
+F=~isnan(A) & A>0.25 & A<0.75; S2=sum(A(F).^2,'all'); N1=sum(F,'all');
+```
+
+For arrays with more than a few thousand elements, this function is x4 times faster than matlab
+```
+A=rand(1700,1700);
+tic;for I=1:1:100, [S2,S,N]=tools.array.sum2InRange(A,0.25,0.75); end,toc
+tic; for I=1:1:100, F=~isnan(A) & A>0.25 & A<0.75; S1=sum(A(F),'all'); N1=sum(F,'all'); end,toc
+[N1-N], [S1-S]
+tic; for I=1:1:100, F=~isnan(A) & A>0.25 & A<0.75; S2a=sum(A(F).^2,'all'); N1=sum(F,'all'); end,toc
+[N1-N], [S2a-S2]
+```
 
 ### tools.array.mex.squeezeSumCubeMatNorm
 
