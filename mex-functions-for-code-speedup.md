@@ -65,6 +65,21 @@ tic; for I=1:1:100, F=~isnan(A) & A>0.25 & A<0.75; S2a=sum(A(F).^2,'all'); N1=su
 
 ### tools.array.mex.squeezeSumCubeMatNorm
 
+This function performs th operator:
+```
+squeeze(sum(WInt.*MatXcen,[1 2],'omitnan')).*Norm
+```
+
+For large arrays it is 10% to 30% faster compared with MATLAB:
+```
+MatXcen=rand(15,15);  
+Norm=ones(1000,1);
+WInt=imUtil.kernel2.gauss(ones(1000,1)+randn(1000,1));
+tic;for I=1:10000, a=tools.array.mex.squeezeSumCubeMatNorm(WInt, MatXcen, Norm);end, toc
+tic;for I=1:10000, b=squeeze(sum(WInt.*MatXcen,[1 2],'omitnan')).*Norm; end, toc        
+max(abs(a-b)) 
+```
+
 ### tools.array.mex.squeezeSumAmultB_Dim12
 
 ### tools.array.onesExcept
