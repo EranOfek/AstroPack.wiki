@@ -92,6 +92,10 @@ max(abs(a-b))
 
 ### tools.array.bitor_array
 
+# Crops and cut subarrays
+
+### imUtil.cut.image2cutouts
+
 ### tools.array.cropMat
 
 ### 
