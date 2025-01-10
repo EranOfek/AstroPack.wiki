@@ -135,6 +135,28 @@ tic;for J=1:1:1e3, IM=tools.find.mex.findEqual(A,2); end, toc
 
 # Celestial coordinates
 
+### celestial.coo.mex.haversine_ScalarArray
+
+### celestial.coo.mex.haversineApprox_ScalarArray
+
+Approximate sphereical_distance between scalar and array.
+The accuracy is excellent for small angles, and the output is monotonic with distance so safe to use for cases when angular distance smaller than 1000" are needed (e.g., source matching).
+The error is about 1 mas for a distance of 1000 arcsec. 
+The approximation function is becoming faster compared with celestial.coo.sphere_dist_fast, for arrays with more than 1000 elements.
+
+```
+RA1=1;
+Dec1=1;
+RA=rand(1e4,1).*2.*pi;
+Dec=rand(1e4,1).*pi - pi./2;
+tic;for I=1:1000, D1=celestial.coo.sphere_dist_fast(RA1,Dec1,RA,Dec);end, toc               
+tic;for I=1:1000, D0=celestial.coo.mex.haversineApprox_ScalarArray(RA1,Dec1,RA,Dec); end,toc
+```
+
+### celestial.coo.mex.haversineThresh_ScalarArray
+
+### celestial.coo.mex.hadec2azalt
+
 # Histograms
 
 ### tools.hist.histcounts2regular_mex
