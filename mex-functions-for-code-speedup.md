@@ -118,6 +118,15 @@ tic;for J=1:1:1e3, IM=find(A==2); end, toc
 tic;for J=1:1:1e3, IM=tools.find.mex.findEqual(A,2); end, toc
 ```
 
+
+### tools.find.mex.findLargerFirst
+
+### tools.find.mex.findSmallerFirst
+
+# Strings
+
+### tools.string.mex.str2uint64
+
 # Cells
 
 ### tools.cell.isempty_cell
@@ -126,3 +135,24 @@ tic;for J=1:1:1e3, IM=tools.find.mex.findEqual(A,2); end, toc
 
 # Celestial coordinates
 
+# Histograms
+
+### tools.hist.histcounts2regular_mex
+
+### tools.hist.mex.histcounts1regular_mex
+
+# Bits encoding
+
+### tools.bit.bitEncode
+
+# Checksums
+
+### tools.checksum.mex_xxhash
+
+### tools.checksum.mex_xxhashFile
+
+# OS
+
+### tools.os.mex.is_avx2_supported
+
+### tools.os.mex.is_avx512_supported
