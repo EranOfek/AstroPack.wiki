@@ -123,6 +123,20 @@ tic;for J=1:1:1e3, IM=tools.find.mex.findEqual(A,2); end, toc
 
 ### tools.find.mex.findSmallerFirst
 
+# fft related
+
+### tools.math.fft.mex.unwrap_mex
+
+Phase unwrap (lime matlab unwarp), but x20 times faster.
+
+```matlab
+a=tools.math.fft.mex.unwrap_mex(R);
+R=rand(1e3,1e3).*2.*pi;
+tic; for I=1:100, a=tools.math.fft.mex.unwrap_mex(R);end, toc
+tic; for I=1:100, b=unwrap(R); end, toc
+max(abs(a-b),[],'all')
+```
+
 # Strings
 
 ### tools.string.mex.str2uint64
