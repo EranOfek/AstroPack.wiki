@@ -20,6 +20,11 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.cell.cellcell2mat_nan__ - Convert array of cells of cells to numric array.
 * tools.array.unique_count - now works also on strings and use several algorithms. Default algorithm is orders of magnitude faster.
 * __tools.math.fft.mex.unwrap_mex__ - unwraps radian phases P by changing absolute jumps greater than pi to their 2*pi complement (20 times faster than matlab).
+* __tools.hist.mex.histcounts1regular__ - 1D histogram with regular (evenly spaced) grid (mex). x2.6 faster than matlab.
+* __tools.array.mex.diluteMatrix__ - Dilute an array. Select every Nth element from an arry into a column vector.
+* __tools.array.mex.diluteMatrix_MinMax__ - Dilute an array and select values between Min and Max.
+
+
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
 
