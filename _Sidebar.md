@@ -186,7 +186,7 @@
       * [Msg loggers and [syslog](https://github.com/EranOfek/AstroPack/wiki/Syslog)]
 
 # MEX (matlab executable)
-   * [List of mex function (for code speedup)](https://github.com/EranOfek/AstroPack/wiki/mex)
+   * [List of mex function (for code speedup)](https://github.com/EranOfek/AstroPack/wiki/mex functions for code speedup)
 
 
 # For developers
