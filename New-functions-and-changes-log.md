@@ -23,7 +23,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.hist.mex.histcounts1regular__ - 1D histogram with regular (evenly spaced) grid (mex). x2.6 faster than matlab.
 * __tools.array.mex.diluteMatrix__ - Dilute an array. Select every Nth element from an arry into a column vector.
 * __tools.array.mex.diluteMatrix_MinMax__ - Dilute an array and select values between Min and Max.
-
+* imUtil.background.modeVar_LogHist - speed up.
 
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
