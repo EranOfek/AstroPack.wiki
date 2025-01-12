@@ -92,6 +92,26 @@ max(abs(a-b))
 
 ### tools.array.bitor_array
 
+### tools.array.mex.diluteMatrix
+
+Perform:
+```
+Out = In(1:StepSize:end).';
+```
+
+About 30% faster compared to matlab.
+
+
+### tools.array.mex.diluteMatrix_MinMax
+
+Perform:
+```
+Out=In(1:StepSize:end); Out=Out(Out>Min & Out<Max); 
+```
+
+but about x2 faster then matlab.
+
+
 # Crops and cut subarrays
 
 ### imUtil.cut.image2cutouts
