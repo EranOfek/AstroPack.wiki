@@ -123,6 +123,19 @@ tic;for J=1:1:1e3, IM=tools.find.mex.findEqual(A,2); end, toc
 
 ### tools.find.mex.findSmallerFirst
 
+# Stat
+
+### tools.math.stat.minmax
+
+### tools.math.stat.meanStdSum_2Dcols_IgnoreNaN
+
+### tools.math.stat.meanStdSum_AllDim_IgnoreNaN
+
+### tools.math.stat.median1
+
+### tools.math.stat.squeezeStdCube_Dim12.cpp
+
+
 # fft related
 
 ### tools.math.fft.mex.unwrap_mex
