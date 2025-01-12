@@ -208,7 +208,10 @@ tic;for I=1:1000, D0=celestial.coo.mex.haversineApprox_ScalarArray(RA1,Dec1,RA,D
 
 ### tools.hist.histcounts2regular_mex
 
-### tools.hist.mex.histcounts1regular_mex
+### tools.hist.mex.histcounts1regular
+
+1D histogram for evenly spaced edges.
+About x2.6 times faster than matlab.internal.math.histcounts
 
 # Bits encoding
 
