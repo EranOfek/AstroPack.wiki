@@ -208,6 +208,15 @@ tic;for I=1:1000, D0=celestial.coo.mex.haversineApprox_ScalarArray(RA1,Dec1,RA,D
 
 ### tools.hist.histcounts2regular_mex
 
+2D histogram for evenly spaced edges.
+About x30 times faster than histcounts2
+
+```
+X=rand(1e6,1); Y=rand(1e6,1); E=(0:0.01:1);
+tic;for I=1:100, N=tools.hist.histcounts2regular_mex(X,Y,E,E);end,toc 
+>> tic;for I=1:100, N1=histcounts2(X,Y,E,E);end,toc                     
+```
+
 ### tools.hist.mex.histcounts1regular
 
 1D histogram for evenly spaced edges.
