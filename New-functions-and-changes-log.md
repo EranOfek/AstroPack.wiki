@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # January 2025
 
-## Eran Ofek (2025 Jan 7)
+## Eran Ofek (2025 Jan 17)
 * __imUtil.spec.waveCalib.matchLines_Scale__ - Given a list of observed and reference lines, estimate the wavelength calibration scale between the two lists.
 * __imUtil.spec.waveCalib.matchLines_Shift__ - Given a list of observed and reference lines with the same scale, estimate the wavelength calibration shift.
 * __imUtil.spec.waveCalib.matchLines__ - Given a reference and new line lists, find the best scale and shift and match the lines.
@@ -24,6 +24,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.array.mex.diluteMatrix__ - Dilute an array. Select every Nth element from an arry into a column vector.
 * __tools.array.mex.diluteMatrix_MinMax__ - Dilute an array and select values between Min and Max.
 * imUtil.background.modeVar_LogHist - speed up.
+* __db.search.queryConeSearch_Healpix__ - Given RA and Dec, construct a query to search a DB table by Healpix pixel indices.
 
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
