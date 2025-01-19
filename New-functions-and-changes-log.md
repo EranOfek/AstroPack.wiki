@@ -26,6 +26,8 @@ __Important__: When editing this page please follow the format used without chan
 * imUtil.background.modeVar_LogHist - speed up.
 * __db.search.queryConeSearch_Healpix__ - Given RA and Dec, construct a query to search a DB table by Healpix pixel indices.
 * __db.search.queryCooBoxConstraints__ - Generate approximate constraints for a coordinates box search. (used to be in db.Db static).
+* __tools.math.stat.mex.std_madmean_mex__ - Std using the mean absolute deviation (mad) function (MEX).
+
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
 
