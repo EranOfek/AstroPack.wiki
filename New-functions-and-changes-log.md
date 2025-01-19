@@ -25,7 +25,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.array.mex.diluteMatrix_MinMax__ - Dilute an array and select values between Min and Max.
 * imUtil.background.modeVar_LogHist - speed up.
 * __db.search.queryConeSearch_Healpix__ - Given RA and Dec, construct a query to search a DB table by Healpix pixel indices.
-
+* __db.search.queryCooBoxConstraints__ - Generate approximate constraints for a coordinates box search. (used to be in db.Db static).
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
 
