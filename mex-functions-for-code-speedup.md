@@ -155,6 +155,23 @@ tic;for J=1:1:1e3, IM=tools.find.mex.findEqual(A,2); end, toc
 
 ### tools.math.stat.squeezeStdCube_Dim12.cpp
 
+### tools.math.stat.mex.std_madmean_mex
+
+Std using the mean absolute deviation (mad) function (MEX)
+This is equivalent to:
+```
+1.253.*mean(abs(X - mean(X,Dim, 'omitnan')),Dim, 'omitnan');
+```
+
+For large array adnd Dim=3 this function is x4 times faster than matlab (for other options it may be slower!).
+```
+Data = single(randn(1700,1700,20));
+tic;for i=1:10, [a,b]=tools.math.stat.mex.std_madmean_mex(Data,3,1);end, toc
+tic;for i=1:10, a1=tools.math.stat.std_mad(Data,0,3);b1=mean(Data,3);end,toc
+max(abs(a1-a),[],'all')
+max(abs(b1-b),[],'all')
+```
+
 
 # fft related
 
