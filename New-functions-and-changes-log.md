@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # January 2025
 
-## Eran Ofek (2025 Jan 17)
+## Eran Ofek (2025 Jan 20)
 * __imUtil.spec.waveCalib.matchLines_Scale__ - Given a list of observed and reference lines, estimate the wavelength calibration scale between the two lists.
 * __imUtil.spec.waveCalib.matchLines_Shift__ - Given a list of observed and reference lines with the same scale, estimate the wavelength calibration shift.
 * __imUtil.spec.waveCalib.matchLines__ - Given a reference and new line lists, find the best scale and shift and match the lines.
@@ -28,7 +28,7 @@ __Important__: When editing this page please follow the format used without chan
 * __db.search.queryCooBoxConstraints__ - Generate approximate constraints for a coordinates box search. (used to be in db.Db static).
 * __tools.math.stat.mex.std_madmean_mex__ - Std using the mean absolute deviation (mad) function (MEX).
 * __pipeline.last.coadd.checkRefStatus__ - Check that the reference image exist with all its metadata.
-
+* __imUtil.background.modeVar_Hist__ - Mode and variance estimator based on histogram fitting. New faster function NEED TO TEST ON REAL IMAGES.
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
 
