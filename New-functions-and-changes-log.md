@@ -29,6 +29,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.mex.std_madmean_mex__ - Std using the mean absolute deviation (mad) function (MEX).
 * __pipeline.last.coadd.checkRefStatus__ - Check that the reference image exist with all its metadata.
 * __imUtil.background.modeVar_Hist__ - Mode and variance estimator based on histogram fitting. New faster function NEED TO TEST ON REAL IMAGES.
+* __io.files.dirUsingFind__ - Fast, recursive, dir-like command implementing linux find function.
+
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
 
