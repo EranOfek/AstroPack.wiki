@@ -31,6 +31,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.background.modeVar_Hist__ - Mode and variance estimator based on histogram fitting. New faster function NEED TO TEST ON REAL IMAGES.
 * __io.files.dirUsingFind__ - Fast, recursive, dir-like command implementing linux find function.
 * __pipeline.last.queryDB.searchVisitsByCoo__ - Search LAST visits by coordinates.
+* __tools.math.fun.sincos__ - Return the sin, cos, and optionally the tan of an angle. This may be factor of two faster than calculating them separately.
 
 ## Sasha Krassilchtchikov (2025 Jan 1)
 
