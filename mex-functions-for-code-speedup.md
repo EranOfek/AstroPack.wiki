@@ -2,6 +2,12 @@
 
 For code speedup we have developed matlab executable (mex) functions. These functions are written in C++, C and Fortran. These function main goal is to allow for code speedup in critical points.
 
+# non-mex changes that requires testing with the pipeline:
+
+celestial.Kepler.kepler_elliptic
+line 116
+
+
 # Array arithmetic and manipulation
 
 ### tools.array.mex.countNaN
