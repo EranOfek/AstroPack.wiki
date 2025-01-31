@@ -10,28 +10,28 @@ The goal is to have full test coverage across all packages, functions, and class
 
 ---
 
-## Tests Per Package (Status: Pending)
+## Tests Per Package 
 
 | Package Name  | Test Count | Status   |
 |---------------|------------|----------|
-| ImUtil        | 1          | Pending  |
-| VO            | 2          | Pending  |
-| astro         | 14         | Pending  |
-| celestial     | 22         | Pending  |
-| db            | 27         | Pending  |
-| imProc        | 18         | Pending  |
-| imUtil        | 22         | Pending  |
-| io            | 10         | Pending  |
-| manuals       | 1          | Pending  |
-| mex           | 6          | Pending  |
-| pipeline      | 5          | Pending  |
-| plot          | 1          | Pending  |
-| telescope     | 3          | Pending  |
-| timeSeries    | 1          | Pending  |
-| tools         | 31         | Pending  |
-| ultrasat      | 1          | Pending  |
-| www           | 1          | Pending  |
-| yaml          | 3          | Pending  |
+| ImUtil        | 1          | Transferred  |
+| VO            | 2          | Transferred  |
+| astro         | 14         | Transferred  |
+| celestial     | 22         | Transferred  |
+| db            | 27         | Transferred  |
+| imProc        | 18         | Transferred  |
+| imUtil        | 22         | Transferred  |
+| io            | 10         | Transferred  |
+| manuals       | 1          | Transferred  |
+| mex           | 6          | Transferred  |
+| pipeline      | 5          | Transferred  |
+| plot          | 1          | Transferred  |
+| telescope     | 3          | Transferred  |
+| timeSeries    | 1          | Transferred  |
+| tools         | 31         | Transferred  |
+| ultrasat      | 1          | Transferred  |
+| www           | 1          | Transferred  |
+| yaml          | 3          | Transferred  |
 
 ---
 
@@ -39,80 +39,80 @@ The goal is to have full test coverage across all packages, functions, and class
 
 | Class Name          | Test Count | Status   |
 |---------------------|------------|----------|
-| AstroAngle          | 1          | Pending  |
-| AstroCatalog        | 1          | Pending  |
-| AstroCube           | 1          | Pending  |
-| AstroDb             | 4          | Pending  |
-| AstroDiff           | 1          | Pending  |
-| AstroHeader         | 1          | Pending  |
-| AstroImage          | 3          | Pending  |
-| AstroPSF            | 1          | Pending  |
-| AstroSpec           | 1          | Pending  |
-| AstroStore          | 3          | Pending  |
-| AstroTable          | 1          | Pending  |
-| AstroTransient      | 1          | Pending  |
-| AstroTransmission   | 1          | Pending  |
-| AstroWCS            | 1          | Pending  |
-| AstroZOGY           | 1          | Pending  |
-| BackImage           | 1          | Pending  |
-| Base                | 1          | Pending  |
-| BitDictionary       | 1          | Pending  |
-| CalibImages         | 1          | Pending  |
-| Component           | 1          | Pending  |
-| ComponentMap        | 1          | Pending  |
-| Configuration       | 1          | Pending  |
-| Cosmology           | 1          | Pending  |
-| CubeComponent       | 1          | Pending  |
-| DS9_new             | 1          | Pending  |
-| DS9analysis         | 1          | Pending  |
-| Db                  | 1          | Pending  |
-| DbConnection        | 1          | Pending  |
-| DbDriver            | 1          | Pending  |
-| DbQuery             | 3          | Pending  |
-| DbRecord            | 1          | Pending  |
-| DemonLAST           | 1          | Pending  |
-| Dictionary          | 1          | Pending  |
-| Exception           | 1          | Pending  |
-| ExpImage            | 1          | Pending  |
-| FITS                | 1          | Pending  |
-| FileManager         | 1          | Pending  |
-| FileMap             | 1          | Pending  |
-| FileNames           | 1          | Pending  |
-| FileProcessor       | 1          | Pending  |
-| HDF5                | 1          | Pending  |
-| HandleBase          | 1          | Pending  |
-| HandleComponent     | 1          | Pending  |
-| INPOP               | 1          | Pending  |
-| ImageComponent      | 1          | Pending  |
-| ImageIO             | 1          | Pending  |
-| ImagePath           | 1          | Pending  |
-| ImagePathDb         | 1          | Pending  |
-| ImageProc           | 1          | Pending  |
-| IncomingAlertsDb    | 1          | Pending  |
-| Installer           | 1          | Pending  |
-| InterpLC            | 1          | Pending  |
-| KDTreeCoo           | 2          | Pending  |
-| LogFile             | 1          | Pending  |
-| MaskImage           | 1          | Pending  |
-| MatchedSources      | 1          | Pending  |
-| MovingSource        | 1          | Pending  |
-| MsgLogger           | 1          | Pending  |
-| OrbitalEl           | 1          | Pending  |
-| PasswordsManager    | 1          | Pending  |
-| PhotonsList         | 1          | Pending  |
-| PlannerBackend      | 1          | Pending  |
-| PlannerDb           | 1          | Pending  |
-| Rect                | 1          | Pending  |
-| SciImage            | 1          | Pending  |
-| Targets             | 1          | Pending  |
-| Tran2D              | 2          | Pending  |
-| UltrasatPerf        | 1          | Pending  |
-| UltrasatPerf2GUI    | 1          | Pending  |
-| VarImage            | 1          | Pending  |
-| constant            | 1          | Pending  |
-| convert             | 1          | Pending  |
-| ds9                 | 1          | Pending  |
-| mpDB                | 1          | Pending  |
+| AstroAngle          | 1          | Transferred  |
+| AstroCatalog        | 1          | Transferred  |
+| AstroCube           | 1          | Transferred  |
+| AstroDb             | 4          | Transferred  |
+| AstroDiff           | 1          | Transferred  |
+| AstroHeader         | 1          | Transferred  |
+| AstroImage          | 3          | Transferred  |
+| AstroPSF            | 1          | Transferred  |
+| AstroSpec           | 1          | Transferred  |
+| AstroStore          | 3          | Transferred  |
+| AstroTable          | 1          | Transferred  |
+| AstroTransient      | 1          | Transferred  |
+| AstroTransmission   | 1          | Transferred  |
+| AstroWCS            | 1          | Transferred  |
+| AstroZOGY           | 1          | Transferred  |
+| BackImage           | 1          | Transferred  |
+| Base                | 1          | Transferred  |
+| BitDictionary       | 1          | Transferred  |
+| CalibImages         | 1          | Transferred  |
+| Component           | 1          | Transferred  |
+| ComponentMap        | 1          | Transferred  |
+| Configuration       | 1          | Transferred  |
+| Cosmology           | 1          | Transferred  |
+| CubeComponent       | 1          | Transferred  |
+| DS9_new             | 1          | Transferred  |
+| DS9analysis         | 1          | Transferred  |
+| Db                  | 1          | Transferred  |
+| DbConnection        | 1          | Transferred  |
+| DbDriver            | 1          | Transferred  |
+| DbQuery             | 3          | Transferred  |
+| DbRecord            | 1          | Transferred  |
+| DemonLAST           | 1          | Transferred  |
+| Dictionary          | 1          | Transferred  |
+| Exception           | 1          | Transferred  |
+| ExpImage            | 1          | Transferred  |
+| FITS                | 1          | Transferred  |
+| FileManager         | 1          | Transferred  |
+| FileMap             | 1          | Transferred  |
+| FileNames           | 1          | Transferred  |
+| FileProcessor       | 1          | Transferred  |
+| HDF5                | 1          | Transferred  |
+| HandleBase          | 1          | Transferred  |
+| HandleComponent     | 1          | Transferred  |
+| INPOP               | 1          | Transferred  |
+| ImageComponent      | 1          | Transferred  |
+| ImageIO             | 1          | Transferred  |
+| ImagePath           | 1          | Transferred  |
+| ImagePathDb         | 1          | Transferred  |
+| ImageProc           | 1          | Transferred  |
+| IncomingAlertsDb    | 1          | Transferred  |
+| Installer           | 1          | Transferred  |
+| InterpLC            | 1          | Transferred  |
+| KDTreeCoo           | 2          | Transferred  |
+| LogFile             | 1          | Transferred  |
+| MaskImage           | 1          | Transferred  |
+| MatchedSources      | 1          | Transferred  |
+| MovingSource        | 1          | Transferred  |
+| MsgLogger           | 1          | Transferred  |
+| OrbitalEl           | 1          | Transferred  |
+| PasswordsManager    | 1          | Transferred  |
+| PhotonsList         | 1          | Transferred  |
+| PlannerBackend      | 1          | Transferred  |
+| PlannerDb           | 1          | Transferred  |
+| Rect                | 1          | Transferred  |
+| SciImage            | 1          | Transferred  |
+| Targets             | 1          | Transferred  |
+| Tran2D              | 2          | Transferred  |
+| UltrasatPerf        | 1          | Transferred  |
+| UltrasatPerf2GUI    | 1          | Transferred  |
+| VarImage            | 1          | Transferred  |
+| constant            | 1          | Transferred  |
+| convert             | 1          | Transferred  |
+| ds9                 | 1          | Transferred  |
+| mpDB                | 1          | Transferred  |
 
 ---
 
@@ -131,3 +131,8 @@ The goal is to have full test coverage across all packages, functions, and class
 3. Regularly update this page to reflect progress.
 
 ---
+
+
+### Notes
+- All unitTest.m functions copied from `AstroPack/matlab` to `AstroPack/tests`. 
+- ~ 25/263 tests failed upon running the main test script. * Summary required *
