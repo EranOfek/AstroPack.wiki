@@ -8,8 +8,8 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2025 Feb 3)
 
-* __AstroFileName/updateTime__ - Update time according to actual file real time stamp.
-
+* __AstroFileName/updateTime__ - Update time according to actual file real-time stamp.
+* __AstroFileName/isFileExist__ - Check if files in AstroFileName object exist in their path.
 
 # January 2025
 
