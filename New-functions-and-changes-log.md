@@ -4,9 +4,16 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Feb 2025
+
+## Eran Ofek (2025 Feb 3)
+
+* __AstroFileName/updateTime__ - Update time according to actual file real time stamp.
+
+
 # January 2025
 
-## Eran Ofek (2025 Jan 20)
+## Eran Ofek (2025 Jan 25)
 * __imUtil.spec.waveCalib.matchLines_Scale__ - Given a list of observed and reference lines, estimate the wavelength calibration scale between the two lists.
 * __imUtil.spec.waveCalib.matchLines_Shift__ - Given a list of observed and reference lines with the same scale, estimate the wavelength calibration shift.
 * __imUtil.spec.waveCalib.matchLines__ - Given a reference and new line lists, find the best scale and shift and match the lines.
