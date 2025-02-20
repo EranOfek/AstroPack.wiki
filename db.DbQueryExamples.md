@@ -118,3 +118,27 @@ find((Count>1000))
 I=strcmpi(T.desig, 'Braude');
 plot(T.jd(I)-2460000, T.mag_psf(I),'.')
 ```
+
+Plot power spectrum for all asteroids:
+```Matlab
+[UnVal,Count]=tools.array.unique_count(T.desig,@strcmpi,'sort');      
+Iast = find((Count>100))
+Nast = numel(Iast);
+for I=1:1:Nast
+    AstName = UnVal(Iast(I));
+    I1 = find(strcmp(T.desig, AstName));
+    Time = T.jd(I1);
+    Mag  = T.mag_psf(I1);
+    FreqVec = timeSeries.period.getFreq(sort(Time),'MaxFreq',24);
+    if numel(FreqVec)>100
+        PS = timeSeries.period.period([Time, Mag], FreqVec);
+        if max(PS(:,2))>14
+            I
+            AstName
+            figure(1); plot(PS(:,1),PS(:,2))
+            figure(2); plot(Time, Mag,'.')
+            input('any key to continue','s')
+        end
+    end
+end
+```
