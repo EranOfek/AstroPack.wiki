@@ -92,3 +92,29 @@ Compound searches:
 T=D.query("SELECT * FROM last.visit_images WHERE fieldid LIKE '1200%' AND fwhm<3 AND limmag>20");
 T=D.query("SELECT * FROM last.visit_images WHERE fieldid LIKE '1200%' AND fwhm<3 AND limmag>20 AND camnum=1 AND cropid=10");
 ```
+
+## Light curve of an asteroid
+
+```matlab
+D=db.Db;
+D.useDB('last');
+T=D.query('SELECT jd, ra, dec, flags, sn, mag_psf, magerr_psf, desig, mountnum, camnum, cropid FROM visit_asteroids');
+% find all unique asteroids
+[UnVal,Count]=tools.array.unique_count(T.desig,@strcmpi,'sort');      
+% find asteroids with more than 1000 obs.
+find((Count>1000))
+I=strcmpi(T.desig, 'Braude');
+plot(T.jd(I)-2460000, T.mag_psf(I),'.')
+```
+
+In order to combine information from the images table (for example, airmass, and color term) we have to perform a join operation:
+
+```matlab
+T=D.query('SELECT A.*, visit_images.airmass, visit_images.airmass, visit_images.ph_rms, visit_images.ph_col1 FROM visit_asteroids A JOIN visit_images B ON A.id_visit_im = B.id_visit');
+% find all unique asteroids
+[UnVal,Count]=tools.array.unique_count(T.desig,@strcmpi,'sort');      
+% find asteroids with more than 1000 obs.
+find((Count>1000))
+I=strcmpi(T.desig, 'Braude');
+plot(T.jd(I)-2460000, T.mag_psf(I),'.')
+```
