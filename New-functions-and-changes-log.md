@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2025
 
-## Eran Ofek (2025 Feb 21)
+## Eran Ofek (2025 Feb 22)
 
 * imUtil.relPhot - new package. Moved imUtil.calib.lsqRelPhoto to this package.
 * __imUtil.relPhot.fit2Dphot__ - Fit a 2D X & Y dependent photometric zero point to instrumental mag.
