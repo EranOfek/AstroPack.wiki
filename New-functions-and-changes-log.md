@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * imUtil.relPhot - new package. Moved imUtil.calib.lsqRelPhoto to this package.
 * __imUtil.relPhot.fit2Dphot__ - Fit a 2D X & Y dependent photometric zero point to instrumental mag.
+* __timeSeries.period.perid_FalseAlarmRedNoise__ - Return the simulations of the power-spectrum of a lgight curve with a red-power-law spectrum.
 
 
 ## Eran Ofek (2025 Feb 3)
