@@ -145,6 +145,9 @@ Running LAST scheduler demon:
 * _isVisible_ - Check if targets are visible given all their specified criteria
 * _leftVisibilityTime_ - Left visibility time for all targets
 
+* _getSunSetRise_ - Get Sun rise/set above some reference altitude.
+* _mountConstraintsAnalaysis_ - Analyze mount obscuration constraints for target visibility.
+
 Target selecttion:
 
 * _increaseCounter_ - Increase Global/Night counters for target
@@ -165,6 +168,7 @@ Visibility plots
 * _dailyObservability_ - Daily observability plot for target
 * _yearlyObservability_ - Yearly observability plot for target
 * _plot_ - plot a sky map with fields position in Aitoff projection.
+* _plotMountConstraints_ - Plot Az/Alt mount constraints.
 
 Simulations:
 
@@ -320,3 +324,25 @@ S.yearlyObservability(1000)
 The output is something like this:
 
 <img src="https://raw.githubusercontent.com/EranOfek/AstroPack/dev1/wiki_images/YearlyObs.jpg" alt="Yearly observability plot for a target. Default airmass limits (dashed lines) are for airmass 2" width="400">
+
+### Mounts obscuration visibility
+
+The _MountAltConstraints_ property allows to store Az/Alt constraints per telescope/mount. This may be relevant for systems like LAST in which there is a mount-to-mount obscuration.
+In order to plan and analyze which mount is best for a specific target you can:
+
+In case the _MountAltConstraints_ property is populated 
+
+```matlab
+% populate the MountAltConstaints - available on last0:
+CMC = tools.cell.sprintf2cell('MountConst%d.txt',(1:1:12)');
+S.populateMountAltConstraints(CMC);
+
+% Plot all the mount alt constraints (per mount):
+S.plotMountConstraints()
+
+% perform visibility analysis of a target using all mounts:
+[R,JD,MapAll]=S.mountConstraintsAnalaysis([180 30],[21 3 2000]);
+
+% The best mount is indicated in R.BestMount:
+R
+```
