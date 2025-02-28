@@ -6,11 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2025
 
-## Eran Ofek (2025 Feb 22)
+## Eran Ofek (2025 Feb 28)
 
 * imUtil.relPhot - new package. Moved imUtil.calib.lsqRelPhoto to this package.
 * __imUtil.relPhot.fit2Dphot__ - Fit a 2D X & Y dependent photometric zero point to instrumental mag.
-* __timeSeries.period.perid_FalseAlarmRedNoise__ - Return the simulations of the power-spectrum of a lgight curve with a red-power-law spectrum.
+* __timeSeries.period.perid_FalseAlarmRedNoise__ - Return the simulations of the power-spectrum of a light curve with a red-power-law spectrum.
+* __telescope.Scheduler.plotMountConstraints__ - Plot Az/Alt mount constraints.
 
 
 ## Eran Ofek (2025 Feb 3)
