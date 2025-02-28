@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __telescope.Scheduler/plotMountConstraints__ - Plot Az/Alt mount constraints.
 * telescope.Scheduler/yearlyVisibility/dailyObservability - now also accept RA/Dec
 * __telescope.Scheduler/getSunSetRise__ - Get Sun rise/set above some reference altitude.
+* __telescope.Scheduler/mountConstraintsAnalaysis__ - Analyze mount obscuration constraints for target visibility.
 
 
 ## Eran Ofek (2025 Feb 3)
