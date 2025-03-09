@@ -6,9 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2025
 
-## Eran Ofek (2025 FeMarb 2)
+## Eran Ofek (2025 Mar 2)
 
 * __imUtil.asteroids.generateReportMPC_ADES__ - Generte MPC report in new XML ADES format.
+* imUtil.frt.createLine - Updated: adding partial line treatment.
 
 # Feb 2025
 
