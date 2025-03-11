@@ -79,6 +79,22 @@ L=BD.bitdec2name(132);
 L{1}
 ```
 
+Execute string like queries
+
+```matlab
+BD = BitDictionary;
+BD.query(15621, 'Saturated & ~LowRN')
+BD.query([15621; 2], 'Saturated & ~LowRN')
+```
+
+Additional related functions. You can use imProc.cat.findBit to execute a findBit/query like function on AstroCatalog, tables, or matrices:
+```matlab
+R=imProc.cat.findBit(T, {'Saturated', 'NearEdge'}, 'FLAGS', 'Image')
+R=imProc.cat.findBit(T, {'Saturated'}, 'FLAGS', BitDictionary)
+R=imProc.cat.findBit(T, 'GAIADR3 & NVSS', 'FLAGS', 'BitMask.MergedCat.Default')
+R=imProc.cat.findBit([1 20], '~Saturated & ~NearEdge', [], 'BitMask.Image.Default')
+```
+
 
 # The default bit mask dictionary
 
