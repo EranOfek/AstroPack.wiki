@@ -6,10 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2025
 
-## Eran Ofek (2025 Mar 2)
+## Eran Ofek (2025 Mar 11)
 
-* __imUtil.asteroids.generateReportMPC_ADES__ - Generte MPC report in new XML ADES format.
+* __imUtil.asteroids.generateReportMPC_ADES__ - Generate MPC report in new XML ADES format.
 * imUtil.frt.createLine - Updated: adding partial line treatment.
+* __BitDictionary/query__ - Execute a logical string-like query on bit names and return the logical result.
+* __imProc.cat.findBit__ - Execute a logical findBit or a string-like query on bit names and return the logical result. The input may be an AstroCatalog, table, or a matrix.
 
 # Feb 2025
 
