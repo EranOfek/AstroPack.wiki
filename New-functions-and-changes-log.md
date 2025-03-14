@@ -12,6 +12,9 @@ __Important__: When editing this page please follow the format used without chan
 * imUtil.frt.createLine - Updated: adding partial line treatment.
 * __BitDictionary/query__ - Execute a logical string-like query on bit names and return the logical result.
 * __imProc.cat.findBit__ - Execute a logical findBit or a string-like query on bit names and return the logical result. The input may be an AstroCatalog, table, or a matrix.
+* __imUtil.background.backgroundOption__ - Estimate background/variance of an array using pre-defined functions.
+* __imUtil.background.backgroundCore__ - Estimate background and variance in a single matrix. This is the core function that is used for background and variance estimations.
+
 
 # Feb 2025
 
