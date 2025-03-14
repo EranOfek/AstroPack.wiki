@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.background.backgroundOption__ - Estimate background/variance of an array using pre-defined functions.
 * __imUtil.background.backgroundCore__ - Estimate background and variance in a single matrix. This is the core function that is used for background and variance estimations.
 * imUtil.background.background - Started modifying- use imUtil.background.backgroundCore, and add Mask, Min, Max arguments. Need to test (currently in if 1==0 block).
+* __lcUtil.zp_fit2D__ - Fit a 2-D instMag-refMag surface as a function of X and Y to each epoch in MatchedSources  and subtract it from the instMag such that the instMag will be corrected for positional zp.
 
 # Feb 2025
 
