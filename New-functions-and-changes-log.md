@@ -23,7 +23,7 @@ __Important__: When editing this page please follow the format used without chan
 * __lcUtil.reportMotion__ - Return proper motion fit for each source in MatchedSources object.
 * __lcUtil.reportCorr__ - Return correlation coef. and p-val between selected fields in MatchedSources object.
 * __lcUtil.reportFlareAboveNan__ - Search for flare events above NaN (non detection) background.
-
+* __lcUtil.reportRunMean__ - Search flares/dips using run-mean filter.
 
 
 # Feb 2025
