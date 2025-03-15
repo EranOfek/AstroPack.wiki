@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2025
 
-## Eran Ofek (2025 Mar 11)
+## Eran Ofek (2025 Mar 15)
 
 * __imUtil.asteroids.generateReportMPC_ADES__ - Generate MPC report in new XML ADES format.
 * imUtil.frt.createLine - Updated: adding partial line treatment.
@@ -18,6 +18,8 @@ __Important__: When editing this page please follow the format used without chan
 * __lcUtil.zp_fit2D__ - Fit a 2-D instMag-refMag surface as a function of X and Y to each epoch in MatchedSources  and subtract it from the instMag such that the instMag will be corrected for positional zp.
 * MatchedSources/plotRMS - Added arguments 'RemoveFlags' and more to remove sources from plot.
 * lcUtil.zp_meddiff - Added option to remove data points with specifc flags.
+* __lcUtil.reportPowerSpec__ - Return max power spectra and corresponding frequency for each source in MatchedSources object.
+
 
 # Feb 2025
 
