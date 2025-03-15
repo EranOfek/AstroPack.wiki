@@ -17,7 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * imUtil.background.background - Started modifying- use imUtil.background.backgroundCore, and add Mask, Min, Max arguments. Need to test (currently in if 1==0 block).
 * __lcUtil.zp_fit2D__ - Fit a 2-D instMag-refMag surface as a function of X and Y to each epoch in MatchedSources  and subtract it from the instMag such that the instMag will be corrected for positional zp.
 * MatchedSources/plotRMS - Added arguments 'RemoveFlags' and more to remove sources from plot.
-
+* lcUtil.zp_meddiff - Added option to remove data points with specifc flags.
 
 # Feb 2025
 
