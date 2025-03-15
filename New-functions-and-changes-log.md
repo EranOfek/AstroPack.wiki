@@ -19,6 +19,10 @@ __Important__: When editing this page please follow the format used without chan
 * MatchedSources/plotRMS - Added arguments 'RemoveFlags' and more to remove sources from plot.
 * lcUtil.zp_meddiff - Added option to remove data points with specifc flags.
 * __lcUtil.reportPowerSpec__ - Return max power spectra and corresponding frequency for each source in MatchedSources object.
+* __lcUtil.reportPolyHyp__ - Return DeltaChi2 between 0 and N polynomials for each source in MatchedSources object.
+* __lcUtil.reportMotion__ - Return proper motion fit for each source in MatchedSources object.
+
+
 
 
 # Feb 2025
