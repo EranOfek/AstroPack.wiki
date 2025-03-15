@@ -21,7 +21,7 @@ __Important__: When editing this page please follow the format used without chan
 * __lcUtil.reportPowerSpec__ - Return max power spectra and corresponding frequency for each source in MatchedSources object.
 * __lcUtil.reportPolyHyp__ - Return DeltaChi2 between 0 and N polynomials for each source in MatchedSources object.
 * __lcUtil.reportMotion__ - Return proper motion fit for each source in MatchedSources object.
-
+* __lcUtil.reportCorr__ - Return correlation coef. and p-val between selected fields in MatchedSources object.
 
 
 
