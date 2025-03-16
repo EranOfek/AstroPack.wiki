@@ -25,6 +25,7 @@ __Important__: When editing this page please follow the format used without chan
 * __lcUtil.reportFlareAboveNan__ - Search for flare events above NaN (non detection) background.
 * __lcUtil.reportRunMean__ - Search flares/dips using run-mean filter.
 * __lcUtil.reportRMS__ - Report the rms of each source in units of sigma above mean.
+* __lcUtil.variabilityAnalysis__ - Perform variability analysis and search on a MatchedSources object.
 
 
 # Feb 2025
