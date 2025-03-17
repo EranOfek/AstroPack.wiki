@@ -27,7 +27,7 @@ __Important__: When editing this page please follow the format used without chan
 * __lcUtil.reportRMS__ - Report the rms of each source in units of sigma above mean.
 * __lcUtil.variabilityAnalysis__ - Perform variability analysis and search on a MatchedSources object.
 * __imUtil.image.histAnomaly__ - Search for anaomlies in image histogram.
-
+* __pipeline.last.pipes.VisitVariability__ - A new class for searching for variable sources in visit-level data.
 
 
 # Feb 2025
