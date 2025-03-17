@@ -26,6 +26,8 @@ __Important__: When editing this page please follow the format used without chan
 * __lcUtil.reportRunMean__ - Search flares/dips using run-mean filter.
 * __lcUtil.reportRMS__ - Report the rms of each source in units of sigma above mean.
 * __lcUtil.variabilityAnalysis__ - Perform variability analysis and search on a MatchedSources object.
+* __imUtil.image.histAnomaly__ - Search for anaomlies in image histogram.
+
 
 
 # Feb 2025
