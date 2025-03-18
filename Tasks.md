@@ -33,6 +33,9 @@ An old version of this document is available <a href="https://docs.google.com/do
 * Multi-iteration PSF
     * Debugging (3m)
     * Implementation (1m)
+* Abs. Photometric Calibration
+    * Functionality (2m)
+    * Testing (1m)
 * Code UnitTesting
     * New schema (2m)
     * Pipelines tests (2m)
@@ -53,9 +56,6 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Development (18m)
     * Implementation (3m)
     * Testing (3m)
-* Abs. Photometric Calibration
-    * Functionality (2m)
-    * Testing (1m)
 * External catalogs
     * DeCLES DR10 ++ (3m)
     * Schema revision (1m)
