@@ -26,6 +26,10 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Implementation (1m)
     * Testing (3m)
     * Adjustments for ULTRASAT (1m)
+* Spectroscopic reduction (NR/ULTRASAT)
+    * Calibrators (0.5m)
+    * Wave calib (0.5m)
+    * Integration (3m)
 
 ### Essential
 * Multi-iteration PSF
@@ -64,11 +68,7 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Reporting (1m)
 
 
-### Not required for ULTRASAT - Priority to be defined by Eran and Sagi
-* Spectroscopic reduction
-    * Calibrators (0.5m)
-    * Wave calib (0.5m)
-    * Integration (3m)
+
 
 
 # Details
