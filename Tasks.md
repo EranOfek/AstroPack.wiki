@@ -3,7 +3,42 @@
 List of tasks related to AstroPack and the LAST/ULTRASAT pipeline.
 An old version of this document is available <a href="https://docs.google.com/document/d/1y-5KaoadvIEu6ISCLtw2t--r9pWfZhyuDkezuozrHL0/edit?usp=sharing">here</a>.
 
-## Pipeline
+# Roadmap
+
+* Multi-iteration PSF
+    * Debugging
+    * Implementation
+* Reference image schema
+    * Design
+    * Low-level tools
+    * Implementation
+* Multi-PSF
+    * Implementation
+* DB
+    * Search utilities
+    * Performances
+* New pipeline manager
+    * Design
+    * Low level blocks
+    * Implementation
+    * Testing
+    * Adjustments for ULTRASAT
+* Proper coaddition
+    * Rubstness implementation
+    * Testing
+* Undersampled PSF
+    * Development
+    * Implementation
+    * Testing
+* Code Documentation
+* Code UnitTesting
+* Code speedup
+
+
+
+
+
+# Details
 
 In the following, we list the major components of the LAST/ULTRASAT pipeline and the tasks needed for the completion of each component.
 
