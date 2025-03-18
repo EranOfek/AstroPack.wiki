@@ -40,7 +40,8 @@ An old version of this document is available <a href="https://docs.google.com/do
 * Code Documentation (3m)
 * Code UnitTesting (2m)
 * Code speedup (6m)
-
+* Spectroscopic reduction (3m)
+* External catalogs (3m)
 
 
 
