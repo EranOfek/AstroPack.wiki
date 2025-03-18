@@ -48,8 +48,6 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Development (18m)
     * Implementation (3m)
     * Testing (3m)
-* Code Documentation
-    * wiki (3m)
 * Abs. Photometric Calibration
     * Functionality (2m)
     * Testing (1m)
@@ -57,6 +55,8 @@ An old version of this document is available <a href="https://docs.google.com/do
     * DeCLES DR10 ++ (3m)
     * Schema revision (1m)
     * Missing tools (1m)
+* Code Documentation
+    * wiki (3m)
 
 ### Desired - Low
 * Asteroids
@@ -65,15 +65,10 @@ An old version of this document is available <a href="https://docs.google.com/do
 
 
 ### Not required to ULTRASAT - Priority to be defined by Eran and Sagi
-* Spectroscopic reduction ()
+* Spectroscopic reduction
     * Calibrators (0.5m)
     * Wave calib (0.5m)
     * Integration (3m)
-
-
-
-
-
 
 
 # Details
