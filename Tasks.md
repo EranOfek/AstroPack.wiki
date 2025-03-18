@@ -6,19 +6,19 @@ An old version of this document is available <a href="https://docs.google.com/do
 # Roadmap
 
 ### Critical
-* Reference image schema
+* Reference image schema (Sasha)
     * Design (0.2m)
     * Low-level tools (1m) 
     * Implementation (1m)
     * Image coaddition debugging
-* Data High-Level tools
+* Data High-Level tools (?)
     * Light curves and relative photometry (3m)
     * Force photometry (0.5m)
-* Transients Detection
+* Transients Detection (Ruslan)
     * Efficiency and purity estimates and improvements (2m)
     * Injections (0.5m) (Not critical: Desired high)
     * Classification (2m) (Not critical: Desired high)
-* New pipeline manager
+* New pipeline manager (Eran)
     * Design (1m)
     * Low-level blocks (2m)
     * Implementation (1m)
@@ -30,45 +30,41 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Integration (3m)
 
 ### Essential
-* Multi-iteration PSF
+* Multi-iteration PSF (Sasha)
     * Debugging (3m)
     * Implementation (1m)
-* Abs. Photometric Calibration
+* Abs. Photometric Calibration (?)
     * Functionality (2m)
     * Testing (1m)
 * Code UnitTesting
     * New schema (2m)
     * Pipelines tests (2m)
-* Code speedup (Essential or desired? Do we meet the goal?)
+* Code speedup (Eran)
     * Implementation of existing code (1m)
     * New tools (3m)
-* DB optimization and built-in functions
+* DB optimization and built-in functions (Chen/Yossi)
     * Search utilities (2m)
     * Performances (2m)
 
-### Desired - High
-* Multi-PSF
+### Desired
+* Multi-PSF (Sasha)
     * Implementation (2m)
-* Proper coaddition
+* Proper coaddition (Eran?)
     * Rubstness implementation (1m)
     * Testing (1m)
-* Undersampled PSF
+* Undersampled PSF (?)
     * Development (18m)
     * Implementation (3m)
     * Testing (3m)
-* External catalogs
+* External catalogs (?)
     * DeCLES DR10 ++ (3m)
     * Schema revision (1m)
     * Missing tools (1m)
-* Code Documentation
+* Code Documentation (EVERYONE!)
     * wiki (3m)
-
-### Desired - Low
-* Asteroids
+* Asteroids (Eran)
     * Additional channels (3m)
     * Reporting (1m)
-
-
 
 
 
