@@ -6,33 +6,40 @@ An old version of this document is available <a href="https://docs.google.com/do
 # Roadmap
 
 * Multi-iteration PSF
-    * Debugging
-    * Implementation
+    * Debugging (2m)
+    * Implementation (2m)
 * Reference image schema
-    * Design
-    * Low-level tools
-    * Implementation
+    * Design (0.2m)
+    * Low-level tools (1m) 
+    * Implementation (1m)
 * Multi-PSF
-    * Implementation
+    * Implementation (2m)
 * DB
-    * Search utilities
-    * Performances
+    * Search utilities (2m)
+    * Performances (2m)
+* DB High Level tools
+    * Light curves (2m)
+    * Forces photometry (0.5m)
+* Transients Detection
+    * Injections (1m)
+    * Efficiency and purity estimates and improvements (2m)
+    * Classification (2m)
 * New pipeline manager
-    * Design
-    * Low level blocks
-    * Implementation
-    * Testing
-    * Adjustments for ULTRASAT
+    * Design (1m)
+    * Low level blocks (2m)
+    * Implementation (1m)
+    * Testing (3m)
+    * Adjustments for ULTRASAT (1m)
 * Proper coaddition
-    * Rubstness implementation
-    * Testing
+    * Rubstness implementation (1m)
+    * Testing (1m)
 * Undersampled PSF
-    * Development
-    * Implementation
-    * Testing
-* Code Documentation
-* Code UnitTesting
-* Code speedup
+    * Development (18m)
+    * Implementation (3m)
+    * Testing (3m)
+* Code Documentation (3m)
+* Code UnitTesting (2m)
+* Code speedup (6m)
 
 
 
