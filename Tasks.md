@@ -64,7 +64,7 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Reporting (1m)
 
 
-### Not required to ULTRASAT - Priority to be defined by Eran and Sagi
+### Not required for ULTRASAT - Priority to be defined by Eran and Sagi
 * Spectroscopic reduction
     * Calibrators (0.5m)
     * Wave calib (0.5m)
