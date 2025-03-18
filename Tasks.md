@@ -34,7 +34,7 @@ An old version of this document is available <a href="https://docs.google.com/do
 * Code UnitTesting
     * New schema (2m)
     * Pipelines tests (2m)
-* Code speedup
+* Code speedup (Essential or desired? Do we meet the goal?)
     * Implementation of existing code (1m)
     * New tools (3m)
 
