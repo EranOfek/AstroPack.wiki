@@ -5,45 +5,57 @@ An old version of this document is available <a href="https://docs.google.com/do
 
 # Roadmap
 
-* Multi-iteration PSF
-    * Debugging (2m)
-    * Implementation (2m)
-* Reference image schema
+* Multi-iteration PSF (Critical)
+    * Debugging (3m)
+    * Implementation (1m)
+* Reference image schema (Critical)
     * Design (0.2m)
     * Low-level tools (1m) 
     * Implementation (1m)
-* Multi-PSF
+* Multi-PSF (Critical)
     * Implementation (2m)
-* DB
+* DB (Critical)
     * Search utilities (2m)
     * Performances (2m)
-* DB High Level tools
-    * Light curves (2m)
-    * Forces photometry (0.5m)
-* Transients Detection
-    * Injections (1m)
+* DB High-Level tools (Critical)
+    * Light curves (3m)
+    * Force photometry (0.5m)
+* Transients Detection (Critical)
+    * Injections (0.5m)
     * Efficiency and purity estimates and improvements (2m)
     * Classification (2m)
-* New pipeline manager
+* New pipeline manager (Critical)
     * Design (1m)
-    * Low level blocks (2m)
+    * Low-level blocks (2m)
     * Implementation (1m)
     * Testing (3m)
     * Adjustments for ULTRASAT (1m)
-* Proper coaddition
+* Code Documentation (Critical)
+    * wiki (3m)
+* Code UnitTesting (Critical)
+    * New schema (2m)
+    * Pipelines tests (2m)
+* Code speedup (Critical)
+    * Implementation of existing code (1m)
+    * New tools (3m)
+* Spectroscopic reduction (Critical)
+    * Calibrators (0.5m)
+    * Wave calib (0.5m)
+    * Integration (3m)
+* External catalogs (Critical)
+    * DeCLES DR10 ++ (3m)
+    * Schema revision (1m)
+    * Missing tools (1m)
+* Asteroids (Critical)
+    * Additional channels (3m)
+    * Reporting (1m)
+* Proper coaddition (Nice to have)
     * Rubstness implementation (1m)
     * Testing (1m)
-* Undersampled PSF
+* Undersampled PSF (Nice to have)
     * Development (18m)
     * Implementation (3m)
     * Testing (3m)
-* Code Documentation (3m)
-* Code UnitTesting (2m)
-* Code speedup (6m)
-* Spectroscopic reduction (3m)
-* External catalogs (3m)
-
-
 
 
 # Details
