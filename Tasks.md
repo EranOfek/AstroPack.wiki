@@ -18,7 +18,7 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Search utilities (2m)
     * Performances (2m)
 * DB High-Level tools (Critical)
-    * Light curves (3m)
+    * Light curves and relative photometry (3m)
     * Force photometry (0.5m)
 * Transients Detection (Critical)
     * Injections (0.5m)
@@ -42,6 +42,9 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Calibrators (0.5m)
     * Wave calib (0.5m)
     * Integration (3m)
+* Abs. Photometric Calibration
+    * Functionality (2m)
+    * Testing (1m)
 * External catalogs (Critical)
     * DeCLES DR10 ++ (3m)
     * Schema revision (1m)
