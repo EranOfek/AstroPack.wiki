@@ -24,7 +24,7 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Implementation (1m)
     * Testing (3m)
     * Adjustments for ULTRASAT (1m)
-* Spectroscopic reduction (NR/ULTRASAT)
+* Spectroscopic reduction (NR/ULTRASAT; Eran)
     * Calibrators (0.5m)
     * Wave calib (0.5m)
     * Integration (3m)
