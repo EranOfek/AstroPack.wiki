@@ -5,60 +5,75 @@ An old version of this document is available <a href="https://docs.google.com/do
 
 # Roadmap
 
-* Multi-iteration PSF (Critical)
-    * Debugging (3m)
-    * Implementation (1m)
-* Reference image schema (Critical)
+### Critical
+* Reference image schema
     * Design (0.2m)
     * Low-level tools (1m) 
     * Implementation (1m)
-* Multi-PSF (Critical)
-    * Implementation (2m)
-* DB (Critical)
+* DB
     * Search utilities (2m)
     * Performances (2m)
-* DB High-Level tools (Critical)
+* DB High-Level tools
     * Light curves and relative photometry (3m)
     * Force photometry (0.5m)
-* Transients Detection (Critical)
-    * Injections (0.5m)
+* Transients Detection
     * Efficiency and purity estimates and improvements (2m)
-    * Classification (2m)
-* New pipeline manager (Critical)
+    * Injections (0.5m) (Not critical: Desired high)
+    * Classification (2m) (Not critical: Desired high)
+* New pipeline manager
     * Design (1m)
     * Low-level blocks (2m)
     * Implementation (1m)
     * Testing (3m)
     * Adjustments for ULTRASAT (1m)
-* Code Documentation (Critical)
-    * wiki (3m)
-* Code UnitTesting (Critical)
+
+### Essential
+* Multi-iteration PSF
+    * Debugging (3m)
+    * Implementation (1m)
+* Code UnitTesting
     * New schema (2m)
     * Pipelines tests (2m)
-* Code speedup (Critical)
+* Code speedup
     * Implementation of existing code (1m)
     * New tools (3m)
-* Spectroscopic reduction (Critical)
-    * Calibrators (0.5m)
-    * Wave calib (0.5m)
-    * Integration (3m)
-* Abs. Photometric Calibration
-    * Functionality (2m)
-    * Testing (1m)
-* External catalogs (Critical)
-    * DeCLES DR10 ++ (3m)
-    * Schema revision (1m)
-    * Missing tools (1m)
-* Asteroids (Critical)
-    * Additional channels (3m)
-    * Reporting (1m)
-* Proper coaddition (Nice to have)
+
+### Desired - High
+* Multi-PSF
+    * Implementation (2m)
+* Proper coaddition
     * Rubstness implementation (1m)
     * Testing (1m)
-* Undersampled PSF (Nice to have)
+* Undersampled PSF
     * Development (18m)
     * Implementation (3m)
     * Testing (3m)
+* Code Documentation
+    * wiki (3m)
+* Abs. Photometric Calibration
+    * Functionality (2m)
+    * Testing (1m)
+* External catalogs
+    * DeCLES DR10 ++ (3m)
+    * Schema revision (1m)
+    * Missing tools (1m)
+
+### Desired - Low
+* Asteroids
+    * Additional channels (3m)
+    * Reporting (1m)
+
+
+### Not required to ULTRASAT - Priority to be defined by Eran and Sagi
+* Spectroscopic reduction ()
+    * Calibrators (0.5m)
+    * Wave calib (0.5m)
+    * Integration (3m)
+
+
+
+
+
 
 
 # Details
