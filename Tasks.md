@@ -11,9 +11,6 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Low-level tools (1m) 
     * Implementation (1m)
     * Image coaddition debugging
-* DB
-    * Search utilities (2m)
-    * Performances (2m)
 * DB High-Level tools
     * Light curves and relative photometry (3m)
     * Force photometry (0.5m)
@@ -42,6 +39,9 @@ An old version of this document is available <a href="https://docs.google.com/do
 * Code speedup (Essential or desired? Do we meet the goal?)
     * Implementation of existing code (1m)
     * New tools (3m)
+* DB optimization and built-in functions
+    * Search utilities (2m)
+    * Performances (2m)
 
 ### Desired - High
 * Multi-PSF
