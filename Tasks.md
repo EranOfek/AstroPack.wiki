@@ -10,6 +10,7 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Design (0.2m)
     * Low-level tools (1m) 
     * Implementation (1m)
+    * Image coaddition debugging
 * DB
     * Search utilities (2m)
     * Performances (2m)
