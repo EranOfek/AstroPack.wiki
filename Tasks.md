@@ -11,7 +11,7 @@ An old version of this document is available <a href="https://docs.google.com/do
     * Low-level tools (1m) 
     * Implementation (1m)
     * Image coaddition debugging
-* DB High-Level tools
+* Data High-Level tools
     * Light curves and relative photometry (3m)
     * Force photometry (0.5m)
 * Transients Detection
