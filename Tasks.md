@@ -14,7 +14,7 @@ An old version of this document is available <a href="https://docs.google.com/do
 * Data High-Level tools (?)
     * Light curves and relative photometry (3m)
     * Force photometry (0.5m)
-* Transients Detection (Ruslan)
+* Transients Detection (Ruslan/Eran)
     * Efficiency and purity estimates and improvements (2m)
     * Injections (0.5m) (Not critical: Desired high)
     * Classification (2m) (Not critical: Desired high)
