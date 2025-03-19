@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2025
 
-## Eran Ofek (2025 Mar 15)
+## Eran Ofek (2025 Mar 19)
 
 * __imUtil.asteroids.generateReportMPC_ADES__ - Generate MPC report in new XML ADES format.
 * imUtil.frt.createLine - Updated: adding partial line treatment.
@@ -28,7 +28,7 @@ __Important__: When editing this page please follow the format used without chan
 * __lcUtil.variabilityAnalysis__ - Perform variability analysis and search on a MatchedSources object.
 * __imUtil.image.histAnomaly__ - Search for anaomlies in image histogram.
 * __pipeline.last.pipes.VisitVariability__ - A new class for searching for variable sources in visit-level data.
-
+* __imUtil.asteroids.fitFastMotion__ - Search fast-moving asteroids in RA/Dec matrices of epochs vs. src.
 
 # Feb 2025
 
