@@ -29,6 +29,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.image.histAnomaly__ - Search for anaomlies in image histogram.
 * __pipeline.last.pipes.VisitVariability__ - A new class for searching for variable sources in visit-level data.
 * __imUtil.asteroids.fitFastMotion__ - Search fast-moving asteroids in RA/Dec matrices of epochs vs. src.
+* __lcUtil.fitFastMotion__ - Search fast-moving asteroids in MatchedSources object.
+
 
 # Feb 2025
 
