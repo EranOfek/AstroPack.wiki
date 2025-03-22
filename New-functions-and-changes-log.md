@@ -31,7 +31,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.asteroids.fitFastMotion__ - Search fast-moving asteroids in RA/Dec matrices of epochs vs. src.
 * __lcUtil.fitFastMotion__ - Search fast-moving asteroids in MatchedSources object.
 * __tools.os.sudo_system__ - Execute system command with sudo.
-
+* __SpecTrace/background__ - Populate the background and variance in Lineraized trace image
 
 
 # Feb 2025
