@@ -33,6 +33,9 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.os.sudo_system__ - Execute system command with sudo.
 * __SpecTrace/background__ - Populate the background and variance in Lineraized trace image
 * __SpecTrace/aperphot__ - Extract aperture photometry as a function of wavelength from linearized trace image .
+* __imProc.calib.applyZP_AperCorr__ - Apply ZP and aperture corrections to magnitude columns.
+
+
 
 # Feb 2025
 
