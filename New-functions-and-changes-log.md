@@ -34,7 +34,7 @@ __Important__: When editing this page please follow the format used without chan
 * __SpecTrace/background__ - Populate the background and variance in Lineraized trace image
 * __SpecTrace/aperphot__ - Extract aperture photometry as a function of wavelength from linearized trace image .
 * __imProc.calib.applyZP_AperCorr__ - Apply ZP and aperture corrections to magnitude columns.
-
+* __db.Db.convertClass2DB_Class__ - (static) Convert matlab class names to DB class names.
 
 
 # Feb 2025
