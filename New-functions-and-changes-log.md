@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2025
 
-## Eran Ofek (2025 Mar 19)
+## Eran Ofek (2025 Mar 27)
 
 * __imUtil.asteroids.generateReportMPC_ADES__ - Generate MPC report in new XML ADES format.
 * imUtil.frt.createLine - Updated: adding partial line treatment.
@@ -35,7 +35,7 @@ __Important__: When editing this page please follow the format used without chan
 * __SpecTrace/aperphot__ - Extract aperture photometry as a function of wavelength from linearized trace image .
 * __imProc.calib.applyZP_AperCorr__ - Apply ZP and aperture corrections to magnitude columns.
 * __db.Db.convertClass2DB_Class__ - (static) Convert matlab class names to DB class names.
-
+* __db.Db.generateID__ - (static) generate ID for DB.
 
 # Feb 2025
 
