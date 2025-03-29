@@ -38,7 +38,7 @@ __Important__: When editing this page please follow the format used without chan
 * __db.Db.generateID__ - (static) generate ID for DB.
 * __AstroFileName.jd2datedir - (static) convert JD to date dir of the form: YYYY/MM/DD (changed at local noon).
 * __pipeline.last.pipes.VisitVariability.getLocationFromDB__ - (static) Given a table of variable/fast moving - generate visit path.
-
+* __pipeline.last.pipes.VisitVariability.getProductFromDB__ - (static) Given a fast moving or visit variability entry - get coadd or MatchedSources product.
 
 
 
