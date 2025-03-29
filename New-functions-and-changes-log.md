@@ -37,6 +37,9 @@ __Important__: When editing this page please follow the format used without chan
 * __db.Db.convertClass2DB_Class__ - (static) Convert matlab class names to DB class names.
 * __db.Db.generateID__ - (static) generate ID for DB.
 * __AstroFileName.jd2datedir - (static) convert JD to date dir of the form: YYYY/MM/DD (changed at local noon).
+* __pipeline.last.pipes.VisitVariability.getLocationFromDB__ - (static) Given a table of variable/fast moving - generate visit path.
+
+
 
 
 # Feb 2025
