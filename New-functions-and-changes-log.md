@@ -36,6 +36,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.calib.applyZP_AperCorr__ - Apply ZP and aperture corrections to magnitude columns.
 * __db.Db.convertClass2DB_Class__ - (static) Convert matlab class names to DB class names.
 * __db.Db.generateID__ - (static) generate ID for DB.
+* __AstroFileName.jd2datedir - (static) convert JD to date dir of the form: YYYY/MM/DD (changed at local noon).
+
 
 # Feb 2025
 
