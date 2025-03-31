@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2025
 
-## Eran Ofek (2025 Mar 30)
+## Eran Ofek (2025 Mar 31)
 
 * __imUtil.asteroids.generateReportMPC_ADES__ - Generate MPC report in new XML ADES format.
 * imUtil.frt.createLine - Updated: adding partial line treatment.
@@ -40,6 +40,8 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.pipes.VisitVariability.getLocationFromDB__ - (static) Given a table of variable/fast moving - generate visit path.
 * __pipeline.last.pipes.VisitVariability.getProductFromDB__ - (static) Given a fast moving or visit variability entry - get coadd or MatchedSources product.
 * __tools.table.colClass__ - Return the classes of the columns in a table.
+* __pipeline.last.pipes.VisitVariability.getLC__ - (static) Given a table of variables - get objects LC.
+
 
 
 # Feb 2025
