@@ -4,6 +4,12 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Apr 2025
+
+## Eran Ofek (2025 Apr 1)
+
+* __plot.selectPointsInPoly__ - Given a plot with data points, interatively plot a polygon and choose points inside polygon.
+
 # Mar 2025
 
 ## Eran Ofek (2025 Mar 31)
