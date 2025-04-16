@@ -6,10 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2025
 
-## Eran Ofek (2025 Apr 1)
+## Eran Ofek (2025 Apr 16)
 
 * __plot.selectPointsInPoly__ - Given a plot with data points, interatively plot a polygon and choose points inside polygon.
 * __tools.table.sprintf_table__ - sprintf table values with format and latex options.
+* celestial.OrbitalEl/searchMinorPlanetsNearPosition - Add optional angular speed to output table.
 
 
 # Mar 2025
