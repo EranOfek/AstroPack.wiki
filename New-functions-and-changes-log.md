@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.table.sprintf_table__ - sprintf table values with format and latex options.
 * celestial.OrbitalEl/searchMinorPlanetsNearPosition - Add optional angular speed to output table.
 * __imUtil.image.getValPos__ - Get value of image at list of pixel positions.
-
+* __tools.hist.mid__ - Return the midpoint between successive data points in a vector.
 
 # Mar 2025
 
