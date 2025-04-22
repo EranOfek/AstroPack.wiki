@@ -13,6 +13,10 @@ __Important__: When editing this page please follow the format used without chan
 * celestial.OrbitalEl/searchMinorPlanetsNearPosition - Add optional angular speed to output table.
 * __imUtil.image.getValPos__ - Get value of image at list of pixel positions.
 * __tools.hist.mid__ - Return the midpoint between successive data points in a vector.
+* __db.Db/fetch__ - Fetch data from DB .
+* __db.Db/genQueryGroupBy__ - Generate a select group by query.
+
+
 
 # Mar 2025
 
