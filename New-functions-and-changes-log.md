@@ -15,7 +15,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.hist.mid__ - Return the midpoint between successive data points in a vector.
 * __db.Db/fetch__ - Fetch data from DB .
 * __db.Db/genQueryGroupBy__ - Generate a select group by query.
-
+* __tools.array.notIndexVector__ - Given a vector length and a list of indices, return the list of the complement indices.
+* __telescope.Scheduler/removeEntries__ - Remove entries by index or exact field name from scheduler.
 
 
 # Mar 2025
