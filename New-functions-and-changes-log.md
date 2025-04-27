@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2025
 
-## Eran Ofek (2025 Apr 16)
+## Eran Ofek (2025 Apr 27)
 
 * __plot.selectPointsInPoly__ - Given a plot with data points, interatively plot a polygon and choose points inside polygon.
 * __tools.table.sprintf_table__ - sprintf table values with format and latex options.
@@ -17,6 +17,8 @@ __Important__: When editing this page please follow the format used without chan
 * __db.Db/genQueryGroupBy__ - Generate a select group by query.
 * __tools.array.notIndexVector__ - Given a vector length and a list of indices, return the list of the complement indices.
 * __telescope.Scheduler/removeEntries__ - Remove entries by index or exact field name from scheduler.
+* __tools.gui.editInspectTable__ - editable viewer and inspection tool for table T.
+
 
 
 # Mar 2025
