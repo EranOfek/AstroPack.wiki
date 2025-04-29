@@ -20,6 +20,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.gui.editInspectTable__ - editable viewer and inspection tool for table T.
 * __pipeline.last.pipes.VisitVariability.plotLC__ - (static) Given a table line, plot LC.
 * __imProc.sub.properSubtraction__ - Perform ZOGY proper subtraction.
+* __imProc.sub.forcedPhotSub__ - Forced photometry for subtraction images and its meta data.
+
 
 
 # Mar 2025
