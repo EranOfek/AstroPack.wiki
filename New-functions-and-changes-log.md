@@ -21,7 +21,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.pipes.VisitVariability.plotLC__ - (static) Given a table line, plot LC.
 * __imProc.sub.properSubtraction__ - Perform ZOGY proper subtraction.
 * __imProc.sub.forcedPhotSub__ - Forced photometry for subtraction images and its meta data.
-
+* __pipeline.last.phot.forcePhotSubLAST__ - Forced photometry on LAST subtracted images.
 
 
 # Mar 2025
