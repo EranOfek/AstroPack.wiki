@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __AstroDiff.convertFromAstroImage__ - (Static) convert AstroImage to AstroDiff
 * __AstroZOGY.convertFromAstroImage__ - (Static) convert AstroImage to AstroZOGY
+* __telescope.Scheduler/editInspectTable__ - edit and inspect scheduler list.
 
 
 # Apr 2025
