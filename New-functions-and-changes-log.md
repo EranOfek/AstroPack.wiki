@@ -12,6 +12,8 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroZOGY.convertFromAstroImage__ - (Static) convert AstroImage to AstroZOGY
 * __telescope.Scheduler/editInspectTable__ - edit and inspect scheduler list.
 * __tools.args.updateParFromConfig__ - Update function arguments from a config. This function replaces the tools.code.updateParFromConfig function.
+* __MatchedSources/calcRMS__ - calculate rms of a property (field) vs. its mean.
+* __tools.WebServer__ - A class for running a server that insert records to DB by HTTP requests.
 
 # Apr 2025
 
