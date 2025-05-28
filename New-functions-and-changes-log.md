@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2025
 
+## Sasha Krassilchtchikov (2025 May 28)
+
+* __db.search.imagesContainingPoint__ - given a sky point yield a list of DB images covering the point 
+
 ## Eran Ofek (2025 May 3)
 
 * __AstroDiff.convertFromAstroImage__ - (Static) convert AstroImage to AstroDiff
@@ -34,7 +38,6 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.sub.properSubtraction__ - Perform ZOGY proper subtraction.
 * __imProc.sub.forcedPhotSub__ - Forced photometry for subtraction images and its meta data.
 * __pipeline.last.phot.forcedPhotSubLAST__ - Forced photometry on LAST subtracted images.
-
 
 # Mar 2025
 
@@ -74,8 +77,6 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.table.colClass__ - Return the classes of the columns in a table.
 * __pipeline.last.pipes.VisitVariability.getLC__ - (static) Given a table of variables - get objects LC.
 
-
-
 # Feb 2025
 
 ## Eran Ofek (2025 Feb 28)
@@ -87,7 +88,6 @@ __Important__: When editing this page please follow the format used without chan
 * telescope.Scheduler/yearlyVisibility/dailyObservability - now also accept RA/Dec
 * __telescope.Scheduler/getSunSetRise__ - Get Sun rise/set above some reference altitude.
 * __telescope.Scheduler/mountConstraintsAnalaysis__ - Analyze mount obscuration constraints for target visibility.
-
 
 ## Eran Ofek (2025 Feb 3)
 
