@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2025 May 28)
 
-* __db.search.imagesContainingPoint__ - given a sky point yield a list of DB images covering the point 
+* __db.search.imagesContainingPoint__ - given a sky point, yield a list of DB images covering the point 
 
 ## Eran Ofek (2025 May 3)
 
