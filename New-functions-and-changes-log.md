@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2025 May 29)
 
-* __celestial.coo.spherical_polygon_circum_circle__ - given a sky polygon, get the approxiate coordinates and radius of its circum circle 
+* __celestial.coo.spherical_polygon_circum_circle__ - given a sky polygon, get the approximate coordinates of the center and the radius of its circum circle 
 
 ## Sasha Krassilchtchikov (2025 May 28)
 
