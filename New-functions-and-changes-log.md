@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2025
 
+## Sasha Krassilchtchikov (2025 May 29)
+
+* __celestial.coo.spherical_polygon_circum_circle__ - given a sky polygon, get the approxiate coordinates and radius of its circum circle 
+
 ## Sasha Krassilchtchikov (2025 May 28)
 
 * __db.search.imagesContainingPoint__ - given a sky point, yield a list of DB images covering the point 
