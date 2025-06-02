@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.healpix.rasterize_polygon__ - rasterize a spherical polygon into HEALpix at a given resolution
 * __celestial.coo.spherical_polygon_circum_circle__ - given a sky polygon, get the approximate coordinates of the center and the radius of its circum circle 
 * __db.search.imagesContainingPoint__ - given a sky point, yield a list of DB images covering the point 
+* __db.search.imagesIntersectingPolygon__ - given a sky polygon, yield a list of DB images a) intersecting with it b) containing it c) contained in it  
 
 ## Eran Ofek (2025 May 3)
 
