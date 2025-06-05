@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2025 Jun 05)
 
-* __telescope.obs.optimalCoverageProbMap__ - optimal coverage of a sky probability map with circular FOVs (a KD-tree based algo)
+* __telescope.obs.optimalCoverageProbMap__ - optimal coverage of a sky probability map with circular FOVs (a K-D tree based algo)
 
 ## Eran Ofek (2025 Jun 04)
 
