@@ -6,10 +6,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jun 2025
 
-## Eran Ofek (2025 Jun 4)
+## Sasha Krassilchtchikov (2025 Jun 05)
+
+* __telescope.obs.optimalCoverageProbMap__ - optimal coverage of a sky probability map with circular FOVs
+
+## Eran Ofek (2025 Jun 04)
 
 * __MatchedSources/getLC_nearest__ - Get LC and data of nearest source to some coordinates.
-
 
 # May 2025
 
