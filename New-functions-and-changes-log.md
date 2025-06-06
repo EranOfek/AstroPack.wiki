@@ -13,6 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2025 Jun 04)
 
 * __MatchedSources/getLC_nearest__ - Get LC and data of nearest source to some coordinates.
+* __telescope.Scheduler/cleanTargets - Clean targets from list if StopJD exceeds current JD.
 
 # May 2025
 
