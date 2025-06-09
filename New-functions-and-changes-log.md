@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __MatchedSources/getLC_nearest__ - Get LC and data of nearest source to some coordinates.
 * __telescope.Scheduler/cleanTargets - Clean targets from list if StopJD exceeds current JD.
 * AstroHeader/julday - Add an optional 'KeyJD' input, that allows for fast extraction of JD.
+* db.Db/createTable - now supports also DEFAULTS.
 
 # May 2025
 
