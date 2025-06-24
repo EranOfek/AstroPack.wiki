@@ -17,6 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.pipes.ForcedPhotServer__ - A class for forced photomery demon of LAST.
 * __db.Db/isConnected__ - Check if object is connected.
 * __AstroHeader/getValSimple__ - Get header keyword value / simple version (no synonyms and conversions).
+* tools.table.sprintf_table - added an 'AddHeader' option (to add VizieR style header).
 
 ## Sasha Krassilchtchikov (2025 Jun 05)
 
