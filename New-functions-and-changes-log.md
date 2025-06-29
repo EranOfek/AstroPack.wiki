@@ -20,6 +20,7 @@ __Important__: When editing this page please follow the format used without chan
 * tools.table.sprintf_table - added an 'AddHeader' option (to add VizieR style header).
 * __imUtil.asteroids.fitMotion__ - Fit small-angle motion on sky.
 * __tools.math.fit.fitPoly_PointsAndSlopes__ - Fit a polynomial using points and first-derivative constraints.
+* __imUtil.asteroids.fitMotionGreatCircle__ - Fit Long(time) and Lat(time) to a great circle motion.
 
 ## Sasha Krassilchtchikov (2025 Jun 05)
 
