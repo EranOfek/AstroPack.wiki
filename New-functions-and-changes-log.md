@@ -21,6 +21,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.asteroids.fitMotion__ - Fit small-angle motion on sky.
 * __tools.math.fit.fitPoly_PointsAndSlopes__ - Fit a polynomial using points and first-derivative constraints.
 * __imUtil.asteroids.fitMotionGreatCircle__ - Fit Long(time) and Lat(time) to a great circle motion.
+* __pipeline.last.asteroids.reportFastInVisit__ - Search for fast asteroids to report and generate reports
 
 ## Sasha Krassilchtchikov (2025 Jun 05)
 
