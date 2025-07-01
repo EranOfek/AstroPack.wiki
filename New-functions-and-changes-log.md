@@ -4,9 +4,10 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Jul 2025
+
+
 # Jun 2025
-
-
 
 ## Eran Ofek (2025 Jun 16)
 
@@ -32,9 +33,9 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2025 May 31)
 
-* __celestial.coo.polygon_boolean_operations__ - check intersection and mutual containment of spherical polygons 
+* __celestial.polygon.polygon_boolean_operations__ - check intersection and mutual containment of spherical polygons 
 * __celestial.healpix.rasterize_polygon__ - rasterize a spherical polygon into HEALpix at a given resolution
-* __celestial.coo.spherical_polygon_circum_circle__ - given a sky polygon, get the approximate coordinates of the center and the radius of its circum circle 
+* __celestial.polygon.spherical_polygon_circum_circle__ - given a sky polygon, get the approximate coordinates of the center and the radius of its circum circle 
 * __db.search.imagesContainingPoint__ - given a sky point, yield a list of DB images covering the point 
 * __db.search.imagesIntersectingPolygon__ - given a sky polygon, yield a list of DB images a) intersecting with it b) containing it c) contained in it  
 
