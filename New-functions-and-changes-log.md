@@ -6,6 +6,9 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jul 2025
 
+## Sasha Krassilchtchikov (2025 Jul 03)
+
+* __db.mex.query__ - a new function to query a ClickHouse DB through the native port (9000) and correct output column types (note: the function requires Matlab 2023a or above)
 
 # Jun 2025
 
@@ -27,7 +30,6 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2025 Jun 05)
 
 * __telescope.obs.optimalCoverageProbMap__ - optimal coverage of a sky probability map with circular FOVs (a K-D tree based algo)
-
 
 # May 2025
 
