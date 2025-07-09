@@ -6,6 +6,16 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jul 2025
 
+## Eran Ofek (2025 Jul 9)
+
+* tools.table.sprintf_table - added an 'AddHeader' option (to add VizieR style header).
+* __imUtil.asteroids.fitMotion__ - Fit small-angle motion on sky.
+* __tools.math.fit.fitPoly_PointsAndSlopes__ - Fit a polynomial using points and first-derivative constraints.
+* __imUtil.asteroids.fitMotionGreatCircle__ - Fit Long(time) and Lat(time) to a great circle motion.
+* __pipeline.last.asteroids.reportFastInVisit__ - Search for fast asteroids to report and generate reports
+* __Component/writeLogMessage__ - write a log message to screen and log file.
+* __pipeline.last.pipe.ForcedPhotServer__ - Forced Photometry Serrver class.
+
 ## Sasha Krassilchtchikov (2025 Jul 03)
 
 * __db.mex.query__ - a new function to query a ClickHouse DB through the native port (9000) and correct output column types (note: the function requires Matlab 2023a or above)
@@ -21,12 +31,6 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.pipes.ForcedPhotServer__ - A class for forced photomery demon of LAST.
 * __db.Db/isConnected__ - Check if object is connected.
 * __AstroHeader/getValSimple__ - Get header keyword value / simple version (no synonyms and conversions).
-* tools.table.sprintf_table - added an 'AddHeader' option (to add VizieR style header).
-* __imUtil.asteroids.fitMotion__ - Fit small-angle motion on sky.
-* __tools.math.fit.fitPoly_PointsAndSlopes__ - Fit a polynomial using points and first-derivative constraints.
-* __imUtil.asteroids.fitMotionGreatCircle__ - Fit Long(time) and Lat(time) to a great circle motion.
-* __pipeline.last.asteroids.reportFastInVisit__ - Search for fast asteroids to report and generate reports
-* __Component/writeLogMessage__ - write a log message to screen and log file.
 
 ## Sasha Krassilchtchikov (2025 Jun 05)
 
