@@ -15,6 +15,8 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.asteroids.reportFastInVisit__ - Search for fast asteroids to report and generate reports
 * __Component/writeLogMessage__ - write a log message to screen and log file.
 * __pipeline.last.pipe.ForcedPhotServer__ - Forced Photometry Serrver class.
+* __AstroFileName.getBaseFieldID__ - (static) Extract the base fieldid from a full fieldid (i.e., the first dot-seperated literal).
+
 
 ## Sasha Krassilchtchikov (2025 Jul 03)
 
