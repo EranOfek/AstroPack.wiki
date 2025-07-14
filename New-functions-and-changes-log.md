@@ -9,6 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2025 Jul 14)
 
 * __pipeline.last.reference.searchRef__ - for each new image from an input AstroImage stack find all the overlapping LAST reference images 
+* __celestial.healpix.pix2xyf__ - Convert a NESTED HEALPix pixel index Ipix to (X, Y, F [face number]) 
+* __celestial.healpix.xyf2pix__ - Convert (X, Y, F [face number]) to HEALPix pixel index Ipix in the NESTED scheme
 
 ## Eran Ofek (2025 Jul 9)
 
