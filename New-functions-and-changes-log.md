@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jul 2025
 
+## Sasha Krassilchtchikov (2025 Jul 14)
+
+* __pipeline.last.reference.searchRef__ - for each new image from an input AstroImage stack find all the overlapping LAST reference images 
+
 ## Eran Ofek (2025 Jul 9)
 
 * tools.table.sprintf_table - added an 'AddHeader' option (to add VizieR style header).
@@ -16,7 +20,6 @@ __Important__: When editing this page please follow the format used without chan
 * __Component/writeLogMessage__ - write a log message to screen and log file.
 * __pipeline.last.pipe.ForcedPhotServer__ - Forced Photometry Serrver class.
 * __AstroFileName.getBaseFieldID__ - (static) Extract the base fieldid from a full fieldid (i.e., the first dot-seperated literal).
-
 
 ## Sasha Krassilchtchikov (2025 Jul 03)
 
