@@ -13,6 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.healpix.pix2xyf__ - Convert a NESTED HEALPix pixel index Ipix to (X, Y, F [face number]) 
 * __celestial.healpix.xyf2pix__ - Convert (X, Y, F [face number]) to HEALPix pixel index Ipix in the NESTED scheme
 * __celestial.healpix.increasePixelResolution__ Given NESTED Ipix @ Nside0 calculate the corresponding indices at Nside1 > Nside0 
+* __celestial.healpix.decreasePixelResolution__ Given NESTED Ipix @ Nside0 calculate the corresponding indices at Nside1 < Nside0 
 
 ## Eran Ofek (2025 Jul 9)
 
