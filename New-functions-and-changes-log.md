@@ -8,6 +8,8 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2025 Jul 14)
 
+* __pipeline.last.insertDB.insertArchiveRawImages2DB__ - populate the raw_images table (a number of differences from populating proc/coadd)
+
 * __pipeline.last.reference.searchRef__ - for each new image from an input AstroImage stack find all the overlapping LAST reference images 
 * __celestial.healpix.neighbors__ - For a given HEALPix index and resolution find indices of all the neighbors
 * __celestial.healpix.pix2xyf__ - Convert a NESTED HEALPix pixel index Ipix to (X, Y, F [face number]) 
