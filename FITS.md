@@ -24,5 +24,6 @@ It is also possible to read a header from a natively compressed FITS file (fits.
 > AH.replaceVal('NAXIS2',AH.getVal('ZNAXIS2'));
 ```
 
+Currently, it is not possible to read neither FITS.bz2 nor FITS.xz 
 
 
