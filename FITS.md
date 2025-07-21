@@ -10,7 +10,7 @@
 It is possible to read a header from a natively compressed FITS file (fits.fz) without decompression.  
 NB:  
 * one needs to read the second header, even if the original data is single-layered 
-* in the compressed header NAXIS1 becomes ZNAXIS1 and NAXIS2 becomes ZNAXIS2   
+* in the compressed header NAXIS1,2 are changed, while their original values are placed into ZNAXIS1,2 
 
 ```
 > AH =  AstroHeader('myfile.fits.fz', 2);  
