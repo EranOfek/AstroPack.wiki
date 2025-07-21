@@ -7,7 +7,13 @@
 > AH = AstroHeader('LAST*Ima*.fits');  % read from file name template
 ```
 
-It is possible to read a header from a natively compressed FITS file (fits.fz) without decompression.  
+It is possible to read a header from a compressed FITS file (fits.gz) without decompression:
+
+```
+> AH = AstroHeader('myfile.fits.gz');     
+```
+
+It is also possible to read a header from a natively compressed FITS file (fits.fz) without decompression.  
 NB:  
 * one needs to read the second header, even if the original data is single-layered 
 * in the compressed header NAXIS1,2 are changed, while their original values are placed into ZNAXIS1,2 
@@ -17,4 +23,6 @@ NB:
 > AH.replaceVal('NAXIS1',AH.getVal('ZNAXIS1'));  
 > AH.replaceVal('NAXIS2',AH.getVal('ZNAXIS2'));
 ```
+
+
 
