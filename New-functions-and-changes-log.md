@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jul 2025
 
+## Sasha Krassilchtchikov (2025 Jul 29)
+
+* __db.search.querySourcesByField__ - Given the sky field name(s), construct a query to search a source DB table on these fields with optional constraints on time (JD), mount, camera, subimage 
+
 ## Sasha Krassilchtchikov (2025 Jul 14)
 
 * __pipeline.last.insertDB.insertArchiveRawImages2DB__ - populate the raw_images table (a number of differences from populating proc/coadd)
