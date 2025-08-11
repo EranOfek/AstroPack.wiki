@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2025 Aug 11)
 
-* __ catsHTM.getExtCatData__ - given a source table as a DB query output, retrieve source data from external catalogs according to the MergedCat mask 
+* __catsHTM.getExtCatData__ - given a source table as a DB query output, retrieve source data from external catalogs according to the MergedCat mask 
 
 # Jul 2025
 
