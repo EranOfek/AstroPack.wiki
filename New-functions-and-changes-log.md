@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Aug 2025
 
+## Eran Ofek (2025 Aug 21)
+
+* __db.Db/addNewColumnsToExistingTable_ - Add new columns to existing table.
+
+
 ## Sasha Krassilchtchikov (2025 Aug 11)
 
 * __catsHTM.getExtCatData__ - given a source table as a DB query output, retrieve source data from external catalogs according to the MergedCat mask 
