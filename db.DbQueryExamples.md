@@ -145,12 +145,18 @@ end
 
 # A query from python:
 
-1. Install a package:
-`> pip install clickhouse-connect`
+1. Install a package:  
 
-2. Use a simple query python code:
+`> pip install clickhouse-connect`   
 
-`import clickhouse_connect`
-`client = clickhouse_connect.get_client(host='10.150.28.18', port=8123, username='last_user', password='XXXX')`
-`query_result = client.query('SELECT top 2 * FROM last.visit_images WHERE camnum == 1')`
-`print (query_result.result_set)`
+2. Use a simple query python code: 
+  
+`import clickhouse_connect `
+ 
+`client = clickhouse_connect.get_client(host='10.150.28.18', port=8123, username='last_user', password='XXXX')   `
+  
+`query_result = client.query('SELECT top 2 * FROM last.visit_images WHERE camnum == 1')   `
+ 
+`print (query_result.result_set) `
+ 
+
