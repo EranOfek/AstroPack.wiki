@@ -6,10 +6,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # Aug 2025
 
+## Sasha Krassilchtchikov (2025 Aug 26)
+
+* __MatchedSources.readDBqueryResult__ - sort the output table of a DB query by epochs and read it into a MatchedSources object 
+
 ## Eran Ofek (2025 Aug 21)
 
 * __db.Db/addNewColumnsToExistingTable__ - Add new columns to existing table.
-
 
 ## Sasha Krassilchtchikov (2025 Aug 11)
 
