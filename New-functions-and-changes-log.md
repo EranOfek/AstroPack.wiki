@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2025 Aug 21)
 
-* __db.Db/addNewColumnsToExistingTable__ - Add new columns to existing table.
+* __db.Db.addNewColumnsToExistingTable__ - Add new columns to existing table.
 
 ## Sasha Krassilchtchikov (2025 Aug 11)
 
