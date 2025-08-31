@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Aug 2025
 
+## Eran Ofek (2025 Aug 31)
+
+* __VO.TopCat__ - A new class for accessing TopCat via the TAP protocol using ADSQL.
+* __imUtil.frt.mex.radonCenterLine_mex__ - Calculate Radon transform through the image center (only) using mex.
+
 ## Sasha Krassilchtchikov (2025 Aug 26)
 
 * __MatchedSources.readDBqueryResult__ - sort the output table of a DB query by unique epochs (defined as image ids)  and read it into a MatchedSources object 
