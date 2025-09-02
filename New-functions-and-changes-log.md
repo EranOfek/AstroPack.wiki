@@ -4,6 +4,13 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Sep 2025
+
+## Eran Ofek (2025 Sep 2)
+
+* __plotWithDensityContours__ - Plot X–Y points, but switch to density contours in bins whose point count exceeds a threshold.
+
+
 # Aug 2025
 
 ## Eran Ofek (2025 Aug 31)
