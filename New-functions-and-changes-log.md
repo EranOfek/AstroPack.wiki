@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2025 Sep 2)
 
-* __plotWithDensityContours__ - Plot X–Y points, but switch to density contours in bins whose point count exceeds a threshold.
+* __plot.plotWithDensityContours__ - Plot X–Y points, but switch to density contours in bins whose point count exceeds a threshold.
 
 
 # Aug 2025
