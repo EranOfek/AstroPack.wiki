@@ -20,7 +20,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2025 Aug 26)
 
-* __MatchedSources.readDBqueryResult__ - sort the output table of a DB query by unique epochs (defined as image ids)  and read it into a MatchedSources object 
+* __MatchedSources.createFromDBqueryTable__ - sort the output table of a DB query by unique epochs (defined as image ids)  and read it into a MatchedSources object 
 
 ## Eran Ofek (2025 Aug 21)
 
