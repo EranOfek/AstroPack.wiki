@@ -9,6 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2025 Sep 2)
 
 * __plot.plotWithDensityContours__ - Plot X–Y points, but switch to density contours in bins whose point count exceeds a threshold.
+* __plot.plotSignedLogY__ - Plot logarithmic Y axis for both positive/negative values, by using two subplots.
+* __tools.math.stat.mex.median__ - Fast median function for arrays over a single dim.
 
 
 # Aug 2025
