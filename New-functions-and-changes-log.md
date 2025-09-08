@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __plot.plotSignedLogY__ - Plot logarithmic Y axis for both positive/negative values, by using two subplots.
 * __tools.math.stat.mex.median__ - Fast median function for arrays over a single dim.
 * __pipeline.last.pipes.ForcedPhotServer/selectRequest__ - Select entries from request_table using optional constraints.
-
+* __pipeline.last.pipes.ForcedPhotServer/selectObservations__ - Select entries from forcedphotsub_output using optional constraints.
 
 
 # Aug 2025
