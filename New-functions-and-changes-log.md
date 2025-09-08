@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2025
 
-## Eran Ofek (2025 Sep 2)
+## Eran Ofek (2025 Sep 8)
 
 * __plot.plotWithDensityContours__ - Plot X–Y points, but switch to density contours in bins whose point count exceeds a threshold.
 * __plot.plotSignedLogY__ - Plot logarithmic Y axis for both positive/negative values, by using two subplots.
