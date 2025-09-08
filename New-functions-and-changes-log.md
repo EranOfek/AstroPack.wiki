@@ -14,7 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.pipes.ForcedPhotServer/selectRequest__ - Select entries from request_table using optional constraints.
 * __pipeline.last.pipes.ForcedPhotServer/selectObservations__ - Select entries from forcedphotsub_output using optional constraints.
 * __VO.TNS.downloadAll__ - Download the TNS public objects CSV (ZIP), unzip, and read into a table.
-
+* __VO.TNS.queryTNS__ - Query TNS by object name OR position, with constraints.
 
 
 # Aug 2025
