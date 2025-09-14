@@ -6,6 +6,19 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2025
 
+## Eran Ofek (2025 Sep 14)
+
+* __tools.array.mex.conditionalReplace_ - (MEX) Conditional replace: Given M,A,B,V perform: M(A>B)=V; _Old version obsolete_
+* __tools.array.mex.diluteArray_MinMax__ - Fast mex function for dilute array like: Array(1:Step:end) and returning min and max. _Old version obsolete_
+* __tools.array.mex.diluteArray__ - Fast mex function for dilute array like: Array(1:Step:end). _Old version obsolete_
+* __tools.array.mex.bitsetFlag__ - Set bit val of selected elements in an array (Fast MEX function). _Old version obsolete_
+* __tools.array.mex.bitorArray__ - (MEX) Perform a bit-wise or operation along all elements in an array. _Old version obsolete_
+* __tools.array.mex.bitandArray__ - (MEX) Perform a bit-wise and operation along all elements in an array. _Old version obsolete_
+* __tools.array.mex.onesCondition__ - (MEX) Performs: Result = ones(size(MatR2), ClassImage); W_Max(MatR2>Radius2) = Val
+* __tools.math.stat.mex.medianMeanStd__ - Fast (mex) calculation of median, mean, and std.
+* __astroView astroView__ - Minimal DS9-style image viewer.
+
+
 ## Eran Ofek (2025 Sep 8)
 
 * __plot.plotWithDensityContours__ - Plot X–Y points, but switch to density contours in bins whose point count exceeds a threshold.
@@ -16,7 +29,6 @@ __Important__: When editing this page please follow the format used without chan
 * __VO.TNS.downloadAll__ - Download the TNS public objects CSV (ZIP), unzip, and read into a table.
 * __VO.TNS.queryTNS__ - Query TNS by object name OR position, with constraints.
 * __tools.table.reorderColumnsGUI__ - GUI for reorder and deleting columns in table.
-
 
 
 # Aug 2025
