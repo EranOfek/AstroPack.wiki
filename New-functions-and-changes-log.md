@@ -6,9 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2025
 
+## Eran Ofek (2025 Sep 16)
+
+* __telescope.obs.nearZenithFramFromMoon__ - Choose a point near zenith and far from the Moon (for focus).
+* __pipeline.last.pipes.PipelineDemon/isFileInList__ - Check if File name is contained within the object file names.
+
 ## Eran Ofek (2025 Sep 14)
 
-* __tools.array.mex.conditionalReplace_ - (MEX) Conditional replace: Given M,A,B,V perform: M(A>B)=V; _Old version obsolete_
+* __tools.array.mex.conditionalReplace__ - (MEX) Conditional replace: Given M,A,B,V perform: M(A>B)=V; _Old version obsolete_
 * __tools.array.mex.diluteArray_MinMax__ - Fast mex function for dilute array like: Array(1:Step:end) and returning min and max. _Old version obsolete_
 * __tools.array.mex.diluteArray__ - Fast mex function for dilute array like: Array(1:Step:end). _Old version obsolete_
 * __tools.array.mex.bitsetFlag__ - Set bit val of selected elements in an array (Fast MEX function). _Old version obsolete_
