@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2025 Sep 16)
 
-* __telescope.obs.nearZenithFramFromMoon__ - Choose a point near zenith and far from the Moon (for focus).
+* __telescope.obs.nearZenithFarFromMoon__ - Choose a point near zenith and far from the Moon (for focus).
 * __pipeline.last.pipes.PipelineDemon/isFileInList__ - Check if File name is contained within the object file names.
 
 ## Eran Ofek (2025 Sep 14)
