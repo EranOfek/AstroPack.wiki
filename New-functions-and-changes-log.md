@@ -10,6 +10,9 @@ __Important__: When editing this page please follow the format used without chan
 
 * __telescope.obs.nearZenithFarFromMoon__ - Choose a point near zenith and far from the Moon (for focus).
 * __pipeline.last.pipes.PipelineDemon/isFileInList__ - Check if File name is contained within the object file names.
+* __AstroFileName/isCompressed__ - Check if file name corresponds to compressed file.
+* __AstroFileName/isFileInList__ - Check if File name is contained within the object file names.
+
 
 ## Eran Ofek (2025 Sep 14)
 
