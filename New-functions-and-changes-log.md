@@ -12,6 +12,8 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.pipes.PipelineDemon/isFileInList__ - Check if File name is contained within the object file names.
 * __AstroFileName/isCompressed__ - Check if file name corresponds to compressed file.
 * __AstroFileName/isFileInList__ - Check if File name is contained within the object file names.
+* __AstroFileName/compress__ - Compress files in AstroFileName object and modify FileType accordingly.
+* __AstroFileName/uncompress__ - Uncompress files in AstroFileName object and modify FileType accordingly.
 
 
 ## Eran Ofek (2025 Sep 14)
