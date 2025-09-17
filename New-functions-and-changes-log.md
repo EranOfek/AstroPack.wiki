@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroFileName/isFileInList__ - Check if File name is contained within the object file names.
 * __AstroFileName/compress__ - Compress files in AstroFileName object and modify FileType accordingly.
 * __AstroFileName/uncompress__ - Uncompress files in AstroFileName object and modify FileType accordingly.
+* __astro.stars.wdMassRadius__ - Approximate WD mass-radius relation.
 
 
 ## Eran Ofek (2025 Sep 14)
