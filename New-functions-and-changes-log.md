@@ -19,6 +19,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2025 Sep 14)
 
+* __tools.math.stat.mex.median__ - Fast median function for arrays over a single dim.
 * __tools.array.mex.conditionalReplace__ - (MEX) Conditional replace: Given M,A,B,V perform: M(A>B)=V; _Old version obsolete_
 * __tools.array.mex.diluteArray_MinMax__ - Fast mex function for dilute array like: Array(1:Step:end) and returning min and max. _Old version obsolete_
 * __tools.array.mex.diluteArray__ - Fast mex function for dilute array like: Array(1:Step:end). _Old version obsolete_
@@ -34,7 +35,6 @@ __Important__: When editing this page please follow the format used without chan
 
 * __plot.plotWithDensityContours__ - Plot X–Y points, but switch to density contours in bins whose point count exceeds a threshold.
 * __plot.plotSignedLogY__ - Plot logarithmic Y axis for both positive/negative values, by using two subplots.
-* __tools.math.stat.mex.median__ - Fast median function for arrays over a single dim.
 * __pipeline.last.pipes.ForcedPhotServer/selectRequest__ - Select entries from request_table using optional constraints.
 * __pipeline.last.pipes.ForcedPhotServer/selectObservations__ - Select entries from forcedphotsub_output using optional constraints.
 * __VO.TNS.downloadAll__ - Download the TNS public objects CSV (ZIP), unzip, and read into a table.
