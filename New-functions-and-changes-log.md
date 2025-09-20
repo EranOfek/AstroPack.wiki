@@ -8,7 +8,9 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2025 Sep 20)
 
-* __tools.math.fun.mex.sincos__ - Calculate sin and cos simultaneously using a fast mex function
+* __tools.math.fun.mex.sincos__ - Calculate sin and cos simultaneously using a fast mex function.
+* __timeSeries.period.mex.powerspec_mex__ - Fast calculation of the power spectrum using MEX.
+* __timeSeries.period.mex.powerspecMatrix_mex__ - Fast calculation of the power spectrum for matrix, ignoring NaN, using MEX.
 
 
 ## Eran Ofek (2025 Sep 16)
