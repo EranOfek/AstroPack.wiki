@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2025
 
+## Eran Ofek (2025 Sep 20)
+
+* __tools.math.fun.mex.sincos__ - Calculate sin and cos simultaneously using a fast mex function
+
+
 ## Eran Ofek (2025 Sep 16)
 
 * __telescope.obs.nearZenithFarFromMoon__ - Choose a point near zenith and far from the Moon (for focus).
