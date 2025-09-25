@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2025
 
+## Eran Ofek (2025 Sep 25)
+
+* __imUtil.cut.mex.trimImage__ - Fast crop/trim of images or cube by CCDSEC, using MEX.
+
+
 ## Eran Ofek (2025 Sep 20)
 
 * __tools.math.fun.mex.sincos__ - Calculate sin and cos simultaneously using a fast mex function.
