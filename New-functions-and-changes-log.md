@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2025 Sep 25)
 
 * __imUtil.cut.mex.trimImage__ - Fast crop/trim of images or cube by CCDSEC, using MEX.
+* tools.array.cropMat - moved to obsolote package.
 
 
 ## Eran Ofek (2025 Sep 20)
