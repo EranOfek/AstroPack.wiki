@@ -11,7 +11,6 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.cut.mex.trimImage__ - Fast crop/trim of images or cube by CCDSEC, using MEX.
 * tools.array.cropMat - moved to obsolete package.
 * __tools.array.mex.countAboveVal__ - Count the number of elements in the array above some value (MEX).
-
 * __imUtil.quality.backgroundLevel__ - Check the quality of the image background to identify images with excessive number of high value pixels.
 
 ## Eran Ofek (2025 Sep 20)
