@@ -35,7 +35,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.array.mex.bitandArray__ - (MEX) Perform a bit-wise and operation along all elements in an array. _Old version obsolete_
 * __tools.array.mex.onesCondition__ - (MEX) Performs: Result = ones(size(MatR2), ClassImage); W_Max(MatR2>Radius2) = Val
 * __tools.math.stat.mex.medianMeanStd__ - Fast (mex) calculation of median, mean, and std.
-* __astroView astroView__ - Minimal DS9-style image viewer.
+* __astroView__ - Minimal DS9-style image viewer.
 
 
 ## Eran Ofek (2025 Sep 8)
