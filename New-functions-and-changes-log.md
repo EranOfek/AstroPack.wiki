@@ -11,8 +11,9 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.cut.mex.trimImage__ - Fast crop/trim of images or cube by CCDSEC, using MEX.
 * tools.array.cropMat - moved to obsolete package.
 * __tools.array.mex.countAboveVal__ - Count the number of elements in the array above some value (MEX).
-* __imUtil.quality.backgroundLevel__ - Check the quality of the image background to identify images with excessive number of high value pixels.
+* __imUtil.quality.backgroundLevel__ - Check the quality of the image background to identify images with an excessive number of high-value pixels.
 * __pipeline.last.path.pathProc__ - Get path to LAST proc data in local storage.
+* __pipeline.last.disp.ds9_nightFieldCrop__ - Find LAST images by date, field, crop, in local disk and display and load into DS9analysis.
 
 
 ## Eran Ofek (2025 Sep 20)
