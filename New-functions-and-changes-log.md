@@ -6,6 +6,15 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2025
 
+## Dana Kovaleva (2025 Sep 28)
+
+* __astro.transmission.airmassSMARTS__ - calculate airmasses for multiple atmospheric constituents
+* __astro.transmission.aerosolTransmission__ - aerosol transmission profile
+* __astro.transmission.ozoneTransmission__ - ozone transmission profile
+* __astro.transmission.rayleighTransmission__ - Rayleigh transmission profile
+* __telescope.Optics.qeLegendre__ - Legendre polynomial model for instrumental transmission
+* __telescope.Optics.qeSkewedGaussian__ - skewed Gaussian model for quantum efficiency 
+
 ## Eran Ofek (2025 Sep 25)
 
 * __imUtil.cut.mex.trimImage__ - Fast crop/trim of images or cube by CCDSEC, using MEX.
