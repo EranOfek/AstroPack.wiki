@@ -10,7 +10,7 @@
 In cases where input arguments with some default are required and/or key,val input arguments are needed, 
 we shall use the matlab "arguments" block, where keyword values are marked as "Args.":
 ```matlab
-function Result = Funname(Obj, Args)
+function Result = funname(Obj, Args)
 arguments
      Obj
      Args.Min = 1;
