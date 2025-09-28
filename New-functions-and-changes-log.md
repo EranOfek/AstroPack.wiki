@@ -14,6 +14,10 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.quality.backgroundLevel__ - Check the quality of the image background to identify images with an excessive number of high-value pixels.
 * __pipeline.last.path.pathProc__ - Get path to LAST proc data in local storage.
 * __pipeline.last.disp.ds9_nightFieldCrop__ - Find LAST images by date, field, crop, in local disk and display and load into DS9analysis.
+* __imUtil.quality.backgroundLevel__ - Check the quality of the image background to identify images with an excessive number of high-value pixels.
+* __imProc.quality.backgroundLevel__ - Check the quality of the image background to identify images with an excessive number of high-value pixels.
+* __imUtil.quality.histAnomaly__ - Search for anaomlies in image histogram.
+* __imProc.quality.histAnomaly__ - Search for anaomlies in image histogram.
 
 
 ## Eran Ofek (2025 Sep 20)
