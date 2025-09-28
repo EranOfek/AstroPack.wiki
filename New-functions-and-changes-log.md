@@ -28,6 +28,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.quality.histAnomaly__ - Search for anaomlies in image histogram.
 * __imProc.quality.histAnomaly__ - Search for anaomlies in image histogram.
 * __AstroImage/getFileNames__ - Get stored file names from AstroImage object.
+* __VO.TopCat.searchTapList__ - (Static) Search Tap URL by its name.
+
 
 ## Eran Ofek (2025 Sep 20)
 
