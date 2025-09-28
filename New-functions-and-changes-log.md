@@ -18,7 +18,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.quality.backgroundLevel__ - Check the quality of the image background to identify images with an excessive number of high-value pixels.
 * __imUtil.quality.histAnomaly__ - Search for anaomlies in image histogram.
 * __imProc.quality.histAnomaly__ - Search for anaomlies in image histogram.
-
+* __AstroImage/getFileNames__ - Get stored file names from AstroImage object.
 
 ## Eran Ofek (2025 Sep 20)
 
