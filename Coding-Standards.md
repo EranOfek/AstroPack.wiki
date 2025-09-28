@@ -1,10 +1,10 @@
 # File and directory names
 
-* Package names shall start with lowercase letters (e.g., +imProc). A few (old) exceptions exit (e.g., +VO).
-* Class names shall start with an uppercase letter (e.g., @AstroImage).
-* Function and methods names shell start with lowercase letter (e.g., flat).
-* Variable names shall start with an upper-case letter.
-* Property names in a class shall start with an upper-case letter.
+* __Package names__ shall start with lowercase letters (e.g., +imProc). A few (old) exceptions exit (e.g., +VO).
+* __Class names__ shall start with an uppercase letter (e.g., @AstroImage).
+* __Function and methods names__ shell start with lowercase letter (e.g., flat).
+* __Variable names__ shall start with an upper-case letter.
+* __Property names__ in a class shall start with an upper-case letter.
 
 # Input arguments
 In cases where input arguments with some default are required and/or key,val input arguments are needed, 
@@ -18,10 +18,39 @@ arguments
 end
 ```
 
+# Comments
+
+Be generous with comments in the code.
+
+# Help section
+
+The help section should have the following format (with the exact indentation):
+```
+% Primary meaningful description line
+% Input  : - Var description. If not trivial, provide information.
+%            Default is X.
+%          - Yet another argument.
+%            Default is X.
+%          * ...,key,val,...
+%            'Arg1' - Yet another argument. Default is X.
+% Output : - First output arg.
+%          - Second Output arg.
+% Author : Your Name (MMM YYYY)
+% <Compilation>: Optional
+% <Unknown Bugs>: Optional
+% <References>: Optional
+% Example: Url = VO.TopCat.searchTapList('SIMBAD TAP');
+```
+
 # UnitTest
 
 Each package/class should have a unitTest function. In the case of a class, this is a static function. 
 The purpose of the unitTest function is to enable testing of the functions in the class/package.
+
+# PrefTest
+
+Performance test file for the functions in the package.
+For example, if comparing mex vs. matlab, should return true if mex is faster than matlab.
 
 # Classes
 
