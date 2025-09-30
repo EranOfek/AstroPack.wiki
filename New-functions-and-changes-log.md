@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2025
 
+## Eran Ofek (2025 Sep 30)
+
+* __pipeline.generic.prePrep__ - pre-preparation of astronomical images (cast, quality checks).
+
+
+
 ## Dana Kovaleva (2025 Sep 28)
 
 * __astro.transmission.airmassSMARTS__ - calculate airmasses for multiple atmospheric constituents
