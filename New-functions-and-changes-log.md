@@ -11,6 +11,9 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.generic.prePrep__ - pre-preparation of astronomical images (cast, quality checks).
 * __imProc.header.fixJD__ - Update JD to contain mid-exposure and fix JD (i.e., if JD is round, then read from DATE-OBS).
 * __pipeline.generic.basicCalib__ - Basic calibration sub pipeline for dark, overscan, flat, fringing, and header JD fixing.
+* __tools.math.stat.mex.quantile1__ - Fast MEX quantile over all dimensions in the array, for a scalar quantile fraction.
+
+
 
 ## Dana Kovaleva (2025 Sep 28)
 
