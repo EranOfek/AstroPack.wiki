@@ -9,7 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2025 Sep 30)
 
 * __pipeline.generic.prePrep__ - pre-preparation of astronomical images (cast, quality checks).
-
+* __imProc.header.fixJD__ - Update JD to contain mid-exposure and fix JD (i.e., if JD is round, then read from DATE-OBS).
 
 
 ## Dana Kovaleva (2025 Sep 28)
