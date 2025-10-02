@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2025 Oct 2)
 
 * __lcUtil.zpFit__ - Perform and apply relative photometry to a MatchedSources object.
+* __pipeline.generic.proc2MatchedSources__ - Create a MatchedSources object from a set of AstroImage/AstroCatalog objects.
 
 
 # Sep 2025
