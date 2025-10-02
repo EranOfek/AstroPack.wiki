@@ -4,6 +4,13 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Oct 2025
+
+## Eran Ofek (2025 Oct 2)
+
+* __lcUtil.zpFit__ - Perform and apply relative photometry to a MatchedSources object.
+
+
 # Sep 2025
 
 ## Eran Ofek (2025 Sep 30)
