@@ -14,6 +14,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.mex.wmedian_mex__ - Weighted median MEX function.
 * __tools.math.stat.mex.wmedianStd_mex__ - Weighted median and weighted std MEX function.
 * __tools.math.stat.mex.wMeanStd_mex__ - Weighted mean, std, and error of the mean MEX function.
+* __tools.math.stat.mex.rstd_mex__ - Fast mex for robust std using 0.25-0.75 quantiles.
+
 
 
 # Sep 2025
