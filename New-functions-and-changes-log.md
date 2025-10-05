@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2025
 
-## Eran Ofek (2025 Oct 2)
+## Eran Ofek (2025 Oct 5)
 
 * __lcUtil.zpFit__ - Perform and apply relative photometry to a MatchedSources object.
 * __pipeline.generic.proc2MatchedSources__ - Create a MatchedSources object from a set of AstroImage/AstroCatalog objects.
@@ -17,6 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.mex.rstd_mex__ - Fast mex for robust std using 0.25-0.75 quantiles.
 * __timeSeries.period.mex.findLocalMax1__ - Find all local maxima above some threshold value (fast MEX).
 * __AstroZOGY/dSdF__ - Populate DSDF - the dS/dFn (Fr=1) derivative for ZOGY subtraction.
+* __AstroFileName.getFieldIDperVisit__ - (static) Recursively find all visit dir in the path and return the FieldID of each visit.
 
 # Sep 2025
 
