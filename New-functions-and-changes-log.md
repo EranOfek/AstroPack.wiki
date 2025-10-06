@@ -18,6 +18,9 @@ __Important__: When editing this page please follow the format used without chan
 * __timeSeries.period.mex.findLocalMax1__ - Find all local maxima above some threshold value (fast MEX).
 * __AstroZOGY/dSdF__ - Populate DSDF - the dS/dFn (Fr=1) derivative for ZOGY subtraction.
 * __AstroFileName.getFieldIDperVisit__ - (static) Recursively find all visit dir in the path and return the FieldID of each visit.
+* __AstroDiff/overlapArea__ - Calculate the overlap area and corners between New and Ref images after registration.
+* __imUtil.mask.rectangularMaskCorners__ - Return the four corners of a single-filled rectangular region og true in a logical matrix.
+* __imUtil.mask.mex.rectangularMaskCorners_mex__ - (MEX) Return the four corners of a single-filled rectangular region og true in a logical matrix.
 
 # Sep 2025
 
