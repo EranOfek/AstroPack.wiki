@@ -21,6 +21,8 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroDiff/overlapArea__ - Calculate the overlap area and corners between New and Ref images after registration.
 * __imUtil.mask.rectangularMaskCorners__ - Return the four corners of a single-filled rectangular region og true in a logical matrix.
 * __imUtil.mask.mex.rectangularMaskCorners_mex__ - (MEX) Return the four corners of a single-filled rectangular region og true in a logical matrix.
+* __imUtil.patternMatch.distAngPairs_mex__ - (MEX) Find distance and angle between pairs of sources.
+
 
 # Sep 2025
 
