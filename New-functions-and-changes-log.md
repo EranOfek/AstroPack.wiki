@@ -24,6 +24,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.patternMatch.distAngPairs_mex__ - (MEX) Find distance and angle between pairs of sources.
 * __imUtil.patternMatch.perfTest__ - In several places perf tests and unit tests were added\.
 * __cdhome__ - cd to home directory.
+* __tools.math.fit.lsqNonLinWithFixed__ - lsqNonLinWithFixed - Fit a non-linear model while holding a subset of params fixed.
+
 
 
 # Sep 2025
