@@ -23,7 +23,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.mask.mex.rectangularMaskCorners_mex__ - (MEX) Return the four corners of a single-filled rectangular region og true in a logical matrix.
 * __imUtil.patternMatch.distAngPairs_mex__ - (MEX) Find distance and angle between pairs of sources.
 * __imUtil.patternMatch.perfTest__ - In several places perf tests and unit tests were added\.
-
+* __cdhome__ - cd to home directory.
 
 
 # Sep 2025
