@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2025
 
-## Eran Ofek (2025 Oct 8)
+## Eran Ofek (2025 Oct 9)
 
 * __lcUtil.zpFit__ - Perform and apply relative photometry to a MatchedSources object.
 * __pipeline.generic.proc2MatchedSources__ - Create a MatchedSources object from a set of AstroImage/AstroCatalog objects.
@@ -27,7 +27,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.fit.lsqNonLinWithFixed__ - lsqNonLinWithFixed - Fit a non-linear model while holding a subset of params fixed.
 * __AstroDiff/checkSubAssymetry__ - Check that the number of positive and negative pixels, in the difference image, are consistent with each other.
 * __imProc.match.matchReturnIndicesMulti__ - Match two catalogs in AstroCatalog objects, and for each source in Obj2, return all the matched sources in Obj1.
-
+* __imProc.match.matchMulti_catsHTM__ - Match an AstroCatalog object with catsHTM catalog and return (all) multiple matches.
 
 
 # Sep 2025
