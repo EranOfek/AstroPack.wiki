@@ -26,6 +26,7 @@ __Important__: When editing this page please follow the format used without chan
 * __cdhome__ - cd to home directory.
 * __tools.math.fit.lsqNonLinWithFixed__ - lsqNonLinWithFixed - Fit a non-linear model while holding a subset of params fixed.
 * __AstroDiff/checkSubAssymetry__ - Check that the number of positive and negative pixels, in the difference image, are consistent with each other.
+* __imProc.match.matchReturnIndicesMulti__ - Match two catalogs in AstroCatalog objects, and for each source in Obj2, return all the matched sources in Obj1.
 
 
 
