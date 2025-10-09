@@ -29,6 +29,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.match.matchReturnIndicesMulti__ - Match two catalogs in AstroCatalog objects, and for each source in Obj2, return all the matched sources in Obj1.
 * __imProc.match.matchMulti_catsHTM__ - Match an AstroCatalog object with catsHTM catalog and return (all) multiple matches.
 * __timeSeries.period.periodScargleNL__ - Vectorized Lomb–Scargle periodogram (no loops).
+* __timeSeries.period.mex.periodScargle_mex__ - (MEX) Lomb-Scargle periodogram.
 
 # Sep 2025
 
