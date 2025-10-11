@@ -33,6 +33,10 @@ __Important__: When editing this page please follow the format used without chan
 * tools.interp.interp_diff - x50 faster version of Bedssel interpolation.
 * __imUtil.sources.mex.aperPhotBackXY_mex__ - (MEX) Given a cube in which each stamp ccontains centered source, perform aperture phot and back estimation around specified XY position.
 * __imUtil.sources.mex.aperPhotBack_mex__ - (MEX) Given a cube in which each stamp ccontains centered source, perform aperture phot and back estimation around stamp center.
+* __tools.math.geometry.mex.smallestRadiusBoundingCircle__ - Fast MEX for calculating smallest radius bounding circle in 2D geometry.
+* tools.math.geometry.boundingCircle - added interface to the mex version.
+* __celestial.coo.mex.boundingCircleSpherical_mex__ - Fast MEX for smallest bounding spherical circle (cap) via Welzl algorithm
+* celestial.coo.boundingCircle - added interface to the mex version.
 
 
 # Sep 2025
