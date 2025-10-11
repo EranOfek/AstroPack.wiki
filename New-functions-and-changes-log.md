@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2025
 
-## Eran Ofek (2025 Oct 9)
+## Eran Ofek (2025 Oct 11)
 
 * __lcUtil.zpFit__ - Perform and apply relative photometry to a MatchedSources object.
 * __pipeline.generic.proc2MatchedSources__ - Create a MatchedSources object from a set of AstroImage/AstroCatalog objects.
@@ -30,6 +30,10 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.match.matchMulti_catsHTM__ - Match an AstroCatalog object with catsHTM catalog and return (all) multiple matches.
 * __timeSeries.period.periodScargleNL__ - Vectorized Lomb–Scargle periodogram (no loops).
 * __timeSeries.period.mex.periodScargle_mex__ - (MEX) Lomb-Scargle periodogram.
+* tools.interp.interp_diff - x50 faster version of Bedssel interpolation.
+* __imUtil.sources.mex.aperPhotBackXY_mex__ - (MEX) Given a cube in which each stamp ccontains centered source, perform aperture phot and back estimation around specified XY position.
+* __imUtil.sources.mex.aperPhotBack_mex__ - (MEX) Given a cube in which each stamp ccontains centered source, perform aperture phot and back estimation around stamp center.
+
 
 # Sep 2025
 
