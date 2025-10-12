@@ -38,6 +38,8 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.coo.mex.boundingCircleSpherical_mex__ - Fast MEX for smallest bounding spherical circle (cap) via Welzl algorithm
 * celestial.coo.boundingCircle - added interface to the mex version.
 * __imProc.match.matchStars__ - Match input catalog in AstroCatalog/AstroImage/AstroZOGY object to known stars and add information to catalogs.
+* __pipeline.last.quality.pointingRMS__ - Estimate the pointing accuracy of LAST using information in the DB.
+
 
 # Sep 2025
 
