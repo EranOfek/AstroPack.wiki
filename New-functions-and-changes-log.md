@@ -39,7 +39,7 @@ __Important__: When editing this page please follow the format used without chan
 * celestial.coo.boundingCircle - added interface to the mex version.
 * __imProc.match.matchStars__ - Match input catalog in AstroCatalog/AstroImage/AstroZOGY object to known stars and add information to catalogs.
 * __pipeline.last.quality.pointingRMS__ - Estimate the pointing accuracy of LAST using information in the DB.
-
+* __io.files.saveAsync__ - Asynchronous save to MAT-file (returns prompt immediately).
 
 # Sep 2025
 
