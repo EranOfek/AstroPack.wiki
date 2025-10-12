@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2025
 
-## Eran Ofek (2025 Oct 11)
+## Eran Ofek (2025 Oct 12)
 
 * __lcUtil.zpFit__ - Perform and apply relative photometry to a MatchedSources object.
 * __pipeline.generic.proc2MatchedSources__ - Create a MatchedSources object from a set of AstroImage/AstroCatalog objects.
@@ -37,7 +37,7 @@ __Important__: When editing this page please follow the format used without chan
 * tools.math.geometry.boundingCircle - added interface to the mex version.
 * __celestial.coo.mex.boundingCircleSpherical_mex__ - Fast MEX for smallest bounding spherical circle (cap) via Welzl algorithm
 * celestial.coo.boundingCircle - added interface to the mex version.
-
+* __imProc.match.matchStars__ - Match input catalog in AstroCatalog/AstroImage/AstroZOGY object to known stars and add information to catalogs.
 
 # Sep 2025
 
