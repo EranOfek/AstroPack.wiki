@@ -58,9 +58,9 @@ ds9.delete_region
 
 ```
 ds9.match_wcs
->> ds9.blink 
-To stop blink mode - execute: ds9.single
->> ds9.single
+ds9.blink 
+%To stop blink mode - execute: ds9.single
+ds9.single
 ```
 
 <h3>Forced photometry</h3>
