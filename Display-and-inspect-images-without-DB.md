@@ -36,6 +36,10 @@ Or in order to get the JD of all the images:
 JD=D9.Images.julday
 ```
 
+You can also excess additional information (by click or by coordinates) using functions like:
+_D9.getMask_, _D9.getBack_, _D9.getXY_, _D9.imexam_, _D9.moments_, etc.
+
+
 <h3>Mark specific coordinates</h3>
 
 To mark specific known coordinates
