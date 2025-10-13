@@ -95,7 +95,8 @@
    * [Image subtraction and transient detection]
    * [Asteroids ephemeris and matching to sources](https://github.com/EranOfek/AstroPack/wiki/MinorPlanetsEphemerisAndMatch)
    * [Quering an AstroDb database](https://github.com/EranOfek/AstroPack/wiki/AstroDbQueries)
-  
+   * [Display and inspect images without DB](https://github.com/EranOfek/AstroPack/wiki/Display-and-inspect-images-without-DB)
+
 # Celestial coordinates and mechanics
 
    * [The celestial package - coordinates and epehemerides]
