@@ -41,7 +41,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.quality.pointingRMS__ - Estimate the pointing accuracy of LAST using information in the DB.
 * __io.files.saveAsync__ - Asynchronous save to MAT-file (returns prompt immediately).
 * __imProc.io.saveProductImage__ - Save products in AstroImage object.
-
+* __imUtil.cut.subImageFun__ - subImageFun  Apply a reducer over S-sized blocks of X (N-D), return block grid and XY positions.
 
 
 # Sep 2025
