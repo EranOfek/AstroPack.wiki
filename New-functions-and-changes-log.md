@@ -42,6 +42,7 @@ __Important__: When editing this page please follow the format used without chan
 * __io.files.saveAsync__ - Asynchronous save to MAT-file (returns prompt immediately).
 * __imProc.io.saveProductImage__ - Save products in AstroImage object.
 * __imUtil.cut.subImageFun__ - subImageFun  Apply a reducer over S-sized blocks of X (N-D), return block grid and XY positions.
+* __imUtil.background.backgroundVarScalar__ - Calculate the background and variance (scalars) of an image.
 
 
 # Sep 2025
