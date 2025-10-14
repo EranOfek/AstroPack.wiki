@@ -43,6 +43,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.io.saveProductImage__ - Save products in AstroImage object.
 * __imUtil.cut.subImageFun__ - subImageFun  Apply a reducer over S-sized blocks of X (N-D), return block grid and XY positions.
 * __imUtil.background.backgroundVarScalar__ - Calculate the background and variance (scalars) of an image.
+* __imUtil.background.backgroundVar__ - Estimate the background and variance (image or scalar) of an image.
 
 
 # Sep 2025
