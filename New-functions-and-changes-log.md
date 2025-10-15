@@ -6,7 +6,16 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2025
 
-## Eran Ofek (2025 Oct 14)
+## Eran Ofek (2025 Oct 15)
+
+* __imUtil.cut.subImageFun__ - subImageFun  Apply a reducer over S-sized blocks of X (N-D), return block grid and XY positions.
+* __imUtil.background.backgroundVarScalar__ - Calculate the background and variance (scalars) of an image.
+* __imUtil.background.backgroundVar__ - Estimate the background and variance (image or scalar) of an image.
+* __imProc.background.backVar__ - Measure background and variance and store in AstroImage object.
+* AstroZOGY/subtractionScorr - Adding systematic noise term option to the Scorr + some minor fixes.
+
+
+## Eran Ofek (2025 Oct 13)
 
 * __lcUtil.zpFit__ - Perform and apply relative photometry to a MatchedSources object.
 * __pipeline.generic.proc2MatchedSources__ - Create a MatchedSources object from a set of AstroImage/AstroCatalog objects.
@@ -41,10 +50,6 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.quality.pointingRMS__ - Estimate the pointing accuracy of LAST using information in the DB.
 * __io.files.saveAsync__ - Asynchronous save to MAT-file (returns prompt immediately).
 * __imProc.io.saveProductImage__ - Save products in AstroImage object.
-* __imUtil.cut.subImageFun__ - subImageFun  Apply a reducer over S-sized blocks of X (N-D), return block grid and XY positions.
-* __imUtil.background.backgroundVarScalar__ - Calculate the background and variance (scalars) of an image.
-* __imUtil.background.backgroundVar__ - Estimate the background and variance (image or scalar) of an image.
-* __imProc.background.backVar__ - Measure background and variance and store in AstroImage object.
 
 
 # Sep 2025
