@@ -6,13 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2025
 
-## Eran Ofek (2025 Oct 15)
+## Eran Ofek (2025 Oct 16)
 
 * __imUtil.cut.subImageFun__ - subImageFun  Apply a reducer over S-sized blocks of X (N-D), return block grid and XY positions.
 * __imUtil.background.backgroundVarScalar__ - Calculate the background and variance (scalars) of an image.
 * __imUtil.background.backgroundVar__ - Estimate the background and variance (image or scalar) of an image.
 * __imProc.background.backVar__ - Measure background and variance and store in AstroImage object.
 * AstroZOGY/subtractionScorr - Adding systematic noise term option to the Scorr + some minor fixes.
+* __telescope.Scheduler.obsArcLength__ - (Static) Calculate the observability arc-length given Dec, Lat and Az/Alt constraints.
 
 
 ## Eran Ofek (2025 Oct 13)
