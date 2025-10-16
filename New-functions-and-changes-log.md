@@ -14,6 +14,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.background.backVar__ - Measure background and variance and store in AstroImage object.
 * AstroZOGY/subtractionScorr - Adding systematic noise term option to the Scorr + some minor fixes.
 * __telescope.Scheduler.obsArcLength__ - (Static) Calculate the observability arc-length given Dec, Lat and Az/Alt constraints.
+* __telescope.Scheduler/getObsArcLength__ - Calculate the observability arc-length given Dec, Lat and Az/Alt constraints.
+
 
 
 ## Eran Ofek (2025 Oct 13)
