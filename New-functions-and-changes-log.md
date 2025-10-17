@@ -17,6 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __telescope.Scheduler/getObsArcLength__ - Calculate the observability arc-length given Dec, Lat and Az/Alt constraints.
 * __telescope.Scheduler/setMinMaxHA1__ - Set the MinHA1 and MaxH1 columns.
 * __telescope.Scheduler/weightDist__ - Weight targets by distance from a given position (RA, Dec).
+* __telescope.Scheduler/getPrevTarget__ - Get previously observed target for a given monut.
 
 
 ## Eran Ofek (2025 Oct 13)
