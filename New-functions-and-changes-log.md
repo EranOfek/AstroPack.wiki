@@ -18,6 +18,8 @@ __Important__: When editing this page please follow the format used without chan
 * __telescope.Scheduler/setMinMaxHA1__ - Set the MinHA1 and MaxH1 columns.
 * __telescope.Scheduler/weightDist__ - Weight targets by distance from a given position (RA, Dec).
 * __telescope.Scheduler/getPrevTarget__ - Get previously observed target for a given monut.
+* __convert.pressure__ - (Static) Convert pressure units.
+* __celestial.convert.refraction_coo__ - Convert airless RA, Dec to refracted RA, Dec in reference to a reference atmosphere.
 
 
 ## Eran Ofek (2025 Oct 13)
