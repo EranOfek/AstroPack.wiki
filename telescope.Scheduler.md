@@ -242,7 +242,7 @@ Ind=S.coneSearch('10:10:10','-20:10:30',1e4)
 
 Looking fir field IDs that covers a specific coordinate:
 ```matlab
-find(S.cooInField(352.59,1.88))
+[~,FieldName]=S.cooInField(109.143,+38.352)
 ```
 
 Looking for field IDs that cover specific healpix pixels:
