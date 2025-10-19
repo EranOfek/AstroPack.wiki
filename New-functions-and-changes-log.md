@@ -24,7 +24,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2025 Oct 13)
 
-* __lcUtil.zpFit__ - Perform and apply relative photometry to a MatchedSources object.
+* __lcUtil.relZPfit__ - Perform and apply relative photometry to a MatchedSources object.
 * __pipeline.generic.proc2MatchedSources__ - Create a MatchedSources object from a set of AstroImage/AstroCatalog objects.
 * tools.math.stat.wmedian - big fixes.
 * __tools.math.stat.mex.wmedian_mex__ - Weighted median MEX function.
