@@ -8,6 +8,10 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2025 Oct 19)
 * __celestial.search.isInsideEllipse__ - Check if list of coordinates [RA, Dec] are within any of a set of sky ellipses defined by [CatRA, CatDec, CatPA, CatA, CatE].
+* __celestial.coo.mex.cosined2coo__ - Fast mex for cosine direction to coordinates.
+* celestial.coo.cosined2coo - UseMex argument added. Default is true.
+
+
 
 
 ## Eran Ofek (2025 Oct 16)
