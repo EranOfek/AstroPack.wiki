@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2025
 
+## Eran Ofek (2025 Oct 19)
+* __celestial.search.isInsideEllipse__ - Check if list of coordinates [RA, Dec] are within any of a set of sky ellipses defined by [CatRA, CatDec, CatPA, CatA, CatE].
+
+
 ## Eran Ofek (2025 Oct 16)
 
 * __imUtil.cut.subImageFun__ - subImageFun  Apply a reducer over S-sized blocks of X (N-D), return block grid and XY positions.
