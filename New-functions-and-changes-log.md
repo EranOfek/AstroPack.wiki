@@ -10,7 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.search.isInsideEllipse__ - Check if list of coordinates [RA, Dec] are within any of a set of sky ellipses defined by [CatRA, CatDec, CatPA, CatA, CatE].
 * __celestial.coo.mex.cosined2coo__ - Fast mex for cosine direction to coordinates.
 * celestial.coo.cosined2coo - UseMex argument added. Default is true.
-
+* __imProc.match.match_catsHTM_multi__ - Match an AstroCatalog (in AstroImage) with multiple catsHTM catalogs with flexible criteria and add information to the catalog.
 
 
 
