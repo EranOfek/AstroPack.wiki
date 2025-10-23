@@ -11,7 +11,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.coo.mex.cosined2coo__ - Fast mex for cosine direction to coordinates.
 * celestial.coo.cosined2coo - UseMex argument added. Default is true.
 * __imProc.match.match_catsHTM_multi__ - Match an AstroCatalog (in AstroImage) with multiple catsHTM catalogs with flexible criteria and add information to the catalog.
-
+* __imProc.match.matchExternal__ - Match sources in AstroImage-like objects to a suite of external catalogs.
 
 
 ## Eran Ofek (2025 Oct 16)
