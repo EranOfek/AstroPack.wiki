@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2025
 
+## Dana Kovaleva (2025 Oct 26)
+
+* __tools.math.fun.CompositeFun__ - composite function class 
+
 ## Eran Ofek (2025 Oct 19)
 * __celestial.search.isInsideEllipse__ - Check if list of coordinates [RA, Dec] are within any of a set of sky ellipses defined by [CatRA, CatDec, CatPA, CatA, CatE].
 * __celestial.coo.mex.cosined2coo__ - Fast mex for cosine direction to coordinates.
@@ -28,7 +32,6 @@ __Important__: When editing this page please follow the format used without chan
 * __telescope.Scheduler/getPrevTarget__ - Get previously observed target for a given monut.
 * __convert.pressure__ - (Static) Convert pressure units.
 * __celestial.convert.refraction_coo__ - Convert airless RA, Dec to refracted RA, Dec in reference to a reference atmosphere.
-
 
 ## Eran Ofek (2025 Oct 13)
 
@@ -66,7 +69,6 @@ __Important__: When editing this page please follow the format used without chan
 * __io.files.saveAsync__ - Asynchronous save to MAT-file (returns prompt immediately).
 * __imProc.io.saveProductImage__ - Save products in AstroImage object.
 
-
 # Sep 2025
 
 ## Eran Ofek (2025 Sep 30)
@@ -75,8 +77,6 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.header.fixJD__ - Update JD to contain mid-exposure and fix JD (i.e., if JD is round, then read from DATE-OBS).
 * __pipeline.generic.basicCalib__ - Basic calibration sub pipeline for dark, overscan, flat, fringing, and header JD fixing.
 * __tools.math.stat.mex.quantile1__ - Fast MEX quantile over all dimensions in the array, for a scalar quantile fraction.
-
-
 
 ## Dana Kovaleva (2025 Sep 28)
 
