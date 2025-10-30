@@ -17,6 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.match.match_catsHTM_multi__ - Match an AstroCatalog (in AstroImage) with multiple catsHTM catalogs with flexible criteria and add information to the catalog.
 * __imProc.match.matchExternal__ - Match sources in AstroImage-like objects to a suite of external catalogs.
 * __tools.math.stat.binomial_ci__ - Exact Clopper-Pearson confidence interval for binomial probability.
+* __pipeline.last.quality.telescopeAlignmentStatus__ - Measure LAST telescope relative position (alignment) using the DB.
 
 ## Eran Ofek (2025 Oct 16)
 
