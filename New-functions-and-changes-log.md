@@ -4,6 +4,14 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Nov 2025
+
+## Eran Ofek (2025 Nov 5)
+
+* __imProc.astrometry.prepArgsForAstrometry__ - Preparing Args for astrometry - this function is a common block of both astrometryRefine and astrometryCore.
+* improc.astrometry - astrometryCore and astrometryRefine now returns exactly the same structure array, with a new field indicating the solver.
+
+
 # Oct 2025
 
 ## Dana Kovaleva (2025 Oct 26)
