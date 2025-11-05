@@ -11,6 +11,9 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.astrometry.prepArgsForAstrometry__ - Preparing Args for astrometry - this function is a common block of both astrometryRefine and astrometryCore.
 * improc.astrometry - astrometryCore and astrometryRefine now returns exactly the same structure array, with a new field indicating the solver.
 * __imProc.astrometry.astrometrySameImage__ - Run astrometryCore/astrometryRefine on a set of images with similar pointing (few arcsec).
+* __VO.Swift.swiftXRT_obs_API__ - Search for Swift XRT observations around a position (VO Cone) using the VO API.
+* __VO.Swift.swiftXRT_obs__ - Search for Swift XRT observations around a position using the VO API or TAP service.
+
 
 
 # Oct 2025
