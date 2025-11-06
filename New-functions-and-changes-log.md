@@ -13,6 +13,9 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.astrometry.astrometrySameImage__ - Run astrometryCore/astrometryRefine on a set of images with similar pointing (few arcsec).
 * __VO.Swift.swiftXRT_obs_API__ - Search for Swift XRT observations around a position (VO Cone) using the VO API.
 * __VO.Swift.swiftXRT_obs__ - Search for Swift XRT observations around a position using the VO API or TAP service.
+* __imProc.astrometry.defResultFit__ - Define and allocate memory for ResultFit structure array used by astrometry solvers.
+
+
 
 ## Dana Kovaleva (2025 Nov 3)
 
