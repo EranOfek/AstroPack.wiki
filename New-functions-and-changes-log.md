@@ -14,6 +14,10 @@ __Important__: When editing this page please follow the format used without chan
 * __VO.Swift.swiftXRT_obs_API__ - Search for Swift XRT observations around a position (VO Cone) using the VO API.
 * __VO.Swift.swiftXRT_obs__ - Search for Swift XRT observations around a position using the VO API or TAP service.
 
+## Dana Kovaleva (2025 Nov 3)
+
+ __telescope.detector.qeLegendre__ - Legendre polynomial model for instrumental transmission
+ __telescope.detector.qeSkewedGaussian__ - skewed Gaussian model for quantum efficiency 
 
 
 # Oct 2025
