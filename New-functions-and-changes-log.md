@@ -16,8 +16,13 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Dana Kovaleva (2025 Nov 3)
 
-* telescope.detector.qeLegendre - Legendre polynomial model for instrumental transmission
-* __telescope.detector.qeSkewedGaussian__ - skewed Gaussian model for quantum efficiency 
+* telescope.detector.qeLegendreLAST - Legendre polynomial model for LAST detector transmission profile
+* telescope.detector.qeSkewedGaussianLAST - skewed Gaussian model for LAST detector quantum efficiency
+* __astro.transmission.waterTransmission__ - water vapor transmission profile 
+* __astro.transmission.umgTransmission__ - USSA gases transmission profile  
+* __astro.transmission.correctorTransmission__ - transmission profile for LAST corrector
+* __astro.transmission.mirrorTransmission__ - transmission profile for LAST mirror
+* __astro.transmission.loadAbsorptionInterpolants__ - uploader for pre-computed interpolants for molecular absorption profiles (21 species)  
 
 
 # Oct 2025
