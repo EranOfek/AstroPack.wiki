@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __VO.Swift.swiftXRT_obs_API__ - Search for Swift XRT observations around a position (VO Cone) using the VO API.
 * __VO.Swift.swiftXRT_obs__ - Search for Swift XRT observations around a position using the VO API or TAP service.
 * __imProc.astrometry.defResultFit__ - Define and allocate memory for ResultFit structure array used by astrometry solvers.
+* __VO.Swift.swiftXRT_wget__ - Search Swift/XRT observations by coordinates and wget the obsid files.
 
 
 
