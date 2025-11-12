@@ -17,7 +17,8 @@ __Important__: When editing this page please follow the format used without chan
 * __VO.Swift.swiftXRT_obs__ - Search for Swift XRT observations around a position using the VO API or TAP service.
 * __imProc.astrometry.defResultFit__ - Define and allocate memory for ResultFit structure array used by astrometry solvers.
 * __VO.Swift.swiftXRT_wget__ - Search Swift/XRT observations by coordinates and wget the obsid files.
-
+* __imUtil.astrometry.cdmatrix2rotScale__ - Given a WCS CD matrix, return the PA, scale, and handness.
+* __pipeline.last.quality.cameraRotationStatus__ - Summarize the LAST camera on sky rotations as measured from DB information.
 
 
 ## Dana Kovaleva (2025 Nov 3)
