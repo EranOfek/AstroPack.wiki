@@ -8,6 +8,12 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2025 Nov 13)
 
+* __astro.grb.dopplerFactor__ - Calculate the Doppler factor.
+
+
+
+## Eran Ofek (2025 Nov 12)
+
 * __imProc.astrometry.astrometrySingleImage__ - Run astrometryCore/astrometryRefine on a single image.
 * __imProc.astrometry.remapWCS__ - Remap WCS from one CCDSEC to another CCDSEC in the "same image".
 * __imProc.astrometry.prepArgsForAstrometry__ - Preparing Args for astrometry - this function is a common block of both astrometryRefine and astrometryCore.
