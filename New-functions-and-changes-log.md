@@ -6,8 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2025
 
-## Eran Ofek (2025 Nov 5)
+## Eran Ofek (2025 Nov 13)
 
+* __imProc.astrometry.astrometrySingleImage__ - Run astrometryCore/astrometryRefine on a single image.
+* __imProc.astrometry.remapWCS__ - Remap WCS from one CCDSEC to another CCDSEC in the "same image".
 * __imProc.astrometry.prepArgsForAstrometry__ - Preparing Args for astrometry - this function is a common block of both astrometryRefine and astrometryCore.
 * improc.astrometry - astrometryCore and astrometryRefine now returns exactly the same structure array, with a new field indicating the solver.
 * __imProc.astrometry.astrometrySameImage__ - Run astrometryCore/astrometryRefine on a set of images with similar pointing (few arcsec).
