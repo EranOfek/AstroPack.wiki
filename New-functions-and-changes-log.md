@@ -19,6 +19,10 @@ __Important__: When editing this page please follow the format used without chan
 * __VO.Swift.swiftXRT_wget__ - Search Swift/XRT observations by coordinates and wget the obsid files.
 * __imUtil.astrometry.cdmatrix2rotScale__ - Given a WCS CD matrix, return the PA, scale, and handness.
 * __pipeline.last.quality.cameraRotationStatus__ - Summarize the LAST camera on sky rotations as measured from DB information.
+* __celestial.polarAlign.trackingErrorRates__ - Calculate an equatorial mount tracking errors as a fun of HA and Dec.
+* __celestial.polarAlign.polarAlign_fitDrift__ - Fit polar align axis shift to tracking errors (drift method).
+* __pipeline.last.quality.polarAlignStatus__ - Fit polar alignment shift to drift data collected during LAST visits.
+
 
 
 ## Dana Kovaleva (2025 Nov 3)
