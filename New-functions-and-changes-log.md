@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __astro.grb.dopplerFactor__ - Calculate the Doppler factor.
 * __imProc.io.saveProductMatchedSources__ - Save MergedMat products from a MatchedSources object.
+* Installer - add Swift/XRT caldb to config file and add treatment for tar.Z files.
 
 
 ## Eran Ofek (2025 Nov 12)
