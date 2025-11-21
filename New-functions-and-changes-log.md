@@ -13,7 +13,13 @@ __Important__: When editing this page please follow the format used without chan
 * Installer - add Swift/XRT caldb to config file and add treatment for tar.Z files.
 * __imUtil.kernel2.king__ - create a matrix or a cube of 2D normalized King functions.
 * __timeSeries.timeDelay.covMatrix_nonEvenlySpaced_PS__ - Calculate the cov matrix of a non-evenly time series with a power-law power spectrum.
+* __imProc.sources.subtractSources__ - Subtract a list of sources with a PSF from an image in AstroImage [not tested].
 
+## Eran Ofek (2025 Nov 13)
+
+* __imProc.astrometry.astrometrySingleImage__ - Run astrometryCore/astrometryRefine on a single image.
+* __imProc.astrometry.remapWCS__ - Remap WCS from one CCDSEC to another CCDSEC in the "same image".
+* __imProc.astrometry.defResultFit__ - Define and allocate memory for ResultFit structure array used by astrometry solvers. [CONSIDER MAKE A CLASS].
 
 
 ## Eran Ofek (2025 Nov 12)
