@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __timeSeries.timeDelay.covMatrix_nonEvenlySpaced_PS__ - Calculate the cov matrix of a non-evenly time series with a power-law power spectrum.
 * __imProc.sources.subtractSources__ - Subtract a list of sources with a PSF from an image in AstroImage.
 * __imUtil.trans.shift_interp__ - Stamps/images linear shift using griddedInterpolant.
+* __tools.math.filter.infoOverlapFilters__ - Calculate the information-content overlap between two weighned templates under H0.
 
 
 ## Eran Ofek (2025 Nov 13)
