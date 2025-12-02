@@ -4,6 +4,14 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Dec 2025
+
+## Eran Ofek (2025 Dec 2)
+
+* __imProc.sources.aperPhot__ - Perform aperture photometry on a predefined list of positions.
+
+
+
 # Nov 2025
 
 ## Eran Ofek (2025 Nov 24)
