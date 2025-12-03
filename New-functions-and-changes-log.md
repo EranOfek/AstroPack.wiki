@@ -9,7 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2025 Dec 2)
 
 * __imProc.sources.aperPhot__ - Perform aperture photometry on a predefined list of positions.
-
+* __imProc.image.xcorrWithPSF__ - Cross-correlate an image in AstroImage object with its PSF.
+* __imProc.image.subBackDivideStd__ - Subtract the background and divide the image by its Std.
 
 
 # Nov 2025
