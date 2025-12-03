@@ -15,12 +15,12 @@ __Important__: When editing this page please follow the format used without chan
 # Nov 2025
 
 ## Dana Kovaleva (2025 Nov 27)
-* __imUtil.calib.transmissionModel__  - builds composite transmission model of the provided transmission functions via CompositeFun class
-* __imUtil.calib.transmissionCostFun__ - calculates cost function measuring the difference between transmitted synthetic fluxes and observed fluxes
-* __imUtil.calib.transmissionFit__ - performs optimization of transmission parameters for the input set of transmission functions, following the input sequence of stages of optimization 
-* telescope.optics.correctorTransmissionLAST - Polynomial approximation model for LAST corrector transmission profile
-* telescope.optics.mirrorRelectanceLAST - Polynomial approximation model for LAST mirror reflectance
-* telescope.optics.fieldCorrectionLAST - Polynomial position-dependent correction term (basis of Chebyshev polynomials) 
+* __imUtil.calib.transmissionModel__  - builds composite transmission model of the provided transmission functions via CompositeFun class.
+* __imUtil.calib.transmissionCostFun__ - calculates cost function measuring the difference between transmitted synthetic fluxes and observed fluxes.
+* __imUtil.calib.transmissionFit__ - performs optimization of transmission parameters for the input set of transmission functions, following the input sequence of stages of optimization. 
+* telescope.optics.correctorTransmissionLAST - polynomial approximation model for LAST corrector transmission profile. Moved to new location.
+* telescope.optics.mirrorRelectanceLAST - polynomial approximation model for LAST mirror reflectance. Moved to new location.
+* telescope.optics.fieldCorrectionLAST - polynomial position-dependent correction term (basis of Chebyshev polynomials). Moved to new location.
 
 ## Eran Ofek (2025 Nov 24)
 
