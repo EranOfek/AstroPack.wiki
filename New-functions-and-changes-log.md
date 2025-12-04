@@ -6,13 +6,16 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2025
 
+## Sasha Krassilchtchikov (2025 Dec 3)
+
+* __imUtil.psf.fwhmFromContour__ - calculate FWHM (major and minor axes) from an elliptical contour over pixels > 0.5 max 
+
 ## Eran Ofek (2025 Dec 2)
 
 * __imProc.sources.aperPhot__ - Perform aperture photometry on a predefined list of positions.
 * __imProc.image.xcorrWithPSF__ - Cross-correlate an image in AstroImage object with its PSF.
 * __imProc.image.convWithPSF__ - Convolvee an image in AstroImage object with its PSF.
 * __imProc.image.subBackDivideStd__ - Subtract the background and divide the image by its Std.
-
 
 # Nov 2025
 
@@ -41,7 +44,6 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.astrometry.remapWCS__ - Remap WCS from one CCDSEC to another CCDSEC in the "same image".
 * __imProc.astrometry.defResultFit__ - Define and allocate memory for ResultFit structure array used by astrometry solvers. [CONSIDER MAKE A CLASS].
 
-
 ## Eran Ofek (2025 Nov 12)
 
 * __imProc.astrometry.astrometrySingleImage__ - Run astrometryCore/astrometryRefine on a single image.
@@ -61,8 +63,6 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.polarAlign.polarAlign_fitDrift__ - Fit polar align axis shift to tracking errors (drift method).
 * __pipeline.last.quality.polarAlignStatus__ - Fit polar alignment shift to drift data collected during LAST visits.
 
-
-
 ## Dana Kovaleva (2025 Nov 3)
 
 * telescope.detector.qeLegendreLAST - Legendre polynomial model for LAST detector transmission profile
@@ -72,7 +72,6 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.transmission.correctorTransmission__ - transmission profile for LAST corrector
 * __astro.transmission.mirrorTransmission__ - transmission profile for LAST mirror
 * __astro.transmission.loadAbsorptionInterpolants__ - uploader for pre-computed interpolants for molecular absorption profiles (21 species)  
-
 
 # Oct 2025
 
