@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2025
 
+## Eran Ofek (2025 Dec 10)
+
+* __astro.galaxy.galRectangularCoo__ - Galactic position & velocity in rectangular coordinates.
+* __astro.galaxy.eqPM2galPM__ - Convert J2000 equatorial proper motions to Galactic (mu_l, mu_b).
+
+
 ## Sasha Krassilchtchikov (2025 Dec 3)
 
 * __imUtil.psf.fwhmFromContour__ - calculate FWHM (major and minor axes) from an elliptical contour over pixels > 0.5 max 
