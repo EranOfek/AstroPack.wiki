@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __astro.galaxy.galRectangularCoo__ - Galactic position & velocity in rectangular coordinates.
 * __astro.galaxy.eqPM2galPM__ - Convert J2000 equatorial proper motions to Galactic (mu_l, mu_b).
+* __VO.SDSS.sdssSpecURL__ - Generate SDSS spectrum FITS URLs (DR10–DR19, legacy or BOSS/eBOSS).
 
 
 ## Sasha Krassilchtchikov (2025 Dec 3)
