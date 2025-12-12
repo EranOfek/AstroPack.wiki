@@ -11,7 +11,7 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.galaxy.galRectangularCoo__ - Galactic position & velocity in rectangular coordinates.
 * __astro.galaxy.eqPM2galPM__ - Convert J2000 equatorial proper motions to Galactic (mu_l, mu_b).
 * __VO.SDSS.sdssSpecURL__ - Generate SDSS spectrum FITS URLs (DR10–DR19, legacy or BOSS/eBOSS).
-* ___www.urlExists__ - Test if one or more URLs exist without downloading the file.
+* __www.urlExists__ - Test if one or more URLs exist without downloading the file.
 * __AstroSpec.read1__ - (static) Read a single file (e.g., FITS) containing a spectrum into an AstroSpec object.
 
 
