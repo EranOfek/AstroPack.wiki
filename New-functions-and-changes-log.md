@@ -13,7 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 * __VO.SDSS.sdssSpecURL__ - Generate SDSS spectrum FITS URLs (DR10–DR19, legacy or BOSS/eBOSS).
 * __www.urlExists__ - Test if one or more URLs exist without downloading the file.
 * __AstroSpec.read1__ - (static) Read a single file (e.g., FITS) containing a spectrum into an AstroSpec object.
-
+* __AstroSpec.read__ - Read multiple files containing a spectrum into an AstroSpec object
 
 
 
