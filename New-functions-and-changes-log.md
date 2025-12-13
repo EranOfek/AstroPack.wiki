@@ -14,6 +14,8 @@ __Important__: When editing this page please follow the format used without chan
 * __www.urlExists__ - Test if one or more URLs exist without downloading the file.
 * __AstroSpec.read1__ - (static) Read a single file (e.g., FITS) containing a spectrum into an AstroSpec object.
 * __AstroSpec.read__ - Read multiple files containing a spectrum into an AstroSpec object
+* __imUtil.spec.measure.backFit__ - Given a 1D spectrum, fit the background level in some range.
+* __imUtil.spec.measure.lineProp__ - Measure spectral line properties (equivalent width, lum, moments).
 
 
 
