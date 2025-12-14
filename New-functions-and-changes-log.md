@@ -17,7 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.spec.measure.backFit__ - Given a 1D spectrum, fit the background level in some range.
 * __imUtil.spec.measure.lineProp__ - Measure spectral line properties (equivalent width, lum, moments).
 * __imProc.spec.measure.lineProp__ - Measure line properties in AstroSpec object.
-
+* __imProc.sources.multiIterExtractor__ - Source finding and multi-iteration PSF fitting.
 
 
 ## Sasha Krassilchtchikov (2025 Dec 3)
