@@ -20,6 +20,12 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.sources.multiIterExtractor__ - Source finding and multi-iteration PSF fitting.
 * __imProc.cat.withinPoly__ - Select sources, in AstroImage/AstroCatalog, within a convex polygon.
 
+## Dana Kovaleva (2025 Dec 16)
+
+* __imUtil.calib.predefSeqCompositeFun__ - a helper function, prepares a set of pre-defined functions and optimization stages/sequences to be used in CompositeFun.model and CompositeFun.fitPar, facilitates calling the methods of CompositeFun. 
+* tools.math.fun.CompositeFun.model - (static) builds composite transmission model of the provided list of transmission functions. Replaces imUtil.calib.transmissionModel.
+* tools.math.fun.CompositeFun.costFun - calculates cost function measuring the difference between transmitted synthetic fluxes and observed fluxes. Replaces imUtil.calib.transmissionCostFun.
+* tools.math.fun.CompositeFun.fitPar - performs optimization of transmission parameters for the input set of transmission functions, following the input sequence of stages of optimization. Replaces imUtil.calib.transmissionFit.
 
 
 ## Sasha Krassilchtchikov (2025 Dec 3)
