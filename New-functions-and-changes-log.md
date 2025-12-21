@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2025
 
-## Eran Ofek (2025 Dec 17)
+## Eran Ofek (2025 Dec 21)
 
 * __astro.galaxy.galRectangularCoo__ - Galactic position & velocity in rectangular coordinates.
 * __astro.galaxy.eqPM2galPM__ - Convert J2000 equatorial proper motions to Galactic (mu_l, mu_b).
@@ -19,6 +19,11 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.spec.measure.lineProp__ - Measure line properties in AstroSpec object.
 * __imProc.sources.multiIterExtractor__ - Source finding and multi-iteration PSF fitting.
 * __imProc.cat.withinPoly__ - Select sources, in AstroImage/AstroCatalog, within a convex polygon.
+* __imProc.astrometry.getCooCorners__ - Get coordinates of corners of images stored in AstroImage object.
+* __imProc.cat.catsHM_inImage__ - Query catsHTM catalog for all sources within an AstroImage footprint (corners).
+
+
+
 
 ## Sasha Krassilchtchikov (2025 Dec 17)
 
