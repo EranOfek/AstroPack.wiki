@@ -22,7 +22,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2025 Dec 17)
 
-* __db.Db.connectLASTdb__ - one-line read-only connection to the LAST DB
+* __db.Db.connectLASTdb__ - establish read-only connection to the LAST DB (a one-liner shortcut)
 
 ## Dana Kovaleva (2025 Dec 16)
 
