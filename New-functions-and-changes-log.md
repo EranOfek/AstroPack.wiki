@@ -20,6 +20,10 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.sources.multiIterExtractor__ - Source finding and multi-iteration PSF fitting.
 * __imProc.cat.withinPoly__ - Select sources, in AstroImage/AstroCatalog, within a convex polygon.
 
+## Sasha Krassilchtchikov (2025 Dec 17)
+
+* __db.Db.connectLASTdb__ - one-line read-only connection to the LAST DB
+
 ## Dana Kovaleva (2025 Dec 16)
 
 * __imUtil.calib.predefSeqCompositeFun__ - a helper function, prepares a set of pre-defined functions and optimization stages/sequences to be used in CompositeFun.model and CompositeFun.fitPar, facilitates calling the methods of CompositeFun. 
