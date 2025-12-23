@@ -6,6 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2025
 
+## Eran Ofek (2025 Dec 23)
+
+* io.files.findFiles - changes in default parameters and one extra output.
+* MatchedSources.read - treat multiple files.
+* DS9analysis - MatchedSources property added.
+* pipeline.last.disp.ds9_nightFieldCrop - load also MatchedSources object
+
+
 ## Eran Ofek (2025 Dec 21)
 
 * __astro.galaxy.galRectangularCoo__ - Galactic position & velocity in rectangular coordinates.
