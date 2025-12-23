@@ -12,6 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * MatchedSources.read - treat multiple files.
 * DS9analysis - MatchedSources property added.
 * pipeline.last.disp.ds9_nightFieldCrop - load also MatchedSources object
+* __DS9analysis/plotLC__ - Plot LC stored in MatchedSources property of DS9analysis object.
 
 
 ## Eran Ofek (2025 Dec 21)
