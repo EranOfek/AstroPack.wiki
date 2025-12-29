@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2025
 
+## Sasha Krassilchtchikov (2025 Dec 28)
+
+* __telescope.obs.plotFOVfromQueryTable__ - plot FOVs of (sub)images from a table result of a DB query (on a flat graph)
+
 ## Eran Ofek (2025 Dec 23)
 
 * io.files.findFiles - changes in default parameters and one extra output.
