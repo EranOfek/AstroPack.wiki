@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2025
 
+## Eran Ofek (2025 Dec 30)
+
+* imUtil.streaks.addLineToImage - can now also add curved lines.
+
+
 ## Sasha Krassilchtchikov (2025 Dec 28)
 
 * __telescope.obs.plotFOVfromQueryTable__ - plot FOVs of (sub)images from a table result of a DB query (on a flat graph)
@@ -17,6 +22,7 @@ __Important__: When editing this page please follow the format used without chan
 * DS9analysis - MatchedSources property added.
 * pipeline.last.disp.ds9_nightFieldCrop - load also MatchedSources object
 * __DS9analysis/plotLC__ - Plot LC stored in MatchedSources property of DS9analysis object.
+
 
 ## Sasha Krassilchtchikov (2025 Dec 22)
 
