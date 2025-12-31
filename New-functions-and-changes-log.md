@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2025 Dec 30)
 
 * imUtil.streaks.addLineToImage - can now also add curved lines.
+* __lcUtil.positionDrift__ - Measure the mean X,Y position drift as a function of time in MatchedSources object.
 
 
 ## Sasha Krassilchtchikov (2025 Dec 28)
