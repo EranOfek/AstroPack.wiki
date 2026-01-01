@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2025 Dec 28)
 
 * __telescope.obs.plotFOVfromQueryTable__ - plot FOVs of (sub)images from a table result of a DB query (on a flat graph)
+* __tools.os.copyFileOverNFS__ - copy (or move) files to a network NFS drive with user spoofing
 
 ## Eran Ofek (2025 Dec 23)
 
