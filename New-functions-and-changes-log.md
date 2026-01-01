@@ -12,6 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __PhotonsList/pi2energy__ - Convert Swift-XRT PI column to energy (approximate)
 * __imUtil.swiftXRT.parseSwiftXRTFilenames__ - Extracts ObsID, Instrument, Window, Mode from Swift-XRT filenames.
+* __imUtil.swiftXRT.getSwiftXRT_RawCorners__ - Get RAW coordinates CCDSEC for Swift-XRT given file name literals.
 
 
 # Dec 2025
