@@ -13,6 +13,8 @@ __Important__: When editing this page please follow the format used without chan
 * __PhotonsList/pi2energy__ - Convert Swift-XRT PI column to energy (approximate)
 * __imUtil.swiftXRT.parseSwiftXRTFilenames__ - Extracts ObsID, Instrument, Window, Mode from Swift-XRT filenames.
 * __imUtil.swiftXRT.getSwiftXRT_RawCorners__ - Get RAW coordinates CCDSEC for Swift-XRT given file name literals.
+* __imUtil.ccdsec.listNearEdges__ - Given a list of [X,Y] coordinates and image boundaries, flag near edge positions.
+
 
 
 # Dec 2025
