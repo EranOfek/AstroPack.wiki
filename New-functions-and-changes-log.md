@@ -15,6 +15,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.swiftXRT.getSwiftXRT_RawCorners__ - Get RAW coordinates CCDSEC for Swift-XRT given file name literals.
 * __imUtil.ccdsec.listNearEdges__ - Given a list of [X,Y] coordinates and image boundaries, flag near edge positions.
 * __PhotonsList/markEventsNearBoundries__ - Mark events near image bounderies.
+* __astro.dispersionMeasure.plasmaFreq__ - Calculate the electron plasma frequency (nu_e/omega_e).
+* __astro.dispersionMeasure.dispersionDelay__ - Time delay due to dispersion measure.
 
 
 # Dec 2025
