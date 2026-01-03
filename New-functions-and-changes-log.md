@@ -17,6 +17,10 @@ __Important__: When editing this page please follow the format used without chan
 * __PhotonsList/markEventsNearBoundries__ - Mark events near image bounderies.
 * __astro.dispersionMeasure.plasmaFreq__ - Calculate the electron plasma frequency (nu_e/omega_e).
 * __astro.dispersionMeasure.dispersionDelay__ - Time delay due to dispersion measure.
+* __astro.accretion.windAccretionRate__ - The accretion rate from a wind.
+* __astro.accretion.bondiHoyleDensity__ - The density as a function of radius for spherical accretion.
+* __astro.accretion.bondiHoyle__ - Bondi-Hoyle-Lyttleton spherical gas accretion.
+* __astro.accretion.transonicRadius__ - Calculate te transonic radius for a spherical accretion at zero velocity.
 
 
 # Dec 2025
