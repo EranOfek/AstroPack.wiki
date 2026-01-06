@@ -21,6 +21,8 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.accretion.bondiHoyleDensity__ - The density as a function of radius for spherical accretion.
 * __astro.accretion.bondiHoyle__ - Bondi-Hoyle-Lyttleton spherical gas accretion.
 * __astro.accretion.transonicRadius__ - Calculate te transonic radius for a spherical accretion at zero velocity.
+* __imUtil.cut.gridSubImage__ - Compute CCDSEC tiles (with overlap) + non-overlap cores in full-image coordinates and in each subimage's local frame.
+
 
 
 # Dec 2025
