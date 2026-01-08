@@ -8,6 +8,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2026
 
+## Eran Ofek (2026 Jan 09) 
+
+* __imUtil.psf.gaussianSigma2SemiAxis__ - Given a Gaussian SigmaX, SigmaY, Rho, calculate A, B, Theta.
+* __imProc.header.writeStat2Header__ - Write image statistics to header.
+
+
+
 ## Dana Kovaleva (2026 Jan 08)
 
 * __PhotCalibTrans__ - A class for transmission-based absolute photometric calibration
@@ -17,7 +24,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * db.mex.query - improved stability (no crashes in 1000 function calls) 
 
-## Eran Ofek (2026 Jan 01) 
+## Eran Ofek (2026 Jan 03) 
 
 * __PhotonsList/pi2energy__ - Convert Swift-XRT PI column to energy (approximate)
 * __imUtil.swiftXRT.parseSwiftXRTFilenames__ - Extracts ObsID, Instrument, Window, Mode from Swift-XRT filenames.
