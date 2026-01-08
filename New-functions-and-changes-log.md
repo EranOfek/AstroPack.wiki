@@ -8,6 +8,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2026
 
+## Dana Kovaleva (2026 Jan 08)
+
+* __PhotCalibTrans__ - A class for transmission-based absolute photometric calibration
+* __VO.prep.build_large_htm_catalog__ - Build an HTM catalog in HDF5 format by downloading in segments via TAP (uses VO.TopCat)
+
 ## Sasha Krassilchtchikov (2026 Jan 07)
 
 * db.mex.query - improved stability (no crashes in 1000 function calls) 
