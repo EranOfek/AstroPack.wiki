@@ -8,6 +8,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2026
 
+## Sasha Krassilchtchikov (2026 Jan 07)
+
+* db.mex.query - improved stability (no crashes in 1000 function calls) 
+
 ## Eran Ofek (2026 Jan 01) 
 
 * __PhotonsList/pi2energy__ - Convert Swift-XRT PI column to energy (approximate)
@@ -24,14 +28,12 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.cut.gridSubImage__ - Compute CCDSEC tiles (with overlap) + non-overlap cores in full-image coordinates and in each subimage's local frame.
 * __imUtil.filter.fft_size_timing__ - Test the speed of 2D fft as a function of image size.
 
-
 # Dec 2025
 
 ## Eran Ofek (2025 Dec 30)
 
 * imUtil.streaks.addLineToImage - can now also add curved lines.
 * __lcUtil.positionDrift__ - Measure the mean X,Y position drift as a function of time in MatchedSources object.
-
 
 ## Sasha Krassilchtchikov (2025 Dec 28)
 
