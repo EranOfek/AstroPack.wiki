@@ -11,7 +11,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Dana Kovaleva (2026 Jan 08)
 
 * __PhotCalibTrans__ - A class for transmission-based absolute photometric calibration
-* __VO.prep.build_large_htm_catalog__ - Build an HTM catalog in HDF5 format by downloading in segments (uses VO.TopCat)
+* __VO.prep.build_large_htm_catalog__ - Build an HTM catalog in HDF5 format by downloading in segments (uses VO.TopCat) (requires renaming?)
 
 ## Sasha Krassilchtchikov (2026 Jan 07)
 
