@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __imUtil.psf.gaussianSigma2SemiAxis__ - Given a Gaussian SigmaX, SigmaY, Rho, calculate A, B, Theta.
 * __imProc.header.writeStat2Header__ - Write image statistics to header.
-
+* __astro.accretion.magneticDipole__ - Dipole magnetic field strength as a function of R and Theta.
 
 
 ## Dana Kovaleva (2026 Jan 08)
