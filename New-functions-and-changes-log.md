@@ -8,6 +8,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2026
 
+## Sasha Krassilchtchikov (2026 Jan 12)
+
+* AstroTable.merge - added support for indexes (both from the input tables and from arguments)
+* __AstroTable.colind2unit__ - get column units from indexes
+
 ## Eran Ofek (2026 Jan 09) 
 
 * __imUtil.psf.gaussianSigma2SemiAxis__ - Given a Gaussian SigmaX, SigmaY, Rho, calculate A, B, Theta.
