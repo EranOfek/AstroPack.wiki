@@ -10,7 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2026 Jan 12)
 
-* AstroTable.merge - added support for indexes (both from the input tables and from arguments)
+* AstroTable.merge - added support for column units (both from the input tables and from arguments)
 * __AstroTable.colind2unit__ - get column units from indexes
 
 ## Eran Ofek (2026 Jan 09) 
