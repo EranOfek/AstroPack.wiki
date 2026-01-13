@@ -8,6 +8,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2026
 
+## Eran Ofek (2026 Jan 09) 
+
+* __astro.binary.nodal_precession__ - Approximate nodal precession of binary due to third massive object.
+
+
 ## Sasha Krassilchtchikov (2026 Jan 12)
 
 * AstroTable.merge - added support for column units (both from the input tables and from arguments)
