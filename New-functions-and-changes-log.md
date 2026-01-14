@@ -17,6 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * AstroTable.merge - added support for column units (both from the input tables and from arguments)
 * __AstroTable.colind2unit__ - get column units from indexes
+* __db.mex.insert2__ - a first working version of direct bulk insert from Matlab to a ClickHouse DB through a native C++ interface
 
 ## Eran Ofek (2026 Jan 09) 
 
