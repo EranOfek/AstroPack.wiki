@@ -11,6 +11,13 @@ __Important__: When editing this page please follow the format used without chan
 * __astro.binary.nodal_precession__ - Approximate nodal precession of binary due to third massive object.
 * __pipeline.last.load.directLoad__ - Direct search and load images in LAST directory tree (No DB).
 
+## Dana Kovaleva (2026 Jan 14)
+
+* __PhotCalibTrans/writePhotCalibTrans__ - writes the results of photometric calibration to the header 
+* __PhotCalibTrans/populatePhotCalibTrans__ - reads the results of photometric calibration from the header and creates PhotCalibTrans object with these properties
+* __imProc.calib.fitPhotCalibTrans__ - upper level wrapper for PhotCalibTrans class
+
+
 ## Sasha Krassilchtchikov (2026 Jan 12)
 
 * AstroTable.merge - added support for column units (both from the input tables and from arguments)
