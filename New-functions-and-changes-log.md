@@ -10,6 +10,8 @@ __Important__: When editing this page please follow the format used without chan
 
 * __astro.binary.nodal_precession__ - Approximate nodal precession of binary due to third massive object.
 * __pipeline.last.load.directLoad__ - Direct search and load images in LAST directory tree (No DB).
+* __MsgLogger/writeLog__ - Write a log (or error stack) message to screen and log file.
+
 
 ## Dana Kovaleva (2026 Jan 14)
 
