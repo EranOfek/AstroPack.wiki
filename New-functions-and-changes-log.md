@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.integral.mex.trapzmat_mex__ - Trapezoidal numerical integration on columns or rows of matrices (mex).
 * tools.math.integral.trapzmat - default now calls the mex version (x6-8) times faster.
 * __AstroFileName/duplicateCrop__ - Given file names, duplicated them Ncrop times with running CropID.
+* __io.files.mkdir__ - mkdir for a list of directories (check if they exist before creation).
 
 
 ## Dana Kovaleva (2026 Jan 14)
