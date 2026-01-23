@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2026
 
-## Eran Ofek (2026 Jan 20) 
+## Eran Ofek (2026 Jan 23) 
 
 * __astro.binary.nodal_precession__ - Approximate nodal precession of binary due to third massive object.
 * __pipeline.last.load.directLoad__ - Direct search and load images in LAST directory tree (No DB).
@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * tools.math.integral.trapzmat - default now calls the mex version (x6-8) times faster.
 * __AstroFileName/duplicateCrop__ - Given file names, duplicated them Ncrop times with running CropID.
 * __io.files.mkdir__ - mkdir for a list of directories (check if they exist before creation).
+* __tools.math.stat.mex.chi2_sigmaclip__ - Fast mex for calculating Chi^2 with sigma clipping.
 
 
 ## Dana Kovaleva (2026 Jan 14)
