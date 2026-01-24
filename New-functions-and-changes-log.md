@@ -17,7 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __io.files.mkdir__ - mkdir for a list of directories (check if they exist before creation).
 * __tools.math.stat.mex.chi2_sigmaclip__ - Fast mex for calculating Chi^2 with sigma clipping.
 * __tools.math.stat.mex.sigma_clip_cube__ - Fast mex for sigma clipped mean of a cube of images.
-
+* tools.array.mex.countNaN - new faster version.
 
 
 
