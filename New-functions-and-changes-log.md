@@ -18,6 +18,11 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.mex.chi2_sigmaclip__ - Fast mex for calculating Chi^2 with sigma clipping.
 * __tools.math.stat.mex.sigma_clip_cube__ - Fast mex for sigma clipped mean of a cube of images.
 * tools.array.mex.countNaN - new faster version.
+* __tools.array.mex.bitand_dim__ - Fast mex for bit-wise and operation along a specific dimension in an array.
+* __tools.array.mex.bitor_dim__ - Fast mex for bit-wise or operation along a specific dimension in an array.
+* tools.array.bitand_array - new version - calls new mex.
+* tools.array.bitor_array - new version - calls new mex.
+
 
 
 
