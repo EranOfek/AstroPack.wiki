@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2026
 
-## Eran Ofek (2026 Jan 23) 
+## Eran Ofek (2026 Jan 24) 
 
 * __astro.binary.nodal_precession__ - Approximate nodal precession of binary due to third massive object.
 * __pipeline.last.load.directLoad__ - Direct search and load images in LAST directory tree (No DB).
