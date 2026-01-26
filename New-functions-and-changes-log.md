@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jan 2026
 
+## Sasha Krassilchtchikov (2026 Jan 26)
+
+* FITS - added column names vaidation and repair (e.g., matlab table column names must start with letters, which is not always the case with external catalogs we wish to read into an AstroCatalog) 
+
 ## Eran Ofek (2026 Jan 24) 
 
 * __astro.binary.nodal_precession__ - Approximate nodal precession of binary due to third massive object.
@@ -23,15 +27,11 @@ __Important__: When editing this page please follow the format used without chan
 * tools.array.bitand_array - new version - calls new mex.
 * tools.array.bitor_array - new version - calls new mex.
 
-
-
-
 ## Dana Kovaleva (2026 Jan 14)
 
 * __PhotCalibTrans/writePhotCalibTrans__ - writes the results of photometric calibration to the header 
 * __PhotCalibTrans/populatePhotCalibTrans__ - reads the results of photometric calibration from the header and creates PhotCalibTrans object with these properties
 * __imProc.calib.fitPhotCalibTrans__ - upper level wrapper for PhotCalibTrans class
-
 
 ## Sasha Krassilchtchikov (2026 Jan 12)
 
