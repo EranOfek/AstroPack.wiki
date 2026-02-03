@@ -8,9 +8,9 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Dana Kovaleva (2026 Feb 3)
 * tools.math.fun.CompositeFun.costFun - proper handling of weighted data for calibrators is added
-* __tools.math.fun.CompositeFun.addStatus(), __tools.math.fun.CompositeFun.getStatus()__, __tools.math.fun.CompositeFun.clearStatus()__, __tools.math.fun.CompositeFun.hasErrors()__, __tools.math.fun.CompositeFun.hasWarnings()__ - status logging utilities
+* __tools.math.fun.CompositeFun.hasErrors()__, __tools.math.fun.CompositeFun.hasWarnings()__, etc. - status logging utilities
 * PhotCalibTrans.calibrate - proper handling of weighted data for calibrators is added
-* __PhotCalibTrans.computeMagErrCalib__ - performs one-time computation of propagated errors for all reliable calibrators in the field, stores results 
+* __PhotCalibTrans.computeMagErrCalib__ - performs one-time computation of propagated errors for all reliable calibrators in the field, stores results (used for data weighting)
 * __PhotCalibTrans.computeInterpSpectra__ - performs one-time propagation of spectra of all reliable calibrators in the field over the integration wavelength grid, stores results
 * __pipeline.last.quality.checkMaskPropagation__ - checks that mask bits are properly propagated to catalog FLAGS
 * __pipeline.last.quality.compareMasksPipelines__ - compare masks between two pipeline outputs
