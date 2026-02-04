@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2026
 
+## Eran Ofek (2026 Feb 5)
+
+* __astro.stars.rotationFlattening_freePrecession__ - Rotation induced flattening of a rigid body and free-precession period
+
+
 ## Eran Ofek (2026 Feb 4)
 
 * __imUtil.trans.mex.shift_lanczos3__ - Fast mex for shifting images using lanczos3 interpolation
