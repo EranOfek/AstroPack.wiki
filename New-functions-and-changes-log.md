@@ -8,6 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2026 Feb 4)
 
+* __imUtil.trans.mex.shift_lanczos3__ - Fast mex for shifting images using lanczos3 interpolation
 * __imUtil.sources.mex.moment1_cube__ - A fast mex for calculating the Gaussian weighted 1st central moments of images in a cube.
 * __imUtil.sources.moment1_cube_mle__ - Poisson-MLE-like Gaussian-weighted centroids for stamps/cubes.
 * __imUtil.sources.mex.annulus_median__ - Calculate median and std in annulus around center of images in a cube, and subtract the background from each slice.
@@ -17,7 +18,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.sources.mex.aper_phot_cube_simple__ - A fast mex for a simple pixelized aperture photometry around position
 * __imUtil.sources.mex.aper_phot_cube_interp__ - Fast mex for aperture photometry with shifted constant mask
 * __imUtil.sources.moment2_cube__ - 2nd moment on a cube of images using various algorithms
-
+* __imUtil.sources.moment1_cube__ - 1st moment on a cube of images using various algorithms
 
 
 ## Dana Kovaleva (2026 Feb 3)
