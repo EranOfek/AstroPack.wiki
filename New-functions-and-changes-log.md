@@ -10,6 +10,9 @@ __Important__: When editing this page please follow the format used without chan
 
 * __astro.stars.rotationFlattening_freePrecession__ - Rotation induced flattening of a rigid body and free-precession period
 * __imProc.header.addAirMass__ - Add/update airmass keyword to AstroImage header based on time and position.
+* AstroImage/getImageVal - Added a ReturnNaN option that returns NaN, instead of [], if pixel is outside the image.
+
+
 
 ## Eran Ofek (2026 Feb 4)
 
