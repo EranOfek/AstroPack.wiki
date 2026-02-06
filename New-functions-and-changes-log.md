@@ -13,7 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 * AstroImage/getImageVal - Added a ReturnNaN option that returns NaN, instead of [], if pixel is outside the image.
 * __imUtil.image.mex.sub2ind_mex__ - Fast mex for convert 2D matrix subscripts to linear index (not faster than sub2ind_fast).
 * __imUtil.image.mex.ind2sub_mex__ - Fast mex for convert linear index to 2D matrix subscript (faster than all other, for N>100).
-
+* __tools.array.bitsetFlag__ - new options and default is new mex.
 
 
 
