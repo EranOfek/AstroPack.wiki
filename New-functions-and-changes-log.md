@@ -17,6 +17,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.hist.mex.hist1reg_mex__ - Fast mex 1D histogram with regular step size.
 * __tools.hist.mex.hist2reg_mex__ - Fast mex 2D histogram with regular step size.
 * tools.hist.mex.hist2d_VVtrans - New faster version.
+* tools.interp.interp_diff - Speed improvment for array inputs.
 
 
 ## Eran Ofek (2026 Feb 4)
