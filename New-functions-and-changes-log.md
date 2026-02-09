@@ -14,7 +14,9 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.image.mex.sub2ind_mex__ - Fast mex for convert 2D matrix subscripts to linear index (not faster than sub2ind_fast).
 * __imUtil.image.mex.ind2sub_mex__ - Fast mex for convert linear index to 2D matrix subscript (faster than all other, for N>100).
 * __tools.array.bitsetFlag__ - new options and default is new mex.
-
+* __tools.hist.mex.hist1reg_mex__ - Fast mex 1D histogram with regular step size.
+* __tools.hist.mex.hist2reg_mex__ - Fast mex 2D histogram with regular step size.
+* __tools.hist.mex.hist2d_VVtrans__ - New faster version.
 
 
 ## Eran Ofek (2026 Feb 4)
