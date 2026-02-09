@@ -16,7 +16,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.array.bitsetFlag__ - new options and default is new mex.
 * __tools.hist.mex.hist1reg_mex__ - Fast mex 1D histogram with regular step size.
 * __tools.hist.mex.hist2reg_mex__ - Fast mex 2D histogram with regular step size.
-* __tools.hist.mex.hist2d_VVtrans__ - New faster version.
+* tools.hist.mex.hist2d_VVtrans - New faster version.
 
 
 ## Eran Ofek (2026 Feb 4)
