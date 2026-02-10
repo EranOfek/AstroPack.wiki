@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2026
 
+## Dana Kovaleva (2026 Feb 10)
+* __pipeline.last.quality.checkMaskConsistency__ - checks that Mask bits are consistent with the pixel data in Image and Catalog 
+* __pipeline.last.quality.checkMaskPropagationToCoadd__ - checks that mask bits are properly propagated from proc to coadd files
+
+
 ## Eran Ofek (2026 Feb 5)
 
 * __astro.stars.rotationFlattening_freePrecession__ - Rotation induced flattening of a rigid body and free-precession period
@@ -41,7 +46,7 @@ __Important__: When editing this page please follow the format used without chan
 * PhotCalibTrans.calibrate - proper handling of weighted data for calibrators is added
 * __PhotCalibTrans.computeMagErrCalib__ - performs one-time computation of propagated errors for all reliable calibrators in the field, stores results (used for data weighting)
 * __PhotCalibTrans.computeInterpSpectra__ - performs one-time propagation of spectra of all reliable calibrators in the field over the integration wavelength grid, stores results
-* __pipeline.last.quality.checkMaskPropagation__ - checks that mask bits are properly propagated to catalog FLAGS
+* __pipeline.last.quality.checkMaskPropagationToFlags__ - checks that mask bits are properly propagated to catalog FLAGS
 * __pipeline.last.quality.compareMasksPipelines__ - compare masks between two pipeline outputs
 
 
