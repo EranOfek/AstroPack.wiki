@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Dana Kovaleva (2026 Feb 10)
 * __pipeline.last.quality.checkMaskConsistency__ - checks that Mask bits are consistent with the pixel data in Image and Catalog 
 * __pipeline.last.quality.checkMaskPropagationToCoadd__ - checks that mask bits are properly propagated from proc to coadd files
+* VO.prep.buildHTMfromTopCat - implements async parallel mode using parfeval, decouples HTM level at downloading and output 
 
 
 ## Eran Ofek (2026 Feb 5)
