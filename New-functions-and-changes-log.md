@@ -6,7 +6,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2026
 
+## Eran Ofek (2026 Feb 13)
+
+* __imUtil.spec.lines.filterLines_WhittakerIRLS__ - Filter spectral lines from 1D spectrum based on iterative Whittaker smoothing + IRLS reweighting.
+
+
 ## Dana Kovaleva (2026 Feb 10)
+
 * __pipeline.last.quality.checkMaskConsistency__ - checks that Mask bits are consistent with the pixel data in Image and Catalog 
 * __pipeline.last.quality.checkMaskPropagationToCoadd__ - checks that mask bits are properly propagated from proc to coadd files
 * VO.prep.buildHTMfromTopCat - implements async parallel mode using parfeval, decouples the HTM level used for downloading from the HTM level used for output.
