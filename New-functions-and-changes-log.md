@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Feb 13)
 
 * __imUtil.spec.lines.filterLines_WhittakerIRLS__ - Filter spectral lines from 1D spectrum based on iterative Whittaker smoothing + IRLS reweighting.
+* __VO.VizieR.read_mrt_table__ - Read CDS/VizieR MRT (Machine Readable Table) fixed-width tables.
 
 
 ## Dana Kovaleva (2026 Feb 10)
