@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __imUtil.spec.lines.filterLines_WhittakerIRLS__ - Filter spectral lines from 1D spectrum based on iterative Whittaker smoothing + IRLS reweighting.
 * __VO.VizieR.read_mrt_table__ - Read CDS/VizieR MRT (Machine Readable Table) fixed-width tables.
+* __astro.spec.interpSpec2logWave__ - Interpolate spectrum into a log-wavelength grid.
 
 
 ## Dana Kovaleva (2026 Feb 10)
