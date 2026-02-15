@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2026
 
+## Sasha Krassilchtchikov (2026 Feb 15)
+
+* __AstroWCS.buildSimpleWCS__ - builds a simple WCS from the ref. pixel sky position, pixel size, axes lengths, and rotation angle (optional)
+
 ## Eran Ofek (2026 Feb 13)
 
 * __imUtil.spec.lines.filterLines_WhittakerIRLS__ - Filter spectral lines from 1D spectrum based on iterative Whittaker smoothing + IRLS reweighting.
