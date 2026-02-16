@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2026 Feb 15)
 
 * __AstroWCS.buildSimpleWCS__ - builds a simple WCS from the ref. pixel sky position, pixel size, axes lengths, and rotation angle (optional)
+* __tools.math.geometry.overlapRectangles__ - determine the presence of overlapping rectangles from each side of each one of a set 
 
 ## Eran Ofek (2026 Feb 13)
 
