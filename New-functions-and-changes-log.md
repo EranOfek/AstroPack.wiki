@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2026
 
+## Eran Ofek (2026 Feb 16)
+
+* __tools.find.mex.binarySearch__ - A fast mex function for multi-value simultaneous binary search on a sorted vector.
+
+
 ## Sasha Krassilchtchikov (2026 Feb 15)
 
 * __AstroWCS.buildSimpleWCS__ - builds a simple WCS from the ref. pixel sky position, pixel size, axes lengths, and rotation angle (optional)
