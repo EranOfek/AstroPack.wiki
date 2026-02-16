@@ -145,6 +145,7 @@ catsHTM.plot_density('SDSSDR10');
 There is a new way to download and convert to catsHTM large catalogues using TopCat as an agent for TAP requests.   
 The main function for this purpose is
 * VO.prep.buildHTMfromTopCat
+
 It uses VO.TopCat class and a new function VO.prep.saveHTMIndexFast for fast index building, as an alternative to HDF5.save_htm_ind.
 
 With this approach, the following catalogs are going to be updated or loaded for the first time:
