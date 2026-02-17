@@ -16,7 +16,8 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroImage/setCatData__ - Set catalog data (CatData) into AstroImage.
 * __imProc.cat.addAirMass__ - Add/update airmass (and Healpix) column to AstroCatalog or AstroImage based on time and position.
 * __imUtil.ccdsec.xy_crop2full__ - Convert XY coordinates in the cropped image to XY in the full image.
-
+* __tools.table.reorderAddMissing__ - Reorder table columns according to column names template and add missing 
+* __tools.table.columns.addMissingColsDefault__ - Add to table missing columns with default (no reorder).
 
 
 ## Sasha Krassilchtchikov (2026 Feb 15)
