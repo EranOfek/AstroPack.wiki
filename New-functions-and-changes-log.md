@@ -10,7 +10,8 @@ __Important__: When editing this page please follow the format used without chan
 
 * __tools.find.mex.binarySearch__ - A fast mex function for multi-value simultaneous binary search on a sorted vector.
 * __imProc.calib.getGaiaMagColor__ - Extract GAIA magnitude and color with quality selection and system conversion.
-
+* __AstroCatalog/getCatData__ - Return self. Useful because getCatData function also exists in AstroImage.
+* __AstroImage/getCatData__ - Get catalog data (CatData) from AstroImage.
 
 ## Sasha Krassilchtchikov (2026 Feb 15)
 
