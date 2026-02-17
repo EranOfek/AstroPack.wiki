@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroCatalog/setCatData__ - Update the object with another object. Useful because it exists in AstroImage.
 * __AstroImage/setCatData__ - Set catalog data (CatData) into AstroImage.
 * __imProc.cat.addAirMass__ - Add/update airmass (and Healpix) column to AstroCatalog or AstroImage based on time and position.
+* __imUtil.ccdsec.xy_crop2full__ - Convert XY coordinates in the cropped image to XY in the full image.
 
 
 
