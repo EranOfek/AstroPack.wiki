@@ -12,6 +12,9 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.calib.getGaiaMagColor__ - Extract GAIA magnitude and color with quality selection and system conversion.
 * __AstroCatalog/getCatData__ - Return self. Useful because getCatData function also exists in AstroImage.
 * __AstroImage/getCatData__ - Get catalog data (CatData) from AstroImage.
+* __AstroCatalog/setCatData__ - Update the object with another object. Useful because it exists in AstroImage.
+* __AstroImage/setCatData__ - Set catalog data (CatData) into AstroImage.
+
 
 ## Sasha Krassilchtchikov (2026 Feb 15)
 
