@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Feb 16)
 
 * __tools.find.mex.binarySearch__ - A fast mex function for multi-value simultaneous binary search on a sorted vector.
+* __imProc.calib.getGaiaMagColor__ - Extract GAIA magnitude and color with quality selection and system conversion.
 
 
 ## Sasha Krassilchtchikov (2026 Feb 15)
