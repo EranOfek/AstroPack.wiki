@@ -16,6 +16,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroImage/setCatData__ - Set catalog data (CatData) into AstroImage.
 
 
+
 ## Sasha Krassilchtchikov (2026 Feb 15)
 
 * __AstroWCS.buildSimpleWCS__ - builds a simple WCS from the ref. pixel sky position, pixel size, axes lengths, and rotation angle (optional)
