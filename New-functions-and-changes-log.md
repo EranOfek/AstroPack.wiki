@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroImage/getCatData__ - Get catalog data (CatData) from AstroImage.
 * __AstroCatalog/setCatData__ - Update the object with another object. Useful because it exists in AstroImage.
 * __AstroImage/setCatData__ - Set catalog data (CatData) into AstroImage.
+* __imProc.cat.addAirMass__ - Add/update airmass (and Healpix) column to AstroCatalog or AstroImage based on time and position.
 
 
 
