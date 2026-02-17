@@ -147,8 +147,3 @@ The main function for this purpose is
 * VO.prep.buildHTMfromTopCat
 
 It uses VO.TopCat class and a new function VO.prep.saveHTMIndexFast for fast index building, as an alternative to HDF5.save_htm_ind.
-
-With this approach, the following catalogs are going to be updated or loaded for the first time:
-
-* PanSTARRS1 DR2 (to replace DR1)
-* GALEX revised catalog of UV sources (GUVcat_AIS) from GR6+7 (Bianchi+ 2017) (to replace previous, less clean version)
