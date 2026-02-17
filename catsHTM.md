@@ -140,9 +140,9 @@ You can plot the sky surface density in a catalog using the catsHTM.plot_density
 % see help catsHTM.plot_density for additional options
 catsHTM.plot_density('SDSSDR10');
 ```
-# Updates to the list of catalogs
+# Using TopCat to download large catalogs for catsHTM
 
-There is a new way to download and convert to catsHTM large catalogues using TopCat as an agent for TAP requests.   
+There is a way to download and convert to catsHTM large catalogs using TopCat as an agent for TAP requests.   
 The main function for this purpose is
 * VO.prep.buildHTMfromTopCat
 
