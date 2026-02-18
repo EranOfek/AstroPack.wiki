@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2026
 
+## Dana Kovaleva (2026 Feb 10)
+
+* __imUtil.calib.predefCalibArgs__ - a helper function, defines a set of arguments for fitPhotCalibTrans accepted for a given task as quasi-constant set. 
+* __telescope.optics.LASTTransmissionFixed__ - merges three fixed LAST telescope transmission functions and caches joint transmission over wavelength grid.   
+
 ## Eran Ofek (2026 Feb 17)
 
 * __tools.find.mex.binarySearch__ - A fast mex function for multi-value simultaneous binary search on a sorted vector.
