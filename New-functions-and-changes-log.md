@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2026
 
+## Eran Ofek (2026 Feb 22)
+
+* AstroImage - Added Streaks property populated by multiIter and the new functions in imUtil.streaks (written by Enrico).
+
+
+
 ## Dana Kovaleva (2026 Feb 18)
 
 * imProc.calib.fitPhotCalibTrans - a local helper function added, defines a set of arguments for fitPhotCalibTrans accepted for a given task as quasi-constant set. 
