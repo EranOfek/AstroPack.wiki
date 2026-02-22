@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Dana Kovaleva (2026 Feb 18)
 
-* __imUtil.calib.predefCalibArgs__ - a helper function, defines a set of arguments for fitPhotCalibTrans accepted for a given task as quasi-constant set. 
+* imProc.calib.fitPhotCalibTrans - a local helper function added, defines a set of arguments for fitPhotCalibTrans accepted for a given task as quasi-constant set. 
 * __telescope.optics.LASTTransmissionFixed__ - merges fixed LAST telescope transmission functions and caches joint transmission over wavelength grid.   
 
 ## Eran Ofek (2026 Feb 17)
