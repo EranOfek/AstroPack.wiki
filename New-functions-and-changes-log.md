@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * AstroImage - Added Streaks property populated by multiIter and the new functions in imUtil.streaks (written by Enrico).
 * __celestial.healpix.nest2xyf__ - Convert HEALPix nested pixel index to (X,Y,Face).
+* __celestial.healpix.xyf2nest__ - Convert (NSide, X, Y, Face) to HEALPix nested pixel index.
 
 
 
