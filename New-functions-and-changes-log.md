@@ -34,7 +34,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroWCS.buildSimpleWCS__ - builds a simple WCS from the ref. pixel sky position, pixel size, axes lengths, and rotation angle (optional)
 * __tools.math.geometry.overlapRectangles__ - determine the presence of overlapping rectangles from each side of each one of a set 
 * __pipeline.last.quality.overlapSources__ - provide a diagnostic of astrometric and photometric stability in crop overlap regions
-* __celestial.healpix.mex.neighbors_nested__ - a correct MEX version of healpix search neighbors function based on a native C++ healpix library 
+* __celestial.healpix.mex.neighbors_nested__ - a version of HEALPIX search neighbors function based on a native C++ HEALPIX library 
 
 ## Eran Ofek (2026 Feb 13)
 
