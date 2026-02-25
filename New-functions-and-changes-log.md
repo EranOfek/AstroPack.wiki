@@ -11,8 +11,9 @@ __Important__: When editing this page please follow the format used without chan
 * AstroImage - Added Streaks property populated by multiIter and the new functions in imUtil.streaks (written by Enrico).
 * __celestial.healpix.nest2xyf__ - Convert HEALPix nested pixel index to (X,Y,Face).
 * __celestial.healpix.xyf2nest__ - Convert (NSide, X, Y, Face) to HEALPix nested pixel index.
-* __celestial.healpix.applyFaceTransform__ - Apply HEALPix face coordinate transformation.
-* __celestial.healpix.faceTransition__ - Return adjacent face and coordinate transform for healpix.
+* __celestial.healpix.findNeighbors__ - Return the 8 (or 9 incl. self) neighbors of HEALPix NESTED pixels.
+* celestial.healpix - some non-working functions moved to +obsolete. unitTest was updated.
+
 
 
 
