@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * PhotCalibTrans - an option added to enable use of per-source airmass in calculation of transmission and evaluation of magnitudes.
 * __PhotCalibTrans.integralTransmission__ - calculates integral transmission as fraction of 100% throughput
 * PhotCalibTrans.plotTransmission - now optionally plots a comparison of a number of transmission curves
-* VO.prep.downloadACwithTAP - downloads catalog via TOPCAT TAP splitting it into spatial chunks, then merges on request
+* __VO.TopCat.splittedQuery__ - downloads catalog via TopCat TAP splitting it into spatial chunks, then merges on request
 
 ## Eran Ofek (2026 Feb 22)
 
@@ -65,7 +65,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.quality.checkMaskConsistency__ - checks that Mask bits are consistent with the pixel data in Image and Catalog 
 * __pipeline.last.quality.checkMaskPropagationToCoadd__ - checks that mask bits are properly propagated from proc to coadd files
 * VO.prep.buildHTMfromTopCat - implements async parallel mode using parfeval, decouples the HTM level used for downloading from the HTM level used for output.
-* __VO.prep.saveHTMIndexFast__ - buildes HTM index HDF5 file, fast alternative to HDF5.save_htm_ind. Computes the HTM index Data matrix from the level number using vectorized level-by-level subdivision.
+* __celestial.htm.saveHTMIndexFast__ - buildes HTM index HDF5 file, fast alternative to HDF5.save_htm_ind. Computes the HTM index Data matrix from the level number using vectorized level-by-level subdivision.
 * __tools.math.stat.sigmaClip__ - Sigma clipping of residuals to identify and reject outliers
 
 
