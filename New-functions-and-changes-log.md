@@ -6,6 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2026
 
+
+## Dana Kovaleva (2026 Feb 26)
+
+PhotCalibTrans - an option added to enable use of per-source airmass in calculation of transmission and evaluation of magnitudes.
+__PhotCalibTrans.integralTransmission__ - calculates integral transmission as fraction of 100% throughput
+PhotCalibTrans.plotTransmission - now optionally plots a comparison of a number of transmission curves
+VO.prep.downloadACwithTAP - downloads catalog via TOPCAT TAP splitting it into spatial chunks, then merges on request
+
 ## Eran Ofek (2026 Feb 22)
 
 * AstroImage - Added Streaks property populated by multiIter and the new functions in imUtil.streaks (written by Enrico).
