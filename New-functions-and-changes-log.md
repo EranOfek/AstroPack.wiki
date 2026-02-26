@@ -10,7 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Dana Kovaleva (2026 Feb 26)
 
 * PhotCalibTrans - an option added to enable use of per-source airmass in calculation of transmission and evaluation of magnitudes.
-* __PhotCalibTrans.integralTransmission__ - calculates integral transmission as fraction of 100% throughput
+* __PhotCalibTrans.integralTransmission__ - integrates the transmission curve over wavelength and normalizes the result to the area corresponding to 100% transmission.
 * PhotCalibTrans.plotTransmission - now optionally plots a comparison of a number of transmission curves
 * __VO.TopCat.splittedQuery__ - downloads catalog via TopCat TAP splitting it into spatial chunks, then merges on request
 
