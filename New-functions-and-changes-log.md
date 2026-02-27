@@ -6,6 +6,15 @@ __Important__: When editing this page please follow the format used without chan
 
 # Feb 2026
 
+## Eran Ofek (2026 Feb 27)
+
+* __tools.interp.mex.interp2_nearest_mex__ - Fast mex for 2D nearest interpolation.
+* __tools.interp.mex.interp2_bilinear_mex__ - Fast mex for 2D bilinear interpolation.
+* __tools.interp.mex.interp2_cubic_mex__ - Fast mex for 2D cubic interpolation.
+* __tools.interp.mex.interp2_lanczos2_mex__ - Fast mex for 2D lanczos2 interpolation.
+* __tools.interp.mex.interp2_lanczos3_mex__ - Fast mex for 2D lanczos3 interpolation.
+
+
 
 ## Dana Kovaleva (2026 Feb 26)
 
