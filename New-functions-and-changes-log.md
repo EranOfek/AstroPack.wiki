@@ -4,6 +4,13 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Mar 2026
+
+## Eran Ofek (2026 Mar 3)
+
+* __timeSeries.period.periodPhaseEntropy__ - The phase entropy of a time series as a function of frequency.
+
+
 # Feb 2026
 
 ## Eran Ofek (2026 Feb 27)
