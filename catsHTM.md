@@ -146,7 +146,7 @@ There is a way to download and convert to catsHTM large catalogs using TopCat as
 The main function for this purpose is
 * VO.prep.buildHTMfromTopCat
 
-It uses VO.TopCat class and a new function VO.prep.saveHTMIndexFast for fast index building, as an alternative to HDF5.save_htm_ind.
+It uses VO.TopCat class and a function celestial.htm.saveHTMIndexFast for fast index building.
 
 ```matlab
 % Example: download Gaia DR3 bright stars 
