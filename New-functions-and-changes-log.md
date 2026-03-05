@@ -6,10 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
-## Eran Ofek (2026 Mar 3)
+## Eran Ofek (2026 Mar 5)
 
 * __timeSeries.period.periodPhaseEntropy__ - The phase entropy of a time series as a function of frequency.
 * __celestial.galaxies.isInsideM33__ - Check if coordinates are within the M33 footprints.
+* __celestial.galaxies.insideEllipse__ - Test if sky targets fall inside on-sky ellipses (tangent-plane).
 
 
 
