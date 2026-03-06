@@ -13,6 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.galaxies.isInsideM31__ - Check if coordinates are within the M31 footprints.
 * __celestial.galaxies.insideEllipse__ - Test if sky targets fall inside on-sky ellipses (tangent-plane).
 * __imUtil.cat.match2Galaxies__ - Match positions to known galaxies and redshift.
+* __tools.table.addStructFields2TableCols__ - Add struct fields into new/existing columns in table.
 
 
 # Feb 2026
