@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
-## Eran Ofek (2026 Mar 5)
+## Eran Ofek (2026 Mar 8)
 
 * __timeSeries.period.periodPhaseEntropy__ - The phase entropy of a time series as a function of frequency.
 * __celestial.galaxies.isInsideM33__ - Check if coordinates are within the M33 footprints.
@@ -15,6 +15,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.cat.match2Galaxies__ - Match positions to known galaxies and redshift.
 * __tools.table.addStructFields2TableCols__ - Add struct fields into new/existing columns in table.
 * __tools.array.selectFirstNotNaN__ - Given arrays with NaN/values create a new array that contains the non-NaN element that appears in the first input array.
+* __tools.math.fun.funPowerLawExpCutoff__ - Generate a power-law function with exponential cutoff.
+
 
 
 # Feb 2026
