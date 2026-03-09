@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
+## Eran Ofek (2026 Mar 9)
+
+* __imPoc.cat.checkColumnsInRange__ - Check that columns in AstroTable or AstroCatalog in AstroImage are pre-defined in range. 
+
+
+
 ## Dana Kovaleva (2026 Mar 9)
 
 * __PhotCalibTrans.calcAperCorr__ - Calculate aperture corrections from FLUX_APER_N / FLUX_PSF ratios (with fitPhotCalibTrans, written to Header if Args.CalcAperCorr (default = true), applied to magnitudes if Args.ApplyAperCorr (default = false))
