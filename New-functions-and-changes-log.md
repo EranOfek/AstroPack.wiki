@@ -9,7 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Mar 9)
 
 * __imPoc.cat.checkColumnsInRange__ - Check that columns in AstroTable or AstroCatalog in AstroImage are pre-defined in range. 
-
+* __pipeline.last.load.loadVisit__ - Load all visit-related files into AstroImage/AstroCatalog/MatchedSources objects.
 
 
 ## Dana Kovaleva (2026 Mar 9)
