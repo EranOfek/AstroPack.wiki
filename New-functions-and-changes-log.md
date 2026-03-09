@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
+## Under construction / review:
+
+* __pipeline.last.quality.visitQuality__ - Extract visit quality directly from info in visit directory.
+
+
+
 ## Eran Ofek (2026 Mar 9)
 
 * __imPoc.cat.checkColumnsInRange__ - Check that columns in AstroTable or AstroCatalog in AstroImage are pre-defined in range. 
