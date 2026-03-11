@@ -20,7 +20,10 @@ __Important__: When editing this page please follow the format used without chan
 * __io.files.findDirBySubString__ - Find all directories that contain a substring (linux only).
 * __pipeline.last.archiveMaintenance.move_raw2new__ - Move raw images from /YMD/raw/ dir to the new/ dir and uncompress.
 * __tools.math.stat.mex.minGlobal_mex__ - Fast mex for global min of an array over all dim.
-* __tools.math.stat.mex.minGlobal_mex__ - Fast mex for global min of an array over all dim.
+* __tools.math.stat.mex.maxGlobal_mex__ - Fast mex for global max of an array over all dim.
+* __tools.math.stat.mex.minGlobal_mex__ - Fast mex for global min and max of an array over all dim.
+
+
 
 
 ## Dana Kovaleva (2026 Mar 9)
