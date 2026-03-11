@@ -17,8 +17,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imPoc.cat.checkColumnsInRange__ - Check that columns in AstroTable or AstroCatalog in AstroImage are pre-defined in range. 
 * __pipeline.last.load.loadVisit__ - Load all visit-related files into AstroImage/AstroCatalog/MatchedSources objects.
 * __tools.struct.structarray2struct__ - Convert a struct array containing scalars into a structure of arrays.
-* __io.files.findDirBySubString__ - Find all directories that contains a substring (linux only).
-
+* __io.files.findDirBySubString__ - Find all directories that contain a substring (linux only).
+* __pipeline.last.archiveMaintenance.move_raw2new__ - Move raw images from /YMD/raw/ dir to the new/ dir and uncompress.
 
 ## Dana Kovaleva (2026 Mar 9)
 
