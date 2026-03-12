@@ -22,6 +22,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.mex.minGlobal_mex__ - Fast mex for global min of an array over all dim.
 * __tools.math.stat.mex.maxGlobal_mex__ - Fast mex for global max of an array over all dim.
 * __tools.math.stat.mex.minGlobal_mex__ - Fast mex for global min and max of an array over all dim.
+* __tools.math.stat.mex.meanStd__ - Fast mex for global mean and std over all elements in an array.
+
 
 
 
