@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 
 
 
-## Eran Ofek (2026 Mar 14)
+## Eran Ofek (2026 Mar 16)
 
 * __imPoc.cat.checkColumnsInRange__ - Check that columns in AstroTable or AstroCatalog in AstroImage are pre-defined in range. 
 * __pipeline.last.load.loadVisit__ - Load all visit-related files into AstroImage/AstroCatalog/MatchedSources objects.
@@ -24,7 +24,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.mex.minGlobal_mex__ - Fast mex for global min and max of an array over all dim.
 * __tools.math.stat.mex.meanStd__ - Fast mex for global mean and std over all elements in an array.
 * __celestial.SolarSys.mpcChecker__ - Query the Minor Planet Center mpchecker service.
-
+* __celestial.coo.position_angle__ - Calculate the position angle between two positions on the sky.
 
 
 
