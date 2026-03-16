@@ -25,7 +25,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.mex.meanStd__ - Fast mex for global mean and std over all elements in an array.
 * __celestial.SolarSys.mpcChecker__ - Query the Minor Planet Center mpchecker service.
 * __celestial.coo.position_angle__ - Calculate the position angle between two positions on the sky.
-
+* __astro.microlensing.weakML__ - Predict the astrometric shift due to microlensing in the weak regime.
 
 
 ## Dana Kovaleva (2026 Mar 9)
