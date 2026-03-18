@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 
 
 
-## Eran Ofek (2026 Mar 16)
+## Eran Ofek (2026 Mar 18)
 
 * __imPoc.cat.checkColumnsInRange__ - Check that columns in AstroTable or AstroCatalog in AstroImage are pre-defined in range. 
 * __pipeline.last.load.loadVisit__ - Load all visit-related files into AstroImage/AstroCatalog/MatchedSources objects.
@@ -26,6 +26,9 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.SolarSys.mpcChecker__ - Query the Minor Planet Center mpchecker service.
 * __celestial.coo.position_angle__ - Calculate the position angle between two positions on the sky.
 * __astro.microlensing.weakML__ - Predict the astrometric shift due to microlensing in the weak regime.
+* __tools.math.stat.wmean__ - change in the algorithm - why the results are different?
+* __celestial.stat.sphericalSF__ - Structure function on the celestial sphere.
+
 
 
 ## Dana Kovaleva (2026 Mar 9)
