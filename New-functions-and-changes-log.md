@@ -30,7 +30,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Dana Kovaleva (2026 Mar 9)
 
-* __PhotCalibTrans.calcAperCorr__ - Calculate aperture corrections from FLUX_APER_N / FLUX_PSF ratios (with fitPhotCalibTrans, written to Header if Args.CalcAperCorr (default = true), applied to magnitudes if Args.ApplyAperCorr (default = false))
+* __PhotCalibTrans.calcAperCorr__ - Calculate aperture corrections from FLUX_APER_N / FLUX_REF ratios (with fitPhotCalibTrans, written to Header if Args.CalcAperCorr (default = true), applied to magnitudes if Args.ApplyAperCorr (default = false))
 * PhotCalibTrans.plotZPMap - an additional option for plotting 2D map of position-dependent zero point corrections over the image as a whole, depending on photometry system mode 
 
 ## Eran Ofek (2026 Mar 8)
