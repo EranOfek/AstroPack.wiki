@@ -6,10 +6,6 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
-## Under construction / review:
-
-* __pipeline.last.quality.visitQuality__ - Extract visit quality directly from info in visit directory.
-
 
 
 ## Eran Ofek (2026 Mar 18)
@@ -26,8 +22,9 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.SolarSys.mpcChecker__ - Query the Minor Planet Center mpchecker service.
 * __celestial.coo.position_angle__ - Calculate the position angle between two positions on the sky.
 * __astro.microlensing.weakML__ - Predict the astrometric shift due to microlensing in the weak regime.
-* __tools.math.stat.wmean__ - change in the algorithm - why the results are different?
+* tools.math.stat.wmean - change in the algorithm - why the results are different?
 * __celestial.stat.sphericalSF__ - Structure function on the celestial sphere.
+* __pipeline.last.quality.visitQuality__ - Extract visit quality directly from info in visit directory.
 
 
 
