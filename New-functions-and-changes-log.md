@@ -9,7 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Dana Kovaleva (2026 Mar 19)
 * __pipeline.last.quality.testPhotSys__  - Compares PhotSys modes (crop-dependent, one for an image - different implementations) by epoch-to-epoch photometric repeatability 
 * __VO.prep.buildHTMfromFiles__ - Downloads the source file(s) via HTTP or from local disk, uses catalog-specific PostReadFun to convert to numeric matrix, passes it to VO.prep.build_htm_catalog to build HTM
-* __VO.prep.getNsrcFast__ - Builds N sources per HTM cell matrix from hdf5 metadate, avoiding reading datasets. Faster than HDF5.get_nsrc for large catalogs, can be used before the index exists (unlike catsHTM.nsrc)  
+* __VO.prep.getNsrcFast__ - Builds N sources per HTM cell matrix from hdf5 metadata, avoiding reading datasets. Faster than HDF5.get_nsrc for large catalogs, can be used before the index exists (unlike catsHTM.nsrc)  
 
 
 ## Eran Ofek (2026 Mar 18)
