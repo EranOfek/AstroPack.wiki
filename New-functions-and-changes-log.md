@@ -6,6 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
+## Eran Ofek (2026 Mar 20)
+
+* __imUtil.sources.findRings__ - Find rings in image using match filter template bank.
+* __imUtil.psf.radialAnnulusStatsByAngle__ - Calculate statistics in annulus-angle sectors.
+* __imUtil.psf.findMeasureOutFocusAnnulus__ - Find out-of-focus-rings in an image and measure their radial/angular properties.
+
+
+
 ## Dana Kovaleva (2026 Mar 19)
 * __pipeline.last.quality.testPhotCalib__  - Compares PhotSys modes (crop-dependent, one for an image - different implementations) by epoch-to-epoch photometric repeatability 
 * __VO.prep.buildHTMfromFiles__ - Downloads the source file(s) via HTTP or from local disk, uses catalog-specific PostReadFun to convert to numeric matrix, passes it to VO.prep.build_htm_catalog to build HTM
