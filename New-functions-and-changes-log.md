@@ -11,7 +11,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.sources.findRings__ - Find rings in image using match filter template bank.
 * __imUtil.psf.radialAnnulusStatsByAngle__ - Calculate statistics in annulus-angle sectors.
 * __imUtil.psf.findMeasureOutFocusAnnulus__ - Find out-of-focus-rings in an image and measure their radial/angular properties.
-* __celestial.polyon.isSpherePolyIntersect__ - Test intersection of convex spherical polygons.
+* __celestial.polyon.isSpherePolyIntersect__ - Test intersection of convex spherical polygons (default calling mex).
+* __celestial.polygon.mex.isSpherePolyIntersect_mex__ - Fast mex for test intersection of convex spherical polygons.
 
 
 ## Dana Kovaleva (2026 Mar 19)
