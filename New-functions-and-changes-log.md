@@ -15,6 +15,10 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.polygon.mex.isSpherePolyIntersect_mex__ - Fast mex for test intersection of convex spherical polygons.
 * __tools.math.stat.weightedIntrinsicVarMLE__ - Maximum likelihood estimator for the intrinsic variance of a sample.
 * __imUtil.trans.mex.polyRadialDistortion__ - Fast polynomial radial-distortion term evaluation for X (or Y) coordinates.
+* __celestial.polygon.whichPolygonsTilesPoly__ - Determine a minimal subset of spherical convex polygons Poly2(:,I) whose union fully covers the spherical convex polygon Poly1.
+* __celestial.polygon.mex.whichPolygonsTilesPoly_mex__ - Fast mex for Determine a minimal subset of spherical convex polygons Poly2(:,I) whose union fully covers the spherical convex polygon Poly1.
+
+
 
 
 ## Dana Kovaleva (2026 Mar 19)
