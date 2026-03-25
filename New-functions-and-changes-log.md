@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
-## Eran Ofek (2026 Mar 24)
+## Eran Ofek (2026 Mar 25)
 
 * __imUtil.sources.findRings__ - Find rings in image using match filter template bank.
 * __imUtil.psf.radialAnnulusStatsByAngle__ - Calculate statistics in annulus-angle sectors.
@@ -14,7 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.polyon.isSpherePolyIntersect__ - Test intersection of convex spherical polygons (default calling mex).
 * __celestial.polygon.mex.isSpherePolyIntersect_mex__ - Fast mex for test intersection of convex spherical polygons.
 * __tools.math.stat.weightedIntrinsicVarMLE__ - Maximum likelihood estimator for the intrinsic variance of a sample.
-
+* __imUtil.trans.mex.polyRadialDistortion__ - Fast polynomial radial-distortion term evaluation for X (or Y) coordinates.
 
 
 ## Dana Kovaleva (2026 Mar 19)
