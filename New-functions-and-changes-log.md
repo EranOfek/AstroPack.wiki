@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
-## Eran Ofek (2026 Mar 25)
+## Eran Ofek (2026 Mar 27)
 
 * __imUtil.sources.findRings__ - Find rings in image using match filter template bank.
 * __imUtil.psf.radialAnnulusStatsByAngle__ - Calculate statistics in annulus-angle sectors.
@@ -17,6 +17,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.trans.mex.polyRadialDistortion__ - Fast polynomial radial-distortion term evaluation for X (or Y) coordinates.
 * __celestial.polygon.whichPolygonsTilesPoly__ - Determine a minimal subset of spherical convex polygons Poly2(:,I) whose union fully covers the spherical convex polygon Poly1.
 * __celestial.polygon.mex.whichPolygonsTilesPoly_mex__ - Fast mex for Determine a minimal subset of spherical convex polygons Poly2(:,I) whose union fully covers the spherical convex polygon Poly1.
+* __imUtil.stack.wcoaddRobust__ - weighted and robust coaddition of images.
+* __imUtil.stack.mex.wcoaddRobust_mex__ - Fast mex for weighted and robust coaddition of images.
 
 
 
