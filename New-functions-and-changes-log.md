@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
+## Eran Ofek (2026 Mar 28)
+
+* __tools.math.stat.margenlizeChi2__ - Marginalize an N-D \chi^2 grid over selected dimensions, including priors.
+
+
+
 ## Sasha Krassilchtchikov (2026 Mar 28)
 
 * __celestial.healpix.mex.coneSearch__ - a new version of healpix cone search (~25 times faster than __celestial.healpix.coneSearch__) based on a native C++ healpix library 
