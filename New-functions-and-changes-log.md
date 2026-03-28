@@ -6,7 +6,24 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
-## Eran Ofek (2026 Mar 27)
+## Dana Kovaleva (2026 Mar 26)
+* pipeline.last.quality.testPhotCalib  - converted into a wrapper function to check quality of photometric calibration. Loads visit data, runs calibration, evaluates magnitudes for different transmission modes (per crop, per image, per set of epochs, etc), matches sources across epochs, and generates diagnostic plots. Each step is delegated to a standalone function in +pipeline.+last.+quality.
+* __pipeline.last.quality.loadVisitData__  — load FITS into AstroImage arrays
+* __pipeline.last.quality.calibratePhotModes__ — run calibration, calculates magnitudes, compute FitRMS/ZPcenter
+* __matchPhotEpochs__    — cross-epoch source matching
+ * __plotPhotScatter__    — mag vs std scatter
+ * __plotPhotStdDiff__    — std difference (percrop vs others)
+ * __plotPhotMosaic__     — RMS/ZP mosaics and ZP maps
+ * __plotPhotResiduals__  — calibrator fit residuals vs magnitude
+ * __plotPhotResidualsColor__ — calibrator residuals vs GAIA BP-RP color
+ * __plotPhotResidualsBg__ — residuals vs 1/Flux (additive background check)
+ * __plotPhotResidualsXY__ — residuals vs X, Y position
+ * __plotPhotResidualsAirmass__ — residuals vs airmass
+ * __plotPhotTransmission__ - transmission per wavelength per mode/crop/epoch
+ * __plotPhotIntegralT__ - integral T mosaic + T vs epoch
+
+
+## Eran Ofek (2026 Mar 25)
 
 * __imUtil.sources.findRings__ - Find rings in image using match filter template bank.
 * __imUtil.psf.radialAnnulusStatsByAngle__ - Calculate statistics in annulus-angle sectors.
@@ -17,10 +34,6 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.trans.mex.polyRadialDistortion__ - Fast polynomial radial-distortion term evaluation for X (or Y) coordinates.
 * __celestial.polygon.whichPolygonsTilesPoly__ - Determine a minimal subset of spherical convex polygons Poly2(:,I) whose union fully covers the spherical convex polygon Poly1.
 * __celestial.polygon.mex.whichPolygonsTilesPoly_mex__ - Fast mex for Determine a minimal subset of spherical convex polygons Poly2(:,I) whose union fully covers the spherical convex polygon Poly1.
-* __imUtil.stack.wcoaddRobust__ - weighted and robust coaddition of images.
-* __imUtil.stack.mex.wcoaddRobust_mex__ - Fast mex for weighted and robust coaddition of images.
-
-
 
 
 ## Dana Kovaleva (2026 Mar 19)
