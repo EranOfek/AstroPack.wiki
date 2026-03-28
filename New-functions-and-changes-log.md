@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2026 Mar 28)
 
-* celestial.healpix.mex.coneSearch - a new version of healpix cone search (~25 times faster than celestial.healpix.coneSearch) based on a native C++ healpix library 
+* __celestial.healpix.mex.coneSearch__ - a new version of healpix cone search (~25 times faster than __celestial.healpix.coneSearch__) based on a native C++ healpix library 
 
 ## Dana Kovaleva (2026 Mar 26)
 * pipeline.last.quality.testPhotCalib  - converted into a wrapper function to check quality of photometric calibration. Loads visit data, runs calibration, evaluates magnitudes for different transmission modes (per crop, per image, per set of epochs, etc), matches sources across epochs, and generates diagnostic plots. Each step is delegated to a standalone function in +pipeline.+last.+quality.
