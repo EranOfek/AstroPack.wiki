@@ -11,10 +11,10 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.margenlizeChi2__ - Marginalize an N-D \chi^2 grid over selected dimensions, including priors.
 
 
-
 ## Sasha Krassilchtchikov (2026 Mar 28)
 
 * __celestial.healpix.mex.coneSearch__ - a new version of healpix cone search (~25 times faster than __celestial.healpix.coneSearch__) based on a native C++ healpix library 
+* __celestial.healpix.mex.rasterize_polygon__ - a new version of sky polygon rasterization by healpix pixels (~10 times faster than __celestial.healpix.rasterize_polygon__) based on a native C++ healpix library 
 
 ## Dana Kovaleva (2026 Mar 26)
 * pipeline.last.quality.testPhotCalib  - converted into a wrapper function to check quality of photometric calibration. Loads visit data, runs calibration, evaluates magnitudes for different transmission modes (per crop, per image, per set of epochs, etc), matches sources across epochs, and generates diagnostic plots. Each step is delegated to a standalone function in +pipeline.+last.+quality.
