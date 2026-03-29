@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Mar 28)
 
 * __tools.math.stat.margenlizeChi2__ - Marginalize an N-D \chi^2 grid over selected dimensions, including priors.
+* __imProc.stack.getFluxMatch__ - Return the flux matching factor required to multiply images to bring them into common flux. 
 
 
 ## Sasha Krassilchtchikov (2026 Mar 28)
