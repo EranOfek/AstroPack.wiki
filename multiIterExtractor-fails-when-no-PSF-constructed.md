@@ -1,0 +1,1 @@
+multiIterExtractor fails when no PSF constructed
