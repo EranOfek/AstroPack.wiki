@@ -14,7 +14,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.transIm.register__ - Interpolate/register images in AstroImage into a new reference frame. _THIS NEW FUNCTION IS REPLACING ALL THE OTHER REGISTERATION FUNCTIONS IN imProc.transIm_
 * __imProc.background.populateBackVarFromHeader__ - Populate (or replace) the back/var in AstroImage from its header. 
 * __pipeline.generic.procCoadd__ - massive changes, works now with regsiter and wrbust coaddition.
-
+* __imUtil.psf.numPeaks__ - Number of peaks, and their height, in PSF stamp.
+* __imProc.psf.fwhm__ - Updated - now also calculate number of peaks and their ratio and write to header.
 
 
 ## Sasha Krassilchtchikov (2026 Mar 28)
