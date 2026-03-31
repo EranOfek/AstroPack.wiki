@@ -6,13 +6,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # Mar 2026
 
-## Eran Ofek (2026 Mar 28)
+## Eran Ofek (2026 Mar 31)
 
 * __tools.math.stat.margenlizeChi2__ - Marginalize an N-D \chi^2 grid over selected dimensions, including priors.
 * __imProc.stack.getFluxMatch__ - Return the flux matching factor required to multiply images to bring them into common flux. 
 * __timeSeries.xcorr.structFun__ - Structure function of an irregularly sampled time series.
 * __imProc.transIm.register__ - Interpolate/register images in AstroImage into a new reference frame. _THIS NEW FUNCTION IS REPLACING ALL THE OTHER REGISTERATION FUNCTIONS IN imProc.transIm_
-
+* __imProc.background.populateBackVarFromHeader__ - Populate (or replace) the back/var in AstroImage from its header. 
 
 ## Sasha Krassilchtchikov (2026 Mar 28)
 
