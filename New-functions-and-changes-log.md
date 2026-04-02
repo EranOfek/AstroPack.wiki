@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __tools.string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
 * __celestial.conjunctions.nearestPoint2Arc__ - Find nearest point on a continuous spherical arc to sky positions.
+* __celestial.INPOP/forceAllHelio__ - Calculate the heliocentric force on Solar System objects.
 
 
 # Mar 2026
