@@ -8,7 +8,8 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2026 Apr 2)
 
-* __tools,string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
+* __tools.string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
+* __celestial.conjunctions.nearestPoint2Arc__ - Find nearest point on a continuous spherical arc to sky positions.
 
 
 # Mar 2026
