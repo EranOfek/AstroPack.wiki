@@ -4,6 +4,13 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Apr 2026
+
+## Eran Ofek (2026 Apr 2)
+
+* __tools,string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
+
+
 # Mar 2026
 
 ## Eran Ofek (2026 Mar 31)
