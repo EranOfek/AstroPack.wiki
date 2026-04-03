@@ -6,11 +6,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
-## Eran Ofek (2026 Apr 2)
+## Eran Ofek (2026 Apr 3)
 
 * __tools.string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
 * __celestial.conjunctions.nearestPoint2Arc__ - Find nearest point on a continuous spherical arc to sky positions.
 * __celestial.INPOP/forceAllHelio__ - Calculate the heliocentric force on Solar System objects.
+* __imUtil.cut.mex.image2cube__ - Extract sub-images from an image into a cube.
+* __imUtil.cut.mex.cube2image__ - Insert non-overlapping parts of sub-images (in a cube) into a full image.
 
 
 # Mar 2026
