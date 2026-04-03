@@ -13,6 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.INPOP/forceAllHelio__ - Calculate the heliocentric force on Solar System objects.
 * __imUtil.cut.mex.image2cube__ - Extract sub-images from an image into a cube.
 * __imUtil.cut.mex.cube2image__ - Insert non-overlapping parts of sub-images (in a cube) into a full image.
+* __imProc.stack.coadd_Proper__ - Proper coaddition (Zackay & Ofek 2017) of registered images stored in AstroImage object.
 
 
 # Mar 2026
