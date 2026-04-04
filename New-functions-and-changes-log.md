@@ -16,10 +16,10 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.stack.coadd_Proper__ - Proper coaddition (Zackay & Ofek 2017) of registered images stored in AstroImage object.
 * __celestial.convert.properMotionParallax__ - Barycentric ICRS positions to observer-frame ICRS using proper motion, parallax, and radial velocity.
 * __imUtil.trans.mex.imrotate_sinc__ - Rotate a 2-D image around its center using separable sinc interpolation.
-* __imProc.sources.mex.psfPhotCube_step2dgn_mex__ - A fast mex helper function for imUtil.sources.psfPhotCube 2D gauss-newton solver.
-* __imProc.sources.mex.psfPhotCube_step2d_mex__ - A fast mex helper function for imUtil.sources.psfPhotCube 2D gradient descent.
-* __imProc.sources.mex.psfPhotCube_chi2flux_mex__ - A fast mex helper function for imUtil.sources.psfPhotCube chi^2 calculations.
-
+* __imUtil.sources.mex.psfPhotCube_step2dgn_mex__ - A fast mex helper function for imUtil.sources.psfPhotCube 2D gauss-newton solver.
+* __imUtil.sources.mex.psfPhotCube_step2d_mex__ - A fast mex helper function for imUtil.sources.psfPhotCube 2D gradient descent.
+* __imUtil.sources.mex.psfPhotCube_chi2flux_mex__ - A fast mex helper function for imUtil.sources.psfPhotCube chi^2 calculations.
+* __imUtil.sources.psfPhotCube_NEW__ - The core function for PSF-fitting photometry. _THIS IS A TEMPORARY NAME_ - Will be modified.
 
 
 
