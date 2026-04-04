@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
-## Eran Ofek (2026 Apr 3)
+## Eran Ofek (2026 Apr 4)
 
 * __tools.string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
 * __celestial.conjunctions.nearestPoint2Arc__ - Find nearest point on a continuous spherical arc to sky positions.
@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.cut.mex.cube2image__ - Insert non-overlapping parts of sub-images (in a cube) into a full image.
 * __imProc.stack.coadd_Proper__ - Proper coaddition (Zackay & Ofek 2017) of registered images stored in AstroImage object.
 * __celestial.convert.properMotionParallax__ - Barycentric ICRS positions to observer-frame ICRS using proper motion, parallax, and radial velocity.
+* __imUtil.trans.mex.imrotate_sinc__ - Rotate a 2-D image around its center using separable sinc interpolation.
 
 
 # Mar 2026
