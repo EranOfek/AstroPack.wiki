@@ -21,8 +21,9 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.sources.mex.psfPhotCube_chi2flux_mex__ - A fast mex helper function for imUtil.sources.psfPhotCube chi^2 calculations.
 * __imUtil.sources.psfPhotCube_NEW__ - The core function for PSF-fitting photometry. _THIS IS A TEMPORARY NAME_ - Will be modified.
 
+## Sasha Krassilchtchikov (2026 Apr 04)
 
-
+* AstroFileNames - added support for compressed files with file names like *.fits.fz, *.fits.bz2, *.fits.gz
 
 # Mar 2026
 
