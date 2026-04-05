@@ -20,6 +20,9 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.sources.mex.psfPhotCube_step2d_mex__ - A fast mex helper function for imUtil.sources.psfPhotCube 2D gradient descent.
 * __imUtil.sources.mex.psfPhotCube_chi2flux_mex__ - A fast mex helper function for imUtil.sources.psfPhotCube chi^2 calculations.
 * __imUtil.sources.psfPhotCube_NEW__ - The core function for PSF-fitting photometry. _THIS IS A TEMPORARY NAME_ - Will be modified.
+* __imUtil.psf.stamp2full__ - stamp2full : Pad an PSF stamp or cube into a larger image/cube and pad by zeros.
+
+
 
 ## Sasha Krassilchtchikov (2026 Apr 04)
 
