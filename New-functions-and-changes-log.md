@@ -24,8 +24,6 @@ __Important__: When editing this page please follow the format used without chan
 
 
 
-
-
 # Mar 2026
 
 ## Eran Ofek (2026 Mar 31)
@@ -39,17 +37,17 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.psf.numPeaks__ - Number of peaks, and their height, in PSF stamp.
 * __imProc.psf.fwhm__ - Updated - now also calculate number of peaks and their ratio and write to header.
 
-
 ## Sasha Krassilchtchikov (2026 Mar 28)
 
 * __celestial.healpix.mex.coneSearch__ - a new version of healpix cone search (~25 times faster than __celestial.healpix.coneSearch__) based on a native C++ healpix library 
 * __celestial.healpix.mex.rasterize_polygon__ - a new version of sky polygon rasterization by healpix pixels (~10 times faster than __celestial.healpix.rasterize_polygon__) based on a native C++ healpix library 
-* __fits.read_image__ - a new version of FITS image reader capable to read both FITS and FITS.fz files on the fly, without any decompression to disk (based on a native C++ fitsio library)
+* __fits.read_image__ - a new version of FITS image reader capable to read both regular FITS and compressed (FITS.fz, FITS.bz2, FITS.gz) files on the fly, without any decompression to disk (based on a native C++ fitsio library)
 *  FITS.read1 - added an argument 'UseMex' to use __fits.read_image__ instead of matlab.io.fits, propagated this argument upwards to ImageIO.read1 and AstroImage.
 *  FITS.read1 - added a possibility to correctly read FITS.fz images with the standard **matlab.io.fits.readImg**
 * __pipeline.last.pipes.unitTest__ - a unit test for the new pipeline, for the first time allowing to reprocess an arbitrary set of archive FITS.fz images from a read-only directory tree on Marvin with the relevant calibration data (also from Marvin) and write the output (visit) directory to a local machine  
 
 ## Dana Kovaleva (2026 Mar 26)
+
 * pipeline.last.quality.testPhotCalib  - converted into a wrapper function to check quality of photometric calibration. Loads visit data, runs calibration, evaluates magnitudes for different transmission modes (per crop, per image, per set of epochs, etc), matches sources across epochs, and generates diagnostic plots. Each step is delegated to a standalone function in +pipeline.+last.+quality.
 * __pipeline.last.quality.loadVisitData__  — load FITS into AstroImage arrays
 * __pipeline.last.quality.calibratePhotModes__ — run calibration, calculates magnitudes, compute FitRMS/ZPcenter
