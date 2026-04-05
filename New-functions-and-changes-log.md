@@ -23,7 +23,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2026 Apr 04)
 
-* AstroFileNames - added support for compressed files with file names like *.fits.fz, *.fits.bz2, *.fits.gz
+* AstroFileNames - added some support for compressed files with file names like *.fits.fz, *.fits.bz2, *.fits.gz (there become new FileType's along with plain 'fits')
 
 # Mar 2026
 
