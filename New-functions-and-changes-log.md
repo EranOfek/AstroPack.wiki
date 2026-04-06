@@ -22,6 +22,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.sources.psfPhotCube_NEW__ - The core function for PSF-fitting photometry. _THIS IS A TEMPORARY NAME_ - Will be modified.
 * __imUtil.psf.stamp2full__ - stamp2full : Pad an PSF stamp or cube into a larger image/cube and pad by zeros.
 * __imUtil.psf.mex.cosbellCorners__ - Fast mex for corner-base cosine-bell taper to a full image of a PSF in which the PSF is in the corner.
+* __imUtil.psf.mex.radalProfile_mex__ - Fast mex for calculating the radial profile of a 2-D image or a cube around a given center.
 
 
 ## Sasha Krassilchtchikov (2026 Apr 04)
