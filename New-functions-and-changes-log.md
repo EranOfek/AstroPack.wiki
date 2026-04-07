@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
-## Eran Ofek (2026 Apr 6)
+## Eran Ofek (2026 Apr 7)
 
 * __tools.string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
 * __celestial.conjunctions.nearestPoint2Arc__ - Find nearest point on a continuous spherical arc to sky positions.
@@ -23,6 +23,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.psf.stamp2full__ - stamp2full : Pad an PSF stamp or cube into a larger image/cube and pad by zeros.
 * __imUtil.psf.mex.cosbellCorners__ - Fast mex for corner-base cosine-bell taper to a full image of a PSF in which the PSF is in the corner.
 * __imUtil.psf.mex.radalProfile_mex__ - Fast mex for calculating the radial profile of a 2-D image or a cube around a given center.
+* __tools.interp.interp1crossVal__ -  Return the interpolated position where a monotonic sampled vector crosses a specified value.
 
 
 ## Sasha Krassilchtchikov (2026 Apr 04)
