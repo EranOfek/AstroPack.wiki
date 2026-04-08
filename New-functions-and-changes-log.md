@@ -25,6 +25,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.psf.mex.radalProfile_mex__ - Fast mex for calculating the radial profile of a 2-D image or a cube around a given center.
 * __tools.interp.interp1crossVal__ -  Return the interpolated position where a monotonic sampled vector crosses a specified value.
 * __imUtil.match.mex.matchCatalogs__ - Fast mex for match two spherical-coo catalogs using nearest-neighbor search.
+* __imUtil.match.mex.matchCatalogsXY__ - (matchCatalogsXY) Fast mex for match two planar-coo catalogs using nearest-neighbor search.
 
 
 
