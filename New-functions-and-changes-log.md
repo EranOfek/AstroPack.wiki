@@ -28,7 +28,6 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.match.mex.matchCatalogsXY__ - (matchCatalogsXY) Fast mex for match two planar-coo catalogs using nearest-neighbor search.
 
 
-
 ## Sasha Krassilchtchikov (2026 Apr 04)
 
 * AstroFileNames - added some support for compressed files with file names like *.fits.fz, *.fits.bz2, *.fits.gz (there become new FileType's along with plain 'fits')
@@ -56,7 +55,7 @@ __Important__: When editing this page please follow the format used without chan
 * __fits.read_image__ - a new version of FITS image reader capable to read both regular FITS and compressed (FITS.fz, FITS.bz2, FITS.gz) files on the fly, without any decompression to disk (based on a native C++ fitsio library)
 *  FITS.read1 - added an argument 'UseMex' to use __fits.read_image__ instead of matlab.io.fits, propagated this argument upwards to ImageIO.read1 and AstroImage.
 *  FITS.read1 - added a possibility to correctly read FITS.fz images with the standard **matlab.io.fits.readImg**
-* __pipeline.last.pipes.unitTest__ - a unit test for the new pipeline, for the first time allowing to reprocess an arbitrary set of archive FITS.fz images from a read-only directory tree on Marvin with the relevant calibration data (also from Marvin) and write the output (visit) directory to a local machine  
+* __pipeline.last.pipes.unitTest__ - a unit test for **both the new and the production pipeline**, for the first time allowing to reprocess an arbitrary set of archive FITS.fz images from a read-only directory tree on Marvin with the relevant calibration data (also from Marvin) and write the output (visit) directory to a local machine  
 
 ## Dana Kovaleva (2026 Mar 26)
 
