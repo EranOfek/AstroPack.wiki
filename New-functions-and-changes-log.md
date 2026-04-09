@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
-## Eran Ofek (2026 Apr 8)
+## Eran Ofek (2026 Apr 9)
 
 * __tools.string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
 * __celestial.conjunctions.nearestPoint2Arc__ - Find nearest point on a continuous spherical arc to sky positions.
@@ -26,6 +26,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.interp.interp1crossVal__ -  Return the interpolated position where a monotonic sampled vector crosses a specified value.
 * __imUtil.match.mex.matchCatalogs__ - Fast mex for match two spherical-coo catalogs using nearest-neighbor search.
 * __imUtil.match.mex.matchCatalogsXY__ - (matchCatalogsXY) Fast mex for match two planar-coo catalogs using nearest-neighbor search.
+* __imUtil.psf.suppressWings__ - Suppress PSF wings by a cosbell with inner radius set dynamically from radial profile.
 
 
 ## Sasha Krassilchtchikov (2026 Apr 04)
