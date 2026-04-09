@@ -27,6 +27,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.match.mex.matchCatalogs__ - Fast mex for match two spherical-coo catalogs using nearest-neighbor search.
 * __imUtil.match.mex.matchCatalogsXY__ - (matchCatalogsXY) Fast mex for match two planar-coo catalogs using nearest-neighbor search.
 * __imUtil.psf.suppressWings__ - Suppress PSF wings by a cosbell with inner radius set dynamically from radial profile.
+* __imProc.cat.catalog2MatchedSources__ - Build MatchedSources from matched AstroCatalog objects.
+
 
 
 ## Sasha Krassilchtchikov (2026 Apr 04)
