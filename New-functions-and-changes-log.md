@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
-## Eran Ofek (2026 Apr 11)
+## Eran Ofek (2026 Apr 10)
 
 * __tools.string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
 * __celestial.conjunctions.nearestPoint2Arc__ - Find nearest point on a continuous spherical arc to sky positions.
@@ -29,8 +29,10 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.psf.suppressWings__ - Suppress PSF wings by a cosbell with inner radius set dynamically from radial profile.
 * __imProc.cat.catalog2MatchedSources__ - Build MatchedSources from matched AstroCatalog objects.
 * __imProc.match.unify__ - Unify an AstroCatalog object with multiple catalogs (e.g., different epochs).
-* __imUtil.match.mex.matchCatalosBothSorted__ - (matchCatalogsBothSorted) Fast mex for match two spherical-coo catalogs using nearest-neighbor search (two lists sorted).
-
+* __imUtil.match.mex.matchTwoCats__ - Match two catalogs of [RA, Dec] spherical coordinates using a radius search.
+* __imUtil.match.mex.matchTwoCatsXY__ - Match two catalogs of [X, Y] planar coordinates using a radius search
+* __imUtil.match.mex.matchSelfCat__ - Match a catalog of [RA, Dec] coordinates to itself (excluding searched object), using a radius search
+* __imUtil.match.mex.matchSelfCatXY__ - Match a catalog of [X, Y] planar coordinates to itself (excluding self object), using a radius search
 
 
 ## Sasha Krassilchtchikov (2026 Apr 04)
