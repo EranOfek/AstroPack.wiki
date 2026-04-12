@@ -33,6 +33,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.match.mex.matchTwoCatsXY__ - Match two catalogs of [X, Y] planar coordinates using a radius search
 * __imUtil.match.mex.matchSelfCat__ - Match a catalog of [RA, Dec] coordinates to itself (excluding searched object), using a radius search
 * __imUtil.match.mex.matchSelfCatXY__ - Match a catalog of [X, Y] planar coordinates to itself (excluding self object), using a radius search
+* __imProc.match.matchInd__ - Match sources in AstroCatalog/AstroImage by coordinates and return the matched indices.
 
 
 ## Sasha Krassilchtchikov (2026 Apr 04)
