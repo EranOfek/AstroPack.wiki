@@ -12,7 +12,7 @@ Unless specified otherwise this code and products are released under the GNU gen
 Python version is available from [github](https://github.com/maayane/catsHTM).
 The Python version has only a cone search capabilities.
 # Available catalogs
-See list in http://euler1.weizmann.ac.il/catsHTM/
+See list in https://wao-data.org/catsHTM/catsHTM_catalogs.html
 Note that the catalog base name used in the access program may be different than the catalog name.
 
 # Catalog download
@@ -20,7 +20,7 @@ Note that the catalog base name used in the access program may be different than
 The catsHTM directory is very large and therefore available on request. After copying the data you need to add the directories path to your startup.m file.
 The HDF5/HTM catalogs requires about 2.1TB of disk space.
 Data is available from:
-Web download - See instructions in: http://euler1.weizmann.ac.il/catsHTM/
+Web download - See instructions in: https://wao-data.org/catsHTM/index.html
 Shared (and updated automatically) via Dropbox on request from eran dot ofek at Weizmann dot ac dot il.
 
 # Description
