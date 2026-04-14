@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
-## Eran Ofek (2026 Apr 10)
+## Eran Ofek (2026 Apr 14)
 
 * __tools.string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
 * __celestial.conjunctions.nearestPoint2Arc__ - Find nearest point on a continuous spherical arc to sky positions.
@@ -37,6 +37,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.match.matchInd__ - Match sources in AstroCatalog/AstroImage by coordinates and return the matched indices.
 * __imProc.match.matchCat__ - Match catalogs by coordinates and return matched sub-catalogs.
 * __tools.array.mex.selectIndNaN__ - Fast mex for selecting rows from a 2D matrix, and insert NaN rows for NaN indices.
+* __imUtil.sources.moments__ - Measure weighted first/second moments and aperture photometry in image cutouts. TO REPLACE: imUtil.image.moment2
+
 
 ## Sasha Krassilchtchikov (2026 Apr 04)
 
