@@ -11,6 +11,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
 * __celestial.conjunctions.nearestPoint2Arc__ - Find nearest point on a continuous spherical arc to sky positions.
 * __celestial.INPOP/forceAllHelio__ - Calculate the heliocentric force on Solar System objects.
+* celestial.INPOP - Class was changed heavily in order to make it faster (~30%).
 * __imUtil.cut.mex.image2cube__ - Extract sub-images from an image into a cube.
 * __imUtil.cut.mex.cube2image__ - Insert non-overlapping parts of sub-images (in a cube) into a full image.
 * __imProc.stack.coadd_Proper__ - Proper coaddition (Zackay & Ofek 2017) of registered images stored in AstroImage object.
