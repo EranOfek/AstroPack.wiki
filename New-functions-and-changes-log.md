@@ -38,6 +38,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.match.matchCat__ - Match catalogs by coordinates and return matched sub-catalogs.
 * __tools.array.mex.selectIndNaN__ - Fast mex for selecting rows from a 2D matrix, and insert NaN rows for NaN indices.
 * __imUtil.sources.moments__ - Measure weighted first/second moments and aperture photometry in image cutouts. TO REPLACE: imUtil.image.moment2
+* __celestial.healpix.healpixVertices__ - Return the 4 exact vertices of HEALPix pixels.
 
 
 ## Sasha Krassilchtchikov (2026 Apr 04)
