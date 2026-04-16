@@ -6,6 +6,20 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
+## Dana Kovaleva (2024 Apr 16)
+ 
+ * __PhotCalibTrans.propagatePhotCalibToEpoch__ - Propagate coadd photometric calibration to individual epoch images.
+ * __pipeline.last.quality.testPhotPropagation__ - test coadd-to-epoch calibration propagation
+ * __pipeline.last.quality.testPhotStability__ - a wrapper for calculations and diagnostic plots to test magnitude stability   
+ * __pipeline.last.quality.testPhotFitQuality__ - a wrapper for calculations and diagnostic plots to test relations and correlations between PhotCalibTrans parameters and various characteristics
+ * __pipeline.last.quality.plotPhotFWHM__ - FWHM (or other parameter written in the header) vs epoch, per crop number
+ * __pipeline.last.quality.plotPhotFittedParams__ - Fitted parameters (Tau_500, PVW, Norm, Center_Ang) vs epoch, per crop number
+* __pipeline.last.quality.plotPhotParamCorr__ - correlation of fitted parameters 
+* __pipeline.last.quality.plotPhotParamSynchrony__ - synchrony of change of fitted parameters between crops
+* __pipeline.last.quality.plotPhotShapeSynchrony__ - same as plotPhotParamSynchrony, but only for transmission shape-defining atmospheric parameters (Norm = 1)
+* __pipeline.last.quality.plotPhotAsympRMS__ - asymptotic RMS for calibrated vs initial magnitudes vs epoch
+* __pipeline.last.quality.plotPhotResidualsRMS__ - RMS of calibrator residuals vs magnitude
+
 ## Eran Ofek (2026 Apr 14)
 
 * __tools.string.removeChars__ - Remove all specific chars (default is blank) from char, cell, string array.
@@ -75,18 +89,17 @@ __Important__: When editing this page please follow the format used without chan
 
 * pipeline.last.quality.testPhotCalib  - converted into a wrapper function to check quality of photometric calibration. Loads visit data, runs calibration, evaluates magnitudes for different transmission modes (per crop, per image, per set of epochs, etc), matches sources across epochs, and generates diagnostic plots. Each step is delegated to a standalone function in +pipeline.+last.+quality.
 * __pipeline.last.quality.loadVisitData__  — load FITS into AstroImage arrays
-* __pipeline.last.quality.calibratePhotModes__ — run calibration, calculates magnitudes, compute FitRMS/ZPcenter
-* __matchPhotEpochs__    — cross-epoch source matching
- * __plotPhotScatter__    — mag vs std scatter
- * __plotPhotStdDiff__    — std difference (percrop vs others)
- * __plotPhotMosaic__     — RMS/ZP mosaics and ZP maps
- * __plotPhotResiduals__  — calibrator fit residuals vs magnitude
- * __plotPhotResidualsColor__ — calibrator residuals vs GAIA BP-RP color
- * __plotPhotResidualsBg__ — residuals vs 1/Flux (additive background check)
- * __plotPhotResidualsXY__ — residuals vs X, Y position
- * __plotPhotResidualsAirmass__ — residuals vs airmass
- * __plotPhotTransmission__ - transmission per wavelength per mode/crop/epoch
- * __plotPhotIntegralT__ - integral T mosaic + T vs epoch
+* __pipeline.last.quality.calibratePhotModes__ — a wrapper for experiments with unified photometric model: run calibration, calculates magnitudes, compute FitRMS/ZPcenter
+ * __pipeline.last.quality.plotPhotScatter__    — mag vs std mag for the same source: scatter of magnitudes over epochs
+ * __pipeline.last.quality.plotPhotStdDiff__    — difference in scatter per epoch for various methods of magnitude calculation
+ * __pipeline.last.quality.plotPhotMosaic__     — RMS/ZP mosaics and ZP maps
+ * __pipeline.last.quality.plotPhotResiduals__  — calibrator fit residuals vs magnitude
+ * __pipeline.last.quality.plotPhotResidualsColor__ — calibrator residuals vs GAIA BP-RP color
+ * __pipeline.last.quality.plotPhotResidualsBg__ — residuals vs 1/Flux (additive background check)
+ * __pipeline.last.quality.plotPhotResidualsVs__ — residuals vs X, Y position (potentially other catalog parameters)
+ * __pipeline.last.quality.plotPhotResidualsAirmass__ — residuals vs airmass
+ * __pipeline.last.quality.plotPhotTransmission__ - transmission per wavelength per mode/crop/epoch
+ * __pipeline.last.quality.plotPhotIntegralT__ - integral T mosaic + T vs epoch
 
 
 ## Eran Ofek (2026 Mar 25)
