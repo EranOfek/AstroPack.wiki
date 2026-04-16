@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
+## Eran Ofek (2026 Apr 16)
+
+* imUtil.sources.psfPhotCube - Updated version based on imUtil.sources.psfPhotCube_NEW (moved to +obsolete) + the original code is now called 
+imUtil.sources.psfPhotCube_legacy, and can be called from the updated function using 'PsfPhotMethod'='legacy'.
+
 ## Dana Kovaleva (2024 Apr 16)
  
  * __PhotCalibTrans.propagatePhotCalibToEpoch__ - Propagate coadd photometric calibration to individual epoch images.
