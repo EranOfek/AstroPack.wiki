@@ -9,7 +9,11 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Apr 16)
 
 * imUtil.sources.psfPhotCube - Updated version based on imUtil.sources.psfPhotCube_NEW (moved to +obsolete) + the original code is now called 
-imUtil.sources.psfPhotCube_legacy, and can be called from the updated function using 'PsfPhotMethod'='legacy'.
+ imUtil.sources.psfPhotCube_legacy, and can be called from the updated function using 'PsfPhotMethod'='legacy'.
+* __tools.math.fun.mex.fastLogLUT_double__ - Fast mex and approximate (better than 10^-5) log base-e function for double numbers
+* __tools.math.fun.mex.fastLogAVX2_single__ - Fast mex and approximate (better than 10^-5) log base-e function for single numbers
+* __tools.math.fun.logApprox__ - Fast mex and approximate (better than 10^-5) log base-e function 
+
 
 ## Dana Kovaleva (2024 Apr 16)
  
