@@ -13,6 +13,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.fun.mex.fastLogLUT_double__ - Fast mex and approximate (better than 10^-5) log base-e function for double numbers
 * __tools.math.fun.mex.fastLogAVX2_single__ - Fast mex and approximate (better than 10^-5) log base-e function for single numbers
 * __tools.math.fun.logApprox__ - Fast mex and approximate (better than 10^-5) log base-e function 
+* __tools.sum.mex.sumPowers_mex__ - Returns the sum(X^n) for all n=1..MaxPower, NaN ignored.
+
 
 
 ## Dana Kovaleva (2024 Apr 16)
