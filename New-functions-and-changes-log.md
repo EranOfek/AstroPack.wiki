@@ -14,6 +14,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.fun.mex.fastLogAVX2_single__ - Fast mex and approximate (better than 10^-5) log base-e function for single numbers
 * __tools.math.fun.logApprox__ - Fast mex and approximate (better than 10^-5) log base-e function 
 * __tools.sum.mex.sumPowers_mex__ - Returns the sum(X^n) for all n=1..MaxPower, NaN ignored.
+* __tools.sum.sum2_mex__ - Sum of array.^2 over one of the dimensions, ignore NaNs.
+* __tools.sum.mex.sumPowers_mex__ - Returns the sum(X^n) for all n=1..MaxPower, NaN ignored.
 
 
 
