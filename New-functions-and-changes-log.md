@@ -16,7 +16,9 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.sum.mex.sumPowers_mex__ - Returns the sum(X^n) for all n=1..MaxPower, NaN ignored.
 * __tools.sum.sum2_mex__ - Sum of array.^2 over one of the dimensions, ignore NaNs.
 * __tools.sum.mex.sumPowers_mex__ - Returns the sum(X^n) for all n=1..MaxPower, NaN ignored.
-* __tools.math.stat.mex.rstd1_mex__ - Fast mex for robust std using 0.25-0.75 quantilies.
+* __tools.math.stat.mex.rstd1_mex__ - Fast mex for robust std using 0.25-0.75 quantiles.
+* __tools.array.mex.allocateUninit__ - Array memory allocation without initialization.
+
 
 
 ## Dana Kovaleva (2024 Apr 16)
