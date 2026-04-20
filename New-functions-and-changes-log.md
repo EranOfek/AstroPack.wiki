@@ -18,7 +18,7 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.sum.mex.sumPowers_mex__ - Returns the sum(X^n) for all n=1..MaxPower, NaN ignored.
 * __tools.math.stat.mex.rstd1_mex__ - Fast mex for robust std using 0.25-0.75 quantiles.
 * __tools.array.mex.allocateUninit__ - Array memory allocation without initialization.
-
+* __AstroTable/insertMultiCol__ - Insert data in multiple columns into AstroTable object.
 
 
 ## Dana Kovaleva (2024 Apr 16)
