@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
-## Eran Ofek (2026 Apr 16)
+## Eran Ofek (2026 Apr 21)
 
 * imUtil.sources.psfPhotCube - Updated version based on imUtil.sources.psfPhotCube_NEW (moved to +obsolete) + the original code is now called 
  imUtil.sources.psfPhotCube_legacy, and can be called from the updated function using 'PsfPhotMethod'='legacy'.
@@ -19,6 +19,9 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.stat.mex.rstd1_mex__ - Fast mex for robust std using 0.25-0.75 quantiles.
 * __tools.array.mex.allocateUninit__ - Array memory allocation without initialization.
 * __AstroTable/insertMultiCol__ - Insert data in multiple columns into AstroTable object.
+* __imUtil.background.modeVar_SampleHist__ - The mode and robust variance of a sample based on its fitted histogram (+mex interface).
+* __imUtil.background.mex.modeVar_SampleHist_mex__ - Fast mex for the mode and robust variance of a sample based on its fitted histogram.
+
 
 
 ## Dana Kovaleva (2024 Apr 16)
