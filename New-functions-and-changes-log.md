@@ -34,7 +34,7 @@ __Important__: When editing this page please follow the format used without chan
 * tools.array.bitsetFlag - with a new mex, no its another x1.8 faster (for uint32).
 * __tools.array.mex.bitsetFlagMulti__ - Set multiple bit val of selected elements in an array (Fast MEX function)
 * __tools.array.mex.bitsetInd__ - Set bit val of selected elements, given by indices, in an array (Fast MEX function; only slightly faster).
-
+* __celestial.polarAlign.polarAlignmentDrift__ - Predict image drift caused by polar misalignment and refraction.
 
 ## Dana Kovaleva (2024 Apr 16)
  
