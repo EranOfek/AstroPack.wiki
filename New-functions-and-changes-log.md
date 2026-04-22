@@ -6,6 +6,16 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
+## Dana Kovaleva (2026 Apr 22)
+* __pipeline.last.quality.catalogFlagStatistics__ - per-bit source statistics over a set of FITS catalog files
+* __pipeline.last.quality.plotCatalogFlagStatistics__ - plots 2D distribution/histograms for catalogFlagStatistics
+* __pipeline.last.quality.maskBitStatistics__ - per-bit pixel statistics over a set of FITS mask files
+* __pipeline.last.quality.plotMaskBitStatistics__ - plots 2D distribution/histograms for maskBitStatistics
+* __pipeline.last.quality.plotOutliersScatter__ - diagnostic plots for outliers on Mag-vs-Std diagram
+* __pipeline.last.quality.checkMaskPropagationOper__ - Check whether a named mask bit survives an operation on AstroImage(s).
+* __pipeline.last.quality.plotPhotParamScatter__ - 2D scatter plot for any two named quantities in photometric model (PhotCalibTrans) of fitted transmission parameters, parameters from header, fit-quality parameters 
+
+
 ## Eran Ofek (2026 Apr 22)
 
 * imUtil.sources.psfPhotCube - Updated version based on imUtil.sources.psfPhotCube_NEW (moved to +obsolete) + the original code is now called 
@@ -28,7 +38,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Dana Kovaleva (2024 Apr 16)
  
- * __PhotCalibTrans.propagatePhotCalibToEpoch__ - Propagate coadd photometric calibration to individual epoch images.
+ * __PhotCalibTrans.applyPhotCalibShifts__ - Propagate coadd photometric calibration to individual epoch images.
  * __pipeline.last.quality.testPhotPropagation__ - test coadd-to-epoch calibration propagation
  * __pipeline.last.quality.testPhotStability__ - a wrapper for calculations and diagnostic plots to test magnitude stability   
  * __pipeline.last.quality.testPhotFitQuality__ - a wrapper for calculations and diagnostic plots to test relations and correlations between PhotCalibTrans parameters and various characteristics
@@ -108,7 +118,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Dana Kovaleva (2026 Mar 26)
 
 * pipeline.last.quality.testPhotCalib  - converted into a wrapper function to check quality of photometric calibration. Loads visit data, runs calibration, evaluates magnitudes for different transmission modes (per crop, per image, per set of epochs, etc), matches sources across epochs, and generates diagnostic plots. Each step is delegated to a standalone function in +pipeline.+last.+quality.
-* __pipeline.last.quality.loadVisitData__  — load FITS into AstroImage arrays
+* __pipeline.last.load.loadVisitCatHdr__  — load FITS into AstroImage arrays
+* __pipeline.last.load.loadMergedMat__ - load MergedMat.hdf5 into MatchedSources object
 * __pipeline.last.quality.calibratePhotModes__ — a wrapper for experiments with unified photometric model: run calibration, calculates magnitudes, compute FitRMS/ZPcenter
  * __pipeline.last.quality.plotPhotScatter__    — mag vs std mag for the same source: scatter of magnitudes over epochs
  * __pipeline.last.quality.plotPhotStdDiff__    — difference in scatter per epoch for various methods of magnitude calculation
