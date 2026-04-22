@@ -21,7 +21,7 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroTable/insertMultiCol__ - Insert data in multiple columns into AstroTable object.
 * __imUtil.background.modeVar_SampleHist__ - The mode and robust variance of a sample based on its fitted histogram (+mex interface).
 * __imUtil.background.mex.modeVar_SampleHist_mex__ - Fast mex for the mode and robust variance of a sample based on its fitted histogram.
-
+* tools.array.bitsetFlag - with a new mex, no its another x1.8 faster (for uint32).
 
 
 ## Dana Kovaleva (2024 Apr 16)
