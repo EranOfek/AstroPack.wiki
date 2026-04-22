@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
-## Eran Ofek (2026 Apr 21)
+## Eran Ofek (2026 Apr 22)
 
 * imUtil.sources.psfPhotCube - Updated version based on imUtil.sources.psfPhotCube_NEW (moved to +obsolete) + the original code is now called 
  imUtil.sources.psfPhotCube_legacy, and can be called from the updated function using 'PsfPhotMethod'='legacy'.
@@ -22,6 +22,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.background.modeVar_SampleHist__ - The mode and robust variance of a sample based on its fitted histogram (+mex interface).
 * __imUtil.background.mex.modeVar_SampleHist_mex__ - Fast mex for the mode and robust variance of a sample based on its fitted histogram.
 * tools.array.bitsetFlag - with a new mex, no its another x1.8 faster (for uint32).
+* __tools.array.mex.bitsetFlagMulti__ - Set multiple bit val of selected elements in an array (Fast MEX function)
 
 
 ## Dana Kovaleva (2024 Apr 16)
