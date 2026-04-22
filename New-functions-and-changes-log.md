@@ -23,6 +23,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.background.mex.modeVar_SampleHist_mex__ - Fast mex for the mode and robust variance of a sample based on its fitted histogram.
 * tools.array.bitsetFlag - with a new mex, no its another x1.8 faster (for uint32).
 * __tools.array.mex.bitsetFlagMulti__ - Set multiple bit val of selected elements in an array (Fast MEX function)
+* __tools.array.mex.bitsetInd__ - Set bit val of selected elements, given by indices, in an array (Fast MEX function; only slightly faster).
 
 
 ## Dana Kovaleva (2024 Apr 16)
