@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
+## Eran Ofek (2026 Apr 23)
+* __celestial.polarAlign.polarAlignmentDrift__- Predict image drift caused by polar misalignment and refraction.
+
+
 ## Dana Kovaleva (2026 Apr 22)
 * __pipeline.last.quality.catalogFlagStatistics__ - per-bit source statistics over a set of FITS catalog files
 * __pipeline.last.quality.plotCatalogFlagStatistics__ - plots 2D distribution/histograms for catalogFlagStatistics
