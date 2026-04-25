@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Apr 23)
 * __celestial.polarAlign.polarAlignmentDrift__- Predict image drift caused by polar misalignment and refraction.
 * __imUtil.art.mex.addBrightSourceProfile__ - Add bright-source radial profiles to a 2D image
+* __CelCoo__ - A new class that handles celestial coordinates, including conversions and plotting.
 
 
 ## Dana Kovaleva (2026 Apr 22)
