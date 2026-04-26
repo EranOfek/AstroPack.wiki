@@ -10,7 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.polarAlign.polarAlignmentDrift__- Predict image drift caused by polar misalignment and refraction.
 * __imUtil.art.mex.addBrightSourceProfile__ - Add bright-source radial profiles to a 2D image
 * __CelCoo__ - A new class that handles celestial coordinates, including conversions and plotting.
-
+* __celestial.time.riseSet__ - Next rise and set times for fixed equatorial coordinates.
 
 ## Dana Kovaleva (2026 Apr 22)
 * __pipeline.last.quality.catalogFlagStatistics__ - per-bit source statistics over a set of FITS catalog files
