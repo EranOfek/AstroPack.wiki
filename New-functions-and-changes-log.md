@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
+## Eran Ofek (2026 Apr 23)
+
+* __imProc.io.saveProductStreak__ - Save streaks data stored in AstroImage object.
+
+
 ## Sasha Krassilchtchikov (2026 Apr 27)
 
 * db.Db.connectLASTdb - with the option 'Client','native' you will connect through the new native client 
