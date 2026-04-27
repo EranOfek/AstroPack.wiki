@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Apr 2026
 
+## Sasha Krassilchtchikov (2026 Apr 27)
+
+* db.Db.connectLASTdb -- with the option 'Client','native' you will connect through the new native client 
+
 ## Eran Ofek (2026 Apr 23)
 * __celestial.polarAlign.polarAlignmentDrift__- Predict image drift caused by polar misalignment and refraction.
 * __imUtil.art.mex.addBrightSourceProfile__ - Add bright-source radial profiles to a 2D image
