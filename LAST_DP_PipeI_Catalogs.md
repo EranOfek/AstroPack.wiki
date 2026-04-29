@@ -20,6 +20,11 @@ or in the LAST products database.
 
 In each catalog the following column names are available.
 
+| Parameter | Type | Default | Description |
+|:----------|:----:|--------:|-------------|
+| `ExpTime` | double | 30 | Exposure time in seconds |
+| `Filter`  | string | `"r"` | Observing filter |
+| `Verbose` | logical | false | Print progress messages |
 
 SN_1 - is the S/N for a delta function
 SN_2 - is the S/N using the image PSF.
