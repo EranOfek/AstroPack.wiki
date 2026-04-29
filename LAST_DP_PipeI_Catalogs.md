@@ -23,7 +23,7 @@ or in the LAST products database.
 In each catalog, the following column names are available.
 
 | Column | Units | Description |
-|:----------|:----:|--------:|
+|:----------|:-----|:--------|
 |`XPEAK`   | pix   | The integer-pixel X position (in the cropped image) of the sources as measured from the local maxima in the matched-filter image|
 |`YPEAK`   | pix   | The integer-pixel Y position (in the cropped image)of the sources as measured from the local maxima in the matched-filter image|
 |`X1`      | pix   | The 1st moment X position of the source |
