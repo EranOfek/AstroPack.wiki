@@ -42,6 +42,6 @@ In each catalog, the following column names are available.
 |`PSF_CHI2DOF|     | The \chi^{2}/dof of the PSF fit|
 |`FORCED`  |       | 0 if source was found by matched-filtering process; 1 for sources from the forced-photometry input list|
 |`MITER`   |       | The number of PSF-fitting iterations in which the source was found|
-|`BACK_IM` | e^{-} | The background in the position of the source as measured in the background image|
-|`BACK_ANNULUS| e^{-}| The background around the source as measured from the median of the pixels in the annulus around the source| 
+|`BACK_IM` | $e^{-}$ | The background in the position of the source as measured in the background image|
+|`BACK_ANNULUS`| e^{-}| The background around the source as measured from the median of the pixels in the annulus around the source| 
 
