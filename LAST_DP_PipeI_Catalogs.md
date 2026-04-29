@@ -47,10 +47,9 @@ In each catalog, the following column names are available.
 |`VAR_IM`  | $e^{2}$ | The variance in the position of the source as measured in the variance image|
 |`STD_ANNULUS`| $e^{-}$ | The StD of the background around the source as measured from the StD of the pixels in the annulus around the source| 
 |`FLUX_APER_3`| $e^{-}$ | The annulus-background-subtracted flux of the source as measured in aperture #3 (6 pix radius) |
-|`FLUXERR_APER_3`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_3` |
+|`FLUXERR_APER_3`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_3`. Measured from $\sqrt(F + S^2)./F$, where $F$ is the source flux, and $S$ is `STD_ANNULUS`.|
 |`FLUX_APER_2`| $e^{-}$ | The annulus-background-subtracted flux of the source as measured in aperture #2 (4 pix radius) |
-|`FLUXERR_APER_2`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_2` |
+|`FLUXERR_APER_2`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_2`. Measured from $\sqrt(F + S^2)./F$, where $F$ is the source flux, and $S$ is `STD_ANNULUS`.|
 |`FLUX_APER_1`| $e^{-}$ | The annulus-background-subtracted flux of the source as measured in aperture #1 (2 pix radius) |
-|`FLUXERR_APER_1`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_1` |
-
+|`FLUXERR_APER_1`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_1`. Measured from $\sqrt(F + S^2)./F$, where $F$ is the source flux, and $S$ is `STD_ANNULUS`.|
 
