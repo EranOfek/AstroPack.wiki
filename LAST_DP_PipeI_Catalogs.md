@@ -46,3 +46,11 @@ In each catalog, the following column names are available.
 |`BACK_ANNULUS`| $e^{-}$| The background around the source as measured from the median of the pixels in the annulus around the source| 
 |`VAR_IM`  | $e^{2}$ | The variance in the position of the source as measured in the variance image|
 |`STD_ANNULUS`| $e^{-}$ | The StD of the background around the source as measured from the StD of the pixels in the annulus around the source| 
+|`FLUX_APER_3`| $e^{-}$ | The annulus-background-subtracted flux of the source as measured in aperture #3 (6 pix radius) |
+|`FLUXERR_APER_3`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_3` |
+|`FLUX_APER_2`| $e^{-}$ | The annulus-background-subtracted flux of the source as measured in aperture #2 (4 pix radius) |
+|`FLUXERR_APER_2`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_2` |
+|`FLUX_APER_1`| $e^{-}$ | The annulus-background-subtracted flux of the source as measured in aperture #1 (2 pix radius) |
+|`FLUXERR_APER_1`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_1` |
+
+
