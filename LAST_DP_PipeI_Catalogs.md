@@ -20,11 +20,12 @@ or in the LAST products database.
 
 In each catalog the following column names are available.
 
-| Parameter | Type | Default | Description |
-|:----------|:----:|--------:|-------------|
-| `ExpTime` | double | 30 | Exposure time in seconds |
-| `Filter`  | string | `"r"` | Observing filter |
-| `Verbose` | logical | false | Print progress messages |
+| Column | Units | Description |
+|:----------|:----:|--------:|
+|`SN_1`    |       | The S/N assuming the source is a delta-function |
+|SN_2    |       | The S/N assuming the source has an unresolved PSF (as measured in the image)|
+|SN_3    |       | The S/N assuming the source is a PSF slightly extended (by an exponential profile)|
+
 
 SN_1 - is the S/N for a delta function
 SN_2 - is the S/N using the image PSF.
