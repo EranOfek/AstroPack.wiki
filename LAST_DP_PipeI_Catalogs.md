@@ -32,9 +32,9 @@ In each catalog, the following column names are available.
 |`Y`       | pix   | The PSF-fit Y position of the source |
 |`RA`      | deg   | The J2000.0 Right Ascension corresponding to the X,Y position of the source|
 |`Dec`     | deg   | The J2000.0 Right Ascension corresponding to the X,Y position of the source|
-|`X2`      | pix$^2$ | The 2nd $X^2$ weighted central moment of the source |
-|`Y2`      | pix$^2$ | The 2nd $Y^2$ weighted central moment of the source |
-|`XY`      | pix$^2$ | The 2nd $XY$ weighted central moment of the source |
+|`X2`      | pix $^2$ | The 2nd $X^2$ weighted central moment of the source |
+|`Y2`      | pix $^2$ | The 2nd $Y^2$ weighted central moment of the source |
+|`XY`      | pix $^2$ | The 2nd $XY$ weighted central moment of the source |
 |`SN_1`    |       | The S/N assuming the source is a delta-function |
 |`SN_2`    |       | The S/N assuming the source has an unresolved PSF (as measured in the image)|
 |`SN_3`    |       | The S/N assuming the source is a PSF slightly extended (by an exponential profile)|
@@ -42,6 +42,6 @@ In each catalog, the following column names are available.
 |`PSF_CHI2DOF|     | The $\chi^{2}$/dof of the PSF fit|
 |`FORCED`  |       | 0 if source was found by matched-filtering process; 1 for sources from the forced-photometry input list|
 |`MITER`   |       | The number of PSF-fitting iterations in which the source was found|
-|`BACK_IM` | e$^{-}$ | The background in the position of the source as measured in the background image|
-|`BACK_ANNULUS`| e$^{-}$| The background around the source as measured from the median of the pixels in the annulus around the source| 
+|`BACK_IM` | $e^{-}$ | The background in the position of the source as measured in the background image|
+|`BACK_ANNULUS`| $e^{-}$| The background around the source as measured from the median of the pixels in the annulus around the source| 
 
