@@ -53,3 +53,4 @@ In each catalog, the following column names are available.
 |`FLUX_APER_1`| $e^{-}$ | The annulus-background-subtracted flux of the source as measured in aperture #1 (2 pix radius) |
 |`FLUXERR_APER_1`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_1`. Measured from $\sqrt(F + S^2)./F$, where $F$ is the source flux, and $S$ is `STD_ANNULUS`.|
 
+
