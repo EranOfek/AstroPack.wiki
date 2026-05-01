@@ -4,6 +4,13 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# May 2026
+
+## Eran Ofek (2026 May 01)
+
+* __tools.math.fun.fermiFun__ - Generate Fermi-Dirac function.
+
+
 # Apr 2026
 
 ## Eran Ofek (2026 Apr 23)
