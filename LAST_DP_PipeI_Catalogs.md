@@ -52,5 +52,9 @@ In each catalog, the following column names are available.
 |`FLUXERR_APER_2`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_2`. Measured from $\sqrt(F + S^2)./F$, where $F$ is the source flux, and $S$ is `STD_ANNULUS`.|
 |`FLUX_APER_1`| $e^{-}$ | The annulus-background-subtracted flux of the source as measured in aperture #1 (2 pix radius) |
 |`FLUXERR_APER_1`| $e^{-}$ | The error in the flux corresponding to `FLUX_APER_1`. Measured from $\sqrt(F + S^2)./F$, where $F$ is the source flux, and $S$ is `STD_ANNULUS`.|
+|`MAG_APER_1`| mag | Calibrated magnitude in aperture 1 (2-pixel radius). The calibration is done to `MAG_APER_3` using the transmission fitting method (Garrappa et al. 2024) and includes aperture correction.|
+|`MAGERR_APER_1`| mag | Error in the aperture 1 (2-pixel radius) photometry. Including Poisson noise + Background noise, but without the calibration uncertainty.|
+|`FLUX_PSF`      | $e^{-}$ | PSF-fit flux |
+|`FLUXERR_PSF`   | $e^{-}$ | The error in the PSF-fit flux |
 
 
