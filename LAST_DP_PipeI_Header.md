@@ -17,3 +17,5 @@ Here we provide the description for special header keywords. Standard keywords (
 |         | EC    |`PSF_FITT`| deg      | Rotation angle of the best fit 2D Gaussian measured from the X-axis counterclock wise.| 
 | Matched | C     |`RP_MRMS`  | mag      | Minimum RMS of relative photometry over all epochs in vist |
 |         | C     |`RP_MMRMS` | mag      | Magnitude of the minimum RMS of relative photometry over all epochs in vist |
+| ID      | C     |`ID_PROCF` | string   | ID of the first proc images in the visit coadd.|
+|         | C     |`ID_PROCL` | string   | ID of the last proc images in the visit coadd. |
