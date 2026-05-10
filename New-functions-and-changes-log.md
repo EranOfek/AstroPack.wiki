@@ -6,9 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2026
 
-## Eran Ofek (2026 May 01)
+## Eran Ofek (2026 May 10)
 
 * __tools.math.fun.fermiFun__ - Generate Fermi-Dirac function.
+* __imProc.streaks.addSkyCoo__ - Add sky coordinates to AstroStreak structure/object
+
 
 
 # Apr 2026
