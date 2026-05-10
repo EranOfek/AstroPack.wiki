@@ -11,8 +11,8 @@ __Important__: When editing this page please follow the format used without chan
 * __tools.math.fun.fermiFun__ - Generate Fermi-Dirac function.
 * __imProc.streaks.addSkyCoo__ - Add sky coordinates to AstroStreak structure/object
 * __imUtil.streaks.parfit2curve__ - Compute pixel-coordinate curve from parabolic offset parameters.
-* _imUtil.streaks.parfit2mask__ - Logical mask of image pixels within SemiWidth of a parabolic streak curve.
-
+* __imUtil.streaks.parfit2mask__ - Logical mask of image pixels within SemiWidth of a parabolic streak curve.
+* __imProc.streaks.addStreak2Mask__ - Set Streak bit in MaskData for every detected streak in an AstroImage.
 
 
 # Apr 2026
