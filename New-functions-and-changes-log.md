@@ -10,7 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __tools.math.fun.fermiFun__ - Generate Fermi-Dirac function.
 * __imProc.streaks.addSkyCoo__ - Add sky coordinates to AstroStreak structure/object
-* imUtil.streaks.parfit2curve__ - Compute pixel-coordinate curve from parabolic offset parameters.
+* __imUtil.streaks.parfit2curve__ - Compute pixel-coordinate curve from parabolic offset parameters.
 
 
 
