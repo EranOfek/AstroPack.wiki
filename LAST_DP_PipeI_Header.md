@@ -4,7 +4,7 @@ This page describes the FITS image headers of LAST data products.
 
 ## Header keywords
 Here we provide descriptions of special header keywords.
-Group corresponds to the general topic or theme that keywords belong to, and Tables indicate in which tables the keyword is present (E-Epoch, V-Visit; ...)
+Group corresponds to the general topic or theme that keywords belong to, and Tables indicate in which tables the keyword is present (R-Raw; E-Epoch, V-Visit; ...)
 
 
 
