@@ -4,26 +4,27 @@ Sources are matched against a list of external catalogs. The `MergedCatMask` col
 
 ## The bit mask catalog description
 
-| Catalog name | Bit index | Description |
-|---|---:|---|
-| GAIADR3 | 0 | GAIA-DR3 |
-| unWISE | 1 | unWISE (Schlafly et al. 2019) |
-| TMASS | 2 | 2MASS (Skrutskie et al. 2006) |
-| GLADEp | 3 | GLADE |
-| PGC | 4 | PGC galaxy catalog (Paturel et al. 1989) |
-| SDSSDR10 | 5 | SDSS-DR10 sources |
-| PS1 | 6 | PS1-DR1 |
-| DECaLS | 7 | DECaLS-DR4 |
-| GALEX | 8 | GALEX |
-| FIRST | 9 | FIRST |
-| NVSS | 10 | NVSS |
-| VLASSep1 | 11 | VLASS epoch 1 (Lacy et al. 2020) |
-| LAMOST_DR4 | 12 | LAMOST-DR4 |
-| NEDz | 13 | NED |
-| SpecSDSSDR17 | 14 | SDSS spectroscopy DR14 |
-| ROSATfsc | 15 | ROSAT faint source catalog |
-| XMM | 16 | XMM |
-| ztfDR1var | 17 | Variable sources ZTF-DR1 |
-| WDEDR3 | 18 | WD |
-| QSO1M | 19 | QSO |
-| GAIADR3extraGal | 20 | GAIA-DR3 extragalactic (GAIA collaboration et al. 2022) |
+| Catalog name | Bit index | Search radius [''] | Description |
+|---|---:|---:|---|
+| GAIADR3 | 0 | 2 | GAIA-EDR3 |
+| unWISE | 1 | 3 | unWISE (Schlafly et al. 2019) |
+| TMASS | 2 | 3 | 2MASS (Skrutskie et al. 2006) |
+| GLADEp | 3 | 10 | GLADE |
+| PGC | 4 | 10 | PGC galaxy catalog (Paturel et al. 1989) |
+| SDSSDR10 | 5 | 2 | SDSS-DR10 sources |
+| PS1 | 6 | 2 | PS1-DR1 |
+| DECaLS | 7 | 2 | DECaLS-DR4 |
+| GALEX | 8 | 4 | GALEX |
+| FIRST | 9 | 5 | FIRST |
+| NVSS | 10 | 15 | NVSS |
+| VLASSep1 | 11 | 5 | VLASS epoch 1 (Lacy et al. 2020) |
+| LAMOST_DR4 | 12 | 2 | LAMOST-DR4 |
+| NEDz | 13 | 10 | NED |
+| SpecSDSSDR17 | 14 | 10 | SDSS spectroscopy DR14 |
+| ROSATfsc | 15 | 30 | ROSAT faint source catalog |
+| XMM | 16 | 10 | XMM |
+| ztfDR1var | 17 | 2 | Variable sources ZTF-DR1 |
+| WDEDR3 | 18 | 2 | WD |
+| QSO1M | 19 | 3 | QSO |
+| GAIADR3extraGal | 20 | 10 | GAIA-DR3 extragalactic (GAIA coolaboration et al. 2022) |
+
