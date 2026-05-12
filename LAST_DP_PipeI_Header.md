@@ -154,9 +154,9 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | PSF info                 | EV     | `PSF_NPK`   |                              | Number of detected peaks in the PSF.                                                        |
 | PSF info                 | EV     | `PSF_PKR`   |                              | Ratio between the highest peak in the PSF and the second highest peak.                                                   |
 | PSF info                 | EV     | `PSF_DPK`   | pixel                        | Distance between the two highest peaks in the PSF.                                 |
-| Pixels                   | EV     | `UPIX_PAR`  |                              | Unique healpix identifier (partition: NSide=$2^3$).                              |
-| Pixels                   | EV     | `UPIX_LOW`  |                              | Unique healpix identifier (partition: NSide=$2^8$).                                         |
-| Pixels                   | EV     | `UPIX_HIG`  |                              | Unique healpix identifier (partition: NSide=$2^16$).                                         |
+| Pixels                   | EV     | `UPIX_PAR`  |                              | Healpix unique identifier (partition: NSide=$2^3$).                              |
+| Pixels                   | EV     | `UPIX_LOW`  |                              | Healpix unique identifier (low: NSide=$2^8$).                                         |
+| Pixels                   | EV     | `UPIX_HIG`  |                              | Healpix unique identifier (high: NSide=$2^16$).                                         |
 | Shape diagnostics        | EV     | `MED_X2`    | pixel$^2$                    | Median second moment, over all stars, in the X direction.                                                                                              |
 | Shape diagnostics        | EV     | `MED_Y2`    | pixel$^2$                    | Median second moment, over all stars, in the Y direction.                                                                                              |
 | Shape diagnostics        | EV     | `MED_XY`    | pixel$^2$                    | Median cross second moment, over all stars.                                                                                                        |
