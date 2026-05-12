@@ -1,16 +1,22 @@
 # LAST bit mask description
 
+The images are accompanied by 32-bit mask images. Each pixel contains information about possible problems.
+In addition, the bitmask are propagated to the source catalogs and stored in the `FLAGS` column.
+For each source, the propagation is done using the OR operator for all the pixels found within a 3 pixel radius from the source position.
+
+## Bit mask description
+
 | Bit name            | Bit index | Description                                                                  |
 | :------------------ | :-------- | :--------------------------------------------------------------------------- |
 | `Saturated`         | 0         | Pixel is saturated.                                                          |
-| `LowRN`             | 1         | Pixel noise is low, `Var < median(Var) * 0.05`; probably a dead pixel.       |
-| `HighRN`            | 2         | Pixel noise is high, `Var > 10 * median(Var)`; noisy pixel.                  |
+| `LowRN`             | 1         | Pixel noise is low, `Var < median(Var) * 0.03`; probably a dead pixel.       |
+| `HighRN`            | 2         | Pixel noise is high, `Var > 20 * median(Var)`; noisy pixel.                  |
 | `DarkHighVal`       | 3         | Pixel bias/dark value is high, `> 2 * Mean`.                                 |
-| `DarkLowVal`        | 4         | Pixel bias/dark value is low, `< 0.2 * Mean`.                                |
+| `DarkLowVal`        | 4         | Pixel bias/dark value is low, `< 0.3 * Mean`.                                |
 | `BiasFlaring`       | 5         | Pixel is possibly flaring, `> 20 sigma`.                                     |
 | `NaN`               | 6         | Pixel is NaN due to illegal arithmetic operations.                           |
 | `FlatHighStd`       | 7         | Flat standard error is high, `Std / sqrt(N) > 0.01`.                         |
-| `FlatLowVal`        | 8         | Flat normalized value is low, `< 0.1`.                                       |
+| `FlatLowVal`        | 8         | Flat normalized value is low, `< 0.3`.                                       |
 | `LowQE`             | 9         | Pixel has low quantum efficiency, `< 0.5` of the nominal value.              |
 | `Negative`          | 10        | Negative pixel after processing.                                             |
 | `Interpolated`      | 11        | Pixel value was interpolated.                                                |
