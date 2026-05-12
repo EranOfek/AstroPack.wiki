@@ -30,9 +30,9 @@ In each catalog, the following column names are available.
 | `YPEAK`          | pix           | Integer-pixel Y position of the source in the cropped image, measured from the local maximum in the matched-filter image.                                                 |
 | `X1`             | pix           | First-moment X position of the source.                                                                                                                                    |
 | `Y1`             | pix           | First-moment Y position of the source.                                                                                                                                    |
-| `X2`             | pix$^2$       | Weighted second central moment, $\langle X^2 \rangle$, of the source.                                                                                                     |
-| `Y2`             | pix$^2$       | Weighted second central moment, $\langle Y^2 \rangle$, of the source.                                                                                                     |
-| `XY`             | pix$^2$       | Weighted second central cross moment, $\langle XY \rangle$, of the source.                                                                                                |
+| `X2`             | pix $^2$       | Weighted second central moment, $\langle X^2 \rangle$, of the source.                                                                                                     |
+| `Y2`             | pix $^2$       | Weighted second central moment, $\langle Y^2 \rangle$, of the source.                                                                                                     |
+| `XY`             | pix $^2$       | Weighted second central cross moment, $\langle XY \rangle$, of the source.                                                                                                |
 | `SN_1`           | —             | Signal-to-noise ratio assuming the source is a delta function.                                                                                                            |
 | `SN_2`           | —             | Signal-to-noise ratio assuming the source is an unresolved PSF, as measured in the image.                                                                                 |
 | `SN_3`           | —             | Signal-to-noise ratio assuming the source has a slightly extended PSF, modeled with an exponential profile.                                                               |
