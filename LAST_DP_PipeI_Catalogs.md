@@ -71,7 +71,18 @@ In each catalog, the following column names are available.
 | `UPIX_LOW`       | —             | Healpix unique-identifier of source (low: NSide= $2^8$).                                               |
 | `UPIX_HIG`       | —             | Healpix unique-identifier of source (high: NSide= $2^{16}$).                                               |
 | `AB_ZP`          | mag           | AB-magnitude photometric zero point used to convert instrumental fluxes into AB magnitudes.                                                                               
+| `FORCED` | logical  | A flag indicating if the source is a forced photometry source (true) or not (false). |
 
+## Comments
+
+### Forced photometry
+
+The forced photometry is done (only on the epoch images) on a list of pre-defined positions.
+By default, this list contains all the known white dwarfs (GAIA), quasars, CV, and about 200,000 transients from the TNS.
+In order to avoid astrometric drifts due to source non-detection, the PSF fitting is limited to two positional iteartions, and can move up to 0.2 pix from the initial astrometric position.
+The initial astrometric position includes proper motion.
+Forced photometry measurments are indicated by true in the `FORCED` column.
+ 
 
 
 
