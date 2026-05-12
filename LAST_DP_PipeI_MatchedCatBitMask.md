@@ -1,12 +1,12 @@
-# Matched catalog bit mask
+# Merged Catalog bit mask
 
-Sources are matched against a list of external catalogs. The MatchedCat column in the [source catalogs](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_Catalogs) contains information on such matches. This is a 32-bit flag, in which each bit corresponds to a different catalog, and this bit is open if the source has a counterpart in this external catalog.
+Sources are matched against a list of external catalogs. The `MergedCatMask` column in the [source catalogs](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_Catalogs) contains information on such matches. This is a 32-bit flag, in which each bit corresponds to a different catalog, and this bit is open if the source has a counterpart in this external catalog.
 
 ## The bit mask catalog description
 
 | Catalog name | Bit index | Description |
 |---|---:|---|
-| GAIADR3 | 0 | GAIA-EDR3 |
+| GAIADR3 | 0 | GAIA-DR3 |
 | unWISE | 1 | unWISE (Schlafly et al. 2019) |
 | TMASS | 2 | 2MASS (Skrutskie et al. 2006) |
 | GLADEp | 3 | GLADE |
@@ -26,4 +26,4 @@ Sources are matched against a list of external catalogs. The MatchedCat column i
 | ztfDR1var | 17 | Variable sources ZTF-DR1 |
 | WDEDR3 | 18 | WD |
 | QSO1M | 19 | QSO |
-| GAIADR3extraGal | 20 | GAIA-DR3 extragalactic (GAIA coolaboration et al. 2022) |
+| GAIADR3extraGal | 20 | GAIA-DR3 extragalactic (GAIA collaboration et al. 2022) |
