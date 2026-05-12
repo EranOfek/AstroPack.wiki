@@ -53,9 +53,7 @@ In each catalog, the following column names are available.
 | `MAGERR_APER_2`  | mag           | Photometric uncertainty of `MAG_APER_2`, including source Poisson noise and background noise, but excluding calibration uncertainty.                                      |
 | `MAGERR_APER_3`  | mag           | Photometric uncertainty of `MAG_APER_3`, including source Poisson noise and background noise, but excluding calibration uncertainty.                                      |
 | `FLUX_XYPEAK`    | $e^{-}$       | Flux-like matched-filter or detection statistic measured at the integer-pixel peak position `XPEAK`,`YPEAK`. Exact definition should be verified from the pipeline code.  |
-| `FLAGS`          | —             | 32-bit mask propagated from the mask image (all pixels within 3 pix radius from the source position). See bitmask description in: [Image bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_BitMask) page.
-
- Source-quality, measurement, or processing bit-mask flags. Exact bit definitions should be documented separately.                                                         |
+| `FLAGS`          | —             | 32-bit mask propagated from the mask image (all pixels within 3 pix radius from the source position). See bitmask description in: [Image bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_BitMask) page.                                      |
 | `X`              | pix           | PSF-fit X position of the source.                                                                                                                                         |
 | `Y`              | pix           | PSF-fit Y position of the source.                                                                                                                                         |
 | `FLUX_PSF`       | $e^{-}$       | PSF-fit flux of the source.                                                                                                                                               |
