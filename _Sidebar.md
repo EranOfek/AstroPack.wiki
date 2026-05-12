@@ -14,8 +14,9 @@
 # LAST Data Products:
 * [Catalogs](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_Catalogs)
 * [Headers](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_Header)
+* [Matched sources catalog](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_MatchedSources)
 * [Image bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_BitMask)
-* [Matched catalog bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_MatchedCatBitMask)
+* [Merged catalog bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_MatchedCatBitMask)
 
 
 # Image Processing
