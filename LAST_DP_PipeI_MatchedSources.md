@@ -13,13 +13,30 @@ The [source catalogs]() also contain objects from forced photometry (indicated b
 
 ## Available column names
 
-'RA','Dec',...
-                                  'X','Y',...
-                                  'X1','Y1','X2','Y2','XY',...
-                                  'SN','SN_1','SN_2',...
-                                  'MAG_PSF','MAGERR_PSF','PSF_CHI2DOF',...
-                                  'MAG_APER_3','MAGERR_APER_3',...
-                                  'FLUX_APER_3',...
-                                  'FLAGS',...
-                                  'BACK_IM','VAR_IM','BACK_ANNULUS','STD_ANNULUS',...
-                                  'FORCED'};
+| Property | Units | Description |
+|---|---|---|
+| `RA` | deg | J2000.0 right ascension corresponding to the PSF-fit `X`,`Y` position of the source. |
+| `Dec` | deg | J2000.0 declination corresponding to the PSF-fit `X`,`Y` position of the source. |
+| `X` | pix | PSF-fit X position of the source. |
+| `Y` | pix | PSF-fit Y position of the source. |
+| `X1` | pix | First-moment X position of the source. |
+| `Y1` | pix | First-moment Y position of the source. |
+| `X2` | pix $^2$ | Weighted second central moment, $\langle X^2 \rangle$, of the source. |
+| `Y2` | pix $^2$ | Weighted second central moment, $\langle Y^2 \rangle$, of the source. |
+| `XY` | pix $^2$ | Weighted second central cross moment, $\langle XY \rangle$, of the source. |
+| `SN` | — | Signal-to-noise ratio of the PSF fit. |
+| `SN_1` | — | Signal-to-noise ratio assuming the source is a delta function. |
+| `SN_2` | — | Signal-to-noise ratio assuming the source is an unresolved PSF, as measured in the image. |
+| `MAG_PSF` | mag | Calibrated magnitude corresponding to the PSF-fit flux. |
+| `MAGERR_PSF` | mag | Photometric uncertainty of `MAG_PSF`, including PSF-fit flux uncertainty but excluding calibration uncertainty unless otherwise specified. |
+| `PSF_CHI2DOF` | — | Reduced $\chi^2$ of the PSF fit, $\chi^2/\mathrm{dof}$. |
+| `MAG_APER_3` | mag | Calibrated magnitude in aperture 3, with radius 6 pix. The calibration is likely derived using the transmission-fitting method and includes aperture correction. |
+| `MAGERR_APER_3` | mag | Photometric uncertainty of `MAG_APER_3`, including source Poisson noise and background noise, but excluding calibration uncertainty. |
+| `FLUX_APER_3` | $e^{-}$ | Annulus-background-subtracted aperture flux of the source, measured in aperture 3, with radius 6 pix. |
+| `FLAGS` | — | 32-bit mask propagated from the mask image (all pixels within 3 pix radius from the source position). See bitmask description in: [Image bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_BitMask) page. |
+| `BACK_IM` | $e^{-}$ | Background at the source position, measured from the background image. |
+| `VAR_IM` | $(e^-)^2$ | Variance at the source position, measured from the variance image. |
+| `BACK_ANNULUS` | $e^{-}$ | Local background around the source, estimated as the median pixel value in an annulus around the source. |
+| `STD_ANNULUS` | $e^{-}$ | Standard deviation of the local background, measured from the pixels in an annulus around the source. |
+| `FORCED` | logical  | A flag indicating if the source is a forced photometry source (true) or not (false). |
+
