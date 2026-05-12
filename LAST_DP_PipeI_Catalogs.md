@@ -69,7 +69,7 @@ In each catalog, the following column names are available.
 | `AIRMASS`        | —             | Hardie airmass of the source.                                                                                                 |
 | `UPIX_PAR`       | —             | Healpix unique-identifier of source (partition: NSide= $2^3$).                |
 | `UPIX_LOW`       | —             | Healpix unique-identifier of source (low: NSide= $2^8$).                                               |
-| `UPIX_HIG`       | —             | Healpix unique-identifier of source (high: NSide= $2^16$).                                               |
+| `UPIX_HIG`       | —             | Healpix unique-identifier of source (high: NSide= $2^{16}$).                                               |
 | `AB_ZP`          | mag           | AB-magnitude photometric zero point used to convert instrumental fluxes into AB magnitudes.                                                                               
 
 
