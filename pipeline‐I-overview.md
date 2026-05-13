@@ -62,7 +62,7 @@ Main function is: _pipeline.last.pipes.pipelineI_
    * The fwhm of the PSF
    * Number of local maxima, ratio between two highest local maxima, distance between two highest local maxima
    * Fit the PSF with a 2D elliptical Gaussian and write its parameters.
-* Add Airmass of each source to the catalog.
+* Add Airmass of image to header.
 * Add Healpix ID for each source.
 * Measure background gradients and remove from further processing images with large gradients
 * Write statistics to header:
@@ -73,4 +73,11 @@ Main function is: _pipeline.last.pipes.pipelineI_
    * Pixel scale
    * Image rotation
    * PSF $\sqrt{\sum_{i}P_{i}^{2}}$
+* Forced photometry of selected sources blindly
+   * For all the stars in ForcedPhotList (a few milions) performs blind forced photometry (on the epoh images).
+   * Allow the PSF fit to adjust positions in only two iterations and a total shift not exceeding 0.2 pix.
+   * Add to the source catalog with FORCED=1 column.
+* Sort catalog by declination
+* Add Airmass of each source to the catalog
+* Create a MatchedSource object for each crop (over all epochs)
 
