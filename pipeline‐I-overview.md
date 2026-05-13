@@ -1,0 +1,76 @@
+# LAST pipeline-I overview
+
+Main function is: _pipeline.last.pipes.pipelineI_
+
+## Steps
+
+* Create master dark image + [mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_BitMask)
+* Create master flat image + mask
+
+* Read the entire visit's raw images from disk to memory.
+    * Cast image type to single.
+    * Flag and remove empty images.
+    * Flag and remove images with incorrect size.
+    * Estimate the global bcakground and remove images with large background
+    * Check that there are not too many pixels with high level
+    * Check for image histogram anomalies.
+    * Check for a large number of pixels with a fixed value.
+    * Estimate the PSF using the ACF.
+    * Check for bad PSF.
+    * Add additional header keywords.
+    * Add file name literals to image header.
+    * Add git version to image header.
+    * Add raw image ID to header.
+* Basic calibration
+    * set saturated pixels bit mask
+    * Multiply by the gain
+    * Dark subtraction
+    * Overscan/darkened pixels subtraction
+    * Linearity correction (not applied)
+    * Divide by flat image
+    * Propagate mask from dark-mask and flat-mask
+* Add Mid JD header keyword
+* Divide the full image to 24 crops (sub-images) with overlap
+* Add Proc image ID to all crops
+* Multi-iteration PSF fitting
+   * Measure the image background and variance in 256x256 pixel sub-crops and interpolate to generate a background and variance image.
+   * Select bright stars, select good stars (no neighbors, second moment, high S/N), and use them to create a PSF for each crop.
+   * The PSF is constructed by using the first moment to measure the stars' positions and the Lanczos3 interpolation to shift all the stars to a common frame.
+   * Perform matched filtering with the PSF, a delta function, and the PSF slightly extended by an exponential profile.
+   * Select stars with S/N>500, fit their PSF (position and flux), and measure their properties (aper phot, moments, S/N with all filters, annulus background and std, etc.)
+   * Subtract the stars from the image
+   * Add the subtracted stars to the background and variance images.
+   * Only for very bright stars ($>10^5$ photons) add an empirical power-law function to the background and variance images to account for scattered light.
+   * Repeat the search, measurments, and subtraction for stars with S/N>50
+   * Repeat the search, measurments, and subtraction for stars with S/N>5
+   * Write the catalog of sources to the image catalog.
+   * Additional steps:
+      * Collect all the bit mask values within 3 pix from each source, combine with OR operator, and insert the results into a FLAGS column in the source catalog of the image.
+      * Remove cosmic ray / bad pixels based on hypothesis testing against the delta function PSF.
+      * Remove sources for which PSF fitting S/N<4.
+      * Search for streaks in the images.
+* Astrometry
+   * Start with the middle crop of the first epoch, and attempt to solve its astrometry blindly (with rough ~0.5 deg intial position and free rotation)
+   * If it fails, try a few additional central crops.
+   * Project the solution to the nearest crop and refine the astrometry (i.e., match to known stars and re-solve).
+   * Repeat for all the crops in the first epoch.
+   * For each crop, and using its astrometric solution, refine the astrometry of all the other epochs.
+   * Write WCS (with PV distortions) to header.
+   * Add RA, Dec of the sources to the image catalog
+* Update the mask for streaks.
+* Measure the PSF properties and write them to header
+   * The fwhm of the PSF
+   * Number of local maxima, ratio between two highest local maxima, distance between two highest local maxima
+   * Fit the PSF with a 2D elliptical Gaussian and write its parameters.
+* Add Airmass of each source to the catalog.
+* Add Healpix ID for each source.
+* Measure background gradients and remove from further processing images with large gradients
+* Write statistics to header:
+   * Mean, median, std of Background
+   * Number of stars
+   * 95 percentil of stellar mag.
+   * Median 2nd moments
+   * Pixel scale
+   * Image rotation
+   * PSF $\sqrt{\sum_{i}P_{i}^{2}}$
+
