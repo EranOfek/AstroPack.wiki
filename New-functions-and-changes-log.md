@@ -8,7 +8,7 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2026 Apr 27)
 
-* __io.fits.mex.read_header__* - a native cfitsio-based reader for FITS headers (also from compressed files) 
+* __io.fits.mex.read_header__ - a native cfitsio-based reader for FITS headers (also from compressed files) 
 * AstroHeader - added a 'UseMex' option for a native cftisio-MEX reader, so now it is possible to read headers from compressed FITS files
 
 ## Eran Ofek (2026 May 13)
