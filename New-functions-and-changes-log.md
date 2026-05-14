@@ -6,12 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2026
 
-## Eran Ofek (2026 May 17)
+## Eran Ofek (2026 May 14)
 
 * __timeSeries.fit.fitPiecewiseLinear__ - Globally optimal weighted N-segment piecewise linear fit.
 * __timeSeries.fit.mex.fitPiecewiseLinear__ - Fast mex for Globally optimal weighted N-segment piecewise linear fit.
 
-## Sasha Krassilchtchikov (2026 Apr 27)
+## Sasha Krassilchtchikov (2026 May 14)
 
 * __io.fits.mex.read_header__ - a native cfitsio-based reader for FITS headers (also from compressed files) 
 * AstroHeader - added a 'UseMex' option for a native cftisio-MEX reader, so now it is possible to read headers from compressed FITS files
