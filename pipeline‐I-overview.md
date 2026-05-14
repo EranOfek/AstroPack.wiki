@@ -107,16 +107,20 @@ Main function is: _pipeline.last.pipes.pipelineI_
    * Adjust the catalog magnitudes in the catalogs based on the calibration and aperture corrections.
    * Assume that the epoch images (of the same crop) have the same parameters while the ZP is adjusted for the relative photometry ZP found in the source matching step. Under this assumption, populate the epoch image headers with the `PT_*` keywords, aperture corrections, and update the magnitude in the catalogs.
 * Save all the data produced to disk
-   * Epoch images (per epoch, per crop)
+
+## Data products
+
+* The following data products are saved to disk
+   * Epoch images (per epoch, per crop) / FITS / FITS binary table
        * Catalog of sources
        * Calibrated images (not saved by default).
        * Mask image (not saved by default).
        * PSF image (not saved by default)
-   * Visit images
+   * Visit images (per crop) / FITS / FITS binary table
        * Catalog of sources
        * Calibrated images
        * Mask image
        * PSF image
-   * Matched sources object (per crop)
-   * Separate list of known asteroids in visit coadd images (per visit)
-   * Streaks detected in the epoch images (per visit)
+   * Matched sources object (per crop) / HDF5 file
+   * Separate list of known asteroids in visit coadd images (per visit) / mat file
+   * Streaks detected in the epoch images (per visit) / mat file
