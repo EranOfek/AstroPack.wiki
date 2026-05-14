@@ -74,10 +74,49 @@ Main function is: _pipeline.last.pipes.pipelineI_
    * Image rotation
    * PSF $\sqrt{\sum_{i}P_{i}^{2}}$
 * Forced photometry of selected sources blindly
-   * For all the stars in ForcedPhotList (a few milions) performs blind forced photometry (on the epoh images).
+   * For all the stars in ForcedPhotList (a few million) performs blind forced photometry (on the epoh images).
    * Allow the PSF fit to adjust positions in only two iterations and a total shift not exceeding 0.2 pix.
    * Add to the source catalog with FORCED=1 column.
-* Sort catalog by declination
-* Add Airmass of each source to the catalog
+* Sort the catalog by declination
+* Add the Airmass of each source to the catalog
 * Create a MatchedSource object for each crop (over all epochs)
-
+   * In each crop, over all epochs in the visit, match all the sources within 1.5'' from the position in which they appear in the first image in which they detected.
+   * The `FORCED` and un`FORCED` sources are matched separately.
+   * For selected properties (e.g., `X`, `Y`, `RA`, `Dec`,...) save the data for all the stars (columns) over all epochs (rows).
+   * Use NaN for epochs in which the sources does not appear.
+   * Perform relative photometry of all the sources in the visit.
+   * Note that the photometry is not calibrated, just relative photometry adjusted!
+   * Calculate the rms vs. `APER_MAG_3`, and store the asymptotic rms in the header of the coadd image (generated next).
+   * Calculate the `X` and `Y` linear drifts of the matched stars and store them in the header of the coadd image (generated next).
+* For each crop, coadd all the good images in the visit.
+   * Register the images by their WCS, using Lanczos3 interpolation.
+   * Robust coaddition of the images (min/max=1 + 1 iteration $2.5\sigma$ cipping; with robust std).
+   * Repeat the steps doen for the epoch images (e.g., background estimation, source extraction,...).
+   * Generate image IDs
+   * Add airmass to images
+   * Add airmass to individual stars
+   * Match sources against known solar system objects (10`` radius).
+   * Match sorces against the [MergedCat external catalogs](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_MatchedCatBitMask)
+* Run old photometric calibration to epoch and visit images
+   * Fit the stars' magnitudes to GAIA magnitudes with color terms
+   * Write results to the headers in the `PH_*` keywords.
+   * Do not adjust the stars' magnitudes.
+* Run photometric calibration by transmission fitting to the visit images
+   * Write results to the headers in the `PT_*` keywords.
+   * Calculate aperture corrections and write them to the headers.
+   * Adjust the catalog magnitudes in the catalogs based on the calibration and aperture corrections.
+   * Assume that the epoch images (of the same crop) have the same parameters while the ZP is adjusted for the relative photometry ZP found in the source matching step. Under this assumption, populate the epoch image headers with the `PT_*` keywords, aperture corrections, and update the magnitude in the catalogs.
+* Save all the data produced to disk
+   * Epoch images (per epoch, per crop)
+       * Catalog of sources
+       * Calibrated images (not saved by default).
+       * Mask image (not saved by default).
+       * PSF image (not saved by default)
+   * Visit images
+       * Catalog of sources
+       * Calibrated images
+       * Mask image
+       * PSF image
+   * Matched sources object (per crop)
+   * Separate list of known asteroids in visit coadd images (per visit)
+   * Streaks detected in the epoch images (per visit)
