@@ -10,6 +10,8 @@ __Important__: When editing this page please follow the format used without chan
 
 * __timeSeries.fit.fitPiecewiseLinear__ - Globally optimal weighted N-segment piecewise linear fit.
 * __timeSeries.fit.mex.fitPiecewiseLinear__ - Fast mex for Globally optimal weighted N-segment piecewise linear fit.
+* __celestial.artSat.fitGeocentricOrbit__ - Simple fit of a Keplerian geocentric orbit to topocentric observations.
+
 
 ## Sasha Krassilchtchikov (2026 May 14)
 
