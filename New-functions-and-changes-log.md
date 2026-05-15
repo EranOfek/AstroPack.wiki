@@ -6,11 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2026
 
-## Eran Ofek (2026 May 14)
+## Eran Ofek (2026 May 15)
 
 * __timeSeries.fit.fitPiecewiseLinear__ - Globally optimal weighted N-segment piecewise linear fit.
 * __timeSeries.fit.mex.fitPiecewiseLinear__ - Fast mex for Globally optimal weighted N-segment piecewise linear fit.
 * __celestial.artSat.fitGeocentricOrbit__ - Simple fit of a Keplerian geocentric orbit to topocentric observations.
+* __imUtil.psf.mex.fitGauss2D__ - Fast mex for fit 2D Gaussian with a known center, using linear fit and moments fallback.
 
 
 ## Sasha Krassilchtchikov (2026 May 14)
