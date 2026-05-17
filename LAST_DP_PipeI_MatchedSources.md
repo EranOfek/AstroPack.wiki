@@ -13,6 +13,9 @@ The [source catalogs]() also contain objects from forced photometry (indicated b
 
 ## Available column names
 
+The object contains matrices (Nepoch X Nsrc) with the following properties.
+In addition to these properties, a vector of JD corresponding to the mid exposure time is stored in the object.
+
 | Property | Units | Description |
 |---|---|---|
 | `RA` | deg | J2000.0 right ascension corresponding to the PSF-fit `X`,`Y` position of the source. |
