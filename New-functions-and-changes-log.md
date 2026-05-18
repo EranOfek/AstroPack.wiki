@@ -12,6 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __timeSeries.fit.mex.fitPiecewiseLinear__ - Fast mex for Globally optimal weighted N-segment piecewise linear fit.
 * __celestial.artSat.fitGeocentricOrbit__ - Simple fit of a Keplerian geocentric orbit to topocentric observations.
 * __imUtil.psf.mex.fitGauss2D__ - Fast mex for fit 2D Gaussian with a known center, using linear fit and moments fallback.
+* __imUtil.sources.mex.aper_phot_cube_interpstamp__ - Fast mex for aperture photometry with shifted PSF to a constant mask
 
 
 ## Sasha Krassilchtchikov (2026 May 14)
