@@ -22,7 +22,7 @@ For each source, the propagation is done using the OR operator for all the pixel
 | `Interpolated`      | 11        | F    | Pixel value was interpolated.                                                |
 | `Hole`              | 12        | T    | Hole, or anti-star.                                                          |
 | `Spike`             | 13        | F    | Diffraction spike.                                                           |
-| `CR_DeltaHT`        | 14        | T    | Cosmic ray identified using the Hough transform to a delta function.         |
+| `CR_DeltaHT`        | 14        | T    | Cosmic ray identified using hypothesis testing against a delta function.         |
 | `CR_Laplacian`      | 15        | F    | Cosmic ray identified using a Laplacian filter.                              |
 | `CR_Streak`         | 16        | F    | Cosmic-ray streak.                                                           |
 | `Ghost`             | 17        | F    | Ghost.                                                                       |
