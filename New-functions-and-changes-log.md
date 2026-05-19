@@ -14,6 +14,9 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.psf.mex.fitGauss2D__ - Fast mex for fit 2D Gaussian with a known center, using linear fit and moments fallback.
 * __imUtil.sources.mex.aper_phot_cube_interpstamp__ - Fast mex for aperture photometry with shifted PSF to a constant mask
 * __AstroTable/getColMulti__ - Get single or multiple columns from AstroTable. (getCol doesn't treat missing columns).
+* __tools.math.stat.mex.sigmaClipCubeN__ - Iterative sigma-clipped (weighted) mean and variance of a cube.
+
+
 
 ## Sasha Krassilchtchikov (2026 May 14)
 
