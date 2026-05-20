@@ -16,6 +16,8 @@ __Important__: When editing this page please follow the format used without chan
 * __AstroTable/getColMulti__ - Get single or multiple columns from AstroTable. (getCol doesn't treat missing columns).
 * __tools.math.stat.mex.sigmaClipCubeN__ - Iterative sigma-clipped (weighted) mean and variance of a cube.
 * __imUtil.psf.buildPSF__ - Build a master PSF from an image (or a cube of stamps).
+* __imUtil.cut.mex.imageCutouts__ - Extract square cutouts from a 2-D image at specified positions, with padding near boundaries.
+
 
 
 ## Sasha Krassilchtchikov (2026 May 14)
