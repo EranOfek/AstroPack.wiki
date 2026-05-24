@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2026
 
+## Eran Ofek (2026 May 24)
+
+* __telescope.geometry.obstructionModel__ - General sky-obstruction model for a telescope within an enclosure.
+
+
 ## Sasha Krassilchtchikov (2026 May 24)
 
 * __imProc.cat.addNdet__ - add the number of detectons at inidividual epochs to Coadd catalogs
