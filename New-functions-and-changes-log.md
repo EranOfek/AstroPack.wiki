@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # May 2026
 
+## Sasha Krassilchtchikov (2026 May 24)
+
+* __imProc.cat.addNdet__ - add the number of detectons at inidividual epochs to Coadd catalogs
+
 ## Eran Ofek (2026 May 23)
 
 * __timeSeries.fit.fitPiecewiseLinear__ - Globally optimal weighted N-segment piecewise linear fit.
@@ -19,8 +23,6 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.cut.mex.imageCutouts__ - Extract square cutouts from a 2-D image at specified positions, with padding near boundaries.
 * __imUtil.psf.fwhmOfStamp__ - Given a cube of image stamps containing PSFs, directly calculate the FWHM and FWHE of PSFs.
 * __VO.Chandra.buildChandraObsIDcat__ - Build a catalog of all Chandra ObsID observations via the CXC TAP service.
-
-
 
 ## Sasha Krassilchtchikov (2026 May 14)
 
