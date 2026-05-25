@@ -14,6 +14,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2026 May 24)
 
 * __imProc.cat.addNdet__ - add the number of detectons at inidividual epochs to Coadd catalogs
+* __AstroImage.isemptyCatalog__ - a vector of logicals showing if the AstroCatalogs attached to AstroImages in a stack are empty 
 
 ## Eran Ofek (2026 May 23)
 
