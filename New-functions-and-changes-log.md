@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 May 24)
 
 * __telescope.geometry.obstructionModel__ - General sky-obstruction model for a telescope within an enclosure.
+* __VO.prep.addZ2cat__ - Add redshift to catalog.
 
 
 ## Sasha Krassilchtchikov (2026 May 24)
