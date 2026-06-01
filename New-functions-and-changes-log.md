@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __telescope.geometry.obstructionModel__ - General sky-obstruction model for a telescope within an enclosure.
 * __VO.prep.addZ2cat__ - Add redshift to catalog.
-
+* __pipeline.last.quality.forcedLC__ - Return the light curves of a forced phot source and its unforced counterpart.
 
 ## Sasha Krassilchtchikov (2026 May 24)
 
