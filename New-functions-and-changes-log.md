@@ -6,14 +6,17 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jun 2026
 
-# May 2026
-
-## Eran Ofek (2026 May 24)
+## Eran Ofek (2026 Jun 2)
 
 * __telescope.geometry.obstructionModel__ - General sky-obstruction model for a telescope within an enclosure.
 * __VO.prep.addZ2cat__ - Add redshift to catalog.
 * __pipeline.last.quality.forcedLC__ - Return the light curves of a forced phot source and its unforced counterpart.
 * __celestial.earth.satelliteMag__ - Estimate satellite apparent magnitude of a satellite and trail dilution.
+* __tools.os.removeFirstNdirsKeepLast__ - Remove everything up to and including the N-th delimiter.
+
+
+
+# May 2026
 
 ## Sasha Krassilchtchikov (2026 May 24)
 
