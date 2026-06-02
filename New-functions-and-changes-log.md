@@ -13,7 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.quality.forcedLC__ - Return the light curves of a forced phot source and its unforced counterpart.
 * __celestial.earth.satelliteMag__ - Estimate satellite apparent magnitude of a satellite and trail dilution.
 * __tools.os.removeFirstNdirsKeepLast__ - Remove everything up to and including the N-th delimiter.
-
+* __imUtil.external.run_SExtractor__ - Run SExtractor on a FITS image and return the catalog as a MATLAB table.
 
 
 # May 2026
