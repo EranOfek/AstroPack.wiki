@@ -9,8 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Dana Kovaleva (2026 Jun 3)
 * __pipeline.last.load.findVisits__ -  Find LAST visit directories filtered by coordinates, field, and/or time.
 * __pipeline.last.quality.photCalib.visitSourceStats__ - Per-visit source-count and epoch-distribution statistics.
-* __PhotCalibTrans.evaluateLimMag__ - effective duplicate of LimMag calculation in imProc.calib.fitPhotCalibMag
-* __PhotCalibTrans.evaluateBackMag__ - effective duplicate of BackMag calculation in imProc.calib.fitPhotCalibMag
+* __PhotCalibTrans.evaluateLimMag__ - LimMag calculation
+* __PhotCalibTrans.evaluateBackMag__ - BackMag calculation
 * __PhotCalibTrans.setNumColFast__ - fast dedicated version of insertCol (bypasses class/size guards of insertColumn, replaces existing column instead of delete-and-append) 
 * __PhotCalibTrans.selectCalibratorsPythonLike__ - mirror of the Python prototype's calibrator-selection recipe using catsHTM (GAIADR3spec + GAIADR3) with optional TAP classprob filter via TopCat.
 
