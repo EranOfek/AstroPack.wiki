@@ -12,6 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __PhotCalibTrans.evaluateLimMag__ - effective duplicate of LimMag calculation in imProc.calib.fitPhotCalibMag
 * __PhotCalibTrans.evaluateBackMag__ - effective duplicate of BackMag calculation in imProc.calib.fitPhotCalibMag
 * __PhotCalibTrans.setNumColFast__ - fast dedicated version of insertCol (bypasses class/size guards of insertColumn, replaces existing column instead of delete-and-append) 
+* __PhotCalibTrans.selectCalibratorsPythonLike__ - mirror of the Python prototype's calibrator-selection recipe using catsHTM (GAIADR3spec + GAIADR3) with optional TAP classprob filter via TopCat.
 
 ## Eran Ofek (2026 Jun 2)
 
