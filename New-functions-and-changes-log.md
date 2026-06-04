@@ -8,7 +8,6 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Dana Kovaleva (2026 Jun 3)
 * __pipeline.last.load.findVisits__ -  Find LAST visit directories filtered by coordinates, field, and/or time.
-* __pipeline.last.quality.photCalib.visitSourceStats__ - Per-visit source-count and epoch-distribution statistics.
 * __PhotCalibTrans.evaluateLimMag__ - LimMag calculation
 * __PhotCalibTrans.evaluateBackMag__ - BackMag calculation
 * _AstroTable.insertCol_ - update adding argument OmitValidation (bypasses class/size guards of insertColumn, *3 times faster - for controlled use) 
