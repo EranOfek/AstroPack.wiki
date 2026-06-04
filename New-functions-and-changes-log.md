@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jun 2026
 
+
+## Eran Ofek (2026 Jun 4)
+
+* __celestial.polygon.meanCoo__ -  Calculate mean of RA, Dec coordinates along some dimension.
+
+
 ## Dana Kovaleva (2026 Jun 3)
 * __pipeline.last.load.findVisits__ -  Find LAST visit directories filtered by coordinates, field, and/or time.
 * __PhotCalibTrans.evaluateLimMag__ - LimMag calculation
