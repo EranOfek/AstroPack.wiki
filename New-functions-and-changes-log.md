@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __PhotCalibTrans.evaluateLimMag__ - LimMag calculation
 * __PhotCalibTrans.evaluateBackMag__ - BackMag calculation
 * _AstroTable.insertCol_ - update adding argument OmitValidation (bypasses class/size guards of insertColumn, *3 times faster - for controlled use) 
-* __PhotCalibTrans.selectCalibratorsPythonLike__ - mirror of the Python prototype's calibrator-selection recipe using catsHTM (GAIADR3spec + GAIADR3) with optional TAP classprob filter via TopCat.
+* __PhotCalibTrans.selectCalibratorsPythonLike__ - calibrator selection using catsHTM (GAIADR3spec + GAIADR3) with optional TAP classprob filter via TopCat.
 
 ## Eran Ofek (2026 Jun 2)
 
