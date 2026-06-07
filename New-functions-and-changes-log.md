@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Jun 4)
 
 * __celestial.polygon.meanCoo__ -  Calculate mean of RA, Dec coordinates along some dimension.
+* __pipeline.last.reference.refId_fromCoo__ - Search for LAST Reference ID from coordinates.
 
 
 ## Dana Kovaleva (2026 Jun 3)
