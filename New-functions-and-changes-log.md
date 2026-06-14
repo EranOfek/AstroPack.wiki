@@ -12,6 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.polygon.meanCoo__ -  Calculate mean of RA, Dec coordinates along some dimension.
 * __pipeline.last.reference.refId_fromCoo__ - Search for LAST Reference ID from coordinates.
 * __imUtil.psf.extendPsfPowerLaw__ - Extend an odd-sized centered PSF using a power-law wing.
+* __celestial.healpix.convertHealPixNsideNested__ - Convert nested HEALPix pixel IDs to another NSide.
 
 
 ## Dana Kovaleva (2026 Jun 3)
