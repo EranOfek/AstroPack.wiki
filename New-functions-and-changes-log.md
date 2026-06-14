@@ -7,10 +7,11 @@ __Important__: When editing this page please follow the format used without chan
 # Jun 2026
 
 
-## Eran Ofek (2026 Jun 4)
+## Eran Ofek (2026 Jun 14)
 
 * __celestial.polygon.meanCoo__ -  Calculate mean of RA, Dec coordinates along some dimension.
 * __pipeline.last.reference.refId_fromCoo__ - Search for LAST Reference ID from coordinates.
+* __imUtil.psf.extendPsfPowerLaw__ - Extend an odd-sized centered PSF using a power-law wing.
 
 
 ## Dana Kovaleva (2026 Jun 3)
