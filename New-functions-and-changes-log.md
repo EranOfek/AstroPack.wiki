@@ -15,6 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.healpix.convertHealPixNsideNested__ - Convert nested HEALPix pixel IDs to another NSide.
 * __imUtil.poissNoise.poiss_threshold_analytical__ - Analytical flux threshold for a Poisson matched filter, given a false-alarm prob.
 * __imUtil.poissNoise.poiss_threshold_analytical_fft__ - Fast (FFT) analytical flux threshold for a Poisson matched filter.
+* __imUtil.sources.mex.fluxAtRadius__ - Measure the median flux at annuli around selected positions in an image.
 
 
 ## Dana Kovaleva (2026 Jun 3)
