@@ -13,6 +13,7 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.reference.refId_fromCoo__ - Search for LAST Reference ID from coordinates.
 * __imUtil.psf.extendPsfPowerLaw__ - Extend an odd-sized centered PSF using a power-law wing.
 * __celestial.healpix.convertHealPixNsideNested__ - Convert nested HEALPix pixel IDs to another NSide.
+* __celestial.healpix.convertHealPix2highNsideNested__ - Convert low-NSide nested HEALPix pixel to a range of high-NSide nested pixels.
 * __imUtil.poissNoise.poiss_threshold_analytical__ - Analytical flux threshold for a Poisson matched filter, given a false-alarm prob.
 * __imUtil.poissNoise.poiss_threshold_analytical_fft__ - Fast (FFT) analytical flux threshold for a Poisson matched filter.
 * __imUtil.sources.mex.fluxAtRadius__ - Measure the median flux at annuli around selected positions in an image.
