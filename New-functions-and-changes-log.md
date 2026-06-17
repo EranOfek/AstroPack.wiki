@@ -7,7 +7,7 @@ __Important__: When editing this page please follow the format used without chan
 # Jun 2026
 
 
-## Eran Ofek (2026 Jun 14)
+## Eran Ofek (2026 Jun 17)
 
 * __celestial.polygon.meanCoo__ -  Calculate mean of RA, Dec coordinates along some dimension.
 * __pipeline.last.reference.refId_fromCoo__ - Search for LAST Reference ID from coordinates.
@@ -22,6 +22,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.psf.mex.cosbellTaper__ - Apply a circular cosine-bell taper to a 2D image or 3D cube.
 * __imProc.calib.limmag__ - Calculate limiting magnitude from catalog magnitude and S/N.
 * __imProc.calib.backmag__ - Estimate background surface brightness and add it to the image header.
+* __imUtil.poissNoise.backEstimator__ - Robust background estimation for low-count (Poisson) images, e.g. X-ray.
 
 
 ## Dana Kovaleva (2026 Jun 3)
