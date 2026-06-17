@@ -154,8 +154,8 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | PSF info                 | EV     | `PSF_FITT`  | deg                          | Rotation angle of the best-fit 2D Gaussian measured counterclockwise from the X-axis.                                                 |
 | PSF info                 | EV     | `PSF_NST`   |                              | Number of stars used for PSF estimation.                                                                                              |
 | PSF info                 | EV     | `PSF_NPK`   |                              | Number of detected peaks in the PSF.                                                        |
-| PSF info                 | EV     | `PSF_PKR`   |                              | Ratio between the highest peak in the PSF and the second highest peak.                                                   |
-| PSF info                 | EV     | `PSF_DPK`   | pixel                        | Distance between the two highest peaks in the PSF.                                 |
+| PSF info                 | EV     | `PSF_PKR`   |                              | Ratio between the highest peak in the PSF and the second highest peak. If `PSF_NPK` is 1, then this is NaN.                                                  |
+| PSF info                 | EV     | `PSF_DPK`   | pixel                        | Distance between the two highest peaks in the PSF. If `PSF_NPK` is 1, then this is NaN.                                |
 | PSF info                 | EV     | `PSF_ERR`   |                              | Relative error in the weighted integrated PSF (i.e., $\sqrt(\sum(PSF*VariancePSF)/\sum(PSF))$ ).|
 | PSF info                 | EV     | `PSF_S2`    |                              | Sum of PSF squared |
 | Pixels                   | EV     | `UPIX_PAR`  |                              | Healpix unique identifier (partition: NSide= $2^3$).                              |
