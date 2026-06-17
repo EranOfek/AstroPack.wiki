@@ -21,6 +21,8 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.healpix.coneSearch2PixRanges__ - coneSearch2PixRanges  Convert cone search to HEALPix nested pixel ranges.
 * __imUtil.psf.mex.cosbellTaper__ - Apply a circular cosine-bell taper to a 2D image or 3D cube.
 * __imProc.calib.limmag__ - Calculate limiting magnitude from catalog magnitude and S/N.
+* __imProc.calib.backmag__ - Estimate background surface brightness and add it to the image header.
+
 
 ## Dana Kovaleva (2026 Jun 3)
 * __pipeline.last.load.findVisits__ -  Find LAST visit directories filtered by coordinates, field, and/or time.
