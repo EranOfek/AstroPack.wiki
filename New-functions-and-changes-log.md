@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Jun 18)
 
 * __imUtil.background.histogramModel__ - Model the histogram of pixel values for a background + power-law stars.
+* __imUtil.background.modeVar_LeftHist__ - Estimate the global image background mode and variance via a left-flank fit.
 
 ## Eran Ofek (2026 Jun 17)
 
