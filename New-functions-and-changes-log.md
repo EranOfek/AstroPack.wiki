@@ -6,6 +6,9 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jun 2026
 
+## Eran Ofek (2026 Jun 18)
+
+* __imUtil.background.histogramModel__ - Model the histogram of pixel values for a background + power-law stars.
 
 ## Eran Ofek (2026 Jun 17)
 
