@@ -84,7 +84,19 @@ The initial astrometric position includes proper motion.
 Forced photometry measurments are indicated by true in the `FORCED` column.
  
 
+### Artifacts
 
+The source catalog may include artifacts of many kinds. Here are some ways to check the source quality.
+
+### Cosmic rays and bad pixels
+
+Cosmic rays and bad pixels are removed from the source catalog. However, their positions is marked in the Mask image as `CR_DeltaHT`.
+
+#### Bogus sources near bright sources
+
+In some cases, bogus sources are found near bright sources. This is due to the fact that the PSF wings are not measured well and the PSF is tapered by a cosine bell. A simple way to detect such cases is by:
+
+`STD_ANNULUS` ^2 / `VAR_IM` ^2 > 10^6
 
 
 
