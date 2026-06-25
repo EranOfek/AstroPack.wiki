@@ -12,7 +12,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.background.modeVar_LeftHist__ - Estimate the global image background mode and variance via a left-flank fit.
 * __imUtil.background.mex.modeVar_LeftHist__ - Mex for Global image background mode and variance via a left-flank histogram fit.
 * __imUtil.poissNoise.fitPoissPSF__ - Poisson (Cash-statistic) PSF photometry and source-detection test.
-
+* __imProc.cat.addXYfull__ - Add X and Y coordinates in the original (full) image.
 
 ## Eran Ofek (2026 Jun 17)
 
