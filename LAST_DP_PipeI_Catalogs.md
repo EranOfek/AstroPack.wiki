@@ -56,6 +56,8 @@ In each catalog, the following column names are available.
 | `FLAGS`          | —             | 32-bit mask propagated from the mask image (all pixels within 3 pix radius from the source position). See bitmask description in: [Image bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_BitMask) page.                                      |
 | `X`              | pix           | PSF-fit X position of the source.                                                                                                                                         |
 | `Y`              | pix           | PSF-fit Y position of the source.                                                                                                                                         |
+| `XFULL`          | pix           | PSF-fit X position of the source as measured in the full image (after overscan removal, as calculated using `ORIGSEC` header keyword). |
+| `YFULL`          | pix           | PSF-fit Y position of the source as measured in the full image (after overscan removal, as calculated using `ORIGSEC` header keyword). |
 | `FLUX_PSF`       | $e^{-}$       | PSF-fit flux of the source.                                                                                                                                               |
 | `MAG_PSF`        | mag           | Calibrated magnitude corresponding to the PSF-fit flux.                                                                                                                   |
 | `MAGERR_PSF`     | mag           | Photometric uncertainty of `MAG_PSF`, including PSF-fit flux uncertainty but excluding calibration uncertainty unless otherwise specified.                                |
