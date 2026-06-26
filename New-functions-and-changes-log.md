@@ -14,6 +14,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.poissNoise.fitPoissPSF__ - Poisson (Cash-statistic) PSF photometry and source-detection test.
 * __imProc.cat.addXYfull__ - Add X and Y coordinates in the original (full) image.
 * __imUtil.psf.radiusAtFraction__ - Radius of PSF at which its relative height equal to some threshold.
+* __imUtil.filter.shiftFromXCorr__ - Find the Sub-pixel translation between two images from their cross-correlation.
+
 
 
 ## Eran Ofek (2026 Jun 17)
