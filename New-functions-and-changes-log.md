@@ -15,7 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.cat.addXYfull__ - Add X and Y coordinates in the original (full) image.
 * __imUtil.psf.radiusAtFraction__ - Radius of PSF at which its relative height equal to some threshold.
 * __imUtil.filter.shiftFromXCorr__ - Find the Sub-pixel translation between two images from their cross-correlation.
-
+* __telescope.TelescopeScheduler__ - A new scheduler calss / in progress.
 
 
 ## Eran Ofek (2026 Jun 17)
