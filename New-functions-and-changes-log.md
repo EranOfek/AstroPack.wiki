@@ -9,6 +9,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Jun 28)
 
 * __imUtil.psf.wingsFix__ - Fix PSF wings using various methods.
+* __imProc.psf.aperFrac__ - Calculate fraction of light within aperture in PSF, and write to header. 
 
 ## Sasha Krassilchtchikov (2026 Jun 28)
 
