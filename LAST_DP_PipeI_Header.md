@@ -158,6 +158,7 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | PSF info                 | EV     | `PSF_DPK`   | pixel                        | Distance between the two highest peaks in the PSF. If `PSF_NPK` is 1, then this is NaN.                                |
 | PSF info                 | EV     | `PSF_ERR`   |                              | Relative error in the weighted integrated PSF (i.e., $\sqrt(\sum(PSF*VariancePSF)/\sum(PSF))$ ).|
 | PSF info                 | EV     | `PSF_S2`    |                              | Sum of PSF squared |
+| PSF info                 | EV     |  PSF_AF_%d  |                              | Fraction of PSF light within aperture. Measured in aperture radii of 3, 5, 6, 7 pix.|
 | Pixels                   | EV     | `UPIX_PAR`  |                              | Healpix unique identifier (partition: NSide= $2^3$).                              |
 | Pixels                   | EV     | `UPIX_LOW`  |                              | Healpix unique identifier (low: NSide= $2^8$).                                         |
 | Pixels                   | EV     | `UPIX_HIG`  |                              | Healpix unique identifier (high: NSide= $2^{16}$).                                         |
