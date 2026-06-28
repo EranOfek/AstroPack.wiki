@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jun 2026
 
+## Eran Ofek (2026 Jun 28)
+
+* __imUtil.psf.wingsFix__ - Fix PSF wings using various methods.
+
 ## Sasha Krassilchtchikov (2026 Jun 28)
 
 * __celestial.healpix.pixCoversPolygon__ - given a sky polygon, yield a raster to healpix at a given angular resolution and a list of (low-res) pixels for image search in the DB which can be overlapping with the input polygon
