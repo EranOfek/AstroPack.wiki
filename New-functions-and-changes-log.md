@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jun 2026
 
+## Sasha Krassilchtchikov (2026 Jun 28)
+
+* __celestial.healpix.pixCoversPolygon__ - given a sky polygon, yield a raster to healpix at a given angular resolution and a list of (low-res) pixels for image search in the DB which can be overlapping with the input polygon
+
 ## Eran Ofek (2026 Jun 18)
 
 * __imUtil.background.histogramModel__ - Model the histogram of pixel values for a background + power-law stars.
@@ -16,7 +20,6 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.psf.radiusAtFraction__ - Radius of PSF at which its relative height equal to some threshold.
 * __imUtil.filter.shiftFromXCorr__ - Find the Sub-pixel translation between two images from their cross-correlation.
 * __telescope.TelescopeScheduler__ - A new scheduler calss / in progress.
-
 
 ## Eran Ofek (2026 Jun 17)
 
@@ -35,8 +38,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.calib.backmag__ - Estimate background surface brightness and add it to the image header.
 * __imUtil.poissNoise.backEstimator__ - Robust background estimation for low-count (Poisson) images, e.g. X-ray.
 
-
 ## Dana Kovaleva (2026 Jun 3)
+
 * __pipeline.last.load.findVisits__ -  Find LAST visit directories filtered by coordinates, field, and/or time.
 * __PhotCalibTrans.evaluateLimMag__ - LimMag calculation
 * __PhotCalibTrans.evaluateBackMag__ - BackMag calculation
