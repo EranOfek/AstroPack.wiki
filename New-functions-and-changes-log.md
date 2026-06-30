@@ -10,6 +10,8 @@ __Important__: When editing this page please follow the format used without chan
 
 * __imUtil.psf.wingsFix__ - Fix PSF wings using various methods.
 * __imProc.psf.aperFrac__ - Calculate fraction of light within aperture in PSF, and write to header. 
+* __imUtil.background.mex.backBertin__ - Calculate the background and variance of an image using the SExtractor/Bertin method.
+
 
 ## Sasha Krassilchtchikov (2026 Jun 28)
 
