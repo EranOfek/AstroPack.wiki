@@ -4,6 +4,13 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Jul 2026
+
+## Eran Ofek (2026 Jul 1)
+
+* __imUtil.background.mex.backBertinLowerRMS__ - Mex function to calculate the background and variance of an image using the SExtractor/Bertin method, with the variance from the lower-side RMS.
+
+
 # Jun 2026
 
 ## Eran Ofek (2026 Jun 28)
