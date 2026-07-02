@@ -9,6 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Jul 1)
 
 * __imUtil.background.mex.backBertinLowerRMS__ - Mex function to calculate the background and variance of an image using the SExtractor/Bertin method, with the variance from the lower-side RMS.
+* __imUtil.patternMatch.matchPatternPairs__ - Match two catalogs related by unknown shift+rotation(+flip) using pair voting.
+
 
 ## Sasha Krassilchtchikov (2026 Jul 1)
 
