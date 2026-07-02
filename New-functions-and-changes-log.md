@@ -10,6 +10,11 @@ __Important__: When editing this page please follow the format used without chan
 
 * __imUtil.background.mex.backBertinLowerRMS__ - Mex function to calculate the background and variance of an image using the SExtractor/Bertin method, with the variance from the lower-side RMS.
 
+## Sasha Krassilchtchikov (2026 Jul 1)
+
+* MsgLogger - augmented MsgLogger with a SuppressDispLevel property allowing to write messages to the log file, but not to the terminal 
+
+* pipeline.last.reference.buildRefImages - added an option to make a reference-like deep image at any given sky point (or a set of images for a list of points) and of a requested size (in LAST pixels)
 
 # Jun 2026
 
