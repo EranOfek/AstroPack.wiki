@@ -10,6 +10,7 @@ __Important__: When editing this page please follow the format used without chan
 
 * __imUtil.background.mex.backBertinLowerRMS__ - Mex function to calculate the background and variance of an image using the SExtractor/Bertin method, with the variance from the lower-side RMS.
 * __imUtil.patternMatch.matchPatternPairs__ - Match two catalogs related by unknown shift+rotation(+flip) using pair voting.
+* __imUtil.properCoadd.properCoaddLinear__ - Proper image coaddition (Zackay & Ofek 2017) as a real-space linear system.
 
 
 ## Sasha Krassilchtchikov (2026 Jul 1)
