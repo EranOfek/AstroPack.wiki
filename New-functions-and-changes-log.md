@@ -6,12 +6,13 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jul 2026
 
-## Eran Ofek (2026 Jul 1)
+## Eran Ofek (2026 Jul 5)
 
 * __imUtil.background.mex.backBertinLowerRMS__ - Mex function to calculate the background and variance of an image using the SExtractor/Bertin method, with the variance from the lower-side RMS.
 * __imUtil.patternMatch.matchPatternPairs__ - Match two catalogs related by unknown shift+rotation(+flip) using pair voting.
 * __imUtil.properCoadd.properCoaddLinear__ - Proper image coaddition (Zackay & Ofek 2017) as a real-space linear system.
 * __astro.dispersionMeasure.ne2025__ - Galactic free-electron dispersion measure from the NE2025 model.
+* __imUtil.calib.fitPositionalDiff__ - Fit a positional difference model as a function of X,Y.
 
 
 ## Sasha Krassilchtchikov (2026 Jul 1)
