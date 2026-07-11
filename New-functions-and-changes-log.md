@@ -13,6 +13,8 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.properCoadd.properCoaddLinear__ - Proper image coaddition (Zackay & Ofek 2017) as a real-space linear system.
 * __astro.dispersionMeasure.ne2025__ - Galactic free-electron dispersion measure from the NE2025 model.
 * __imUtil.calib.fitPositionalDiff__ - Fit a positional difference model as a function of X,Y.
+* __celestial.polygon.areaPolyIntersection__ - Calculate the intersection area of convex spherical polygons.
+* __celestial.polygon.mex.areaPolyIntersection__ - Mex for calculating the intersection area of convex spherical polygons.
 
 
 ## Sasha Krassilchtchikov (2026 Jul 1)
