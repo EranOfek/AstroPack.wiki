@@ -15,7 +15,7 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.calib.fitPositionalDiff__ - Fit a positional difference model as a function of X,Y.
 * __celestial.polygon.areaPolyIntersection__ - Calculate the intersection area of convex spherical polygons.
 * __celestial.polygon.mex.areaPolyIntersection__ - Mex for calculating the intersection area of convex spherical polygons.
-
+* __imUtil.properCoadd.properCoaddFFT__ - Proper coaddition of images in a cube (self-contained, convention-pinned).
 
 ## Sasha Krassilchtchikov (2026 Jul 1)
 
