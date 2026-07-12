@@ -16,6 +16,8 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.polygon.areaPolyIntersection__ - Calculate the intersection area of convex spherical polygons.
 * __celestial.polygon.mex.areaPolyIntersection__ - Mex for calculating the intersection area of convex spherical polygons.
 * __imUtil.properCoadd.properCoaddFFT__ - Proper coaddition of images in a cube (self-contained, convention-pinned).
+* __plot.plotImagesGrid__ - Plot a cell array of images in a rectangular grid.
+
 
 ## Sasha Krassilchtchikov (2026 Jul 1)
 
