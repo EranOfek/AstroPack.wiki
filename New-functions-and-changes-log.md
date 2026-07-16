@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Jul 2026
 
+## Eran Ofek (2026 Jul 16)
+
+* __tools.math.matrix.blockCirculant__ - Generate a right block-circulant matrix from blocks.
+
 ## Sasha Krassilchtchikov (2026 Jul 15)
 
 * __celestial.polygon.checkPolygonCoverage__ - Check whether a set of sky polygons provides sufficient coverage (def. 99.9%) of a reference sky polygon by one of two methods: rasterizing to healpix (more robust, based on celestial.healpix.mex.rasterize_polygon) or analytic calculation of the overlap area (faster, based on celestial.polygon.areaPolyIntersection, for convex polygons only) 
