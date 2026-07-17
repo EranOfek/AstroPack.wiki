@@ -9,6 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Jul 16)
 
 * __tools.math.matrix.blockCirculant__ - Generate a right block-circulant matrix from blocks.
+* __imUtil.properSub.properSubtractionLinear__ - Proper image subtraction (ZOGY) as a real-space weighted linear system.
+
 
 ## Sasha Krassilchtchikov (2026 Jul 15)
 
