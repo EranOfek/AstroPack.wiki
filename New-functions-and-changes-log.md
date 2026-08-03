@@ -6,6 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Aug 2026
 
+## Dana Kovaleva (2026 Aug 3)
+* __catsHTM.crossIDCatsHTM__ - Build a cross-identification index table between an anchor catsHTM catalog and all/selected others over a field.
+* __catsHTM.gatherCrossIDData__ - Materialize a crossIDCatsHTM index T into a per-source data table.
+* __catsHTM.sourcePointer__ - the source's stable storage address (HTM leaf-cell id + row-in-cell) from (CatName, RA, Dec).
+* __catsHTM.catRowID__ - collapses the pointer pair (HTM leaf-cell id + row-in-cell) into per-catalog unique scalar index.
+* __catsHTM.catRowID2Pointer__ - inverse to catsHTM.catRowID (converts (CatName, CatRowID) to [CellID, RowInCell]).
+* __catsHTM.gatherByPointer__ - reads the cell rows addressed by pointers (grouped by cell). 
+
 ## Eran Ofek (2026 Aug 1)
 
 * __celestial.healpix.statHealpix__ - Calculate statistics of values in healpix.
