@@ -5,6 +5,15 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 __Important__: When editing this page please follow the format used without changes 
 
 # Aug 2026
+## Dana Kovaleva (2026 Aug 9) 
+* PhotCalibTrans.calcAperCorr — Positional fitting mode added (uses imUtil.calib.fitPositionalDiff)
+* __PhotCalibTrans.applyAperCorr__ - Applies the aperture correction to a catalog 
+* __PhotCalibTrans.aperCorrToHeader__ - Writes median aperture correction and/or bilinear coefficients to the FITS header
+* __PhotCalibTrans.evalAperPos__ - given polynomial coefficients and CCDSEC, reproduces the bilinear aperture correction at (X,Y) 
+* __PhotCalibTrans.fluxCol2AperCorrKeys__ - Maps a flux column name to respective aperture correction header keyword set
+* __PhotCalibTrans.aperTag2MagCol__ - Maps an aperture tag ('A1', 'PS') to its respective magnitude column name
+* __pipeline.last.quality.photCalib.plotAperCorrPositional__ - (optionally) fits and visualizes per-crop positional aperture correction
+* __pipeline.last.quality.photCalib.mapAperCorrGradients__ - full-frame map vizualization for positional aperture correction 
 
 ## Dana Kovaleva (2026 Aug 3)
 * __catsHTM.crossIDCatsHTM__ - Build a cross-identification index table between an anchor catsHTM catalog and all/selected others over a field.
