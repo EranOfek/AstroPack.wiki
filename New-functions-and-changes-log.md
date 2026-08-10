@@ -14,6 +14,15 @@ __Important__: When editing this page please follow the format used without chan
 * __PhotCalibTrans.aperTag2MagCol__ - Maps an aperture tag ('A1', 'PS') to its respective magnitude column name
 * __pipeline.last.quality.photCalib.plotAperCorrPositional__ - (optionally) fits and visualizes per-crop positional aperture correction
 * __pipeline.last.quality.photCalib.mapAperCorrGradients__ - full-frame map vizualization for positional aperture correction 
+* __PhotCalibTrans.applyCalibQuality__ - Apply per-source quality cuts to a calibrator-candidate table
+* __PhotCalibTrans.auditCalibCandidates__ - Pre-filtering of doubtful calibrator candidates based on characteristics in Gaia and LAST
+* __PhotCalibTrans.findCalibCandidates__ - Find candidate calibrators in a catsHTM catalog
+* __imProc.cat.joinCropsToCatalog__ - Build a single full-frame AstroCatalog from an N-crop AstroImage array with overlap dedup 
+
+## Dana Kovaleva (2026 Aug 6)
+* __catsHTM.renameCat__ - Rename a catsHTM catalog in place (file renames + rewrite internal HTM dataset name)
+* __catsHTM.insertColumns__ - Append one or more columns to a catsHTM catalog in a single pass
+
 
 ## Dana Kovaleva (2026 Aug 3)
 * __catsHTM.crossIDCatsHTM__ - Build a cross-identification index table between an anchor catsHTM catalog and all/selected others over a field.
@@ -22,6 +31,7 @@ __Important__: When editing this page please follow the format used without chan
 * __catsHTM.catRowID__ - collapses the pointer pair (HTM leaf-cell id + row-in-cell) into per-catalog unique scalar index.
 * __catsHTM.catRowID2Pointer__ - inverse to catsHTM.catRowID (converts (CatName, CatRowID) to [CellID, RowInCell]).
 * __catsHTM.gatherByPointer__ - reads the cell rows addressed by pointers (grouped by cell). 
+
 
 ## Eran Ofek (2026 Aug 1)
 
@@ -60,6 +70,12 @@ __Important__: When editing this page please follow the format used without chan
 * pipeline.last.reference.buildRefImages - added an option to make a reference-like deep image at any given sky point (or a set of images for a list of points) and of a requested size (in LAST pixels)
 
 # Jun 2026
+
+## Dana Kovaleva (2026 Jun 28)
+
+* __VO.prep.GAIA.dr3.buildGaiaClassprobHTM__ - Build a local catsHTM of Gaia DR3 classprob from a pre-downloaded VOTable
+* __VO.prep.GAIA.dr3.mergeGAIADR3spec__ - Append selected Gaia DR3 columns to GAIADR3spec in one pass
+* __VO.prep.GAIA.dr3.checkGAIADR3specMerge__ - Post-merge sanity check: non-NaN fraction of the appended Gaia columns
 
 ## Eran Ofek (2026 Jun 28)
 
