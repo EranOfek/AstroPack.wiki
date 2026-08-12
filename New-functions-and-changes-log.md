@@ -5,6 +5,12 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 __Important__: When editing this page please follow the format used without changes 
 
 # Aug 2026
+
+
+## Eran Ofek (2026 Aug 12)
+
+* __imUtil.agis.*__ - AGIS astrometric solver (several functions)
+
 ## Dana Kovaleva (2026 Aug 9) 
 * PhotCalibTrans.calcAperCorr — Positional fitting mode added (uses imUtil.calib.fitPositionalDiff)
 * __PhotCalibTrans.applyAperCorr__ - Applies the aperture correction to a catalog 
