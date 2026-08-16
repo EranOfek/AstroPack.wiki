@@ -7,8 +7,8 @@ __Important__: When editing this page please follow the format used without chan
 # Aug 2026
 
 ## Dana Kovaleva (2026 Aug 16) 
-* catsHTM.catalogSignature - computes a fingerprint of the catalog's current build (hashes for number of rows, ColNames, documented checksum)
-* catsHTM.checkCatalogSignature - reads summary of catalog's fingerprint and defines whether it changed and how (whether pointers remain valid)
+* __catsHTM.catalogSignature__ - computes a fingerprint of the catalog's current build (hashes for number of rows, ColNames, documented checksum)
+* __catsHTM.checkCatalogSignature__ - reads summary of catalog's fingerprint and defines whether it changed and how (whether pointers remain valid)
 
 ## Eran Ofek (2026 Aug 12)
 
