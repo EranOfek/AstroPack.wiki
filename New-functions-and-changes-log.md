@@ -6,13 +6,16 @@ __Important__: When editing this page please follow the format used without chan
 
 # Aug 2026
 
+## Dana Kovaleva (2026 Aug 16) 
+* catsHTM.catalogSignature - computes a fingerprint of the catalog's current build (hashes for number of rows, ColNames, documented checksum)
+* catsHTM.checkCatalogSignature - reads summary of catalog's fingerprint and defines whether it changed and how (whether pointers remain valid)
 
 ## Eran Ofek (2026 Aug 12)
 
 * __imUtil.agis.*__ - AGIS astrometric solver (several functions)
 
 ## Dana Kovaleva (2026 Aug 9) 
-* PhotCalibTrans.calcAperCorr — Positional fitting mode added (uses imUtil.calib.fitPositionalDiff)
+* PhotCalibTrans.calcAperCorr - Positional fitting mode added (uses imUtil.calib.fitPositionalDiff)
 * __PhotCalibTrans.applyAperCorr__ - Applies the aperture correction to a catalog 
 * __PhotCalibTrans.aperCorrToHeader__ - Writes median aperture correction and/or bilinear coefficients to the FITS header
 * __PhotCalibTrans.evalAperPos__ - given polynomial coefficients and CCDSEC, reproduces the bilinear aperture correction at (X,Y) 
