@@ -9,7 +9,8 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Eran Ofek (2026 Aug 24)
 
-* __telescope.geometry.vignettingFilter__ - Calculate geometrical vignetting due to a circular filter.
+* __telescope.geometry.vignettingCircFilter__ - Calculate geometrical vignetting due to a circular filter.
+* __telescope.geometry.vignettingRectFilter__ - Calculate geometrical vignetting due to a rectangular filter.
 
 
 ## Dana Kovaleva (2026 Aug 16) 
