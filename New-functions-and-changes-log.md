@@ -6,6 +6,12 @@ __Important__: When editing this page please follow the format used without chan
 
 # Aug 2026
 
+
+## Eran Ofek (2026 Aug 24)
+
+* __telescope.geometry.vignettingFilter__ - Calculate geometrical vignetting due to a circular filter.
+
+
 ## Dana Kovaleva (2026 Aug 16) 
 * __catsHTM.catalogSignature__ - computes a fingerprint of the catalog's current build (hashes for number of rows, ColNames, documented checksum)
 * __catsHTM.checkCatalogSignature__ - reads summary of catalog's fingerprint and defines whether it changed and how (whether pointers remain valid)
