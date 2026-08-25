@@ -74,6 +74,8 @@ In each catalog, the following column names are available.
 | `UPIX_HIG`       | —             | Healpix unique-identifier of source (high: NSide= $2^{16}$).                                               |
 | `AB_ZP`          | mag           | AB-magnitude photometric zero point used to convert instrumental fluxes into AB magnitudes.                                                                               
 | `FORCED` | logical  | A flag indicating if the source is a forced photometry source (true) or not (false). |
+| `primary` | — | Crop-ownership flag: 1 if the source's exact PSF-fit `X`,`Y` position falls inside the crop's unique section (`UNIQSEC` header keyword), 0 if the source is a duplicate copy from an overlapping neighbouring crop. (See: the Overlap bit in the [Image bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_BitMask)). |
+
 
 ## Comments
 
@@ -85,6 +87,10 @@ In order to avoid astrometric drifts due to source non-detection, the PSF fittin
 The initial astrometric position includes proper motion.
 Forced photometry measurments are indicated by true in the `FORCED` column.
  
+### Overlap de-duplication (`primary`)
+
+Image crops overlap, so a source near a partition line appears in the catalogs of 2–4 crops. The `Overlap` FLAGS bit marks the full overlap region in *all* the crops covering it (issue #1180). The `primary` column records the ownership (`primary`=1 in the crop whose unique
+section contains its exact X,Y). Use `primary`=1 for de-duplication; use the `Overlap` bit only to know that a source lies in a multi-crop region. 
 
 ### Artifacts
 
