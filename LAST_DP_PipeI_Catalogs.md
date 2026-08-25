@@ -90,7 +90,7 @@ Forced photometry measurments are indicated by true in the `FORCED` column.
 ### Overlap de-duplication (`primary`)
 
 Image crops overlap, so a source near a partition line appears in the catalogs of 2–4 crops. The `Overlap` FLAGS bit marks the full overlap region in *all* the crops covering it (issue #1180). The `primary` column records the ownership (`primary`=1 in the crop whose unique
-section contains its exact X,Y). Use `primary`=1 for de-duplication; use the `Overlap` bit only to know that a source lies in a multi-crop region. 
+section contains its exact X,Y). Use `primary`=1 for de-duplication; use the `Overlap` bit only to know that a source lies in a multi-crop region. Catalogs produced before issue #1180 have no `primary` column; there, the older asymmetric `Overlap` semantics applies (the bit itself selects the duplicates).
 
 ### Artifacts
 
