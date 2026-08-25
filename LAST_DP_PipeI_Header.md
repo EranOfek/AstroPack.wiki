@@ -109,7 +109,9 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | Image region             | EV     | `CCDSEC`    | pixel                        | Pixel section of the CCD represented in this image.                                                                                   |
 | Image region             | EV     | `ORIGSEC`   | pixel                        | Pixel section in the original full-frame image corresponding to this cropped image.                                                           |
 | Image region             | EV     | `ORIGUSEC`  | pixel                        | Pixel section in the original full-frame image corresponding to the unique (i.e., no overlap) region of this cropped image.                                                                                |
-| Image region             | EV     | `UNIQSEC`   | pixel                        | Pixel section of the unique (non overlapping) part of this cropped image (corresponding to `ORIGUSEC`).                                                                       |
+| Image region             | EV     | `UNIQSEC`   | pixel                        | Pixel section of the unique (non overlapping) part of this cropped image (corresponding to `ORIGUSEC`).  |
+| Image region             | EV     | `EXCLSEC`   | pixel                        | Pixel section of the exclusive
+  (single-coverage) part of this cropped image.|
 | Calibration              | EV     | `BIAS_IM`   | string                       | Bias or dark calibration image used in processing.                                                                                    |
 | Calibration              | EV     | `FLAT_IM`   | string                       | Flat-field calibration image used in processing.                                                                                      |
 | Background               | EV     | `MEANBCK`   | $e^{-}$                          | Mean background level.                                                                                                                |
@@ -200,3 +202,12 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | Photometric transmission | EV     | `PT_%d_N`   | string                       | Name of photometric-transmission model component `%d`.                                                                                |
 | Photometric transmission | EV     | `PT_%d_V%d` |                              | Value of parameter `%d` for photometric-transmission model component `%d`.                                                            |
 | Photometric transmission | EV     | `PT_%d_F%d` | bool/int                     | Flag indicating if parameter `%d` of photometric-transmission model component `%d` was held fixed (false) or fitted (true).                                                         |
+
+
+ ### Crop sections
+
+  Three nested rectangles describe each crop, all in the crop's own pixel frame:
+  `CCDSEC` ⊇ `UNIQSEC` ⊇ `EXCLSEC` — the whole crop, the ownership cell (midpoint split of the
+  overlap strips; tiles the frame, defines the catalog `primary` column), and the single-coverage
+  core (overlap strips removed entirely; its complement is where the `Overlap` bit is set).
+  `ORIGSEC`/`ORIGUSEC` are the full-frame-coordinate counterparts of `CCDSEC`/`UNIQSEC`.
