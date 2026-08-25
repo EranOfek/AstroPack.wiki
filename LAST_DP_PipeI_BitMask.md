@@ -34,7 +34,7 @@ For each source, the propagation is done using the OR operator for all the pixel
 | `NearEdge`          | 23        | T    | Pixel is near the image edge.                                                |
 | `NonLinear`         | 24        | T    | Non-linear pixel response.                                                   |
 | `Bleeding`          | 25        | F    | Possible bleeding/blooming.                                                  |
-| `Overlap`           | 26        | T    | Pixel is in an overlap region.                                               |
+| `Overlap`           | 26        | T    | Pixel is in an overlap region (of any crop).                                 |
 | `SrcNoiseDominated` | 27        | T (coadd) | Source-noise-dominated pixel, `(Val - Back) > Back`.                         |
 | `GainHigh`          | 28        | F    | In dual-gain detectors: high-gain state.                                     |
 | `CoaddLessImages`   | 29        | T    | Number of images contributing to the coadd is less than X percent.           |
