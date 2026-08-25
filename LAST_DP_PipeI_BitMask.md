@@ -40,3 +40,13 @@ For each source, the propagation is done using the OR operator for all the pixel
 | `CoaddLessImages`   | 29        | T    | Number of images contributing to the coadd is less than X percent.           |
 | `SrcDetected`       | 30        | F    | Source detected; all pixels within a 1-FWHM radius from the detected source. |
 |                     | 31        | F    | Unused |
+
+
+ ### Note on the `Overlap` bit (issue #1180)
+
+  Since Aug 2026 the `Overlap` bit is symmetric: every pixel covered by more than one crop carries
+  it in every covering crop (the flagged region is the complement of the `EXCLSEC` header section).
+  It is therefore purely geometric — do **not** use it to reject duplicate sources, since it flags
+  all copies; de-duplicate with the catalog `primary` column instead. Products from before this
+  change carry the opposite convention under the same bit (flagged only in the non-owning crop);
+  the presence of the `EXCLSEC` keyword / `primary` column tells which semantics applies.
