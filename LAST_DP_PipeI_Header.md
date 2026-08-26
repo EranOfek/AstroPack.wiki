@@ -108,10 +108,10 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | Image region             | EV     | `OVERSCAN`  | pixel                        | Section of the original image corresponding to the overscan region.                                                                   |
 | Image region             | EV     | `CCDSEC`    | pixel                        | Pixel section of the CCD represented in this image.                                                                                   |
 | Image region             | EV     | `ORIGSEC`   | pixel                        | Pixel section in the original full-frame image corresponding to this cropped image.                                                           |
-| Image region             | EV     | `ORIGUSEC`  | pixel                        | Pixel section in the original full-frame image corresponding to the unique (i.e., no overlap) region of this cropped image.                                                                                |
+| Image region             | EV     | `ORIGUSEC`  | pixel                        | Pixel section in the original full-frame image corresponding to the unique (i.e., no overlap) region of this cropped image.  |
 | Image region             | EV     | `UNIQSEC`   | pixel                        | Pixel section of the unique (non overlapping) part of this cropped image (corresponding to `ORIGUSEC`).  |
-| Image region             | EV     | `EXCLSEC`   | pixel                        | Pixel section of the exclusive
-  (single-coverage) part of this cropped image.|
+| Image region             | EV     | `ORIGESEC`  | pixel                        | Pixel section in the original full-frame image corresponding to the exclusive (single-coverage) region of this cropped image.|
+| Image region             | EV     | `EXCLSEC`   | pixel                        | Pixel section of the exclusive (single-coverage) part of this cropped image.|
 | Calibration              | EV     | `BIAS_IM`   | string                       | Bias or dark calibration image used in processing.                                                                                    |
 | Calibration              | EV     | `FLAT_IM`   | string                       | Flat-field calibration image used in processing.                                                                                      |
 | Background               | EV     | `MEANBCK`   | $e^{-}$                          | Mean background level.                                                                                                                |
@@ -206,8 +206,14 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 
  ### Crop sections
 
-  Three nested rectangles describe each crop, all in the crop's own pixel frame:
-  `CCDSEC` ⊇ `UNIQSEC` ⊇ `EXCLSEC` — the whole crop, the ownership cell (midpoint split of the
-  overlap strips; tiles the frame, defines the catalog `primary` column), and the single-coverage
-  core (overlap strips removed entirely; its complement is where the `Overlap` bit is set).
-  `ORIGSEC`/`ORIGUSEC` are the full-frame-coordinate counterparts of `CCDSEC`/`UNIQSEC`.
+  Three nested rectangles describe each crop, each recorded in two coordinate frames
+  (full-frame keyword / crop-frame keyword):
+
+  | Rectangle | Full frame | Crop frame | Role |
+  | :-- | :-- | :-- | :-- |
+  | crop footprint | `ORIGSEC` | `CCDSEC` | where the crop sits in the full image |
+  | unique (ownership) section | `ORIGUSEC` | `UNIQSEC` | midpoint split of the overlap strips; tiles the frame; defines the catalog `primary` column and full-frame stitching |
+  | exclusive (single-coverage) section | `ORIGESEC` | `EXCLSEC` | overlap strips removed entirely; its complement is where the `Overlap` bit is set |
+
+  `CCDSEC` ⊇ `UNIQSEC` ⊇ `EXCLSEC`. Products written before Aug 2026 carry only the first two pairs; there the `Overlap` bit follows the older convention (set outside `UNIQSEC`, i.e. only in the non-owning crop).
+
