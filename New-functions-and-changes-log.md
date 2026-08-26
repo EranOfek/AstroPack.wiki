@@ -6,6 +6,15 @@ __Important__: When editing this page please follow the format used without chan
 
 # Aug 2026
 
+## Dana Kovaleva (2026 Aug 25)
+
+* __imProc.cat.addPrimary__ - Add a 'primary' ownership column to catalogs of overlapping image crops: 1 for the copy whose
+  exact X,Y is inside the crop's UNIQSEC, 0 for the duplicates (issue #1180)
+* __pipeline.last.quality.masks.overlapFlagTally__ - Tally the 'Overlap' mask bit over RA/Dec cross-matched source pairs of
+  neighbouring crops (both/one/neither, pooled per interface and visit)
+* __pipeline.last.quality.masks.compareMaskToSection__ - Pixel check of a geometric mask bit against its header section
+  (flag_ccdsec prediction vs actual mask; 'UNIQSEC' or 'EXCLSEC')
+
 
 ## Eran Ofek (2026 Aug 24)
 
