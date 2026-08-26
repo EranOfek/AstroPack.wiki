@@ -10,17 +10,9 @@ __Important__: When editing this page please follow the format used without chan
 
 * __pipeline.last.quality.raw__ - Measure quality metrics of LAST RAW images and flag anomalous frames (issue #1228).
   Per image: ACF FWHM [pix], background and variance of the light region and of the overscan, and the derived
-  background/variance anomaly flags. Reads 3 full-width horizontal bands rather than the whole frame (6x faster,
-  and a band covers light + overscan in one contiguous read); background and variance are the median over
-  256x256 blocks of a sigma-clipped estimator, which removes the illumination gradient and the IQR quantisation
-  on integer RAW data. Discovery is anchored to the machine's own root, so a /last*/ glob cannot pull in the
-  partner machine's autofs-mounted cameras.
+  background/variance anomaly flags.
 * __pipeline.last.quality.removeRaw__ - Remove LAST RAW images selected by quality cuts, with a dry run option
-  (issue #1228). Consumes the table produced by pipeline.last.quality.raw. 'DryRun' is true by default, calling
-  it without any cut is an error rather than a selection of everything, each candidate must be an existing
-  regular file under a 'failed' directory whose name and path agree with its table row, rows with a measurement
-  error are never selected, and every deletion is appended to a manifest.
-
+  (issue #1228). Consumes the table produced by pipeline.last.quality.raw. 
 
 ## Dana Kovaleva (2026 Aug 25)
 
