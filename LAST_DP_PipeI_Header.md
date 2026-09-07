@@ -160,6 +160,7 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | PSF info                 | EV     | `PSF_NPK`   |                              | Number of detected peaks in the PSF.                                                        |
 | PSF info                 | EV     | `PSF_PKR`   |                              | Ratio between the highest peak in the PSF and the second highest peak. If `PSF_NPK` is 1, then this is NaN.                                                  |
 | PSF info                 | EV     | `PSF_DPK`   | pixel                        | Distance between the two highest peaks in the PSF. If `PSF_NPK` is 1, then this is NaN.                                |
+| PSF info                 | EV     | `PSF_RPK`   | pixel                        | Radius at which the radially-averaged PSF profile peaks. |
 | PSF info                 | EV     | `PSF_ERR`   |                              | Relative error in the weighted integrated PSF (i.e., $\sqrt(\sum(PSF*VariancePSF)/\sum(PSF))$ ).|
 | PSF info                 | EV     | `PSF_S2`    |                              | Sum of PSF squared |
 | PSF info                 | EV     |  PSF_AF_%d  |                              | Fraction of PSF light within aperture. Measured in aperture radii of 3, 5, 6, 7 pix.|
