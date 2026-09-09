@@ -4,6 +4,11 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Sep 2026
+
+## Eran Ofek (2026 Sep 9)
+* __tools.math.fit.fitLineErrXY__ - Fit a straight line with Gaussian errors in X and Y using full LogLikelihood.
+
 # Aug 2026
 
 ## Sasha Krassilchtchikov (2026 Aug 26)
