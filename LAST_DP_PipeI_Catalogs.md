@@ -61,7 +61,7 @@ In each catalog, the following column names are available.
 | `FLUX_PSF`       | $e^{-}$       | PSF-fit flux of the source.                                                                                                                                               |
 | `MAG_PSF`        | mag           | Calibrated magnitude corresponding to the PSF-fit flux.                                                                                                                   |
 | `MAGERR_PSF`     | mag           | Photometric uncertainty of `MAG_PSF`, including PSF-fit flux uncertainty but excluding calibration uncertainty unless otherwise specified.                                |
-| `PSF_CHI2DOF`    | —             | Reduced $\chi^2$ of the PSF fit, $\chi^2/\mathrm{dof}$.                                                                                                                   |
+| `PSF_CHI2DOF`    | —             | Reduced $\chi^2$ of the PSF fit, $\chi^2/\mathrm{dof}$. Expected to be $\approx 1$ only for faint sources; for bright sources it grows as $\mathrm{SN}^2$ because of the PSF-model systematic error. See [PSF-fit chi-square and the systematic-error floor](#psf-fit-chi-square-and-the-systematic-error-floor) below. |
 | `SN`             | —             | Signal-to-noise ratio of the PSF fit.                                                                                                                                     |
 | `MITER`          | —             | Number of the PSF-fitting iteration in which the source was found.                                                                                                        |
 | `RA`             | deg           | J2000.0 right ascension corresponding to the PSF-fit `X`,`Y` position of the source.                                                                                      |
@@ -91,6 +91,63 @@ Forced photometry measurments are indicated by true in the `FORCED` column.
 
 Image crops overlap, so a source near a partition line appears in the catalogs of 2–4 crops. The `Overlap` FLAGS bit marks the full overlap region in *all* the crops covering it (issue #1180). The `primary` column records the ownership (`primary`=1 in the crop whose unique
 section contains its exact X,Y). Use `primary`=1 for de-duplication; use the `Overlap` bit only to know that a source lies in a multi-crop region. Catalogs produced before issue #1180 have no `primary` column; there, the older asymmetric `Overlap` semantics applies (the bit itself selects the duplicates).
+
+### PSF-fit chi-square and the systematic-error floor
+
+`PSF_CHI2DOF` is close to 1 only for faint sources. For bright ones it grows roughly as $\mathrm{SN}^2$, reaching $10^2-10^4$ once `MAGERR_PSF` drops below about 0.01 mag (issue [#1271](https://github.com/EranOfek/AstroPack/issues/1271)). This is not a fit failure: it is the systematic error of the PSF model becoming visible once the photon noise falls below it.
+
+The PSF-fit flux is the least-squares amplitude of the PSF. Write the fractional error of the PSF model as $\delta$, and split it in the noise-weighted inner product $\langle a,b\rangle=\sum_i a_i b_i/V_i$ into a part parallel to the PSF and a part orthogonal to it, $\delta=\delta_\parallel+\delta_\perp$. The fit absorbs $\delta_\parallel$ into `FLUX_PSF`, where it biases the flux but contributes nothing to $\chi^2$; a pure flux-scale error - scintillation, zero-point error - therefore does **not** inflate `PSF_CHI2DOF`. The post-fit residual is $F\delta_\perp$, so
+
+$$\chi^2_{\rm sys} = F^2\langle\delta_\perp,\delta_\perp\rangle = \epsilon^2 F^2 \langle P,P\rangle = \epsilon^2\frac{F^2}{\sigma_F^2} = \left(\epsilon\,\mathrm{SN}\right)^2 ,
+\qquad
+\epsilon^2 \equiv \frac{\langle\delta_\perp,\delta_\perp\rangle}{\langle P,P\rangle} ,$$
+
+where the third equality uses $\sigma_F^{-2}=\langle P,P\rangle=\sum_i P_i^2/V_i$, the PSF-fit flux variance. So $\epsilon$ is the noise-weighted rms of the PSF **shape** error orthogonal to the PSF, in units of the PSF's own noise-weighted norm, and the reduced $\chi^2$ expected for a **correctly fitted** source is
+
+$$\left\langle \frac{\chi^2}{\mathrm{dof}} \right\rangle \simeq 1 + \frac{\left(\epsilon\,\mathrm{SN}\right)^2}{\mathrm{dof}} .$$
+
+`SN` is the catalog column. dof is the number of pixels inside the PSF-fit radius minus 3 (the fit solves for a flux and two positions); with the pipeline default `FitRadius` = 3 pix the pixel count is 25-29 depending on the sub-pixel centroid, and the measured value is $\mathrm{dof}\simeq 25$ (see below).
+
+#### How to use it
+
+The quantity that is $\approx 1$ for a good fit at *any* brightness is
+
+$$\left(\frac{\chi^2}{\mathrm{dof}}\right)_{\rm corrected} = \frac{\texttt{PSF\_CHI2DOF}}{1+\left(\epsilon\,\mathrm{SN}\right)^2/\mathrm{dof}} ,$$
+
+equivalently: reject a source as a bad PSF fit when
+
+$$\texttt{PSF\_CHI2DOF} > T\left[1+\frac{\left(\epsilon\,\mathrm{SN}\right)^2}{\mathrm{dof}}\right]$$
+
+rather than comparing `PSF_CHI2DOF` with a constant threshold $T$. With the values measured below, a fixed cut of `PSF_CHI2DOF` < 3 already rejects more than half of all sources above $\mathrm{SN}\approx 110$ and essentially all of them above $\mathrm{SN}\approx 200$, however good their PSF fit is.
+
+$\epsilon$ can be re-measured on any data set as
+
+$$\epsilon = \left[\mathrm{median}\left(\frac{\left(\texttt{PSF\_CHI2DOF}-1\right)\mathrm{dof}}{\mathrm{SN}^2}\right)\right]^{1/2}$$
+
+over unflagged sources with high `SN`. dof itself can be checked from the faint end, where $\chi^2/\mathrm{dof}$ has unit mean and variance $2/\mathrm{dof}$.
+
+#### Measured values
+
+On one LAST visit (`LAST.01.08.03`, 2023-06-16, field 346+79, 20 epochs $\times$ 20 s, 24 crops, 300,492 unflagged primary sources with $4<\mathrm{SN}<830$):
+
+| quantity | value |
+| :-- | :-- |
+| $\epsilon$ | 0.073 |
+| dof, from the faint-end scatter $2/\mathrm{var}(\chi^2/\mathrm{dof})$ | 24.6 |
+| $\mathrm{d}\log(\chi^2/\mathrm{dof}-1)/\mathrm{d}\log \mathrm{SN}$ | 2.12 (2 expected) |
+| $\epsilon$ per crop | 0.063 - 0.088 (median 0.073, scatter 10%) |
+
+With these values the model reproduces the median `PSF_CHI2DOF` over the whole range $4<\mathrm{SN}<830$:
+
+<img src="https://raw.githubusercontent.com/EranOfek/AstroPack/dev1/wiki_images/issue1271_chi2dof.png" alt="PSF_CHI2DOF systematic floor" width="900">
+
+#### Relation to the photometric-calibration rms
+
+It is tempting to identify $\epsilon$ with the rms of the photometric calibration (`PT_RMS`, `PT_ARMS`, `PH_RMS` - see the [header](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_Header) page), converted from mag to a fractional flux error by $\epsilon=\ln(10)/2.5\times\mathrm{rms}\simeq 0.921\,\mathrm{rms}$. **This does not work quantitatively.** On the visit above the measured $\epsilon=0.073$ is 5.5 times $0.921\times$`PT_RMS` and 19 times $0.921\times$`PT_ARMS`; and across the 24 crops of the visit, where `PT_RMS` varies by 19% (0.0101 - 0.0225 mag), $\epsilon$ varies by only 10% and shows no correlation with it ($r=+0.04$, $p=0.85$; Spearman $\rho=-0.14$, $p=0.52$) - panel (c) above.
+
+This is what the decomposition above predicts: the calibration rms is dominated by flux-scale errors, which the PSF fit absorbs, while $\epsilon$ measures PSF shape error. Treat $\epsilon$ as a quantity to be measured, not as a rescaled `PT_RMS`.
+
+**Caveats.** The numbers above come from a single visit, on one field, with one PSF model; the crop-to-crop test constrains only the within-visit behaviour, and whether $\epsilon$ tracks the calibration rms *between* visits, nights or seeing conditions has not been tested. $\epsilon$ also rises slowly with `SN` (hence the fitted slope of 2.12 rather than 2), so a single $\epsilon$ reproduces the median $\chi^2/\mathrm{dof}$ to about 30% over two decades in `SN`. Finally, this is a relation for the *median* source: individual sources scatter around it, which is exactly what makes the corrected statistic useful for finding genuinely bad fits.
 
 ### Artifacts
 
