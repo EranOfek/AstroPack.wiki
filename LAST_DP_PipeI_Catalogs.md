@@ -110,19 +110,19 @@ $$\left\langle \frac{\chi^2}{\mathrm{dof}} \right\rangle \simeq 1 + \frac{\left(
 
 #### How to use it
 
-The quantity that is $\approx 1$ for a good fit at *any* brightness is
+Write the value of the `PSF_CHI2DOF` column as $(\chi^2/\mathrm{dof})_{\rm cat}$. The quantity that is $\approx 1$ for a good fit at *any* brightness is
 
-$$\left(\frac{\chi^2}{\mathrm{dof}}\right)_{\rm corrected} = \frac{\texttt{PSF\_CHI2DOF}}{1+\left(\epsilon\,\mathrm{SN}\right)^2/\mathrm{dof}} ,$$
+$$\left(\frac{\chi^2}{\mathrm{dof}}\right)_{\rm corrected} = \frac{\left(\chi^2/\mathrm{dof}\right)_{\rm cat}}{1+\left(\epsilon\,\mathrm{SN}\right)^2/\mathrm{dof}} ,$$
 
 equivalently: reject a source as a bad PSF fit when
 
-$$\texttt{PSF\_CHI2DOF} > T\left[1+\frac{\left(\epsilon\,\mathrm{SN}\right)^2}{\mathrm{dof}}\right]$$
+$$\left(\frac{\chi^2}{\mathrm{dof}}\right)_{\rm cat} > T\left[1+\frac{\left(\epsilon\,\mathrm{SN}\right)^2}{\mathrm{dof}}\right]$$
 
 rather than comparing `PSF_CHI2DOF` with a constant threshold $T$. With the values measured below, a fixed cut of `PSF_CHI2DOF` < 3 already rejects more than half of all sources above $\mathrm{SN}\approx 110$ and essentially all of them above $\mathrm{SN}\approx 200$, however good their PSF fit is.
 
 $\epsilon$ can be re-measured on any data set as
 
-$$\epsilon = \left[\mathrm{median}\left(\frac{\left(\texttt{PSF\_CHI2DOF}-1\right)\mathrm{dof}}{\mathrm{SN}^2}\right)\right]^{1/2}$$
+$$\epsilon = \left[\mathrm{median}\left(\frac{\left[\left(\chi^2/\mathrm{dof}\right)_{\rm cat}-1\right]\mathrm{dof}}{\mathrm{SN}^2}\right)\right]^{1/2}$$
 
 over unflagged sources with high `SN`. dof itself can be checked from the faint end, where $\chi^2/\mathrm{dof}$ has unit mean and variance $2/\mathrm{dof}$.
 
