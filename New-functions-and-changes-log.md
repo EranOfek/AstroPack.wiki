@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2026
 
+## Dana Kovaleva (2026 Sep 12)
+
+* __pipeline.last.reference.rebuildRefProducts__ — Rebuild reference-image products (background, PSF, catalog, PH_ZP/PT_ZP calibration) with the v1 chain. 
+
 ## Eran Ofek (2026 Sep 9)
 * __tools.math.fit.fitLineErrXY__ - Fit a straight line with Gaussian errors in X and Y using full LogLikelihood.
 
