@@ -10,10 +10,54 @@ __Important__: When editing this page please follow the format used without chan
 
 * __pipeline.last.reference.rebuildRefProducts__ — Rebuild reference-image products (background, PSF, catalog, PH_ZP/PT_ZP calibration) with the v1 chain. 
 
+## Sasha Krassilchtchikov (2026 Sep 10)
+
+* __imProc.cat.shiftXY__ - Shift the X/Y coordinate columns of a catalog by a constant offset. 
+  Accepts an AstroCatalog, an AstroTable or an AstroImage and its subclasses (AstroDiff/AstroZOGY shift their
+  CatData), singly or as an array, with a scalar shift or one shift per element.
+
 ## Eran Ofek (2026 Sep 9)
 * __tools.math.fit.fitLineErrXY__ - Fit a straight line with Gaussian errors in X and Y using full LogLikelihood.
 
+## Sasha Krassilchtchikov (2026 Sep 7)
+
+* imUtil.trans.mex.shift_lanczos3 - The interpolation taps are normalized, so that the kernel conserves flux
+  (issue #1258). The raw Lanczos-3 taps do not sum to unity for a general fractional shift, which cost up to 1.1%
+  of the flux per half-pixel shift and left a photometric error depending on the sub-pixel phase.
+
+* imProc.sources.forcedPhotNew, imProc.sources.multiIterExtractor, pipeline.last.pipes.pipelineII - The PSF fit
+  shifts the model with the FFT again ('ShiftMethod','fft'), measured against known truth to be unbiased where
+  lanczos3 costs about 1 mmag and grows with the sub-pixel offset (issue #1258). imUtil.psf.buildPSF and the mask
+  shift in imUtil.sources.aper_phot_cube_interp deliberately keep lanczos3.
+
+## Sasha Krassilchtchikov (2026 Sep 5)
+
+* imUtil.psf.buildPSF - The weight cube follows Args.ShiftMethod like the data cube, so that one call no longer
+  mixes two interpolation kernels (issue #1258).
+
+* imUtil.sources.aperPhotCube - The 'SubPixShift' default changes from 'fft' to 'lanczos3' (issue #1258).
+
+## Sasha Krassilchtchikov (2026 Sep 2)
+
+* pipeline.last.pipes.pipelineII - The PSF-fit method is chosen explicitly through a new 'PsfPhotMethod' argument,
+  default '2DGN', instead of inheriting imProc.sources.psfFitPhot's 'legacy' default (issue #1259).
+
 # Aug 2026
+
+## Sasha Krassilchtchikov (2026 Aug 27)
+
+* __imUtil.psf.combinePSF__ - Combine a set of PSF stamps into a single weighted-mean stamp (issue #1233).
+  Each input is normalized first, so that stamps carrying different total fluxes contribute according to the
+  requested weights only; the variance is propagated as that of a weighted mean, Var = sum(W_i^2*Var_i).
+
+* __PhotCalibTrans.nanFillMagCols__ - NaN-fill the MAG_*/MAGERR_* columns of an uncalibrated catalog (issue #1161),
+  so that a crop or epoch whose photometric calibration did not run does not ship instrumental magnitudes under
+  calibrated column names.
+
+* imProc.stack.stitchCrops - New 'PSFMethod' argument, 'none' (default, as before) | 'central' | 'wmean', which
+  propagates the PSF of the crops to the stitched image (issue #1233). 'central' copies the AstroPSF of the crop
+  nearest the centre; 'wmean' combines the crop PSFs weighted by the area each contributes, through
+  imUtil.psf.combinePSF. pipeline.last.reference.buildRefImages gained its own 'PSFMethod', default 'wmean'.
 
 ## Sasha Krassilchtchikov (2026 Aug 26)
 
@@ -32,6 +76,24 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.quality.masks.compareMaskToSection__ - Pixel check of a geometric mask bit against its header section
   (flag_ccdsec prediction vs actual mask; 'UNIQSEC' or 'EXCLSEC')
 
+
+## Sasha Krassilchtchikov (2026 Aug 24)
+
+* __imProc.background.isFailedBack__ - Check which elements of an object have a failed background estimation
+  (issue #1226). The failure is recognized from the NaN fill left in Back/Var by imProc.background.backVar, so it
+  is visible to callers that pass subsets or single elements, for which backVar's own index output is unusable.
+
+* __imProc.cat.fillEmptyCatColumns__ - Give the column-less catalogs in an object the column set of the others
+  (issue #1226). An image that extracted no sources has a catalog with neither rows nor columns, which cannot be
+  written as a FITS binary table; with columns and no rows it is a valid product recording that nothing was found.
+
+* __imUtil.background.backDictionary__ - Dictionary of background/variance estimation methods and their uint8 codes
+  (issue #1223), for the BCKMTHD/VARMTHD header keywords and the data base. Codes are allocated in blocks and are
+  never reused: 1-9 joint background+variance functions, 10-19 mex implementations, 20+ the options of
+  imUtil.background.backgroundOption.
+
+* imProc.background.backVar - The BCKMETH keyword is replaced by the coded BCKMTHD/VARMTHD keywords, which record
+  the background and the variance method separately through imUtil.background.backDictionary (issue #1223).
 
 ## Eran Ofek (2026 Aug 24)
 
