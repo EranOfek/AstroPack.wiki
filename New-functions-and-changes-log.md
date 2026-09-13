@@ -6,9 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2026
 
+## Dana Kovaleva (2026 Sep 13)
+* __imProc.calib.snChi2__ - Estimate the systematic floor of the PSF-fit chi2 and write it to the header as SNCHI2 (issue #1271).
 
 ## Eran Ofek (2026 Sep 13)
-* __imUtil.psf.psf2mtf - Convert a PSF to MTF and OTF
+* __imUtil.psf.psf2mtf__ - Convert a PSF to MTF and OTF
 
 
 ## Dana Kovaleva (2026 Sep 12)
