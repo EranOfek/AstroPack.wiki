@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2026
 
+
+## Eran Ofek (2026 Sep 13)
+* __imUtil.psf.psf2mtf - Convert a PSF to MTF and OTF
+
+
 ## Dana Kovaleva (2026 Sep 12)
 
 * __pipeline.last.reference.rebuildRefProducts__ — Rebuild reference-image products (background, PSF, catalog, PH_ZP/PT_ZP calibration) with the v1 chain. 
