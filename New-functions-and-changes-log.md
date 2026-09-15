@@ -23,7 +23,6 @@ __Important__: When editing this page please follow the format used without chan
 * __ultrasat.lab.readPTCConfig__ - Read a DESY lab PTC_Config.xlsx Key|Value sheet into a structure, with
   decimal-comma numbers and [N]{...} lists converted to numeric.
 * __ultrasat.lab.parseFrameName__ - Parse a DESY frame name into Lot, Wafer, Device, Test, Step, FrameType and FrameIndex.
-* __ultrasat.lab.parseNum__ - Parse a number written with a decimal comma, leaving non-numeric strings unchanged.
 
 ## Dana Kovaleva (2026 Sep 13)
 * __imProc.calib.snChi2__ - Estimate the systematic floor of the PSF-fit chi2 and write it to the header as SNCHI2 (issue #1271).
