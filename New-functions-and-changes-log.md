@@ -6,6 +6,25 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2026
 
+## Sasha Krassilchtchikov (2026 Sep 15)
+
+* __io.tiff.read1__ - Read one page of a TIFF file, in its native class and TIFF row order, with optional CCDSEC
+  (partial read) and FlipUD, returning a FITS-style header (issue #1283).
+* __io.tiff.readHeader1__ - Build a FITS-style 3-column header (NAXIS*, BITPIX, NPAGES, TIFFPAGE, COMPRESS, PHOTOMET,
+  ORIGFILE, FILEDATE in UTC, SOFTWARE, DATE-OBS/IMGDESC when the tags exist) from the metadata of a TIFF file.
+* ImageIO.read1 - Files with a .tif/.tiff extension are dispatched to io.tiff.read1 (HDU is the page, CCDSEC and
+  ReadData=false honoured), so AstroImage('*.tif') now carries a header; other non-FITS formats still go through imread.
+* __ultrasat.lab.readPTC__ - Read the TIFF frames of a DESY lab PTC test of one device into an AstroImage array,
+  with LOTID/WAFERID/DEVICE/FRMTYPE/STEP/FRMINDEX/EXPTIME/INTENS/DATE-OBS and configuration keys taken from the
+  sidecar files; also returns a per-frame inventory table and the parsed sidecars.
+* __ultrasat.lab.readResult__ - Parse a DESY lab *_Result.txt file into an Info structure, a table of test results
+  and a Trailer structure.
+* __ultrasat.lab.readLog__ - Read a DESY lab test log (Time, ID, Text) into a table.
+* __ultrasat.lab.readPTCConfig__ - Read a DESY lab PTC_Config.xlsx Key|Value sheet into a structure, with
+  decimal-comma numbers and [N]{...} lists converted to numeric.
+* __ultrasat.lab.parseFrameName__ - Parse a DESY frame name into Lot, Wafer, Device, Test, Step, FrameType and FrameIndex.
+* __ultrasat.lab.parseNum__ - Parse a number written with a decimal comma, leaving non-numeric strings unchanged.
+
 ## Dana Kovaleva (2026 Sep 13)
 * __imProc.calib.snChi2__ - Estimate the systematic floor of the PSF-fit chi2 and write it to the header as SNCHI2 (issue #1271).
 
