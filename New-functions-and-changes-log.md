@@ -6,6 +6,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2026
 
+
+## Eran Ofek (2026 Sep 18)
+
+* __astro.accretion.accDisk<various functions>__ - functions to calculation accretion disks proerties.
+
 ## Sasha Krassilchtchikov (2026 Sep 15)
 
 * __io.tiff.read1__ - Read one page of a TIFF file, in its native class and TIFF row order, with optional CCDSEC
