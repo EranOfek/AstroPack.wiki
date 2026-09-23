@@ -182,8 +182,9 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | Photometry               | EV     | `PH_MAGT`   | string                       | Magnitude type (e.g., `MAG_APER_3`) used for photometric calibration.                                                                            |
 | Photometry               | EV     | `PH_MAGTE`  | string                       | Magnitude-error column or type used for photometric calibration.                                                                      |
 | Photometry               | EV     | `SNCHI2`  | string                       | Systematic floor of the PSF-fit chi2 (issue #1271): E[PSF_CHI2DOF] = 1 + (SNCHI2/MAGERR)²; corrected statistic =  PSF_CHI2DOF / (1 + (SNCHI2/MAGERR)²).  |
-| Aperture correction      | EV     | `APCOR_A%d` | mag                          | Aperture-correction coefficient or fitted parameter `%d`.                                                                             |
-| Aperture correction      | EV     | `APCOR_PS`  | mag                          | Aperture correction associated with the PSF magnitude or PSF-to-aperture offset.                                                      |
+| Aperture correction      | EV     | `APCC_%s`   | mag mag $^{-1}$              | Image colour term of the aperture correction for magnitude column `%s` (`A1`, `A2`, `A4`, `PS`): $d$Mag$/d$(BP−RP) about `APCC_REF`. Not applied to the catalog; blank when not measured. |
+| Aperture correction      | EV     | `APCCE_%s`  | mag mag $^{-1}$              | Formal error of `APCC_%s`.                                                                                                            |
+| Aperture correction      | EV     | `APCC_REF`  | mag                          | Anchor colour BP−RP of all `APCC_` terms (1.0, pinned to `PT_REFC`).                                
 | Aperture correction      | EV     | `APCOR_N`   |                              | Number of sources used to estimate the aperture correction.                                                                           |
 | Coaddition               | EV     | `NCOADD`    |                              | Number of coadded images.                                                                                                             |
 | Coaddition               | EV     | `COADDOP`   | string                       | Coaddition method.                                                                                                                    |
@@ -199,13 +200,21 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | Photometric transmission | EV     | `PT_DOF`    |                              | Degrees of freedom of the photometric-transmission fit.                                                                               |
 | Photometric transmission | EV     | `PT_NCALI`  |                              | Number of calibrating sources used in the photometric-transmission fit.                                                               |
 | Photometric transmission | EV     | `PT_CO2PP`  | ppm                          | CO2 volume mixing ratio assumed by the atmospheric model of the photometric-transmission fit.                                         |
+| Photometric transmission | EV     | `PT_REFSL`  |                              | Slope $\alpha$ of the reference spectrum $F_\nu \propto (\lambda/$ `PT_REFPV` $)^{\alpha}$ assumed by the calibration (1.642 = $\alpha$ of a `PT_REFC`-coloured star). |
+| Photometric transmission | EV     | `PT_REFPV`  | Angstrom                     | Pivot wavelength of that reference power law (5500).                                                                                  |
+| Photometric transmission | EV     | `PT_DZPAB`  | mag                          | Zero-point offset of the assumed reference slope from a flat $F_\nu$ one, ZP(`PT_REFSL`) − ZP(0) at field centre; add it to recover an AB magnitude. |
 | Photometric transmission | EV     | `PT_ZP`     | mag                          | Photometric zero point at the image centre (magnitude of a 1-count full-exposure source), evaluated from the photometric-transmission fit.|
 | Photometric transmission | EV     | `PT_AREF`   | string                       | Reference atmosphere or atmospheric model used by the photometric-transmission fit.                                                   |
 | Photometric transmission | EV     | `PT_SPEC`   | string                       | Reference spectral/catalogue source used by the photometric-transmission fit.                                                         |
 | Photometric transmission | EV     | `PT_%d_N`   | string                       | Name of photometric-transmission model component `%d`.                                                                                |
 | Photometric transmission | EV     | `PT_%d_V%d` |                              | Value of parameter `%d` for photometric-transmission model component `%d`.                                                            |
 | Photometric transmission | EV     | `PT_%d_F%d` | bool/int                     | Flag indicating if parameter `%d` of photometric-transmission model component `%d` was held fixed (false) or fitted (true).                                                         |
-
+| Photometric transmission | EV     | `PT_CTA`    | mag $\alpha^{-1}$            | Transmission colour term: first coefficient of $\Delta$Mag($\alpha$), i.e. $d$Mag$/d\alpha$ at `PT_REFSL`. Varies with airmass (0.02–0.07).       |
+| Photometric transmission | EV     | `PT_CTA2`   | mag $\alpha^{-2}$            | Second (curvature) coefficient of $\Delta$Mag($\alpha$). Set by the bandpass, so nearly constant ($\approx$ 0.0255).                   |
+| Photometric transmission | EV     | `PT_CTA3`   | mag $\alpha^{-3}$            | Third coefficient of $\Delta$Mag($\alpha$); extends the curve to the full $\alpha$ range. Blank when the curve is stored as a table (`PT_CA*`). |
+| Photometric transmission | EV     | `PT_CTA4`   | mag $\alpha^{-4}$            | Fourth coefficient of $\Delta$Mag($\alpha$). Blank when the curve is stored as a table (`PT_CA*`).                                     |
+| Photometric transmission | EV     | `PT_CTAE`   | mag                          | Largest disagreement between the stored $\Delta$Mag($\alpha$) and the direct zero-point integral over BP−RP 0.5–3.0.                   |
+| Photometric transmission | EV     | `PT_REFC`   | mag                          | Anchor colour BP−RP=1.0 at which the transmission colour term vanishes (1.0); every star is corrected relative to it.                      |
 
  ### Crop sections
 
