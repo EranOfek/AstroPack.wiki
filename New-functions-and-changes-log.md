@@ -9,23 +9,18 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2026 Sep 26)
 
-* imProc.sources.multiIterExtractor - New catalog column SN_ITER1 (Args.ColSNIter1, empty disables it): the S/N of
-  the first-iteration matched-filter image, maximum within 1 pix of XPEAK/YPEAK. For MITER>1, SN_ITER1/SN > 2 marks a
-  likely residual of a PSF-subtracted galaxy (issue #1113).
-* pipeline.last.pipes.pipelineI - SN_ITER1 is also carried into the MergedMat product (Args.MatchedCols).
+* imProc.sources.multiIterExtractor - a new catalog column SN_ITER1: the S/N of the first-iteration matched-filter image, maximum within 1 pix of XPEAK/YPEAK (for MITER>1, SN_ITER1/SN > 2 marks a likely residual of a PSF-subtracted galaxy (issue #1113))
+* pipeline.last.pipes.pipelineI - SN_ITER1 is also carried into the MergedMat product (Args.MatchedCols) 
 
 ## Sasha Krassilchtchikov (2026 Sep 24)
 
-* __pipeline.last.pipes.PipelineDemon.readCalibFrames__ - (Static) Read raw dark/flat frames into an AstroImage;
-  .fz/.gz frames are read with the mex reader and the tile-compression and CHECKSUM/DATASUM keywords are removed
-  (issues #1323, #1324).
+* __pipeline.last.pipes.PipelineDemon.readCalibFrames__ - read raw dark/flat frames into an AstroImage: .fz/.gz frames are read with the mex reader and the stale tile-compression and CHECKSUM/DATASUM keywords are removed (issues #1323, #1324).
 
 ## Sasha Krassilchtchikov (2026 Sep 23)
 
-* __AstroFileName.selectByPropVal__ - Select file names by comparing a property with a value (ported from FileNames,
-  issue #1315).
-* imUtil.psf.pseudoFWHM - Widths are taken from interpolated level crossings (no longer quantised to whole pixels),
-  X now refers to columns, and a new IsTruncated output flags widths cut by the stamp edge (issue #1310).
+* __AstroFileName.selectByPropVal__ - select file names by comparing a property with a value (ported from FileNames, issue #1315).
+
+* imUtil.psf.pseudoFWHM - widths are taken from interpolated level crossings and no longer quantized to whole pixels (issue #1310).
 
 ## Eran Ofek (2026 Sep 18)
 
@@ -33,32 +28,35 @@ __Important__: When editing this page please follow the format used without chan
 
 ## Sasha Krassilchtchikov (2026 Sep 16)
 
-* __ultrasat.lab.PTCAnalysis__ - Class reproducing the DESY PTC / dark-current / threshold analysis of one lab
-  device, per gain half, with fits, plots, a summary and FITS export (issue #1283).
-* __ultrasat.lab.writeFITS__ - Export the DESY lab TIFF frames of one device as FITS files, one per gain half
-  (issue #1283).
-* io.files.moveFiles - New Ok and Msg outputs with the per-file move status, and an 'ErrorOnFail' argument
-  (default true, as before; false reports failures in Ok/Msg and moves the remaining files) (issue #1286).
+* __ultrasat.lab.PTCAnalysis__ - a class reproducing the DESY PTC / dark-current / threshold analysis of one lab device, per gain half, with fits, plots, a summary and FITS export (issue #1283)
+
+* __ultrasat.lab.writeFITS__ - Export the DESY lab TIFF frames of one device as FITS files, one per gain half (issue #1283)
+
+* io.files.moveFiles - New Ok and Msg outputs with the per-file move status, and an 'ErrorOnFail' argument (default true, as before; false reports failures in Ok/Msg and moves the remaining files) (issue #1286).
 
 ## Sasha Krassilchtchikov (2026 Sep 15)
 
-* __io.tiff.read1__ - Read one page of a TIFF file, in its native class and TIFF row order, with optional CCDSEC
-  (partial read) and FlipUD, returning a FITS-style header (issue #1283).
+* __io.tiff.read1__ - Read one page of a TIFF file, in its native class and TIFF row order, with optional CCDSEC (partial read) and FlipUD, returning a FITS-style header (issue #1283)
+
 * __io.tiff.readHeader1__ - Build a FITS-style 3-column header (NAXIS*, BITPIX, NPAGES, TIFFPAGE, COMPRESS, PHOTOMET,
-  ORIGFILE, FILEDATE in UTC, SOFTWARE, DATE-OBS/IMGDESC when the tags exist) from the metadata of a TIFF file.
+  ORIGFILE, FILEDATE in UTC, SOFTWARE, DATE-OBS/IMGDESC when the tags exist) from the metadata of a TIFF file
+
 * ImageIO.read1 - Files with a .tif/.tiff extension are dispatched to io.tiff.read1 (HDU is the page, CCDSEC and
-  ReadData=false honoured), so AstroImage('*.tif') now carries a header; other non-FITS formats still go through imread.
-* __ultrasat.lab.readPTC__ - Read the TIFF frames of a DESY lab PTC test of one device into an AstroImage array,
-  with LOTID/WAFERID/DEVICE/FRMTYPE/STEP/FRMINDEX/EXPTIME/INTENS/DATE-OBS and configuration keys taken from the
-  sidecar files; also returns a per-frame inventory table and the parsed sidecars.
+  ReadData=false honoured), so AstroImage('*.tif') now carries a header; other non-FITS formats still go through imread
+
+* __ultrasat.lab.readPTC__ - Read the TIFF frames of a DESY lab PTC test of one device into an AstroImage array, with LOTID/WAFERID/DEVICE/FRMTYPE/STEP/FRMINDEX/EXPTIME/INTENS/DATE-OBS and configuration keys taken from the sidecar files; also returns a per-frame inventory table and the parsed sidecars
+
 * __ultrasat.lab.readResult__ - Parse a DESY lab *_Result.txt file into an Info structure, a table of test results
-  and a Trailer structure.
-* __ultrasat.lab.readLog__ - Read a DESY lab test log (Time, ID, Text) into a table.
-* __ultrasat.lab.readPTCConfig__ - Read a DESY lab PTC_Config.xlsx Key|Value sheet into a structure, with
-  decimal-comma numbers and [N]{...} lists converted to numeric.
-* __ultrasat.lab.parseFrameName__ - Parse a DESY frame name into Lot, Wafer, Device, Test, Step, FrameType and FrameIndex.
+  and a Trailer structure
+
+* __ultrasat.lab.readLog__ - Read a DESY lab test log (Time, ID, Text) into a table
+
+* __ultrasat.lab.readPTCConfig__ - Read a DESY lab PTC_Config.xlsx Key|Value sheet into a structure, with decimal-comma numbers and [N]{...} lists converted to numeric
+
+* __ultrasat.lab.parseFrameName__ - Parse a DESY frame name into Lot, Wafer, Device, Test, Step, FrameType and FrameIndex
 
 ## Dana Kovaleva (2026 Sep 13)
+
 * __imProc.calib.snChi2__ - Estimate the systematic floor of the PSF-fit chi2 and write it to the header as SNCHI2 (issue #1271).
 
 ## Eran Ofek (2026 Sep 13)
