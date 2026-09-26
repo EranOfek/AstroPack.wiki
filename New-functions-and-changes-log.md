@@ -7,6 +7,13 @@ __Important__: When editing this page please follow the format used without chan
 # Sep 2026
 
 
+## Sasha Krassilchtchikov (2026 Sep 26)
+
+* imProc.sources.multiIterExtractor - New catalog column SN_ITER1 (Args.ColSNIter1, empty disables it): the S/N of
+  the first-iteration matched-filter image, maximum within 1 pix of XPEAK/YPEAK. For MITER>1, SN_ITER1/SN > 2 marks a
+  likely residual of a PSF-subtracted galaxy (issue #1113).
+* pipeline.last.pipes.pipelineI - SN_ITER1 is also carried into the MergedMat product (Args.MatchedCols).
+
 ## Eran Ofek (2026 Sep 18)
 
 * __astro.accretion.accDisk<various functions>__ - functions to calculation accretion disks proerties.

@@ -34,6 +34,7 @@ In addition to these properties, a vector of JD corresponding to the mid exposur
 | `SN` | — | Signal-to-noise ratio of the PSF fit. |
 | `SN_1` | — | Signal-to-noise ratio assuming the source is a delta function. |
 | `SN_2` | — | Signal-to-noise ratio assuming the source is an unresolved PSF, as measured in the image. |
+| `SN_ITER1` | — | S/N of the first-iteration matched-filter image at the source position (before any subtraction). For sources found in a later extraction iteration, `SN_ITER1`/`SN` > 2 marks a likely residual of a subtracted galaxy. See [Catalogs](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_Catalogs#residual-detections-around-galaxies-sn_iter1). |
 | `MAG_PSF` | mag | Calibrated magnitude corresponding to the PSF-fit flux. |
 | `MAGERR_PSF` | mag | Photometric uncertainty of `MAG_PSF`, including PSF-fit flux uncertainty but excluding calibration uncertainty unless otherwise specified. |
 | `PSF_CHI2DOF` | — | Reduced $\chi^2$ of the PSF fit, $\chi^2/\mathrm{dof}$. |

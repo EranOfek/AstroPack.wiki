@@ -64,6 +64,7 @@ In each catalog, the following column names are available.
 | `PSF_CHI2DOF`    | —             | Reduced $\chi^2$ of the PSF fit, $\chi^2/\mathrm{dof}$. Expected to be $\approx 1$ only for faint sources; for bright sources it grows as $\mathrm{SN}^2$ because of the PSF-model systematic error. See [PSF-fit chi-square and the systematic-error floor](#psf-fit-chi-square-and-the-systematic-error-floor) below. |
 | `SN`             | —             | Signal-to-noise ratio of the PSF fit.                                                                                                                                     |
 | `MITER`          | —             | Number of the PSF-fitting iteration in which the source was found.                                                                                                        |
+| `SN_ITER1`       | —             | S/N of the first-iteration matched-filter image (detection PSF, before any source was subtracted), taken as the maximum within 1 pix (3x3) of `XPEAK`,`YPEAK`. Equals `SN_2` for sources found in iteration 1 (`MITER`=1). For `MITER`>1, `SN_ITER1`/`SN` > 2 marks a likely residual of a subtracted galaxy. See [Residual detections around galaxies](#residual-detections-around-galaxies-sn_iter1) below. NaN for forced-photometry rows. |
 | `RA`             | deg           | J2000.0 right ascension corresponding to the PSF-fit `X`,`Y` position of the source.                                                                                      |
 | `Dec`            | deg           | J2000.0 declination corresponding to the PSF-fit `X`,`Y` position of the source.                                                                                          |
 | `MergedCatMask`  | —             | A bit mask indicating possible association of the source with external catalogs. Different bits correspond to different catalogs (See: MergedCat bit mask table). |
@@ -162,6 +163,24 @@ Cosmic rays and bad pixels are removed from the source catalog. However, their p
 In some cases, bogus sources are found near bright sources. This is due to the fact that the PSF wings are not measured well and the PSF is tapered by a cosine bell. A simple way to detect such cases is by:
 
 `STD_ANNULUS` ^2 / `VAR_IM` ^2 > 10^6
+
+#### Residual detections around galaxies (`SN_ITER1`)
+
+Sources are extracted in several iterations of decreasing S/N threshold (`MITER`). After each iteration the found sources are fitted with the PSF and subtracted. A PSF fit to an extended source, e.g. a galaxy, leaves a ring of residual light, and the next iteration detects bumps in it. A galaxy can therefore appear in the catalog together with several spurious neighbours about 5 pix from its centre (issue [#1113](https://github.com/EranOfek/AstroPack/issues/1113)).
+
+`SN_ITER1` is the S/N the *original* image had at the source position in the first iteration, before anything was subtracted. It is not the source's own S/N:
+- for an isolated source found in a later iteration, `SN_ITER1` $\approx$ `SN`;
+- for a residual on the body of a subtracted galaxy, the original image there is dominated by the galaxy, so `SN_ITER1` is much larger than `SN`.
+
+`SN_ITER1` alone does not identify residuals. Use the ratio, **for `MITER`>1 only**:
+
+`MITER` > 1 & `SN_ITER1` / `SN` > 2  $\Rightarrow$  likely residual of a subtracted extended source.
+
+Do not apply the ratio to `MITER`=1: for bright stars `SN` includes the source Poisson noise, so their ratio is above 1.
+
+Measured on 24 crops of each of two visits (LAST.01.10.02 2025-06-09, LAST.01.03.01 2025-03-01), with DECaLS DR10 as truth, this cut removes about 70% of the spurious detections within 16 pix of 2MASS-XSC galaxies. It keeps 88-94% of the real sources near galaxies, 96-97% of the real companions of bright stars, and practically all real later-iteration sources elsewhere. A cut at 1.5 removes more residuals but costs 3-12% of the real sources in every group. The ratio does not address the bogus sources around bright stars described above; it catches only 14-27% of those.
+
+Caveats: the 3x3 maximum takes the pixel towards a brighter neighbour on a slope; this bias is what makes the ratio work (a single-pixel value removes only about a quarter of the residuals at the same cut). The first-iteration variance does not yet include the bright-star halo that is added to the variance after iteration 1, so near bright stars the ratio is slightly inflated. Catalogs produced before 2026-09-25 have no `SN_ITER1` column.
 
 
 
