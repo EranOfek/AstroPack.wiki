@@ -14,9 +14,31 @@ __Important__: When editing this page please follow the format used without chan
   likely residual of a PSF-subtracted galaxy (issue #1113).
 * pipeline.last.pipes.pipelineI - SN_ITER1 is also carried into the MergedMat product (Args.MatchedCols).
 
+## Sasha Krassilchtchikov (2026 Sep 24)
+
+* __pipeline.last.pipes.PipelineDemon.readCalibFrames__ - (Static) Read raw dark/flat frames into an AstroImage;
+  .fz/.gz frames are read with the mex reader and the tile-compression and CHECKSUM/DATASUM keywords are removed
+  (issues #1323, #1324).
+
+## Sasha Krassilchtchikov (2026 Sep 23)
+
+* __AstroFileName.selectByPropVal__ - Select file names by comparing a property with a value (ported from FileNames,
+  issue #1315).
+* imUtil.psf.pseudoFWHM - Widths are taken from interpolated level crossings (no longer quantised to whole pixels),
+  X now refers to columns, and a new IsTruncated output flags widths cut by the stamp edge (issue #1310).
+
 ## Eran Ofek (2026 Sep 18)
 
 * __astro.accretion.accDisk<various functions>__ - functions to calculation accretion disks proerties.
+
+## Sasha Krassilchtchikov (2026 Sep 16)
+
+* __ultrasat.lab.PTCAnalysis__ - Class reproducing the DESY PTC / dark-current / threshold analysis of one lab
+  device, per gain half, with fits, plots, a summary and FITS export (issue #1283).
+* __ultrasat.lab.writeFITS__ - Export the DESY lab TIFF frames of one device as FITS files, one per gain half
+  (issue #1283).
+* io.files.moveFiles - New Ok and Msg outputs with the per-file move status, and an 'ErrorOnFail' argument
+  (default true, as before; false reports failures in Ok/Msg and moves the remaining files) (issue #1286).
 
 ## Sasha Krassilchtchikov (2026 Sep 15)
 
