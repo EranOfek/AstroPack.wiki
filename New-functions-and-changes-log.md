@@ -6,6 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2026
 
+## Eran Ofek (2026 Sep 27)
+
+* __imUtil.quality.updateProcStatus__ - Update the PSTATUS (processed status) bit mask in image headers.
+* __imUtil.poissNoise.poissThresholdPanjer__- Threshold of a linear filter under Poisson noise, using the Panjer recursion.
+* __imUtil.poissNoise.poissThresholdFFT__ - Threshold of a linear filter under Poisson noise, using the FFT (characteristic-function) method.
+* __imUtil.poissNoise.poissThresholdSimulations__ - Threshold of a linear filter under Poisson noise, estimated from simulations.
+* __imUtil.poissNoise.unitTest_poissThreshold__ - Unit test for the Poisson-noise false-alarm threshold functions.
+
 
 ## Sasha Krassilchtchikov (2026 Sep 26)
 
