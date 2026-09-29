@@ -222,6 +222,7 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | Photometric transmission | EV     | `PT_CTA4`   | mag $\alpha^{-4}$            | Fourth coefficient of $\Delta$Mag($\alpha$). Blank when the curve is stored as a table (`PT_CA*`).                                     |
 | Photometric transmission | EV     | `PT_CTAE`   | mag                          | Largest disagreement between the stored $\Delta$Mag($\alpha$) and the direct zero-point integral over BP−RP 0.5–3.0.                   |
 | Photometric transmission | EV     | `PT_REFC`   | mag                          | Anchor colour BP−RP=1.0 at which the transmission colour term vanishes (1.0); every star is corrected relative to it.                      |
+| Processing status        | EV     | `PSTATUS`   |                              | Bit mask of the processing steps that produced no result for this image; `0` means every step succeeded. Integer card. See [the PSTATUS bit table](LAST_DP_PipeI_BitMask#image-quality-bit-mask-pstatus). |
 
  ### Crop sections
 

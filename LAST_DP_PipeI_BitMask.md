@@ -77,3 +77,37 @@ For each source, the propagation is done using the OR operator for all the pixel
     bit if any contributing epoch did. In the visit above this puts the bit on ~20% of the coadd
     catalog rows, and `imProc.calib.fitPhotCalibTrans` excludes those sources from the photometric
     calibration (`BadBitNames`).
+
+
+ ## Image quality bit mask (`PSTATUS`)
+
+  A second, unrelated bit mask describes the processing status of a **whole image** rather than of single
+  pixels. It is written as an integer into the `PSTATUS` header keyword of every epoch image and of every
+  coadd, and its bits are defined in `config/BitMask.ImageQuality.Default.yml` (issue #1318).
+  `PSTATUS = 0` means that every step listed below produced a result.
+
+  | Bit name      | Bit index | Dec  | Set per   | Description                                                                 |
+  | :------------ | :-------- | :--- | :-------- | :-------------------------------------------------------------------------- |
+  | `NO_BKG`      | 0         | 1    | image     | No background and variance: they are empty, or the estimation failed and left them all NaN (issue #1226). |
+  | `NO_SRC`      | 1         | 2    | image     | No sources in the image (an empty catalog).                                  |
+  | `NO_PSF`      | 2         | 4    | image     | No PSF was built for the image.                                              |
+  | `NO_ASTR`     | 3         | 8    | image     | No astrometric solution.                                                     |
+  | `NO_PHOTCAL`  | 4         | 16   | crop      | The photometric calibration of the crop produced no zero point.              |
+  | `NO_MERGE`    | 5         | 32   | crop      | No merged (matched sources) catalog for the crop.                            |
+  | `NO_COADD`    | 6         | 64   | crop      | No visit coadd for the crop: fewer good epochs than `MinNumCoadd`.           |
+  | `NO_RELZP`    | 7         | 128  | crop      | No relative photometric zero point: the fit either never ran or returned nothing, and the matched-source magnitudes of the crop are uncorrected (issue #1339). |
+  | `NOT_GOOD`    | 8         | 256  | epoch     | The image did not take part in the coadd and in the matched sources.         |
+  | `FEW_SRC`     | 9         | 512  | epoch     | Fewer sources than the coaddition threshold `MinNstars` (50).                |
+  | `HIGH_BKGRAD` | 10        | 1024 | epoch     | The background gradient over the epoch exceeds `MaxFracGrad` (1.0).          |
+
+  Reading the values:
+
+  - `NOT_GOOD` is exactly the negation of the pipeline's `IsGood` criterion, and it always decomposes into at
+    least one of `NO_ASTR`, `NO_BKG`, `FEW_SRC`, `HIGH_BKGRAD` — the four terms of that criterion.
+  - `NO_SRC` means *zero* sources, `FEW_SRC` means *below the threshold*, so an image with no sources at all
+    carries both.
+  - `HIGH_BKGRAD` is a property of the **epoch**, not of the crop: it is the spread of the background over
+    the sub images of that epoch, so it marks all 24 crops of a bad epoch at once.
+  - The three per-epoch bits are never set on a coadd, so a coadd `PSTATUS` of 0 does **not** mean that all
+    of its epochs were good.
+  - A crop-level bit is copied onto every epoch of the crop as well as onto its coadd.

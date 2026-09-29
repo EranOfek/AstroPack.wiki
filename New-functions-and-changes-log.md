@@ -6,9 +6,17 @@ __Important__: When editing this page please follow the format used without chan
 
 # Sep 2026
 
+## Sasha Krassilchtchikov (2026 Sep 29)
+
+* imProc.quality.updateProcStatus - four new status bits (NO_RELZP, NOT_GOOD, FEW_SRC, HIGH_BKGRAD); the
+  per-epoch quality flags are now passed in as optional arguments, NO_BKG also covers a failed background
+  estimation, and PSTATUS is written as an integer card (issue #1318)
+* pipeline.last.pipes.pipelineI - the PSTATUS processing-status bit mask is written into every epoch and
+  coadd header at the end of the visit (issue #1318)
+
 ## Eran Ofek (2026 Sep 27)
 
-* __imUtil.quality.updateProcStatus__ - Update the PSTATUS (processed status) bit mask in image headers.
+* __imProc.quality.updateProcStatus__ - Update the PSTATUS (processed status) bit mask in image headers.
 * __imUtil.poissNoise.poissThresholdPanjer__- Threshold of a linear filter under Poisson noise, using the Panjer recursion.
 * __imUtil.poissNoise.poissThresholdFFT__ - Threshold of a linear filter under Poisson noise, using the FFT (characteristic-function) method.
 * __imUtil.poissNoise.poissThresholdSimulations__ - Threshold of a linear filter under Poisson noise, estimated from simulations.
