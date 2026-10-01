@@ -4,7 +4,112 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Oct 2026
+
+## Sasha Krassilchtchikov (2026 Oct 1)
+
+* Tran2D.fitAstrometricTran - New 'MinDof' argument (default [] = the number of parameters per axis, i.e. 20
+  sources for poly3): with fewer good sources than Npar+MinDof, AssymRMS and ErrorOnMean are NaN, so an (almost)
+  exact fit can no longer win the candidate selection of imProc.astrometry.astrometryCore (issue #1366)
+
+* AstroWCS.populateSucess - New 'MinNgood' argument (default 20): a WCS fitted with fewer sources is not a
+  success (issue #1366)
+
+* tools.interp.interp1crossVal - The monotonic envelope is now a running min/max, so a bumpy (e.g. defocused,
+  ring-shaped) profile no longer returns a crossing at 0; a vector that never crosses returns the end position
+  (issue #1364)
+
+* pipeline.last.pipes.pipelineI - A coadd with sources whose astrometry failed (no RA/Dec) keeps its image but its
+  catalog is dropped, instead of aborting the visit; reported in the new Status.CoaddNoWCS (issue #1364)
+
+* pipeline.last.pipes.pipelineII - New coadds without a catalog are skipped and counted in the new
+  Status.NnoCatalog (issue #1364)
+
+* __ultrasat.lab.PTCAnalysis.budgetCurve__ - (Static) per-pixel noise budget and SNR against charge, in electrons,
+  from plain scalars; the formula shared by noiseBudget and later re-evaluations
+
+* ultrasat.lab.PTCAnalysis.noiseBudget - Only a positive charge threshold removes charge: the collected charge is
+  Q - max(T,0) (was max(Q-T,0), which overstated the limiting signal of setups with a negative threshold)
+
 # Sep 2026
+
+## Sasha Krassilchtchikov (2026 Sep 30)
+
+* __imProc.cat.coneCovers__ - Check whether a raw catalog cone (the 4th output of
+  imProc.cat.getAstrometricCatalog) covers a circle on the sky (issue #1348)
+
+* __imProc.cat.findCone__ - Find, among raw catalog cones, one of the same catalog that covers a circle on the sky,
+  so that it can be reused instead of a new catalog query (issue #1348)
+
+* imProc.cat.getAstrometricCatalog - New 4th output RawCone (the raw catalog cone, before any cut or proper
+  motion) and new arguments 'Cone' (cut a given raw cone instead of searching), 'RawConeRadiusFactor' and
+  'RawConeCols'; after the proper motion the Epoch column is set to EpochOut (issue #1348)
+
+* imProc.astrometry.astrometryCore, astrometryRefine, astrometrySingleImage, astrometryAllSubImage,
+  astrometryVisitSubImage - New 4th output: the raw Gaia cone(s), computed only when requested (issue #1348)
+
+* imProc.astrometry.astrometryRefine, pipeline.generic.procCoadd - New 'AddColorRefCat' argument
+  ('astrometric' | [] | AstroCatalog per sub image): the reference catalog of the colour (issue #1348)
+
+* imProc.calib.photometricZP - New arguments 'GaiaCone' (cut the reference from a covering raw cone) and
+  'EpochOut' (apply the proper motion; empty - not applied, as before) (issue #1348)
+
+* imProc.sub.smearTemplate - New arguments 'StarCone' and 'StarProperMotion' for the star selection (issue #1348)
+
+* pipeline.last.pipes.pipelineI - New argument 'RefCatName' (default 'GAIADR3'), one reference catalog for the
+  whole visit; new 8th output GaiaCone and arguments 'GaiaConeRadiusFactor' (1.35) and 'GaiaConeCols': the
+  colour reuses the astrometry's Gaia cone instead of a new query (issue #1348)
+
+* pipeline.last.pipes.pipelineI - When no sub image of the visit is solved and the mount pointing is far from the
+  FIELDID grid centre, the astrometry is retried once at the grid centre (new header keys AST_RTRY, AST_HOFF;
+  new argument 'AstRetryFieldID'); new Status.NnoWCS with the failed sub images per crop (issue #1350)
+
+* pipeline.last.pipes.pipelineII - New arguments 'GaiaCone' (reuse pipelineI's cones; default [] - search as
+  before) and 'GaiaProperMotion' (default true); the reference catalog is taken from the New images' AST_CAT
+  (issue #1348)
+
+* pipeline.last.pipes.pipelineII - New argument 'DumpComplexPath' (default '' - off): a sub image whose ZOGY D
+  or Pd comes out complex is saved there for offline replay (issue #1360)
+
+* lcUtil.positionDrift - New argument 'MinFracEpoch' (default 0.5): only sources measured in at least half the
+  epochs are used, so hot pixels chained into short tracks no longer bias the drift; NaN shifts when no source
+  qualifies (issue #1361)
+
+* imProc.match.match2Stars - The unused 'StarCatName' argument was removed
+
+* pipeline.last.pipes.PipelineDemon - New argument 'SendSlackAlerts' (default false): Slack transient alerts
+  are off by default
+
+* __ultrasat.lab.PTCAnalysis.rawColGeom__ - Raw readout-column index per image row / column of the stored image
+
+* __ultrasat.lab.PTCAnalysis.badColumns__ - Flag and mask the bad raw readout columns: excess read noise, or a dead
+  or weak light response
+
+* __ultrasat.lab.PTCAnalysis.zeroNoiseStats__ - ZE frames: bias common mode, fixed pattern, read noise and its
+  intrinsic pixel-to-pixel spread
+
+* __ultrasat.lab.PTCAnalysis.perPixelFits__ - Weighted per-pixel ladder fit, with the analytic fit noise of every
+  parameter removed from the pixel-to-pixel spread
+
+* __ultrasat.lab.PTCAnalysis.stepFixedPattern__ - Fixed-pattern non-uniformity (PRNU / DSNU) of every ladder step,
+  with the temporal noise removed
+
+* __ultrasat.lab.PTCAnalysis.perPixelThreshold__ - Per-pixel charge thresholds and dark current, with the fit noise
+  propagated and removed from their spread
+
+* __ultrasat.lab.PTCAnalysis.noiseBudget__ - Noise budget and SNR curve of one setup, per pixel, in electrons
+
+* __ultrasat.lab.PTCAnalysis.varSpread__ - (Static) intrinsic pixel-to-pixel spread of a per-pixel variance
+  estimate (chi2 deconvolution)
+
+* __ultrasat.lab.PTCAnalysis.paramSpread__ - (Static) intrinsic pixel-to-pixel spread of a fitted parameter, with
+  the fit noise removed
+
+* imUtil.calib.resid_vs_mag - When the binning gives fewer than two magnitude bins (magnitudes spanning less than
+  1.5 BinSize), the mean and std of the residuals are taken over all sources instead of crashing in interp1;
+  empty input returns empty outputs (issue #1365)
+
+* Tran2D.fitAstrometricTran - AssymRMS is NaN, not empty, when no source survives the fit (issue #1365)
 
 ## Sasha Krassilchtchikov (2026 Sep 29)
 
@@ -14,6 +119,46 @@ __Important__: When editing this page please follow the format used without chan
 * pipeline.last.pipes.pipelineI - the PSTATUS processing-status bit mask is written into every epoch and
   coadd header at the end of the visit (issue #1318)
 
+* __imProc.cat.catalogNameStr__ - Return the name of a reference catalog, given by name or as an AstroCatalog, as
+  a string for header keywords (AST_CAT, PT_CAT, PH_CAT) (issue #1347)
+
+* imProc.astrometry.astrometryCore, astrometryRefine, imProc.calib.photometricZP,
+  PhotCalibTrans.photCalibTransToHeader, imProc.calib.fitPhotCalibTrans - The reference catalog is written to the
+  header: AST_CAT, PT_CAT, PH_CAT; imProc.cat.getAstrometricCatalog stamps the catalog name in Result.Name
+  (issue #1347)
+
+* Gaia EDR3 -> DR3 - The remaining GAIAEDR3 defaults are GAIADR3 (singleRaw2proc, procMergeCoadd,
+  astrometrySubImages, astrometryCheck), the MergedCat bit label is 'GAIA-DR3', and VO.TopCat's "GAIA-DR3" entry
+  points to gaiadr3.gaia_source (issue #1347)
+
+* VO.TopCat - A table name is double-quoted only when ADQL needs it, so schema.table names such as
+  gaiadr3.gaia_source work again (issue #1351)
+
+* pipeline.generic.procCoadd - The WCS-fallback registration uses the reference image, not its AstroWCS
+  (issue #1353)
+
+* AstroFileName.reorderEntries - JD is subset with the files when it holds one value per file (issue #1356)
+
+* pipeline.last.archiveMaintenance.cleanVisitsVer - New default method 'keepLatest' (keep the highest version of
+  each visit), 'removeNon1' added, version parsed from the directory name only, DryRun default true (issue #1357)
+
+* pipeline.last.reference.buildRefImages - Works with RefID given as a column vector (issue #1349)
+
+* imProc.match.match_catsHTM_multiInsertFlag - Retired to image/obsolete (an unfinished draft that did not parse;
+  use imProc.match.match_catsHTMmerged)
+
+## Sasha Krassilchtchikov (2026 Sep 28)
+
+* tools.find.groupCounter - A group is a maximal run of +1 counter steps (equal counters no longer form a group)
+  (issue #1342)
+
+* AstroFileName.groupByCounter - A group never spans a change of FieldID (issue #1343)
+
+* lcUtil.zp_meddiff - Returns a NaN ZP (and Nsrc=0) instead of crashing when no epoch qualifies; lcUtil.relZPfit
+  does not apply an all-NaN ZP (issue #1339)
+
+* imProc.sub.findTransients - A blank/NaN LIMMAG no longer defines the chi2 magnitude bins (issue #1346)
+
 ## Eran Ofek (2026 Sep 27)
 
 * __imProc.quality.updateProcStatus__ - Update the PSTATUS (processed status) bit mask in image headers.
@@ -22,6 +167,13 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.poissNoise.poissThresholdSimulations__ - Threshold of a linear filter under Poisson noise, estimated from simulations.
 * __imUtil.poissNoise.unitTest_poissThreshold__ - Unit test for the Poisson-noise false-alarm threshold functions.
 
+
+## Sasha Krassilchtchikov (2026 Sep 27)
+
+* pipeline.last.pipes.PipelineDemon - 'DBConnector' default is 'native' (ClickHouse client to DbHost:DbPort); a
+  DB outage is logged and the demon runs without a DB
+
+* db.Db.connectLASTdb - The java branch honours the 'Host' argument
 
 ## Sasha Krassilchtchikov (2026 Sep 26)
 
