@@ -6,6 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Eran Ofek (2026 Oct 3)
+
+* __timeSeries.period.cleanPowerSpec__ - CLEAN/prewhitening spectrum for unevenly sampled data.
+* __timeSeries.period.unitTest_cleanPowerSpec__ - unitTest for cleanPowerSpec.
+* __timeSeries.period.cleanestPowerSpec__ - CLEANest-style spectrum for unevenly sampled data.
+* __timeSeries.period.unitTest_cleanestPowerSpec__ - unitTest for cleanestPowerSpec.
+
+
 ## Sasha Krassilchtchikov (2026 Oct 1)
 
 * Tran2D.fitAstrometricTran - New 'MinDof' argument (default [] = the number of parameters per axis, i.e. 20
