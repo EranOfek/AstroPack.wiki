@@ -28,6 +28,9 @@ __Important__: When editing this page please follow the format used without chan
 * __timeSeries.period.unitTest_cleanPowerSpec__ - unitTest for cleanPowerSpec.
 * __timeSeries.period.cleanestPowerSpec__ - CLEANest-style spectrum for unevenly sampled data.
 * __timeSeries.period.unitTest_cleanestPowerSpec__ - unitTest for cleanestPowerSpec.
+* __timeSeries.period.aliasIdentifier__ - Diagnose frequency (alias) ambiguities among periodogram peaks.
+* __timeSeries.period.unitTest_aliasIdentifier__ - unitTest for aliasIdentifier.
+
 
 
 ## Sasha Krassilchtchikov (2026 Oct 3)
