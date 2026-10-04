@@ -22,7 +22,7 @@ __Important__: When editing this page please follow the format used without chan
   (default 0.7): smaller values are not a reliable measurement. 'MaxFWHM' default 5 -> 6 (issue #1362)
 
 
-## Eran Ofek (2026 Oct 3)
+## Eran Ofek (2026 Oct 4)
 
 * __timeSeries.period.cleanPowerSpec__ - CLEAN/prewhitening spectrum for unevenly sampled data.
 * __timeSeries.period.unitTest_cleanPowerSpec__ - unitTest for cleanPowerSpec.
