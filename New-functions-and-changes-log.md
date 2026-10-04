@@ -16,6 +16,11 @@ __Important__: When editing this page please follow the format used without chan
 * imUtil.calib.resid_vs_mag - New output fields BinMag, BinMeanResid, BinStdResid and BinN: the magnitude-bin
   table of the 'bin' method (issue #1373)
 
+* pipeline.generic.prePrep - The first ACF FWHM measurement is now made in a cutout really centred on the image
+  (the 'ACF_HalfSize' cutout used to land in the corner); if it is outside [MinFWHM, MaxFWHM) it is repeated in
+  'CCDSEC2', now [2701 3700 1501 2500] (halfway to the edge, was [1 1000 1 1000]). New argument 'MinFWHM'
+  (default 0.7): smaller values are not a reliable measurement. 'MaxFWHM' default 5 -> 6 (issue #1362)
+
 
 ## Eran Ofek (2026 Oct 3)
 
@@ -23,6 +28,53 @@ __Important__: When editing this page please follow the format used without chan
 * __timeSeries.period.unitTest_cleanPowerSpec__ - unitTest for cleanPowerSpec.
 * __timeSeries.period.cleanestPowerSpec__ - CLEANest-style spectrum for unevenly sampled data.
 * __timeSeries.period.unitTest_cleanestPowerSpec__ - unitTest for cleanestPowerSpec.
+
+
+## Sasha Krassilchtchikov (2026 Oct 3)
+
+* imProc.calib.photometricZP - The Vega-to-AB offsets of the colour bands ('RefColNameMagBands') were taken in the
+  order of the offsets table, not of the band columns, so the bands got each other's offsets (issue #1370)
+
+* pipeline.last.pipes.pipelineI - New TableRaw columns, per raw image: NsubNoPSF (sub images without a PSF,
+  failed-background ones included), NsubNoSrc (sub images without sources), NsubGood (good sub images) and NsrcSum
+  (total number of sources) (issue #1372)
+
+* pipeline.last.pipes.pipelineI - 'MaxFracGrad' default 1.0 -> 1.5; normal visits reach ~1.45 (issue #1372)
+
+* imProc.quality.noiseExcess - 'MaxRatio' default 5 -> 4 (issue #1359)
+
+* __ultrasat.lab.PTCAnalysis.localSpread__ - (Static) pixel-to-pixel spread of a map: the residual to a Block x
+  Block median (default 32), with a known per-pixel measurement sigma removed in quadrature (DSNU / PRNU without
+  the large-scale structure)
+
+* __ultrasat.lab.PTCAnalysis.accumulateFit__ - (Static) add one ladder step to the running sums of a weighted
+  per-pixel straight-line fit
+
+* __ultrasat.lab.PTCAnalysis.solveFit__ - (Static) solve the weighted per-pixel fit, chi2 and residual rms from
+  the sums of accumulateFit, with no second pass over the frames
+
+* ultrasat.lab.PTCAnalysis.perPixelFits, stepFixedPattern - Now also work in full mode, streaming one step at a
+  time over the whole die (combineSteps not needed, except for 'Select','linlimit')
+
+* ultrasat.lab.PTCAnalysis.badColumns - New arguments 'NoiseMap' and 'RespMap', to run the test on read-noise
+  and response maps measured earlier and stored
+
+* ultrasat.lab.PTCAnalysis - Full mode ignored the 'Gain' and 'Orient' properties (it always loaded the high-gain
+  half in the DESY orientation)
+
+
+## Sasha Krassilchtchikov (2026 Oct 2)
+
+* __imProc.quality.noiseExcess__ - Flag raw images with excess pixel-to-pixel (salt-and-pepper) noise: the robust
+  noise of adjacent-pixel differences in a central patch, against the noise expected from the sky level, gain and
+  read noise; default 'MaxRatio' 5 (issue #1359)
+
+* pipeline.generic.prePrep - New arguments 'NoiseExcess' (default true) and 'noiseExcessArgs': reject frames
+  flagged by imProc.quality.noiseExcess; new TableForDB columns NoiseRatio and NoiseRatioOK (issue #1359)
+
+* celestial.coo.proper_motion - NaN parallax is replaced by 1e-4 mas and NaN proper motion and radial velocity
+  by 0, so a source without measured motion (e.g., Gaia 2-parameter solutions) keeps its catalog position
+  instead of becoming NaN (issue #1369)
 
 
 ## Sasha Krassilchtchikov (2026 Oct 1)
@@ -49,6 +101,9 @@ __Important__: When editing this page please follow the format used without chan
 
 * ultrasat.lab.PTCAnalysis.noiseBudget - Only a positive charge threshold removes charge: the collected charge is
   Q - max(T,0) (was max(Q-T,0), which overstated the limiting signal of setups with a negative threshold)
+
+* ultrasat.lab.PTCAnalysis.zeroNoiseStats - Now also works in full mode (the whole die); new argument 'Maps'
+  (default false) returns the per-pixel Bias, Sigma and SigmaRaw maps
 
 # Sep 2026
 
