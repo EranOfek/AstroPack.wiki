@@ -6,6 +6,17 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Sasha Krassilchtchikov (2026 Oct 4)
+
+* Tran2D.fitAstrometricTran - AssymRMS (header AST_ARMS; ErrorOnMean = AST_ERRM) is now the smallest median
+  residual among magnitude bins with at least 'MinNperBin' (new, default 3) sources, searched only in the bins
+  that start within the brightest 'BrightFrac' (new, default 0.5) of the sources. It was the minimum of the
+  extrapolated residual-vs-mag curve: ~20% too low and sometimes negative (issue #1373)
+
+* imUtil.calib.resid_vs_mag - New output fields BinMag, BinMeanResid, BinStdResid and BinN: the magnitude-bin
+  table of the 'bin' method (issue #1373)
+
+
 ## Eran Ofek (2026 Oct 3)
 
 * __timeSeries.period.cleanPowerSpec__ - CLEAN/prewhitening spectrum for unevenly sampled data.
