@@ -6,6 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Sasha Krassilchtchikov (2026 Oct 5)
+
+* __io.files.verifyTextFile__ - Verify that a text file is readable, plain ASCII, within a size bound, contains a
+  given string ('MustContain') and that every non-empty line matches a caller-supplied regular expression
+  ('LinePattern'). Never throws: it returns OK and a short Reason, so a caller in a service loop can log and
+  continue (issue #1376)
+
+
 ## Sasha Krassilchtchikov (2026 Oct 4)
 
 * Tran2D.fitAstrometricTran - AssymRMS (header AST_ARMS; ErrorOnMean = AST_ERRM) is now the smallest median
