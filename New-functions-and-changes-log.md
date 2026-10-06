@@ -6,10 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
-## Eran Ofek (2026 Oct 5)
+## Eran Ofek (2026 Oct 6)
 
 * __imUtil.image.rollingShutterTime__ - Correct image time for rooling shutter effects.
-
+* __imUtil.streaks.mex.radonCenter__ - Sum image values along lines passing through the stamp center (Radon).
 
 ## Sasha Krassilchtchikov (2026 Oct 5)
 
