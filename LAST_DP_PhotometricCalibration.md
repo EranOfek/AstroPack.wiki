@@ -1,5 +1,5 @@
 ## 1. Overview
-
+  
 **The photometry is not calibrated with color terms from standard stars; the instrument-plus-atmosphere transmission of each image is fitted directly, using Gaia DR3 low-resolution spectra as calibrators, and the zero point is defined by integrating a reference spectrum through that fitted transmission.**
 
 The steps, per sub-image:
@@ -254,8 +254,26 @@ with the latest validated run before publication.
 | `PT_AREF`  | atmospheric-model reference (e.g. `SMART v2.9.8`) |
 | `PT_SPEC`  | calibrator spectra reference (`GaiaDR3`) |
 | `PT_CO2PP` | CO₂ abundance used [ppm] |
-| `PT_P_N`   | position-correction type |
-| `PT_P_NX1/NX2/NY1/NY2` | Tran2D X/Y normalization [center, half-range] |
+| `PT_P_*` | parameters of the position-dependent (`Tran2D`) correction — model type, coordinate normalization, polynomial coefficients and their fit flags (see below) |
+| `PT_<I>_*` | parameters of the fitted transmission functions — per component `I`, the function reference, parameter values and fit flags (see below) |
+
+### Fit-reconstruction keywords
+
+Two families of keywords store the parameters of the fit itself rather than a
+user-facing result:
+
+- **`PT_P_*`** — the parameters of the **position-dependent correction**: the
+  `Tran2D` model type, the coordinate normalization, the polynomial
+  coefficients, and a fit flag per coefficient.
+- **`PT_<I>_*`** — the parameters of the **transmission functions**, one block
+  per component of the transmission model (Normalization, Rayleigh, Aerosol,
+  Ozone, Water, UMG, instrument, QE): the function reference, its parameter
+  values (e.g. aerosol optical depth, precipitable water), and a fit flag per
+  parameter.
+
+Both families exist so that a calibration can be fully reconstructed (or
+audited) from the header alone; a typical user does not need them.
+
 
 The `α(BP−RP)` coefficients (c₂, c₁, c₀) and `SigmaAlpha` are **not** in the
 header: they are global constants, identical for every image.
