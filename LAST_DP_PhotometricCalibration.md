@@ -84,3 +84,29 @@ so `polyval(AlphaPoly, PT_REFC) = PT_REFSL` exactly. BP−RP = 1.0 is also the m
 colour of a typical LAST field, which matters: an anchor far from the field median
 makes the correction large and epoch-varying for the bulk of the stars, injecting an
 airmass-correlated drift common to all of them.
+
+### Colour terms
+
+Three distinct quantities are called "colour term":
+
+- **Transmission colour term** (`PT_CTA`…`PT_CTA4`, mag per unit $\alpha$) — from evaluating the
+  magnitude by integrating an assumed spectrum through the throughput.
+- **Image colour term** (`APCC_%s`, mag per mag) — from the aperture correction.
+- **Airmass colour term** (mag per mag per airmass) — the change with airmass of the magnitude
+  of a star offset in colour from a fiducial. Not written to the header; derivable from the data.
+
+Neither the transmission nor the image colour term is applied to the catalog magnitudes: both are
+measured per image and recorded so that a user can apply them on demand
+(`imProc.calib.applyColorTerm`). The transmission term is a polynomial in the offset from the
+reference slope,
+
+    d = alpha(BP_RP) - PT_REFSL
+    DeltaMag(d) = PT_CTA*d + PT_CTA2*d^2 + PT_CTA3*d^3 + PT_CTA4*d^4
+
+applied as `DeltaMag(d_star) - DeltaMag(d_anchor)`, so it vanishes at BP−RP = `PT_REFC`. The
+relation $\alpha$(BP−RP) is the same for every image and is given on
+[LAST_DP_PhotometricCalibration](LAST_DP_PhotometricCalibration).
+
+> **Note.** Because the calibration integrates a reference spectrum of slope `PT_REFSL` = 1.642
+> rather than a flat $F_\nu$ one, the catalog magnitudes are **not on the AB scale**. The offset is
+> `PT_DZPAB`.
