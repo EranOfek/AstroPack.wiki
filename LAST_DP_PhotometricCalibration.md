@@ -251,9 +251,9 @@ with the latest validated run before publication.
 | `PT_REFC`  | anchor color BP−RP where the color term vanishes |
 | `PT_RMS`   | RMS of the calibration fit [mag] |
 | `PT_ARMS`  | robust bright-star RMS [mag] |
-| `PT_CHI2`  | χ² of the fit |
-| `PT_DOF`   | degrees of freedom |
-| `PT_NCALI` | number of calibrators |
+| `PT_CHI2`  | χ² of the calibration fit |
+| `PT_DOF`   | degrees of freedom of the calibration fit|
+| `PT_NCALI` | number of photometric calibrators used for the fit|
 | `PT_AREF`  | atmospheric-model reference (e.g. `SMART v2.9.8`) |
 | `PT_SPEC`  | calibrator spectra reference (`GaiaDR3`) |
 | `PT_CO2PP` | CO₂ abundance used [ppm] |
