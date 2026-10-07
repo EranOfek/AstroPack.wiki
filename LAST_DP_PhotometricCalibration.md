@@ -1,9 +1,6 @@
 ## 1. Overview
 
-**LAST does not calibrate photometry with color terms from standard stars; it
-fits the instrument-plus-atmosphere transmission of each image directly, using
-Gaia DR3 low-resolution spectra as calibrators, and defines the zero point by
-integrating a reference spectrum through that fitted transmission.**
+**The photometry is not calibrated with color terms from standard stars; the instrument-plus-atmosphere transmission of each image is fitted directly, using Gaia DR3 low-resolution spectra as calibrators, and the zero point is defined by integrating a reference spectrum through that fitted transmission.**
 
 The steps, per sub-image:
 
