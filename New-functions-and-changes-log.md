@@ -6,7 +6,7 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
-## Eran Ofek (2026 Oct 9)
+## Eran Ofek (2026 Oct 11)
 
 * __new package: +ts__ - ts (time series that will replace +timeSeries) - currently both exist.
 * __ts.timedelay.lightCurveFitTimeDelay__ - Fit time delay to a light curve with red power spectrum (Springer & Ofek).
@@ -14,6 +14,10 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.image.rollingShutterTime__ - Correct image time for rooling shutter effects.
 * __imUtil.streaks.mex.radonCenter__ - Sum image values along lines passing through the stamp center (Radon).
 * __imUtil.streaks.AstroStreak.convert2json__ - Convert AstroStreak object(s) to a JSON string.
+* __ts.fitps.lightCurveFitPowerLawPowerSpec__ - lightCurveFitPowerLawPowerSpec - Fit a power-law PSD using a time-domain likelihood.
+* __ts.fitps.unitTest_lightCurveFitPowerLawPowerSpec__ - unitTest for lightCurveFitPowerLawPowerSpec
+* __ts.fitps.lightCurveFitKalmanDRWPowerSpec__ - lightCurveFitKalmanDRWPowerSpec - Damped-random-walk (DRW) fit via an O(N) Kalman filter.
+* __ts.fitps.unitTest_lightCurveFitKalmanDRWPowerSpec__ - unitTest for lightCurveFitKalmanDRWPowerSpec.
 
 
 ## Sasha Krassilchtchikov (2026 Oct 5)
