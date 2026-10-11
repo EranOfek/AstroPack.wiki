@@ -164,7 +164,7 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | PSF info                 | EV     | `PSF_RPK`   | pixel                        | Radius at which the radially-averaged PSF profile peaks. |
 | PSF info                 | EV     | `PSF_ERR`   |                              | Relative error in the weighted integrated PSF (i.e., $\sqrt(\sum(PSF*VariancePSF)/\sum(PSF))$ ).|
 | PSF info                 | EV     | `PSF_S2`    |                              | Sum of PSF squared |
-| PSF info                 | EV     |  PSF_AF_%d  |                              | Fraction of PSF light within aperture. Measured in aperture radii of 3, 5, 6, 7 pix.|
+| PSF info                 | EV     |  `PSF_AF_%d`  |                              | Fraction of PSF light within aperture. Measured in aperture radii of 3, 5, 6, 7 pix.|
 | Pixels                   | EV     | `UPIX_PAR`  |                              | Healpix unique identifier (partition: NSide= $2^3$).                              |
 | Pixels                   | EV     | `UPIX_LOW`  |                              | Healpix unique identifier (low: NSide= $2^8$).                                         |
 | Pixels                   | EV     | `UPIX_HIG`  |                              | Healpix unique identifier (high: NSide= $2^{16}$).                                         |
@@ -215,7 +215,10 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | Photometric transmission | EV     | `PT_CAT`    | string                       | catsHTM catalog the calibrators were taken from (e.g. `GAIADR3spec`). Distinct from `PT_SPEC`, which names the spectral library.       |
 | Photometric transmission | EV     | `PT_%d_N`   | string                       | Name of photometric-transmission model component `%d`.                                                                                |
 | Photometric transmission | EV     | `PT_%d_V%d` |                              | Value of parameter `%d` for photometric-transmission model component `%d`.                                                            |
-| Photometric transmission | EV     | `PT_%d_F%d` | bool/int                     | Flag indicating if parameter `%d` of photometric-transmission model component `%d` was held fixed (false) or fitted (true).                                                         |
+| Photometric transmission | EV     | `PT_%d_F%d` | bool/int                     | Flag indicating if parameter `%d` of photometric-transmission model component `%d` was held fixed (false) or fitted (true).    
+| Photometric transmission | EV     | `PT_P_N`    | string                       | Functional form of the position-dependent zero-point correction (e.g. `cheby1_1`).                                                    |
+| Photometric transmission | EV     | `PT_P_V%d` |                              | Coefficient '%d' of that correction.  |
+| Photometric transmission | EV     | `PT_P_F%d` |                              | 1 if coefficient '%d' was fitted, 0 if held fixed.    |
 | Photometric transmission | EV     | `PT_CTA`    | mag $\alpha^{-1}$            | Transmission colour term: first coefficient of $\Delta$Mag($\alpha$), i.e. $d$Mag$/d\alpha$ at `PT_REFSL`. Varies with airmass (0.02–0.07).       |
 | Photometric transmission | EV     | `PT_CTA2`   | mag $\alpha^{-2}$            | Second (curvature) coefficient of $\Delta$Mag($\alpha$). Set by the bandpass, so nearly constant ($\approx$ 0.0255).                   |
 | Photometric transmission | EV     | `PT_CTA3`   | mag $\alpha^{-3}$            | Third coefficient of $\Delta$Mag($\alpha$); extends the curve to the full $\alpha$ range. Blank when the curve is stored as a table (`PT_CA*`). |
