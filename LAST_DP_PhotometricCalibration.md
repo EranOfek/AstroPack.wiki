@@ -229,6 +229,26 @@ pipeline, versus ≈ 6–7 mmag in the older v0 pipeline. These figures depend o
 field, airmass range, and the star sample; the numbers here should be replaced
 with the latest validated run before publication.
 
+## 6. When the number of calibrators per field is non-sufficient 
+
+**Two calibration modes.** Photometric calibration runs in one of two modes, and
+the fit flags say which one a crop got. In the **regular** mode the full
+transmission model is fitted — normalization, three atmospheric parameters and the
+position-dependent coefficients — with sigma clipping between stages. When the
+number of calibrators falls below the minimum needed to constrain that model, at
+selection or at any clipping step, the fit falls back to the **reduced** mode: all
+parameters are returned to their defaults, the position-dependent coefficients are
+set to zero, so the zero point is flat across the crop, and only the normalization
+is fitted, as the unweighted median of the per-star zero points, without clipping.
+The catalogue magnitudes are written as usual; aperture correction is unaffected,
+having its own calibrator set.
+
+The quickest test is `PT_P_F1`: 0 means reduced, 1 means regular, and blank means
+the crop was not photometrically calibrated at all. Two other cards agree with it —
+`PT_P_V2`…`PT_P_V4` are all zero, and `PT_DOF` = `PT_NCALI` − 1, as a one-parameter
+fit gives. The zero point itself is essentially mode-independent; the accuracy of values
+obtained in the reduced mode is naturally worse.
+
 ---
 
 ## Appendix: dedicated header keyword reference (see https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_Header for the full list of keywords)
@@ -277,3 +297,4 @@ audited) from the header alone; a typical user does not need them.
 
 The `α(BP−RP)` coefficients (c₂, c₁, c₀) and `SigmaAlpha` are **not** in the
 header: they are global constants, identical for every image.
+
