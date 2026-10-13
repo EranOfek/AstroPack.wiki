@@ -6,6 +6,24 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Sasha Krassilchtchikov (2026 Oct 13)
+
+* imUtil.image.histAnomaly - New argument 'MaxSky' (default 3000 ADU): above this sky level the check is not
+  done and the image is reported good, since on a bright (moonlit) sky the sky gradient splits the sky peak and
+  gives false alarms. MaxSky=Inf restores the old behaviour (issue #1179)
+
+* imProc.db.insertCatalog - With the 'native' connector: an empty 'Schema' is no longer passed to the
+  connector (every native insert failed), and the numeric columns are cast to the type of their table column
+  (Int16, Float32, ...), using the table schema fetched once per call (issue #1396)
+
+* db.mex.ClickHouseClient.insert - With a known table schema, NaN in a non-Nullable Float32/Float64 column is
+  stored as NaN; before, any NaN made the column Nullable and the insert was refused (issue #1396)
+
+* startBatchLASTPipeline - v1 production now sets 'InjectTCL2' to true (transient candidates are written to
+  the database) and, since Oct 7, 'TransferTransients' to true; both only for visits younger than the demon's
+  TransferMaxAgeDays (2 days) (issue #1396)
+
+
 ## Eran Ofek (2026 Oct 11)
 
 * __new package: +ts__ - ts (time series that will replace +timeSeries) - currently both exist.
@@ -20,12 +38,47 @@ __Important__: When editing this page please follow the format used without chan
 * __ts.fitps.unitTest_lightCurveFitKalmanDRWPowerSpec__ - unitTest for lightCurveFitKalmanDRWPowerSpec.
 
 
+## Sasha Krassilchtchikov (2026 Oct 11)
+
+* io.fits.mex.read_image, read_header, read_catalog - The FITS file is closed before any error is raised
+  (failing reads left the file open) (issue #1388)
+
+* io.fits.mex.mex_fits_write_image_thread - Frees its buffers when the file cannot be opened or the image type
+  is not supported, and reports the failure on stderr (issue #1388)
+
+* imUtil.streaks.mex.sliceGaussianProfile_mex - Memory leak of the per-slice arrays fixed (issue #1388)
+
+* pipeline.last.pipes.pipelineI - The full-frame images are freed after the cut into sub-images, lowering the
+  peak memory by about 9 GB (issue #1367)
+
+
+## Sasha Krassilchtchikov (2026 Oct 7)
+
+* imProc.match.match2Stars - No longer fails when a sub-catalog has no star near a candidate, or a single pair
+  fails the distance threshold; the no-match result is returned instead (issue #1257)
+
+* pipeline.last.pipes.pipelineI - With UseParfor, maskHoles, fwhm and fitPhotCalibTrans now run on the
+  parallel workers (pipelineI ~325 -> ~300 s per visit); products unchanged (issue #1256)
+
+
 ## Sasha Krassilchtchikov (2026 Oct 5)
 
 * __io.files.verifyTextFile__ - Verify that a text file is readable, plain ASCII, within a size bound, contains a
   given string ('MustContain') and that every non-empty line matches a caller-supplied regular expression
   ('LinePattern'). Never throws: it returns OK and a short Reason, so a caller in a service loop can log and
   continue (issue #1376)
+
+* imUtil.image.histAnomaly - With 'HistEdges'=[] (new default) the bin width scales with the sky level
+  (new arguments 'BinWidthFrac' 0.01, 'MinBinWidth' 5, 'MinHistMax' 5000); the sky level is the median minus
+  the overscan median ('OverscanSec', new) or 'Offset' (new). Explicit 'HistEdges' keep the old fixed
+  histogram (issue #1179)
+
+* imUtil.quality.backgroundLevel, imProc.quality.backgroundLevel - New arguments 'RelThresholdBack' (default
+  1.2, threshold relative to the image median) and 'MaxThresholdBack' (default 40000); 'RelThresholdBack'=[]
+  restores the absolute 'ThresholdBack' (issue #1179)
+
+* pipeline.last.quality.raw - Same relative background threshold, and the overscan median is passed to
+  histAnomaly as 'Offset' (issue #1179)
 
 
 ## Sasha Krassilchtchikov (2026 Oct 4)
