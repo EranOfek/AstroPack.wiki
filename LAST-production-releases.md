@@ -8,8 +8,30 @@ tag. A change reaches production only when a new tag is made and that file is up
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
+| [lv1.0.2](#lv102) | `26ba4efe0` | 2026 Oct 14 | 2026 Oct 14, 10:26 UT, all 20 computers | correct barycentric JD and velocity in the transients database (#1395) |
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
+
+
+## lv1.0.2
+
+Commit `26ba4efe0` on `main`, 2026 Oct 14, 3 commits after lv1.0.1.
+
+**Changes that affect production processing**
+* `celestial.time.barycentricJD` gave wrong results whenever it was called with more than one time or position:
+  the light-travel-time correction and the barycentric velocity were divided by about the square root of the
+  number of rows. `imProc.db.insertCatalog` calls it for a whole catalog at once, so the `BJD` and `BARYVEL`
+  columns written to the database were wrong (in `last.diff_src` about 5 times too small). Single-value calls
+  were always correct. Rows already in the database are not corrected by this release (#1395). (`26ba4efe0`)
+
+**Other changes (not used by the production pipeline)**
+* `pipeline.generic.procCoadd`: a proper coadd is now always treated as background-subtracted by the source
+  extractor (#1394). Production coadds use `coadd_WRobust`. (Dana, `3a79cd2bc`)
+* `imProc.calib.fitPhotCalibTrans`: bands of other missions can be calibrated through a `Mission` setting
+  (#1393). The default mission is LAST, and the LAST results do not change. (Dana, `394bcdf90`)
+
+**Deployment.** Deployed on 2026 Oct 14 with the pipelines stopped and restarted: last01e at 10:21 UT, the
+other 19 computers at 10:26 UT. LAST_tools names lv1.0.2 since `6338aa1` (last-tool 1.0.9783.18831).
 
 
 ## lv1.0.1
