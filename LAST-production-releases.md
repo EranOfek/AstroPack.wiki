@@ -1,0 +1,57 @@
+This page lists the AstroPack release tags that run in production on the LAST computers. For each tag it gives
+a short description and the changes since the previous tag (the "delta").
+
+**How the tags are used.** A release is an annotated tag on `main`, named `lv<major>.<minor>.<patch>`.
+The LAST computers do not follow `main`: they are fixed at one tag. The tag is set in the LAST_tools file
+`files/github-repos.gledmagicwater` (`branch:main,tag:<tag>`), so `last-fetch-from-github` keeps them at the
+tag. A change reaches production only when a new tag is made and that file is updated. See issue #1266.
+
+| Tag | Commit | Date | In production | Main changes |
+|---|---|---|---|---|
+| [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
+| [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
+
+
+## lv1.0.1
+
+Commit `4ec180318` on `main`, 2026 Oct 13, 24 commits after lv1.0.0 (plus 5 merges). Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6155098430).
+
+**Changes that affect production processing**
+* Transient candidates are written to the database again (#1396). Nothing had been written since 2026 Sep 18.
+  Three code problems were fixed:
+  * transient writing was not turned on in production;
+  * the native ClickHouse connector failed on every insert (empty schema, numbers in the wrong column type);
+  * NaN values made the insert fail.
+  Re-reductions of visits older than 2 days do not write. (`bbed03abf`, `0670d4633`)
+* The histogram check (`imUtil.image.histAnomaly`) is skipped when the sky is above 3000 ADU. On a bright
+  (moonlit) sky it gave false alarms and rejected good images (#1179). (`4ec180318`)
+* `imProc.sub.smearTemplate` (used by pipelineII) uses the derived smear in preference to the measured one,
+  and its S/N column is fixed. (Ruslan, `6da0e0ad2`)
+
+**Other changes (not used by the production pipeline)**
+* `imProc.stack.coadd_Proper`: the background is measured on the normalized coadd scale (#1329), and the PSF
+  star count is set so the seeing is measured (#1390). Production coadds use `coadd_WRobust`. (Dana)
+* New `ts.fitps` functions (power-law and damped-random-walk power-spectrum fits) and
+  `ts.rand.randomPowerLawLightCurve`. (Eran)
+* Database insert speed tests: `imProc.db.insertCatalog` gets a `SkipDbInsert` option (default false), plus a
+  separate `insertCatalog_perf`, performance-logging functions, scripts and notes under
+  `pipeline.last.insertDB`. (Chen)
+
+**Deployment.** `0670d4633` (the #1396 fix) was deployed on 2026 Oct 13, 18:55 UT. `4ec180318` followed at
+19:29–19:35 UT, and the tag was then made on that same commit. LAST_tools names lv1.0.1 since `6f46e44`
+(last-tool 1.0.9782.35472).
+
+
+## lv1.0.0
+
+Commit `456c80f68` on `main`, 2026 Oct 11. This is the first release (#1266): the code that `dev1` had when it
+was merged into `main` on 2026 Sep 26, with later fixes up to Oct 11. It runs the v1 pipeline
+(`PipelineDemon`) on all cameras. Its last changes before the tag:
+* the memory and file-handle leaks in the FITS writer, the FITS readers and `sliceGaussianProfile` are closed
+  (#1388);
+* pipelineI frees the full-frame images after the cut into sub-images, about 9 GB less memory (#1367);
+* pipelineI runs maskHoles, fwhm and fitPhotCalibTrans on the parallel workers, about 25 s faster per visit
+  (#1256).
+
+There is no earlier tag to compare it with. For the changes made before Oct 11 see the
+[New functions and changes log](https://github.com/EranOfek/AstroPack/wiki/New-functions-and-changes-log).

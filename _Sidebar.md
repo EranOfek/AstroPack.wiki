@@ -7,6 +7,7 @@
 * [configuration files](https://github.com/EranOfek/AstroPack/wiki/Configuration)
 * [PasswordsManager](https://github.com/EranOfek/AstroPack/wiki/PasswordsManager)
 * [New functions and changes log](https://github.com/EranOfek/AstroPack/wiki/New-functions-and-changes-log)
+* [LAST production releases](https://github.com/EranOfek/AstroPack/wiki/LAST-production-releases)
 * [Pipeline tasks](https://github.com/EranOfek/AstroPack/wiki/Tasks)
 * [Requested Functionality](https://github.com/EranOfek/AstroPack/wiki/Requested-functionality)
 * [unitTest](https://github.com/EranOfek/AstroPack/wiki/unitTest)
