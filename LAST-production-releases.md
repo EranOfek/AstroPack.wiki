@@ -8,9 +8,33 @@ tag. A change reaches production only when a new tag is made and that file is up
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
+| [lv1.0.3](#lv103) | `71cbf5380` | 2026 Oct 14 | 2026 Oct 14, 16:02 UT, all 20 computers | much less memory on very dense fields: Gaia stars for the transient match read per sub-image (#1387) |
 | [lv1.0.2](#lv102) | `26ba4efe0` | 2026 Oct 14 | 2026 Oct 14, 10:26 UT, all 20 computers | correct barycentric JD and velocity in the transients database (#1395) |
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
+
+
+## lv1.0.3
+
+Commit `71cbf5380` on `main`, 2026 Oct 14, 4 commits after lv1.0.2 (plus 2 merges). Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266).
+
+**Changes that affect production processing**
+* `pipeline.last.pipes.pipelineII` reads the Gaia stars for matching transient candidates for each sub-image
+  (a cone of the sub-image half-diagonal + 300") instead of one catalog for the whole visit. Near the Galactic
+  Centre the visit-wide query held 8.4 million stars and briefly needed about 20 GB more memory. Tested on 7
+  visits with lv1.0.2 and the new code: all products identical; peak memory 87.7 -> 63.5 GB (field 524) and
+  80.2 -> 63.5 GB (field 608); a normal field is not slower (#1387). (Ruslan, `0d7a36375`)
+
+**Other changes (not used by the production pipeline)**
+* `imProc.stack.coadd_Proper`: missing pixels are no longer counted as real measurements (#1399). (Dana,
+  `3d85f884a`); `imUtil.properCoadd.properCoaddLinear` updated. (Eran, `5398854eb`) Production coadds use
+  `coadd_WRobust`.
+* `pipeline.last.reference.buildRefImages` and `imProc.stack.stitchCrops`: reference building recovers the
+  node number of old coadds and finds coadds named with a different time. (`d5268dd84`)
+
+**Deployment.** The computers were moved to the tag at 16:01 UT on 2026 Oct 14 and each pipeline was
+restarted when idle (39 of 40 by 16:04 UT; 01.06.03 at the end of the visit it was processing). LAST_tools names lv1.0.3 since `607e04a` (last-tool 1.0.9783.28891).
+The newer commit `399e48b20` (#1377) was not tested and is not in this release.
 
 
 ## lv1.0.2
