@@ -8,10 +8,44 @@ tag. A change reaches production only when a new tag is made and that file is up
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
+| [lv1.0.4](#lv104) | `545f8492a` | 2026 Oct 15 | 2026 Oct 15, 19:40 UT, 19 computers (last04w off) | pipelineI only for visits older than 2 days (reprocessing of archived data) |
 | [lv1.0.3](#lv103) | `71cbf5380` | 2026 Oct 14 | 2026 Oct 14, 16:02 UT, all 20 computers | much less memory on very dense fields: Gaia stars for the transient match read per sub-image (#1387) |
 | [lv1.0.2](#lv102) | `26ba4efe0` | 2026 Oct 14 | 2026 Oct 14, 10:26 UT, all 20 computers | correct barycentric JD and velocity in the transients database (#1395) |
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
+
+
+## lv1.0.4
+
+Commit `545f8492a` on `main`, 2026 Oct 15, 7 commits after lv1.0.3 (plus 1 merge). Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6221405778).
+
+**Changes that affect production processing**
+* `pipeline.last.pipes.PipelineDemon` has a new setting `PipelineIIMaxAgeDays` (default `Inf`, no limit).
+  A visit whose coadd `MIDJD` is older than this gets pipelineI only; pipelineII is skipped, the skip is
+  logged ("Pipeline II skipped: visit is N days old"), and the products are still marked ready for transfer.
+  `startBatchLASTPipeline` sets 2 days, so live visits keep pipelineII. Made for the reprocessing of
+  archived raw images. (`545f8492a`)
+* `imProc.stack.coadd_WRobust`: the coadd header keyword `COADDOP` is `wrobust` (was the typo `wrbosut`).
+  (`1eabcabce`)
+* `tools.math.stat.rstd`: a faster method for NaN-free vectors; results are identical (#1377). (Ruslan,
+  `399e48b20`)
+
+Tested on 3 visits (01.01.02, 01.04.01, 01.07.01) with lv1.0.3 and the new code: the only difference is
+`COADDOP` in the coadd image and catalog files. A 36-day-old visit run with the 2-day limit skipped
+pipelineII, gave the same pipelineI products as the full run, and took 312 s instead of 370 s.
+
+**Other changes (not used by the production pipeline)**
+* `PhotCalibTrans` / `fitPhotCalibTrans`: a selectable filter-curve store (`FilterSource`), and
+  `VO.ZTF` reads a ZTF per-epoch catalog in the LAST format, for calibrating other missions (#1393). The
+  default is unchanged. (Dana, `824a12347`, `78e4f6726`)
+* `nightReport`: a short summary of the night's problems, units on all plots, logarithmic histograms and a
+  field check. (Dana, `41e1502c6`)
+* `imUtil.properCoadd.unitTest` follows the `properCoaddLinearR` -> `properCoaddLinear` rename. (Dana,
+  `883a98bc1`)
+
+**Deployment.** The 19 reachable computers were moved to the tag at 19:40 UT on 2026 Oct 15 and all 38
+pipelines were restarted while idle. last04w was off and is still on lv1.0.3 until it is back. LAST_tools
+names lv1.0.4 since `39d1af6` (last-tool 1.0.9784.35482).
 
 
 ## lv1.0.3
