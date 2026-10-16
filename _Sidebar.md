@@ -19,7 +19,6 @@
 * [Image bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_BitMask)
 * [Merged catalog bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_MatchedCatBitMask)
 * [Photometric Calibration](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PhotometricCalibration)
-* [File names](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_Versions)
 * [LAST production releases](https://github.com/EranOfek/AstroPack/wiki/LAST-production-releases)
 
 
