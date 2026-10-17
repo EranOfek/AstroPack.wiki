@@ -8,12 +8,39 @@ tag. A change reaches production only when a new tag is made and that file is up
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
+| [lv1.0.6](#lv106) | `f9c0e292a` | 2026 Oct 17 | 2026 Oct 17, 11:39 UT, 19 computers (last04w off) | **bug fix:** forced-photometry flux errors include the source photon noise (#1408) |
 | [lv1.0.5](#lv105) | `477959a8e` | 2026 Oct 16 | 2026 Oct 16, 22:45 UT, 19 computers (last04w off) | hyperbolic orbits no longer fail the known-asteroid matching (#1410) |
 | [lv1.0.4](#lv104) | `545f8492a` | 2026 Oct 15 | 2026 Oct 15, 19:40 UT, 19 computers (last04w off) | pipelineI only for visits older than 2 days (reprocessing of archived data) |
 | [lv1.0.3](#lv103) | `71cbf5380` | 2026 Oct 14 | 2026 Oct 14, 16:02 UT, all 20 computers | much less memory on very dense fields: Gaia stars for the transient match read per sub-image (#1387) |
 | [lv1.0.2](#lv102) | `26ba4efe0` | 2026 Oct 14 | 2026 Oct 14, 10:26 UT, all 20 computers | correct barycentric JD and velocity in the transients database (#1395) |
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
+
+
+## lv1.0.6
+
+Commit `f9c0e292a` on `main`, 2026 Oct 17, 1 commit after lv1.0.5. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6233790875).
+
+**Bug fix that changes pipelineI products.** The forced-photometry rows of the epoch catalogues had flux errors
+(`FLUXERR_PSF`, `MAGERR_PSF`, `SN`) without the source's own photon noise: too small for bright stars, by 1.5x at
+S/N 30-50, 2.4x at S/N 50-100 and 13x at S/N 200-400. All products made before lv1.0.6 (including the April 2026
+reprocessing up to 2026 Oct 17) carry these errors in their forced-photometry rows. The regular PSF photometry of
+detected sources is not affected.
+
+**Changes that affect production processing**
+* `imProc.sources.forcedPhotNew` (used by `pipelineI`) and `imProc.sources.forcedPhot`: default
+  `UseSourceNoise` is `'last'` (was `'off'`); new `Gain`/`KeyGain` arguments, the gain is read from the image
+  header (1 if missing) and passed to `imUtil.sources.psfPhotCube`. Forced-photometry fluxes change by about
+  0.1-0.3% (#1408). (`f9c0e292a`)
+* `pipeline.last.phot.forcedPhot`: default `UseSourceNoise` is `'last'`. (`f9c0e292a`)
+
+Tested on a 20-epoch visit (LAST.01.08.03, 2023 Jun 16, about 10,500 stars): the reported errors match the
+epoch-to-epoch scatter to within 5% up to S/N 50; an image copy in ADU with GAIN=2 gives the same fluxes and errors.
+
+**Deployment.** last01e was moved first (10:50 UT on 2026 Oct 17); the other 18 reachable computers at 11:32 UT.
+Each pipeline restarted at the end of its current visit (all 38 between 10:53 and 11:39 UT); the first 33 visits
+had no failures. last04w was off and is still on lv1.0.3. LAST_tools names lv1.0.6 since `b71dc1d`
+(last-tool 1.0.9786.20772).
 
 
 ## lv1.0.5
