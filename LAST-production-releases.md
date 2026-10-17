@@ -8,11 +8,41 @@ tag. A change reaches production only when a new tag is made and that file is up
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
+| [lv1.0.5](#lv105) | `477959a8e` | 2026 Oct 16 | 2026 Oct 16, 22:45 UT, 19 computers (last04w off) | hyperbolic orbits no longer fail the known-asteroid matching (#1410) |
 | [lv1.0.4](#lv104) | `545f8492a` | 2026 Oct 15 | 2026 Oct 15, 19:40 UT, 19 computers (last04w off) | pipelineI only for visits older than 2 days (reprocessing of archived data) |
 | [lv1.0.3](#lv103) | `71cbf5380` | 2026 Oct 14 | 2026 Oct 14, 16:02 UT, all 20 computers | much less memory on very dense fields: Gaia stars for the transient match read per sub-image (#1387) |
 | [lv1.0.2](#lv102) | `26ba4efe0` | 2026 Oct 14 | 2026 Oct 14, 10:26 UT, all 20 computers | correct barycentric JD and velocity in the transients database (#1395) |
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
+
+
+## lv1.0.5
+
+Commit `477959a8e` on `main`, 2026 Oct 16, 5 commits after lv1.0.4. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6232461696).
+
+**Changes that affect production processing**
+* `celestial.Kepler.xyz2elements` and `celestial.OrbitalEl.nu2posOrbitalFrame`: correct results for hyperbolic and
+  parabolic orbits (they gave complex numbers and a reversed velocity). Elliptic orbits are unchanged. Before this,
+  the one hyperbolic orbit in the catalogue (2024 UQ) made every visit near its predicted position fail in pipelineI
+  (#1410). (`477959a8e`)
+* `pipeline.last.pipes.PipelineDemon`: new setting `MaxOrbEccen` (default 1); orbits with eccentricity of 1 or more are
+  left out of the known-asteroid matching. (`477959a8e`)
+* `pipeline.last.pipes.pipelineI`: the known-asteroid matching runs per sub image; if it fails, that sub image is saved
+  without known-asteroid matches and a warning is logged, instead of failing the visit. (`477959a8e`)
+* `catsHTM.cone_search`: trims each catalogue cell to the cone before joining them (less memory and time; same
+  results); new options `Method` and `Columns` (#1403). (Dana, `c44e499a2`)
+
+Tested on 01.09.03 (night 2026-04-05): the field-841 visit that failed in production succeeds; a normal visit with
+lv1.0.4 and with lv1.0.5 gives identical products (596 files) and the same list of matched known asteroids.
+
+**Other changes (not used by the production pipeline)**
+* `pipeline.last.reference.buildRefImages`: no references from too few epochs (`MinEpoch`, #1404). (Dana, `b719d0ded`)
+* `PhotCalibTrans`: `CCDSEC` reports the header's section, never a fallback (#1393). (Dana, `f1b6d4938`)
+* `nightReport`: per-crop calibrator statistics. (Dana, `330e757eb`)
+
+**Deployment.** The 19 reachable computers were moved to the tag at 22:43 UT on 2026 Oct 16; each pipeline restarted
+at the end of its current visit. last04w was off and is still on lv1.0.3. LAST_tools names lv1.0.5 since `e9581a3`
+(last-tool 1.0.9785.40920).
 
 
 ## lv1.0.4
