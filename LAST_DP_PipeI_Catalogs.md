@@ -160,7 +160,7 @@ since `SN` is the PSF-fit flux divided by its error. This is about 0.04 mag at S
 
 The catalog values are not corrected. The v1 database source tables carry the column `poisson_bias_mag` $=1.0857/\mathrm{SN}^2$ (NaN for $\mathrm{SN}\le 0$), computed at ingestion for every source (discussion [#1411](https://github.com/EranOfek/AstroPack/discussions/1411)); the corrected magnitude is `MAG_PSF` + `poisson_bias_mag`. The same can be computed from the catalog columns. At S/N below about 5 the estimate is itself noisy, and it is up to the user whether to apply it.
 
-An error in the background has an effect of the same size: a background over-subtracted by 1 $e^-$/pix (0.25% of a typical sky) makes faint PSF fluxes about 4% too low at S/N 5 and 2% at S/N 10.
+An error in the background has an effect of the same size: with a sky of 400 $e^-$/pix, a background over-subtracted by only 1 $e^-$/pix (0.25%) makes faint PSF fluxes about 4% too low at S/N 5 and 2% at S/N 10.
 
 ### Artifacts
 
