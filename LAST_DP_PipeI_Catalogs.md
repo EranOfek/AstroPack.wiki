@@ -59,7 +59,7 @@ In each catalog, the following column names are available.
 | `XFULL`          | pix           | PSF-fit X position of the source as measured in the full image (after overscan removal, as calculated using `ORIGSEC` header keyword). |
 | `YFULL`          | pix           | PSF-fit Y position of the source as measured in the full image (after overscan removal, as calculated using `ORIGSEC` header keyword). |
 | `FLUX_PSF`       | $e^{-}$       | PSF-fit flux of the source.                                                                                                                                               |
-| `MAG_PSF`        | mag           | Calibrated magnitude corresponding to the PSF-fit flux.                                                                                                                   |
+| `MAG_PSF`        | mag           | Calibrated magnitude corresponding to the PSF-fit flux. For faint sources it is slightly too bright, by about $1.0857/\mathrm{SN}^2$ mag (0.04 mag at S/N 5, 0.01 mag at S/N 10); this is not corrected in the catalogs. See [PSF-fit flux bias (`poisson_bias_mag`)](#psf-fit-flux-bias-poisson_bias_mag) below. |
 | `MAGERR_PSF`     | mag           | Photometric uncertainty of `MAG_PSF`, including PSF-fit flux uncertainty but excluding calibration uncertainty unless otherwise specified.                                |
 | `PSF_CHI2DOF`    | —             | Reduced $\chi^2$ of the PSF fit, $\chi^2/\mathrm{dof}$. Expected to be $\approx 1$ only for faint sources; for bright sources it grows as $\mathrm{SN}^2$ because of the PSF-model systematic error. See [PSF-fit chi-square and the systematic-error floor](#psf-fit-chi-square-and-the-systematic-error-floor) below. |
 | `SN`             | —             | Signal-to-noise ratio of the PSF fit.                                                                                                                                     |
@@ -149,6 +149,18 @@ It is tempting to identify $\epsilon$ with the rms of the photometric calibratio
 This is what the decomposition above predicts: the calibration rms is dominated by flux-scale errors, which the PSF fit absorbs, while $\epsilon$ measures PSF shape error. Treat $\epsilon$ as a quantity to be measured, not as a rescaled `PT_RMS`.
 
 **Caveats.** The numbers above come from a single visit, on one field, with one PSF model; the crop-to-crop test constrains only the within-visit behaviour, and whether $\epsilon$ tracks the calibration rms *between* visits, nights or seeing conditions has not been tested. $\epsilon$ also rises slowly with `SN` (hence the fitted slope of 2.12 rather than 2), so a single $\epsilon$ reproduces the median $\chi^2/\mathrm{dof}$ to about 30% over two decades in `SN`. Finally, this is a relation for the *median* source: individual sources scatter around it, which is exactly what makes the corrected statistic useful for finding genuinely bad fits.
+
+### PSF-fit flux bias (`poisson_bias_mag`)
+
+The PSF fit also fits the source position, and the position that fits best also gives the flux a small upward push. To first order the flux is too high by $\sigma_F^2/F$, where $\sigma_F$ is the flux error, so `MAG_PSF` is too bright by
+
+$$\Delta m = 1.0857\,(\sigma_F/F)^2 = 1.0857/\mathrm{SN}^2 ,$$
+
+since `SN` is the PSF-fit flux divided by its error. This is about 0.04 mag at S/N 5, 0.01 mag at S/N 10 and below 0.003 mag above S/N 20. A simulation with the pipeline's fitter reproduces this; with the position held fixed the bias is zero (issue [#1407](https://github.com/EranOfek/AstroPack/issues/1407)). The fit weights themselves add no bias: the noise model comes from the fitted PSF, not from the measured pixel values.
+
+The catalog values are not corrected. The v1 database source tables carry the column `poisson_bias_mag` $=1.0857/\mathrm{SN}^2$ (NaN for $\mathrm{SN}\le 0$), computed at ingestion for every source (discussion [#1411](https://github.com/EranOfek/AstroPack/discussions/1411)); the corrected magnitude is `MAG_PSF` + `poisson_bias_mag`. The same can be computed from the catalog columns. At S/N below about 5 the estimate is itself noisy, and it is up to the user whether to apply it.
+
+An error in the background has an effect of the same size: a background over-subtracted by 1 $e^-$/pix (0.25% of a typical sky) makes faint PSF fluxes about 4% too low at S/N 5 and 2% at S/N 10.
 
 ### Artifacts
 
