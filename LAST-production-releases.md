@@ -41,7 +41,7 @@ Tested on 4,319 set-aside 01.06.03 frames: 4,206 rejected (the old check: 3,386)
 (3,175, dense fields included) give at most 1.23. 0.25 s per frame. prePrep on whole visits: a normal 01.06.03
 visit keeps all 20 frames; a noisy 01.05.02 visit is now rejected (worst box 5.1, centre 3.7).
 
-**Deployment.** last01e was moved first (19:05 UT on 2026 Oct 17; pipelines restarted 19:10 and 19:13 UT); the
+**Deployment.** last01e was moved first (19:10 UT on 2026 Oct 17; pipelines restarted 19:10 and 19:13 UT); the
 other 18 reachable computers at 19:28 UT. Each pipeline restarted at the end of its current visit (all 38 between
 19:10 and 19:37 UT); the first 29 visits had no failures. last04w was off and is still on lv1.0.3. LAST_tools
 names lv1.0.7 since `9284d7a` (last-tool 1.0.9786.35087).
