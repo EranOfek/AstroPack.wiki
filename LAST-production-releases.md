@@ -8,6 +8,7 @@ tag. A change reaches production only when a new tag is made and that file is up
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
+| [lv1.0.7](#lv107) | `ffcba2a5b` | 2026 Oct 17 | 2026 Oct 17, 19:37 UT, 19 computers (last04w off) | the raw-image noise check measures 24 boxes across the image, not only the centre (LAST_issues #242) |
 | [lv1.0.6](#lv106) | `f9c0e292a` | 2026 Oct 17 | 2026 Oct 17, 11:39 UT, 19 computers (last04w off) | **bug fix:** forced-photometry flux errors include the source photon noise (#1408) |
 | [lv1.0.5](#lv105) | `477959a8e` | 2026 Oct 16 | 2026 Oct 16, 22:45 UT, 19 computers (last04w off) | hyperbolic orbits no longer fail the known-asteroid matching (#1410) |
 | [lv1.0.4](#lv104) | `545f8492a` | 2026 Oct 15 | 2026 Oct 15, 19:40 UT, 19 computers (last04w off) | pipelineI only for visits older than 2 days (reprocessing of archived data) |
@@ -15,6 +16,35 @@ tag. A change reaches production only when a new tag is made and that file is up
 | [lv1.0.2](#lv102) | `26ba4efe0` | 2026 Oct 14 | 2026 Oct 14, 10:26 UT, all 20 computers | correct barycentric JD and velocity in the transients database (#1395) |
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
+
+
+## lv1.0.7
+
+Commit `ffcba2a5b` on `main`, 2026 Oct 17, 3 commits after lv1.0.6. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6239763260).
+
+**Changes which raw images pipelineI accepts.** Noisy raw images that passed the pixel-noise check before are now
+rejected. Products of accepted images are unchanged.
+
+**Changes that affect production processing**
+* `imProc.quality.noiseExcess` (used by `pipeline.generic.prePrep`): the ratio of measured to expected
+  pixel-to-pixel noise is now the worst of a 4x6 grid of 500x500 boxes over the illuminated region
+  (new arguments `Nbox`, default `[4 6]`, and `CCDSEC`, default `[1 6388 25 9600]`), instead of one central box;
+  `MaxRatio` unchanged (4). On LAST.01.06.03 in 2026 Jun-Sep the noise covered the whole sensor but was weakest at
+  the centre, so about 1 in 5 noisy frames passed and gave visits with 35,000-45,000 false sources per sub-image
+  (LAST_issues #242). The `NoiseRatio` value in the image table is now the worst-box value. (`ffcba2a5b`)
+
+**Changes not used by the production pipeline**
+* `astro.stars.tlogg2picklesClass`: log(g) dwarf boundary as an argument, default 4.0 (was >4.5). (`eafad117d`)
+* New `astro.stars.bprp2teff`: Teff and log(g) from Gaia BP-RP, G and parallax (ULTRASAT). (`f16b251da`)
+
+Tested on 4,319 set-aside 01.06.03 frames: 4,206 rejected (the old check: 3,386). Normal frames on 38 cameras
+(3,175, dense fields included) give at most 1.23. 0.25 s per frame. prePrep on whole visits: a normal 01.06.03
+visit keeps all 20 frames; a noisy 01.05.02 visit is now rejected (worst box 5.1, centre 3.7).
+
+**Deployment.** last01e was moved first (19:05 UT on 2026 Oct 17; pipelines restarted 19:10 and 19:13 UT); the
+other 18 reachable computers at 19:28 UT. Each pipeline restarted at the end of its current visit (all 38 between
+19:10 and 19:37 UT); the first 29 visits had no failures. last04w was off and is still on lv1.0.3. LAST_tools
+names lv1.0.7 since `9284d7a` (last-tool 1.0.9786.35087).
 
 
 ## lv1.0.6
