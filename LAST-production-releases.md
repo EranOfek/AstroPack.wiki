@@ -21,8 +21,8 @@ tag. A change reaches production only when a new tag is made and that file is up
 
 Commit `f9c0e292a` on `main`, 2026 Oct 17, 1 commit after lv1.0.5. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6233790875).
 
-**Bug fix that changes pipelineI products.** The forced-photometry rows of the epoch catalogues had flux errors
-(`FLUXERR_PSF`, `MAGERR_PSF`, `SN`) without the source's own photon noise: too small for bright stars, by 1.5x at
+**Bug fix that changes pipelineI products.** The forced-photometry rows of the epoch catalogues had magnitude errors and S/N
+(`MAGERR_PSF`, `SN`; the catalogues do not store `FLUXERR_PSF`) without the source's own photon noise: too small for bright stars, by 1.5x at
 S/N 30-50, 2.4x at S/N 50-100 and 13x at S/N 200-400. All products made before lv1.0.6 (including the April 2026
 reprocessing up to 2026 Oct 17) carry these errors in their forced-photometry rows. The regular PSF photometry of
 detected sources is not affected.
