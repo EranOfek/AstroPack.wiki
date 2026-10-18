@@ -5,9 +5,12 @@ a short description and the changes since the previous tag (the "delta").
 The LAST computers do not follow `main`: they are fixed at one tag. The tag is set in the LAST_tools file
 `files/github-repos.gledmagicwater` (`branch:main,tag:<tag>`), so `last-fetch-from-github` keeps them at the
 tag. A change reaches production only when a new tag is made and that file is updated. See issue #1266.
+Since lv1.0.8 a tag may instead sit on the maintenance branch `lv1.0.x` (made from the previous tag), when `main`
+holds changes that are not ready for production.
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
+| [lv1.0.8](#lv108) | `35c3e6ee5` | 2026 Oct 18 | 2026 Oct 18, 13:32 UT, 19 computers (last04w off) | pipelineII reuses the demon's asteroid orbits (less memory); FITS files closed after an error (#1392) |
 | [lv1.0.7](#lv107) | `ffcba2a5b` | 2026 Oct 17 | 2026 Oct 17, 19:37 UT, 19 computers (last04w off) | the raw-image noise check measures 24 boxes across the image, not only the centre (LAST_issues #242) |
 | [lv1.0.6](#lv106) | `f9c0e292a` | 2026 Oct 17 | 2026 Oct 17, 11:39 UT, 19 computers (last04w off) | **bug fix:** forced-photometry flux errors include the source photon noise (#1408) |
 | [lv1.0.5](#lv105) | `477959a8e` | 2026 Oct 16 | 2026 Oct 16, 22:45 UT, 19 computers (last04w off) | hyperbolic orbits no longer fail the known-asteroid matching (#1410) |
@@ -17,6 +20,31 @@ tag. A change reaches production only when a new tag is made and that file is up
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.0.8
+
+Commit `35c3e6ee5` on the branch `lv1.0.x`, 2026 Oct 18: lv1.0.7 plus 2 commits (the same changes are on `main` as
+`f935be42b` and `8b1af1566`). Nothing else from `main` is included; in particular the photometric-calibration change
+of #1414 is **not** in this release. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6250705410).
+
+**Products are unchanged.**
+
+**Changes that affect production processing**
+* `pipeline.last.pipes.pipelineII`: new argument `OrbEl` (default `[]` = load the 'merge' orbital elements as before);
+  `PipelineDemon` now passes the set it loaded at start, so pipelineII no longer reloads ~1.5 million orbits every
+  visit (about 0.4 GB and a few seconds per visit). Comets are still loaded in pipelineII (issue #1392). (`63bbdabcd`)
+* `FITS.read1`, `FITS.writeTable1`: the file is closed when an error happens between opening and closing it (before,
+  each such error left one file open); `writeTable1` also returns to the original folder. (`35c3e6ee5`)
+
+Tested on R2020b with one local visit (field 1488) on lv1.0.7 and on lv1.0.8: all catalogs (epoch, coadd and
+subtraction, including the asteroid matches) byte-identical; other files differ only in write dates. Forced-error
+tests: no file left open (lv1.0.7: one per error). `FITS.unitTest` passes.
+
+**Deployment.** last01e was moved first (13:16 UT on 2026 Oct 18), the other 18 reachable computers at 13:24 UT. Each
+pipeline restarted at the end of its current visit (all 38 between 13:17 and 13:32 UT). Daytime visits were
+reprocessing of old nights, so pipelineII was skipped (older than 2 days); the first 70 visits were processed, one
+failed because the parallel pool did not start (last02w, re-queued). last04w was off and is still on lv1.0.3.
+LAST_tools names lv1.0.8 since `63bf5d5` (last-tool 1.0.9787.24143).
 
 ## lv1.0.7
 
