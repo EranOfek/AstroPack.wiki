@@ -10,6 +10,7 @@ holds changes that are not ready for production.
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
+| [lv1.0.9](#lv109) | `6b4ac367e` | 2026 Oct 18 | 2026 Oct 18, 14:21 UT, 19 computers (last04w off) | **bug fix:** the background FITS writer keeps the image until the file is written; write failures are logged (#1391) |
 | [lv1.0.8](#lv108) | `35c3e6ee5` | 2026 Oct 18 | 2026 Oct 18, 13:32 UT, 19 computers (last04w off) | pipelineII reuses the demon's asteroid orbits (less memory); FITS files closed after an error (#1392) |
 | [lv1.0.7](#lv107) | `ffcba2a5b` | 2026 Oct 17 | 2026 Oct 17, 19:37 UT, 19 computers (last04w off) | the raw-image noise check measures 24 boxes across the image, not only the centre (LAST_issues #242) |
 | [lv1.0.6](#lv106) | `f9c0e292a` | 2026 Oct 17 | 2026 Oct 17, 11:39 UT, 19 computers (last04w off) | **bug fix:** forced-photometry flux errors include the source photon noise (#1408) |
@@ -20,6 +21,32 @@ holds changes that are not ready for production.
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.0.9
+
+Commit `6b4ac367e` on the branch `lv1.0.x`, 2026 Oct 18: lv1.0.8 plus 1 commit (on `main` as `5ff75b590`). Nothing else
+from `main` is included. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6251038687).
+
+**Products are unchanged** (normal output files are byte-identical to lv1.0.8).
+
+**Changes that affect production processing**
+* `io.fits.writeThreadMexFITS`, `io.fits.DataKeeper`, `io.fits.mex.mex_fits_write_image_thread`: the image handed to the
+  background writer is kept until the writer reports that the file is written. Before, it was freed after 30 s even if
+  writing was still going on, which could give a corrupt file or a crash on a slow disk (issue #1391). A write still
+  running after 60 s is reported once in the service log. The writer now also reports failures (cannot open, short
+  write such as a full disk, close error) with the file name; before, a write to a full disk counted as success.
+  Messages go to stderr, because the AstroPack startup turns MATLAB warnings off. Only the Linux mex was rebuilt.
+
+Tested on R2020b against the old writer: single/uint16/int32 files byte-identical; a write blocked for 70 s gave a
+completely wrong file with the old code (image freed at 30 s) and a correct file with the new one; failed open and
+`/dev/full` are reported.
+
+**Deployment.** last01e was moved first (14:01 UT on 2026 Oct 18), the other 18 reachable computers at 14:15 UT, with the
+pipelines running; each restarted at the end of its current visit (all 38 by 14:21 UT). Because the fix changes a
+function and its caller together, a pipeline that was in the middle of a visit at the switch failed to save it
+("Too many input arguments"): 3 visits (01.01.01, 01.03.02, 01.05.03), whose 60 raw images were moved back to `new/`.
+A release that changes a function and its caller together must be deployed with the pipelines stopped.
+last04w was off and is still on lv1.0.3. LAST_tools names lv1.0.9 since `f3e8235` (last-tool 1.0.9787.25866).
 
 ## lv1.0.8
 
