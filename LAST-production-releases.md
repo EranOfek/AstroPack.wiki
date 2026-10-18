@@ -42,7 +42,7 @@ tests: no file left open (lv1.0.7: one per error). `FITS.unitTest` passes.
 
 **Deployment.** last01e was moved first (13:16 UT on 2026 Oct 18), the other 18 reachable computers at 13:24 UT. Each
 pipeline restarted at the end of its current visit (all 38 between 13:17 and 13:32 UT). Daytime visits were
-reprocessing of old nights, so pipelineII was skipped (older than 2 days); the first 70 visits were processed, one
+reprocessing of old nights, so pipelineII was skipped (older than 2 days); of the first 80 visits 79 were processed and one
 failed because the parallel pool did not start (last02w, re-queued). last04w was off and is still on lv1.0.3.
 LAST_tools names lv1.0.8 since `63bf5d5` (last-tool 1.0.9787.24143).
 
