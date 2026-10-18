@@ -10,6 +10,7 @@ holds changes that are not ready for production.
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
+| [lv1.0.10](#lv1010) | `e6f9650b0` | 2026 Oct 18 | 2026 Oct 18, 15:53 UT, 19 computers (last04w off) | **bug fix:** epoch images have `LEVEL = proc`, and their image IDs the "proc" level (#1412) |
 | [lv1.0.9](#lv109) | `6b4ac367e` | 2026 Oct 18 | 2026 Oct 18, 14:21 UT, 19 computers (last04w off) | **bug fix:** the background FITS writer keeps the image until the file is written; write failures are logged (#1391) |
 | [lv1.0.8](#lv108) | `35c3e6ee5` | 2026 Oct 18 | 2026 Oct 18, 13:32 UT, 19 computers (last04w off) | pipelineII reuses the demon's asteroid orbits (less memory); FITS files closed after an error (#1392) |
 | [lv1.0.7](#lv107) | `ffcba2a5b` | 2026 Oct 17 | 2026 Oct 17, 19:37 UT, 19 computers (last04w off) | the raw-image noise check measures 24 boxes across the image, not only the centre (LAST_issues #242) |
@@ -21,6 +22,31 @@ holds changes that are not ready for production.
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.0.10
+
+Commit `e6f9650b0` on the branch `lv1.0.x`, 2026 Oct 18: lv1.0.9 plus 1 commit (on `main` as `1c27e5850`). Nothing else
+from `main` is included. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6252456808).
+
+**Products change only in three header values.** In the epoch catalogs (`proc_Cat`, image header) `LEVEL` is `proc`
+instead of `raw`, and the level part of `ID_PROC` is "proc" (3) instead of "raw" (2); the coadd headers carry the
+corrected `ID_PROC`, `ID_PROCF` and `ID_PROCL`. `ID_COADD`, all other header values, all data and all file names are
+unchanged. Products made before lv1.0.10 keep `LEVEL = raw`; they are not corrected, because they will be reprocessed.
+
+**Changes that affect production processing**
+* `pipeline.last.pipes.pipelineI`: sets `LEVEL = proc` in the epoch images before `imProc.db.generateImageID` makes
+  `ID_PROC` (issue #1412). The v0 pipeline already did this in `pipeline.generic.singleRaw2proc`.
+
+Tested on R2020b on a full visit with lv1.0.9 and lv1.0.10: 689 files, data byte-identical, only the values above
+differ; checked again on the first production visit on last01e.
+
+**Deployment.** last01e was moved first (15:43 UT on 2026 Oct 18), the other 18 reachable computers at 15:53 UT, with the
+pipelines running; each restarted at the end of its current visit (only `pipelineI` changed, so no visit failed).
+last04w was off and is still on lv1.0.3; it needs lv1.0.10 with its pipelines stopped first. LAST_tools names lv1.0.10
+since `afcd171`. The later last-tool 1.0.9787.29268 (LAST_tools `1d6f694`) also makes the pipeline service wait for the
+data disks after a reboot: on 2026 Oct 18 a power cut rebooted six computers, and on last01e camera 01 MATLAB started
+before the disk with the star catalogs was mounted, so 8 visits failed until the next restart (their 160 raw images
+were moved back to `new/`).
 
 ## lv1.0.9
 
