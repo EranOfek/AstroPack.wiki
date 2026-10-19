@@ -8,6 +8,20 @@ tag. A change reaches production only when a new tag is made and that file is up
 Since lv1.0.8 a tag may instead sit on the maintenance branch `lv1.0.x` (made from the previous tag), when `main`
 holds changes that are not ready for production.
 
+**What the numbers mean.** The last number (`lv1.0.1`, `lv1.0.2`, …) counts fixes: each corrects a specific problem,
+and products made before and after it are otherwise made the same way. The middle number (`lv1.0` → `lv1.1`) is a
+**step of a higher level**: it changes how the products themselves are made — the photometric calibration, the coadd
+algorithm, the product files — so products of different `lv1.x` series should not be mixed. **lv1.1.0 is such a
+step.** All products made before it were removed from the archive, and all data are reprocessed with lv1.1.0.
+
+### lv1.1 series (current)
+
+| Tag | Commit | Date | In production | Main changes |
+|---|---|---|---|---|
+| **[lv1.1.0](#lv110)** | `8e1799119` | 2026 Oct 19 | 2026 Oct 19, 10:39–10:41 UT, 19 computers (last08e later) | **New series.** Photometric calibration no longer drops most calibrators of sharp crops (#1414); visit coadds made differently (#1355, #1166); epoch catalogues as two MAT files per visit (#1417); pipelineII galaxy matching works again (#1422) |
+
+### lv1.0 series (2026 Oct 11–18)
+
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
 | [lv1.0.10](#lv1010) | `e6f9650b0` | 2026 Oct 18 | 2026 Oct 18, 15:53 UT, 19 computers (last04w off) | **bug fix:** epoch images have `LEVEL = proc`, and their image IDs the "proc" level (#1412) |
@@ -21,6 +35,59 @@ holds changes that are not ready for production.
 | [lv1.0.2](#lv102) | `26ba4efe0` | 2026 Oct 14 | 2026 Oct 14, 10:26 UT, all 20 computers | correct barycentric JD and velocity in the transients database (#1395) |
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
+
+
+## lv1.1.0
+
+> **A new series, one level above the ten lv1.0.x fixes.** lv1.1.0 changes how the main products are made: the
+> photometric calibration, the visit coadds and the files of the epoch catalogues. Products made with lv1.0.x and
+> with lv1.1.0 are therefore not directly comparable. All products made before lv1.1.0 were deleted from euclid
+> `/bigdata3` and from the LAST computers on 2026 Oct 18–19, and the archived data are reprocessed with lv1.1.0.
+
+Commit `8e1799119` on `main`, 2026 Oct 19. It contains everything on `main` since lv1.0.7, including the fixes of
+lv1.0.8–lv1.0.10 (made on the branch `lv1.0.x`). Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6265897552).
+
+**What changes in the products**
+* **Photometric calibration** (`PhotCalibTrans`, `fitPhotCalibTrans`): calibrator stars are no longer rejected for
+  the `CR_DeltaHT` flag (#1414). Since #1331 that flag lands on nearly every bright star of a sharply focused crop,
+  so such crops lost most of their calibrators and fell back to the reduced (zero-point only) calibration. In the
+  test, reduced-mode crops went from 40 to 1 on 8 visits, and the affected crops have several times more calibrators (e.g. 3 → 47) and
+  smaller residuals; the median zero point is unchanged (within 0.003 mag). (Dana)
+* **Visit coadds** (`pipeline.generic.procCoadd`, `imProc.stack.coaddHeader`): the epochs are brought to the same
+  sky level before the outlier rejection, and the new keyword `MAXBCKD` gives the largest background difference
+  of the coadded epochs (#1355); the coadd variance is scaled by the number of epochs per pixel (#1166). In the
+  test the coadds have 1–6% fewer sources and a limiting magnitude about 0.01 mag shallower; magnitudes agree
+  within about 0.001 mag, except where the sky changed between the epochs (one visit: 0.013 mag).
+* **Epoch catalogues** (`pipelineI`, `imProc.io.saveProductMat`): the 480 `proc_Cat` FITS files of a visit
+  (20 epochs × 24 crops) are replaced by two MAT files, `proc_Cat.mat` and `proc_Head.mat` (#1417). The readers
+  (`queryDB.loadProducts`/`loadTable`, the DB ingestion) read both forms. The visit gets faster to save and
+  smaller. Approved by Eran and Chen.
+* **Known asteroids** are matched after the photometric calibration (#1423).
+
+**Fixes**
+* pipelineII failed in the galaxy matching on every visit since lv1.0.5: `catsHTM.cone_search` selected more
+  columns than the PGC catalogue files have (#1422, a regression of #1403).
+* All fixes of lv1.0.6–lv1.0.10 are included (#1408, LAST_issues #242, #1392, #1391, #1412); see their sections
+  below.
+* Smaller: streak files store `ORIGSEC`/`LIGHTSEC`/`CROPID` (#1415); `sliceGaussianProfile` slice range clamped
+  (#1389); `maskSaturated` (#1426), `AstroImage.maskSet` (#1427), `astrometryRefine` with catalogue input (#1055);
+  pipelineII requests only the Gaia columns it uses (#1403).
+
+**Other changes (not used by the production pipeline)**
+* DB ingestion and benchmark tools (`pipeline.last.insertDB`), `Installer.installCatsHTM` (#1425), `nightReport`,
+  `ds9_crops` (#958), stellar-type helpers (`astro.stars`), `ultrasat.simulateGaiaField`.
+
+**How it was tested.** 8 visits from 7 cameras, full pipeline (pipelineI and pipelineII), against lv1.0.10 and
+against the intermediate commits `b762de0cf` and `b6dc3c4c1`: a well-focused October night, a sharp April night,
+two N2 fields, the dense field 524, a soft-seeing camera, a moonlit visit, the field-841 visit of #1410, and a live
+visit of 2026 Oct 18/19. pipelineI succeeded on all; pipelineII on 7 of 8 (the 8th is the known #1405, as before).
+pipelineI is 3–7% slower; peak memory unchanged (59–65 GB). The final commit gives products identical to the
+tested candidate.
+
+**Deployment.** 2026 Oct 19, with the pipelines stopped: all 20 computers moved to the tag; pipelines restarted
+at 10:39 UT (unit 1) and 10:41 UT (unit 2: simultaneous worker-pool starts can fail), last08e later;
+the first visits processed were those of the night of Oct 18/19. LAST_tools names lv1.1.0 since `c9bc812`
+(last-tool 1.0.9788.19555).
 
 
 ## lv1.0.10
