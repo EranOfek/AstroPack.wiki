@@ -6,6 +6,136 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Sasha Krassilchtchikov (2026 Oct 19)
+
+* __io.files.saveMat__ - Save the fields of a struct as variables of a MAT file and check with whos('-file') that
+  every variable was written; a variable too large for '-v7' is saved again as '-v7.3' (issue #1417)
+
+* __pipeline.last.load.loadEpochCatMat__ - Load the epoch catalogs (AstroCatalog) and headers (AstroHeader) of a
+  visit, Nepoch x Ncrop, from its proc_Cat/proc_Head MAT files (issue #1417)
+
+* __pipeline.last.disp.ds9_crops__ - Display all crops of an image in one ds9 frame, as a WCS mosaic ('mosaic') or
+  stitched by imProc.stack.stitchCrops ('stitch'), and mark the catalog sources by X/Y and by RA/Dec (issue #958)
+
+* pipeline.last.pipes.PipelineDemon - New arguments 'SaveEpochCatFormat' (default "mat"), 'SaveEpochCatMethod'
+  ("saveAsync"), 'SaveEpochCatType' ("object") and 'SaveAsyncTimeout' (600 s): the epoch catalogs and headers of
+  a visit are written as two MAT files (proc_Cat, proc_Head) instead of 480 proc_Cat FITS files; "fits" gives
+  the old output (issue #1417)
+
+* imProc.io.saveProductMat - New arguments 'MatVersion' (default '-v7.3') and 'Method' ('save' | 'saveAsync'),
+  and a third output, the Future of a background save (issue #1417)
+
+* io.files.saveAsync - The '-struct' form works; uses backgroundPool if available, else the running process
+  pool, else a plain save (issue #1417)
+
+* AstroFileName - "Head" added to the list of products (issue #1417)
+
+* pipeline.last.insertDB.insertArchiveCatalogs2DB - Reads the epoch catalogs from the proc_Cat MAT file when a
+  visit has one; new argument 'DryRun' (default false); when it searches for visits itself it now takes the
+  HHMMSSv1 directories (it took only v0 ones) (issue #1417)
+
+* pipeline.last.insertDB.insertArchiveImageHeaders2DB - The image_proc headers are read from the proc_Head MAT
+  file when a visit has one (new argument 'ProcHeadMat') (issue #1417)
+
+* pipeline.last.queryDB.loadProducts, loadTable, pipeline.last.load.loadVisitCatHdr, findVisits - Read (find)
+  the epoch catalogs and headers from the MAT files when a visit has them. loadTable works again (several
+  typos fixed), and coadd.zogyD loads the image of the row's crop (issue #1417)
+
+* imProc.stack.coadd_WRobust - New argument 'EqualizeBack' (default false; with SubBack=false only): all images
+  are brought to the same (median) sky level before the rejection, so a sky change during a visit no longer
+  leaves low pixels in the coadd. Forwarded by pipeline.generic.procCoadd; on in pipelineI (issue #1355)
+
+* imUtil.psf.buildPSF - PSF stars whose stamp sums to <= 0 are dropped before normalizing (they entered the
+  stack upside down); their number is returned in Result.NnonPosNorm (issue #1355)
+
+* imProc.stack.coaddHeader - New keyword MAXBCKD: the max - min of the MEDBCK of the coadded images (issue #1355)
+
+* pipeline.generic.procCoadd - 'CorrectVarByNcoadd' is now on by default and multiplies the coadd variance by
+  median(CoaddN)./CoaddN (was (mean(CoaddN)./CoaddN).^2, off); 'wrobust' only (issue #1166)
+
+* pipeline.last.pipes.pipelineI - The known-asteroid matching runs after the photometric calibration, so the
+  Asteroids.Known magnitudes are calibrated; DistMP becomes the last column of the coadd catalog (issue #1423)
+
+* imProc.io.saveProductStreak - Each AllStreaks entry also has ORIGSEC, LIGHTSEC and CROPID of its crop, so the
+  full-frame row is Y + ORIGSEC(3) - 1 (issue #1415)
+
+* imProc.stack.stitchCrops - The astrometric fit of a stitched image is judged crop by crop; L-shaped sets of
+  crops were falsely rejected (issue #1432)
+
+* imProc.astrometry.astrometryRefine - For AstroCatalog input, RA/Dec given as header keyword names are ignored
+  and the catalog bounding circle is used (issue #1055)
+
+* celestial.coo.boundingCircle - Returns the longitude in [0, 2*pi); the default mex path returned (-pi, pi]
+  (issue #1428)
+
+* imUtil.streaks.mex.sliceGaussianProfile_mex, imUtil.streaks.streak_photometry - The slice range of the streak
+  ends is clamped to the streak; ends outside it read past the arrays (mex) or failed (issue #1389)
+
+* AstroSpec - The FluxUnits setter converts FluxErr, Back and Cont from their own values; it copied the
+  converted Flux into them (issue #1186)
+
+
+## Sasha Krassilchtchikov (2026 Oct 18)
+
+* __pipeline.last.insertDB.discussion2sql__ - Build the ClickHouse CREATE TABLE script from a table-design
+  discussion (e.g. #1409 image_visit, #1413 image_proc)
+
+* __pipeline.last.insertDB.insertArchiveImageHeaders2DB__ - Insert the headers of the archived coadd and epoch
+  images into the image_visit and image_proc tables, visit by visit, and stamp the visit .status file
+
+* pipeline.last.pipes.pipelineII - New argument 'OrbEl' (default [] = load as before); PipelineDemon passes the
+  orbital elements it loaded at start, saving ~0.4 GB and 1-3 s per visit (issue #1392)
+
+* FITS.read1, FITS.writeTable1 - The file is closed when an error occurs (issue #1392)
+
+* io.fits.writeThreadMexFITS, io.fits.DataKeeper - The threaded FITS writer keeps the image until the write has
+  finished (it was freed after 30 s) and reports failed writes with the file name (issue #1391)
+
+* pipeline.last.pipes.pipelineI - LEVEL = proc is set in the epoch images before ID_PROC is made; LEVEL and the
+  level field of ID_PROC, ID_PROCF, ID_PROCL said raw (issue #1412)
+
+* imProc.streaks.addSkyCoo - Streaks.IsEdge is set from the first/last accepted slice of Streaks.Curve
+  instead of the line-segment ends; 'EdgeDist' default 10 -> 20 (issue #1416)
+
+* catsHTM.cone_search - Selects columns only when 'Columns' is given; the PGC galaxy matching of pipelineII
+  failed on every visit (issue #1422)
+
+
+## Sasha Krassilchtchikov (2026 Oct 17)
+
+* celestial.Kepler.xyz2elements, celestial.OrbitalEl.nu2posOrbitalFrame - Correct for hyperbolic and
+  parabolic orbits (gave complex values); elliptic orbits unchanged (issue #1410)
+
+* pipeline.last.pipes.PipelineDemon - New argument 'MaxOrbEccen' (default 1): orbits with this or a larger
+  eccentricity are dropped from the known-asteroid matching (issue #1410)
+
+* pipeline.last.pipes.pipelineI - The known-asteroid matching runs per sub image; a failure leaves that sub
+  image unmatched and is logged instead of failing the visit (issue #1410)
+
+* imProc.sources.forcedPhot, forcedPhotNew, pipeline.last.phot.forcedPhot - 'UseSourceNoise' default 'off' ->
+  'last', so FLUXERR_PSF includes the source Poisson noise; new 'Gain'/'KeyGain' arguments (issue #1408)
+
+* imProc.quality.noiseExcess - The noise ratio is the worst of a grid of boxes, new argument 'Nbox' (default
+  [4 6]); [1 1] gives the old centre box. Used by pipeline.generic.prePrep (LAST_issues #242)
+
+
+## Sasha Krassilchtchikov (2026 Oct 15)
+
+* pipeline.last.pipes.PipelineDemon - New argument 'PipelineIIMaxAgeDays' (default Inf): visits older than
+  this get pipelineI only. startBatchLASTPipeline sets it to 2 days for v1 production
+
+
+## Sasha Krassilchtchikov (2026 Oct 14)
+
+* celestial.time.barycentricJD - Correct results for vector input (every correction was divided by ~sqrt(N));
+  JD, RA, Dec are scalars or vectors of the same length (issue #1395)
+
+* imProc.stack.stitchCrops - New arguments 'RecoverKeysFromProjName' and 'KeyProjName': NODENUMB, MOUNTNUM,
+  CAMNUM missing in old coadds are taken from PROJNAME (issue #1375)
+
+* pipeline.last.reference.buildRefImages - Finds coadds named with a time other than in the DB (issue #1375)
+
+
 ## Sasha Krassilchtchikov (2026 Oct 13)
 
 * imUtil.image.histAnomaly - New argument 'MaxSky' (default 3000 ADU): above this sky level the check is not
