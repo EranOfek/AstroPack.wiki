@@ -220,6 +220,8 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | Photometric transmission | EV     | `PT_P_N`    | string                       | Functional form of the position-dependent zero-point correction (e.g. `cheby1_1`).                                                    |
 | Photometric transmission | EV     | `PT_P_V%d` |                              | Coefficient '%d' of that correction.  |
 | Photometric transmission | EV     | `PT_P_F%d` |                              | 1 if coefficient '%d' was fitted, 0 if held fixed.    |
+| Photometric transmission | EV     | `PT_NORMU`  | string                       | Units of the fitted normalization `PT_1_V1` (`m2`: Norm is the effective collecting area in m²)|
+| Photometric transmission | EV     | `PT_FNORM`  |                              | Throughput: fitted Norm divided by the geometric collecting area of one LAST telescope (π·0.1397² = 0.0613 m²).|
 | Photometric transmission | EV     | `PT_CTA`    | mag $\alpha^{-1}$            | Transmission colour term: first coefficient of $\Delta$Mag($\alpha$), i.e. $d$Mag$/d\alpha$ at `PT_REFSL`. Varies with airmass (0.02–0.07).       |
 | Photometric transmission | EV     | `PT_CTA2`   | mag $\alpha^{-2}$            | Second (curvature) coefficient of $\Delta$Mag($\alpha$). Set by the bandpass, so nearly constant ($\approx$ 0.0255).                   |
 | Photometric transmission | EV     | `PT_CTA3`   | mag $\alpha^{-3}$            | Third coefficient of $\Delta$Mag($\alpha$); extends the curve to the full $\alpha$ range. Blank when the curve is stored as a table (`PT_CA*`). |
