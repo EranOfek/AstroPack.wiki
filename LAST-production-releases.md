@@ -5,8 +5,8 @@ a short description and the changes since the previous tag (the "delta").
 The LAST computers do not follow `main`: they are fixed at one tag. The tag is set in the LAST_tools file
 `files/github-repos.gledmagicwater` (`branch:main,tag:<tag>`), so `last-fetch-from-github` keeps them at the
 tag. A change reaches production only when a new tag is made and that file is updated. See issue #1266.
-Since lv1.0.8 a tag may instead sit on the maintenance branch `lv1.0.x` (made from the previous tag), when `main`
-holds changes that are not ready for production.
+Since lv1.0.8 a tag may instead sit on a maintenance branch (`lv1.0.x`, `lv1.1.x`, made from the previous tag),
+when `main` holds changes that are not ready for production.
 
 **What the numbers mean.** The last number (`lv1.0.1`, `lv1.0.2`, …) counts fixes: each corrects a specific problem,
 and products made before and after it are otherwise made the same way. The middle number (`lv1.0` → `lv1.1`) is a
@@ -18,7 +18,8 @@ step.** All products made before it were removed from the archive, and all data 
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.1.0](#lv110)** | `8e1799119` | 2026 Oct 19 | 2026 Oct 19, 10:39–10:41 UT, 19 computers (last08e later) | **New series.** Photometric calibration no longer drops most calibrators of sharp crops (#1414); visit coadds made differently (#1355, #1166); epoch catalogues as two MAT files per visit (#1417); pipelineII galaxy matching works again (#1422) |
+| **[lv1.1.1](#lv111)** | `c8a4c4443` | 2026 Oct 20 | 2026 Oct 20, 12:01–12:08 UT, all 20 computers | raw images with more than 2.3 times the expected pixel noise are rejected (was 4); astrometry uses at most the 3,000 brightest sources (#1400) |
+| [lv1.1.0](#lv110) | `8e1799119` | 2026 Oct 19 | 2026 Oct 19, 10:39–10:41 UT, 19 computers (last08e later) | **New series.** Photometric calibration no longer drops most calibrators of sharp crops (#1414); visit coadds made differently (#1355, #1166); epoch catalogues as two MAT files per visit (#1417); pipelineII galaxy matching works again (#1422) |
 
 ### lv1.0 series (2026 Oct 11–18)
 
@@ -36,6 +37,34 @@ step.** All products made before it were removed from the archive, and all data 
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.1.1
+
+Commit `c8a4c4443` on the new branch `lv1.1.x`, 2026 Oct 20: lv1.1.0 plus 2 commits (the same changes are on `main`
+as `ee068f667` and `19ba03bf2`). Nothing else from `main` is included. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6291023288).
+
+**Changes which raw images pipelineI accepts.** Raw images with 2.3–4 times the expected pixel noise, which passed
+before, are now rejected. Products of accepted images are unchanged.
+
+**Changes that affect production processing**
+* `imProc.quality.noiseExcess` (used by `pipeline.generic.prePrep`): default `MaxRatio` 4 → 2.3. Camera
+  LAST.01.04.04 adds pixel noise that comes and goes; on 2026 Aug 10 its 1-s frames of 2023KY18 had 2.0–2.7 times
+  the expected noise, passed the check, and gave 50,000–150,000 false sources per sub-image. Such a visit needed
+  more than 125 GB of memory (issue #1400). (`19ba03bf2`)
+* `imProc.astrometry.astrometryCore`: new argument `MaxAstSources` (default 3000): at most this many of the
+  brightest sources go into the pattern matching. It acts only when the first astrometry attempt fails and the
+  second attempt uses all sources without filtering; before, the pattern matching then built tables of all pairs of
+  sources and needed 150–240 GB on such frames (issue #1400). (`ee068f667`)
+
+**How it was tested.** All 400 frames of the noisy 01.04.04 night: 394 are now rejected. The 91,734 frames processed
+on all cameras on 2026 Oct 17–19 have at most 1.6, so none of them would be rejected. On last10w, the noisy visit
+is now skipped in 1 minute at 8 GB (only 2 frames passed, too few for a visit); two normal visits (01.04.01 on the
+same dense field, 01.10.03 field 706) give the same 96 products as lv1.1.0, byte for byte, except the version
+keyword `PIPEVER`.
+
+**Deployment.** last01e was moved first (12:01 UT on 2026 Oct 20), the other 19 computers at 12:06 UT. All 40
+pipelines were idle (daytime) and restarted at 12:02–12:08 UT, with no errors. LAST_tools names lv1.1.1 since
+`aaa9203` (last-tool 1.0.9789.21787).
 
 ## lv1.1.0
 
