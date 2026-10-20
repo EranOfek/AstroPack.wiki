@@ -18,7 +18,8 @@ step.** All products made before it were removed from the archive, and all data 
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.1.1](#lv111)** | `c8a4c4443` | 2026 Oct 20 | 2026 Oct 20, 12:01–12:08 UT, all 20 computers | raw images with more than 2.3 times the expected pixel noise are rejected (was 4); astrometry uses at most the 3,000 brightest sources (#1400) |
+| **[lv1.1.2](#lv112)** | `0e31a57ef` | 2026 Oct 20 | 2026 Oct 20, 18:01–18:55 UT, all 20 computers | coadd photometric calibration: calibrator errors from Gaia alone, `PT_NORM` in m², new `PT_FNORM` (#1393, #1431); pipelineII PSFs without upside-down stars (#1355); a very bright star no longer rejects a whole visit (#1437); no more complex-number crash in pipelineII (#1360) |
+| [lv1.1.1](#lv111) | `c8a4c4443` | 2026 Oct 20 | 2026 Oct 20, 12:01–12:08 UT, all 20 computers | raw images with more than 2.3 times the expected pixel noise are rejected (was 4); astrometry uses at most the 3,000 brightest sources (#1400) |
 | [lv1.1.0](#lv110) | `8e1799119` | 2026 Oct 19 | 2026 Oct 19, 10:39–10:41 UT, 19 computers (last08e later) | **New series.** Photometric calibration no longer drops most calibrators of sharp crops (#1414); visit coadds made differently (#1355, #1166); epoch catalogues as two MAT files per visit (#1417); pipelineII galaxy matching works again (#1422) |
 
 ### lv1.0 series (2026 Oct 11–18)
@@ -37,6 +38,50 @@ step.** All products made before it were removed from the archive, and all data 
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.1.2
+
+Commit `0e31a57ef` on `main`, 2026 Oct 20: everything on `main` up to this commit, so it also contains the two
+lv1.1.1 changes (which were made on the branch `lv1.1.x`). Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6298789232).
+
+**Changes that affect the products**
+* Photometric calibration of the coadds (`PhotCalibTrans`, by Dana Kovaleva; #1393, #1431): the spectral error
+  of each calibration star now comes from Gaia alone, which changes the weights of the stars in the fit. `PT_NORM`
+  is now an effective collecting area in m² (new keyword `PT_NORMU = 'm2'`), and the new keyword `PT_FNORM` gives
+  the throughput, `PT_NORM` divided by the collecting area of a LAST telescope. In the test, the zero points moved
+  by at most 0.008 mag and the coadd magnitudes by 0.001 mag (median). (`648c69046`, `55f40842b`, `0057a3c94`)
+* pipelineII: the PSFs that are rebuilt before the image subtraction leave out PSF stars whose cutout sums to zero
+  or less; such stars entered the PSF upside down (#1355). In the test this changed 14 of the 56 difference images
+  and the number of transient candidates by 0.03%. (`7a99651bc`)
+* pipelineI: the check of the background differences between the sub-images of an epoch uses the median of the
+  background map instead of the image mean, so a very bright star in one sub-image (Rigel on 01.08.04, field 736)
+  no longer rejects all the epochs of the visit (#1437). (`8ec7627e1`)
+
+**Changes that affect production processing only**
+* pipelineII: the difference image and its PSF are computed with `ifft2(..., 'symmetric')`, so they can no longer
+  come out complex and stop pipelineII (#1360, by Ruslan Konno). In the test the difference images were identical
+  bit for bit. (`effd57d02`)
+* PipelineDemon: when pipelineII is skipped because the visit has no coadd images, the log says so, instead of
+  "visit is NaN days old" (#1438). (`750b4ed3d`)
+* `imProc.astrometry.astrometryCore`: no header update when the input is a catalogue (#1440). (`b9fd53094`)
+
+The other commits on `main` since lv1.1.0 do not touch the production processing: ULTRASAT and DESY laboratory
+tools, database ingestion tools, the night report, reference-image coaddition, help texts.
+
+**How it was tested.** On last10w (its two pipelines stopped for the test), 3 archive visits were run through
+pipelineI and pipelineII with lv1.1.1 and with lv1.1.2:
+
+| Visit | Coadd sources | Coadd magnitudes, lv1.1.1 − lv1.1.2 (median / largest per sub-image) | Transient candidates |
+|---|---|---|---|
+| 01.10.03, 2026 Oct 14, field 1063 | 48,501, unchanged | +0.0008 / 0.006 mag | 78,694 → 78,667 |
+| 01.10.04, 2026 Oct 14, field 1065 | 44,975, unchanged | +0.0006 / 0.013 mag | 17,685 → 17,683 |
+| 01.10.04, 2026 Oct 7, field 732 | 30,573, unchanged | +0.0013 / 0.003 mag | 26,164 → 26,158 |
+
+The coadd images and their PSFs are identical. Two runs of lv1.1.1 on the same visit gave identical products, and
+a run of lv1.1.2 without the `buildPSF` change gave difference images identical to lv1.1.1, so all the changes in
+pipelineII come from #1355. Run time (474–544 s) and memory (59–67 GB) are unchanged.
+
+**Deployment.** last10w, the test computer, was moved first (17:59 UT on 2026 Oct 20); its first visit with lv1.1.2 finished without errors at 18:08 UT. The other 19 computers followed at 18:14–18:55 UT. Each pipeline was stopped at the end of its current visit, so no visit was cut off: a visit that had just been picked up stayed in `new/` and was taken again after the restart. A first attempt on 15 computers gave up after 20 minutes and left them on lv1.1.1, because a busy pipeline starts its next visit within a second and the stop script missed that moment; the corrected script moved them at 18:42–18:55 UT. One visit of 01.02.04 (last02w) failed at 18:55 UT because its parallel pool did not start after the restart; the pipeline continued normally with the next visit. LAST_tools names lv1.1.2 since `18558bc` (last-tool 1.0.9789.32305).
 
 ## lv1.1.1
 
