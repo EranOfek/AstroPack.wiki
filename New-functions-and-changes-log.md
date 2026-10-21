@@ -21,6 +21,45 @@ __Important__: When editing this page please follow the format used without chan
   visit) and new argument 'StampStatus' (default true; false inserts without stamping .status); a text column
   empty in every row of a visit is left to the DB default instead of stopping the insert
 
+* __ultrasat.lowCountNonLin__ - Placeholder for the low-count detector non-linearity (charge trapping), to be passed
+  to ultrasat.usim as 'LowCountNonLin'; returns the charge unchanged until the model is chosen
+
+* ultrasat.usim - Background as rates 'Zodi' (or 'model'), 'Cherenkov', 'Stray', 'DarkCurrent'; read-out noise
+  ('ReadNoise') and cross-talk ('CrossTalk') are noise terms, no longer background components; new arguments
+  'JitterPar', 'LowCountNonLin', 'LowCountNonLinPar', 'DateObs', 'Seed' and 'Verbosity' (default 0: silent);
+  per-source PSF rotation (issue #1424); faster spectra, synthetic photometry and PSF weighting; the source PSFs
+  as one multi-dimensional AstroPSF in the image orientation; 'NoiseReadout', 'PostModelingFindSources' and the
+  'FFTshift' injection removed
+
+* imUtil.psf.specWeight - New argument 'Method': 'interpn' (default) or 'slices' (the same interpolation in radius
+  as a weighted sum of two radius slices: same result, much faster, less memory); errors instead of returning
+  without a result
+
+* ultrasat.jitter - The blur widths, given for a 300 s exposure, scale as sqrt(Exposure/300) (were linear in the
+  exposure); different numbers of sources and PSFs raise an error
+
+* ultrasat.measureLabPSF - Detects the source with Gaussian templates of 0.1-1.5 pix (new argument 'PsfFunPar'),
+  suited to the undersampled ULTRASAT PSF, and measures the brightest one; the S/N is computed in an aperture of
+  radius R50, S/sqrt(S + pi R50^2 B); new output fields .X, .Y, .FWHM, .X2, .Y2, .XY
+
+## Sasha Krassilchtchikov (2026 Oct 20)
+
+* imProc.quality.noiseExcess - Default 'MaxRatio' 4 -> 2.3: raw images with more than 2.3 times the expected pixel
+  noise are rejected (issue #1400)
+
+* imUtil.psf.fwhm_fromMoments - New argument 'Method': 'moment2' (default, as before) or 'moments'
+  (imUtil.sources.moments), with 'MaxRadiusM2', 'StampHalfSize' and 'Annulus' (issue #1083)
+
+* pipeline.last.pipes.pipelineI - The check of the background differences between the sub images of an epoch
+  (MaxFracGrad) uses the median of the background map instead of the image mean, so one very bright star no
+  longer rejects the epoch (issue #1437)
+
+* imProc.sources.multiIterExtractor - 'ReCalcBackIter' lists the iterations k after which the sky of the working
+  copy is re-estimated (issue #1095)
+
+* imProc.astrometry.astrometryCore - For an AstroCatalog input: the header is not updated (issue #1440), and the
+  reference catalog is queried within at least the bounding radius of the input catalog (issue #1300)
+
 ## Sasha Krassilchtchikov (2026 Oct 19)
 
 * __io.files.saveMat__ - Save the fields of a struct as variables of a MAT file and check with whos('-file') that
@@ -89,6 +128,11 @@ __Important__: When editing this page please follow the format used without chan
 * AstroSpec - The FluxUnits setter converts FluxErr, Back and Cont from their own values; it copied the
   converted Flux into them (issue #1186)
 
+* imUtil.psf.buildPSF, imUtil.sources.moments - A PSF can be built from a cube of cutouts given without X/Y or S/N;
+  the S/N of each stamp is then estimated from the flux within 'RadiusPSF' and the annulus noise (issue #1435)
+
+* imProc.astrometry.astrometryCore - New argument 'MaxAstSources' (default 3000): at most this many of the
+  brightest sources go into the pattern matching (issue #1400)
 
 ## Sasha Krassilchtchikov (2026 Oct 18)
 
