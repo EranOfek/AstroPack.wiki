@@ -27,13 +27,13 @@ were deleted from the archive, so the archived data, reprocessed with `lv1.1.0` 
 
 | Version | Date | Table | Column | Change |
 |---|---|---|---|---|
-| `lv1.0.4` | 2026 Oct 15 | `image_visit` | `coaddop` | **coding:** the value is `wrobust`; before it was the typo `wrbosut` (same method). |
-| `lv1.0.6` | 2026 Oct 17 | `src_proc` | `magerr_psf`, `sn` (forced-photometry rows, `forced = 1`) | **meaning:** the error and S/N now include the photon noise of the source itself; before only the background noise, so the errors of bright stars were too small (1.5× at S/N 30–50, 13× at S/N 200–400) (#1408). Detected rows are unchanged. |
-| `lv1.0.10` | 2026 Oct 18 | `image_proc`, `src_proc` | `id_proc` | **coding:** the level part of the image ID is "proc" (3) instead of "raw" (2), so the IDs are larger by 16 (#1412). The header keyword `LEVEL` (not a column) is now `proc`. |
-| | | `image_visit` | `id_procf`, `id_procl` | **coding:** the same: the IDs of the first and last epoch carry the "proc" level (#1412). `id_coadd` is unchanged. |
-| `lv1.1.0` | 2026 Oct 19 | `image_visit` | `maxbckd` | **new:** the largest difference of the background levels (`MEDBCK`) of the coadded epochs (#1355). |
 | `lv1.1.2` | 2026 Oct 20 | `image_visit`, `image_proc` | `pt_normu`, `pt_fnorm` | **new:** `pt_normu = 'm2'` gives the units of the normalisation `pt_1_v1`; `pt_fnorm` is the coadd's `pt_1_v1` divided by the collecting area of a LAST telescope (π·0.1397² m²), about 0.31 (#1431). In `image_proc` both are copied from the coadd of the same visit and sub-image, so `pt_fnorm` is not the epoch's own `pt_1_v1` divided by the area. |
 | | | `image_visit`, `image_proc` | `pt_1_v1` | **meaning:** an effective collecting area in m² (about 0.019, in the coadd and in the epoch headers); before, relative to the area of a LAST telescope (about 0.35), so old values compare with the new `pt_fnorm`, not with the new `pt_1_v1` (#1431). |
+| `lv1.1.0` | 2026 Oct 19 | `image_visit` | `maxbckd` | **new:** the largest difference of the background levels (`MEDBCK`) of the coadded epochs (#1355). |
+| `lv1.0.10` | 2026 Oct 18 | `image_proc`, `src_proc` | `id_proc` | **coding:** the level part of the image ID is "proc" (3) instead of "raw" (2), so the IDs are larger by 16 (#1412). The header keyword `LEVEL` (not a column) is now `proc`. |
+| | | `image_visit` | `id_procf`, `id_procl` | **coding:** the same: the IDs of the first and last epoch carry the "proc" level (#1412). `id_coadd` is unchanged. |
+| `lv1.0.6` | 2026 Oct 17 | `src_proc` | `magerr_psf`, `sn` (forced-photometry rows, `forced = 1`) | **meaning:** the error and S/N now include the photon noise of the source itself; before only the background noise, so the errors of bright stars were too small (1.5× at S/N 30–50, 13× at S/N 200–400) (#1408). Detected rows are unchanged. |
+| `lv1.0.4` | 2026 Oct 15 | `image_visit` | `coaddop` | **coding:** the value is `wrobust`; before it was the typo `wrbosut` (same method). |
 
 **The source tables have no new columns:** the coadd catalogues have the same 54 columns and the epoch catalogues
 the same 51 columns in the samples of #1411 (coadd catalogues `lv1.0.4`, epoch catalogues `lv1.0.5`), in `lv1.1.0` and in `lv1.1.2`.
@@ -50,7 +50,7 @@ reprocessed with `lv1.1.2` (for example 2026 April) do not have them.
 
 | Since | Table | Column | Change |
 |---|---|---|---|
-| LAST_OCS `67c3f4d`, raw images from the night of 2026 Aug 20 | `image_visit`, `image_proc` | `quicfwhm` | **new:** the camera software's quick estimate of the FWHM in the centre of the raw image, in pixels; in `image_visit` the value of one of the epochs. |
 | LAST_OCS `0c5189f`, raw images from the night of 2026 Oct 19 | `image_visit`, `image_proc` | `schedulr` | **new:** the scheduler that chose the target, e.g. `last.survey` (LAST_OCS #132). |
+| LAST_OCS `67c3f4d`, raw images from the night of 2026 Aug 20 | `image_visit`, `image_proc` | `quicfwhm` | **new:** the camera software's quick estimate of the FWHM in the centre of the raw image, in pixels; in `image_visit` the value of one of the epochs. |
 
 Rows made before a column existed hold the column default (`''` for text, NaN for numbers).
