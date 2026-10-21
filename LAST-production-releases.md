@@ -14,6 +14,10 @@ and products made before and after it are otherwise made the same way. The middl
 algorithm, the product files — so products of different `lv1.x` series should not be mixed. **lv1.1.0 is such a
 step.** All products made before it were removed from the archive, and all data are reprocessed with lv1.1.0.
 
+**Database columns.** The versions that added columns to the LAST database tables (`image_visit`, `image_proc`,
+`src_visit`, `src_proc`) or changed the meaning of existing columns are listed in
+[LAST DB columns by pipeline version](https://github.com/EranOfek/AstroPack/wiki/LAST-DB-columns-by-pipeline-version).
+
 ### lv1.1 series (current)
 
 | Tag | Commit | Date | In production | Main changes |
