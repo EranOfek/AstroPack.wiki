@@ -3,6 +3,8 @@ meaning of existing columns**. The base is the first release, `lv1.0.0`; a versi
 such a change. For what each version changes in the processing, see
 [LAST production releases](https://github.com/EranOfek/AstroPack/wiki/LAST-production-releases).
 
+How the tables are created and filled: [LAST DB tables: creation and ingestion](https://github.com/EranOfek/AstroPack/wiki/LAST-DB-image-and-source-tables-ingestion).
+
 **Tables covered**
 * `image_visit`: one row per coadd sub-image, from the coadd image header (discussion #1409).
 * `image_proc`: one row per epoch sub-image, from the epoch image header (discussion #1413).

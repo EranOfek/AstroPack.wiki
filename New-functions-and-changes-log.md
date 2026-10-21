@@ -6,6 +6,21 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Sasha Krassilchtchikov (2026 Oct 21)
+
+* __pipeline.last.insertDB.insertArchiveSourceCatalogs2DB__ - Insert the source catalogs of archived visits into
+  the src_visit (coadd) and src_proc (epoch) tables, with the columns of discussion #1411 and the computed columns
+  (IDs, row number, jd, bjd and baryvel per source, ingestion time, poisson_bias_mag); per-stage times in the
+  output, 'StampStatus', 'DryRun' (discussion #1411)
+
+* pipeline.last.insertDB.discussion2sql - New argument 'TableTag': builds one table of a discussion that proposes
+  two tables in one column list (#1411 src_visit/src_proc), with catalog columns, the "Columns added at ingestion"
+  table and PARTITION BY (discussion #1411)
+
+* pipeline.last.insertDB.insertArchiveImageHeaders2DB - New field 'Time' of the output (seconds of each stage per
+  visit) and new argument 'StampStatus' (default true; false inserts without stamping .status); a text column
+  empty in every row of a visit is left to the DB default instead of stopping the insert
+
 ## Sasha Krassilchtchikov (2026 Oct 19)
 
 * __io.files.saveMat__ - Save the fields of a struct as variables of a MAT file and check with whos('-file') that
