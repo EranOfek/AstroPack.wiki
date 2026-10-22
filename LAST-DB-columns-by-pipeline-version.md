@@ -29,6 +29,7 @@ were deleted from the archive, so the archived data, reprocessed with `lv1.1.0` 
 
 | Version | Date | Table | Column | Change |
 |---|---|---|---|---|
+| `lv1.1.3` | 2026 Oct 22 | `src_proc` | rows with `forced = 1` | **rows, no column change:** the code is that of `lv1.1.2`, but the forced-photometry catalogue `ForcedPhotList` has 85 more positions (fast radio bursts), so visits that contain one of them have forced-photometry rows there. About 220 visits started on 2026 Oct 22, 06:05–06:38 UT, have `pipever = ':lv1.1.2'` although they may have used the new catalogue. |
 | `lv1.1.2` | 2026 Oct 20 | `image_visit`, `image_proc` | `pt_normu`, `pt_fnorm` | **new:** `pt_normu = 'm2'` gives the units of the normalisation `pt_1_v1`; `pt_fnorm` is the coadd's `pt_1_v1` divided by the collecting area of a LAST telescope (π·0.1397² m²), about 0.31 (#1431). In `image_proc` both are copied from the coadd of the same visit and sub-image, so `pt_fnorm` is not the epoch's own `pt_1_v1` divided by the area. |
 | | | `image_visit`, `image_proc` | `pt_1_v1` | **meaning:** an effective collecting area in m² (about 0.019, in the coadd and in the epoch headers); before, relative to the area of a LAST telescope (about 0.35), so old values compare with the new `pt_fnorm`, not with the new `pt_1_v1` (#1431). |
 | `lv1.1.0` | 2026 Oct 19 | `image_visit` | `maxbckd` | **new:** the largest difference of the background levels (`MEDBCK`) of the coadded epochs (#1355). |

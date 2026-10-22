@@ -13,6 +13,8 @@ and products made before and after it are otherwise made the same way. The middl
 **step of a higher level**: it changes how the products themselves are made — the photometric calibration, the coadd
 algorithm, the product files — so products of different `lv1.x` series should not be mixed. **lv1.1.0 is such a
 step.** All products made before it were removed from the archive, and all data are reprocessed with lv1.1.0.
+The last number can also mark a change of a catalogue that the pipeline reads, with the same code (**lv1.1.3**:
+the forced-photometry list).
 
 **Database columns.** The versions that added columns to the LAST database tables (`image_visit`, `image_proc`,
 `src_visit`, `src_proc`) or changed the meaning of existing columns are listed in
@@ -22,7 +24,8 @@ step.** All products made before it were removed from the archive, and all data 
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.1.2](#lv112)** | `0e31a57ef` | 2026 Oct 20 | 2026 Oct 20, 18:01–18:55 UT, all 20 computers | coadd photometric calibration: calibrator errors from Gaia alone, `PT_NORM` in m², new `PT_FNORM` (#1393, #1431); pipelineII PSFs without upside-down stars (#1355); a very bright star no longer rejects a whole visit (#1437); no more complex-number crash in pipelineII (#1360) |
+| **[lv1.1.3](#lv113)** | `0e31a57ef` | 2026 Oct 22 | 2026 Oct 22, 06:12 UT (catalogue) and 06:37 UT (tag), all 20 computers | **no code change:** the forced-photometry catalogue `ForcedPhotList` updated, 85 fast radio bursts added |
+| [lv1.1.2](#lv112) | `0e31a57ef` | 2026 Oct 20 | 2026 Oct 20, 18:01–18:55 UT, all 20 computers | coadd photometric calibration: calibrator errors from Gaia alone, `PT_NORM` in m², new `PT_FNORM` (#1393, #1431); pipelineII PSFs without upside-down stars (#1355); a very bright star no longer rejects a whole visit (#1437); no more complex-number crash in pipelineII (#1360) |
 | [lv1.1.1](#lv111) | `c8a4c4443` | 2026 Oct 20 | 2026 Oct 20, 12:01–12:08 UT, all 20 computers | raw images with more than 2.3 times the expected pixel noise are rejected (was 4); astrometry uses at most the 3,000 brightest sources (#1400) |
 | [lv1.1.0](#lv110) | `8e1799119` | 2026 Oct 19 | 2026 Oct 19, 10:39–10:41 UT, 19 computers (last08e later) | **New series.** Photometric calibration no longer drops most calibrators of sharp crops (#1414); visit coadds made differently (#1355, #1166); epoch catalogues as two MAT files per visit (#1417); pipelineII galaxy matching works again (#1422) |
 
@@ -42,6 +45,35 @@ step.** All products made before it were removed from the archive, and all data 
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.1.3
+
+The same commit as lv1.1.2 (`0e31a57ef` on `main`), 2026 Oct 22. **The code is unchanged**; the tag marks a new
+version of the forced-photometry catalogue that pipelineI reads. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6334537019).
+
+**What changed.** pipelineI measures, on every epoch, the flux at the positions of the catsHTM catalogue
+`ForcedPhotList` (white dwarfs from Gaia, AGN and cataclysmic variables from SIMBAD) that fall in the image
+(`pipelineI`, argument `ForcedPhotCat`). The copy of this catalogue on the LAST computers
+(`/lastXXX/data/catsHTM/ForcedPhotList/`, from 2026 June) was replaced by the version on euclid
+(`/bigdata/projects/catsHTM/ForcedPhotList/`, 2026 Sep 9):
+* **85 sources were added**, with the source code `origin = 7` and `JD_Added` 2026 Sep 8. They are positions of
+  fast radio bursts (FRBs): of 9 checked in SIMBAD, 5 are within 0.5″ of a known FRB or its host galaxy
+  (FRB 121102, 20181119D, 190714, 20220610A, 20221029A); the other 4 have no SIMBAD object within 5″. Their
+  `Epoch` is the date of the burst (2012–2024); they have no magnitude and no proper motion. FRB 20240209A,
+  which LAST observes often, is not among them.
+* The other 4,169,528 sources are unchanged. 49 of the 329 catalogue files and the index file
+  `ForcedPhotList_htm.hdf5` changed; the other 280 files are identical.
+
+**Effect on the products.** Visits whose field contains one of the 85 positions get forced-photometry rows
+(`FORCED = 1`) at these positions in the epoch catalogues. Nothing else changes.
+
+**Deployment.** The new files were copied to all 20 computers (and to last11e, which had no copy, and last11w) at
+06:12 UT on 2026 Oct 22. Each computer's files were checked against euclid's checksum file
+`list.euler.checksum._ForcedPhotList_`, which is now also kept in the folder. The tag was fetched on the 20
+computers at 06:37 UT. The pipelines were not restarted: `PIPEVER` is read from git at the start of each visit.
+About 220 visits started between 06:05 and 06:38 UT therefore have `PIPEVER = ':lv1.1.2'` although they may have
+used the new catalogue; this matters only for visits that contain one of the 85 positions. LAST_tools names
+lv1.1.3 since `31ad933` (last-tool 1.0.9791.12008).
 
 ## lv1.1.2
 
