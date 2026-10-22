@@ -57,7 +57,7 @@ the forced-photometry list).
 
 Commit `89cd37099` on `main`, 2026 Oct 22 (lv1.1.3 + 39 commits). **A new series:** all products made with earlier
 releases were removed from the LAST computers, from archimedes and from euclid (`/bigdata3`, 18,404 visit folders,
-21.9 TB), and all data are reprocessed with lv1.2.0. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266).
+21.9 TB), and all data are reprocessed with lv1.2.0. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6351493711).
 
 **What changed in the pipeline.**
 * **PSF photometry** (#1442, `ea187ee0d`): the PSF fit in pipelineI takes the background of each source from the
@@ -430,7 +430,7 @@ names lv1.0.4 since `39d1af6` (last-tool 1.0.9784.35482).
 
 ## lv1.0.3
 
-Commit `71cbf5380` on `main`, 2026 Oct 14, 4 commits after lv1.0.2 (plus 2 merges). Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266).
+Commit `71cbf5380` on `main`, 2026 Oct 14, 4 commits after lv1.0.2 (plus 2 merges). Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6351493711).
 
 **Changes that affect production processing**
 * `pipeline.last.pipes.pipelineII` reads the Gaia stars for matching transient candidates for each sub-image
