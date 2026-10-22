@@ -11,8 +11,9 @@ when `main` holds changes that are not ready for production.
 **What the numbers mean.** The last number (`lv1.0.1`, `lv1.0.2`, …) counts fixes: each corrects a specific problem,
 and products made before and after it are otherwise made the same way. The middle number (`lv1.0` → `lv1.1`) is a
 **step of a higher level**: it changes how the products themselves are made — the photometric calibration, the coadd
-algorithm, the product files — so products of different `lv1.x` series should not be mixed. **lv1.1.0 is such a
-step.** All products made before it were removed from the archive, and all data are reprocessed with lv1.1.0.
+algorithm, the product files — so products of different `lv1.x` series should not be mixed. **lv1.1.0 and lv1.2.0 are
+such steps.** All products made before each of them were removed from the archive, and all data are reprocessed with the
+new series (since 2026 Oct 22: lv1.2.0).
 The last number can also mark a change of a catalogue that the pipeline reads, with the same code (**lv1.1.3**:
 the forced-photometry list).
 
@@ -20,7 +21,13 @@ the forced-photometry list).
 `src_visit`, `src_proc`) or changed the meaning of existing columns are listed in
 [LAST DB columns by pipeline version](https://github.com/EranOfek/AstroPack/wiki/LAST-DB-columns-by-pipeline-version).
 
-### lv1.1 series (current)
+### lv1.2 series (current)
+
+| Tag | Commit | Date | In production | Main changes |
+|---|---|---|---|---|
+| **[lv1.2.0](#lv120)** | `89cd37099` | 2026 Oct 22 | 2026 Oct 22, 21:05 UT (checkout) and 21:10–21:12 UT (pipelines started), all 20 computers; archimedes | **New series.** The PSF fit takes its background from the aperture ring, so faint PSF magnitudes are no longer too faint (#1442); background keywords and read noise in the background (#1441); astrometry asks the catalogue for at least the image's radius (#1300) |
+
+### lv1.1 series (2026 Oct 19–22)
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
@@ -45,6 +52,34 @@ the forced-photometry list).
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.2.0
+
+Commit `89cd37099` on `main`, 2026 Oct 22 (lv1.1.3 + 39 commits). **A new series:** all products made with earlier
+releases were removed from the LAST computers, from archimedes and from euclid (`/bigdata3`, 18,404 visit folders,
+21.9 TB), and all data are reprocessed with lv1.2.0. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266).
+
+**What changed in the pipeline.**
+* **PSF photometry** (#1442, `ea187ee0d`): the PSF fit in pipelineI takes the background of each source from the
+  ring around its aperture, instead of the background map. Faint sources were measured too faint before.
+* **Background** (#1441, `19d1a51b9`; `f2e304d68`): `backVar` with `AddHeaderInfo=false` no longer writes the
+  background keywords (the source finder asks for them by default), and the read noise is no longer counted as a
+  part of the background.
+* **Astrometry** (#1300, `bd5c30702`): for a catalogue given as input, the reference catalogue is queried over at
+  least the radius of that catalogue.
+
+The other commits since lv1.1.3 change ULTRASAT simulation, database-loading and tool code, not the LAST products.
+
+**Test before the tag** (archimedes, 3 visits of 2022, 2023 and 2026, one in a dense Milky Way field, against lv1.1.3
+on the same computer and input): no errors; PSF magnitudes brighter by 0.003–0.011 mag (median per visit, up to
+0.05 in single sub-images); 3–12 % fewer catalogue sources. The sources that are no longer found are faint
+(S/N about 1.5) and only 8–31 % of them match a Gaia DR3 star, against 71–95 % for the sources found by both
+versions, so they are mostly noise peaks. FWHM, background, zero point and limiting magnitude are unchanged.
+
+**Deployment.** Pipelines and product transfers were stopped on 2026 Oct 22 at 20:36–21:00 UT, the products were
+deleted, lv1.2.0 was checked out at 21:05 UT and pinned in LAST_tools (`2773262`, last-tool 1.0.9791.37969), and the
+pipelines were started at 21:10–21:12 UT. The visits of that night already processed with lv1.1.3 were processed
+again with lv1.2.0.
 
 ## lv1.1.3
 
