@@ -44,7 +44,7 @@ The background components are given as rates in e-/pix/s; the defaults are the e
 | `ReadNoise` | sqrt(6) | read-out noise [e-/pix] in one frame, zero-mean |
 | `CrossTalk` | 2 | cross-talk noise variance [e-^2/pix] in one frame, zero-mean |
 | `FlatMatrix` | [] | a 4738 x 4738 flat field in the image orientation; it scales the photon counts (sources, zodiacal, Cherenkov and stray light) before the noise |
-| `Vignetting` | 'none' | `'ELOP'`: the 2-D map of the obscured part of the aperture (ELOP, 2022). Sources get the map instead of the radial obscuration already in the throughput (a 0-4% change); the zodiacal, Cherenkov and stray light get the map divided by its tile mean (a 10-14% drop from the aimpoint corner to the far corner). Needs `ObscurationMapELOP.mat` in `~/matlab/data/ULTRASAT/` (a copy is in `/mnt/euclid/matlab_data/ULTRASAT/`) |
+| `Vignetting` | 'ELOP' | the 2-D map of the obscured part of the aperture (ELOP, 2022). Sources get the map instead of the radial obscuration already in the throughput (a 0-4% change); the zodiacal, Cherenkov and stray light get the map divided by its tile mean (a 10-14% drop from the aimpoint corner to the far corner). Needs `ObscurationMapELOP.mat` in `~/matlab/data/ULTRASAT/` (a copy is in `/mnt/euclid/matlab_data/ULTRASAT/`); without it usim stops with an error. `'none'` turns the vignetting off |
 | `LowCountNonLin` | 'none' | the low-count detector non-linearity, e.g. `@ultrasat.lowCountNonLin` with its parameter in `LowCountNonLinPar` |
 | `AddCRStreaks` | false | cosmic-ray hits (a crude placeholder model) |
 
