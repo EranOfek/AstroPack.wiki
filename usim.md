@@ -43,3 +43,19 @@ SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Pl
 SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Mag', Mag, 'Ebv', 0.1, 'FiltFam', 'SDSS', 'Filt', 'g');
 ```
 
+
+## Simulating a real field from Gaia DR3
+
+**ultrasat.simulateGaiaField** takes the Gaia DR3 stars in a tile, assigns each star a Pickles template from its
+Gaia color, magnitude and parallax, and calls **ultrasat.usim** with these spectra. The luminosity class is read from
+PARSEC isochrones, which have to be installed once:
+
+```matlab
+I = Installer;
+I.install('PARSEC');   % 28 MB, into <data dir>/stars/PARSEC
+```
+
+```matlab
+% Tile 'B' of the Kepler field, stars with predicted ULTRASAT magnitude up to 17:
+[SimImage, Src] = ultrasat.simulateGaiaField('Tile', 'B', 'MaxU', 17);
+```
