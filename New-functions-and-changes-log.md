@@ -6,6 +6,32 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Sasha Krassilchtchikov (2026 Oct 22)
+
+* ultrasat.lowCountNonLin - No longer a placeholder: Q_out = Q*exp(-D/Q), with one parameter, the charge deficit
+  D [e-/pix/frame] (default 15), fitted to the lab photon-transfer curves; usim keeps 'LowCountNonLin' = 'none'
+  by default (discussion #1384)
+
+* ultrasat.usim - A source with a non-finite flux is dropped with a warning; a Phoenix star in the empty part of
+  the model grid gets the highest log(g) with models at its Teff, and a star outside the grid the nearest edge
+
+* astro.stars.tlogg2picklesClass - The luminosity class is set by log(g) (V >= 3.9 > IV >= 3.5 > III >= 1.5 >
+  II >= 1.0 > I) and the nearest-Teff template of that class is used, with all the I-V templates of the library;
+  new output field .Fallback; giants with log(g) <= 3 were refused before; about half of the stars get a
+  different template
+
+* ultrasat.weightedPSF - The Pickles log(g) grid has one value per luminosity class
+
+* ultrasat.simulateN3, ultrasat.simulateOmegaCen, ultrasat.simulateKeplerField - Read the catalog by its full
+  path instead of changing the working folder; simulateN3 no longer raises log(g) to 3
+
+* imProc.background.backVar - 'AddHeaderInfo' = false is honoured (the background keywords were always written);
+  imProc.sources.multiIterExtractor 'UpdateHeaderDataBkgVar' now defaults to true, so the headers written by
+  default are unchanged (issue #1441)
+
+* catsHTM.catalogs_html - Corrected references and descriptions of several catalogs; exact source counts (the
+  totals above 2^24 were rounded)
+
 ## Sasha Krassilchtchikov (2026 Oct 21)
 
 * __pipeline.last.insertDB.insertArchiveSourceCatalogs2DB__ - Insert the source catalogs of archived visits into
