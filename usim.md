@@ -11,16 +11,56 @@ source positions (X, Y, RA, DEC), source magnitudes and count rates.
   * an AstroCatalog object OR
   * an XY source table OR 
   * the number of sources N to be randomly distributed in the tile FOV (def. to 10)
-* source magnitudes: an array mag (or 1 mag for all, def. to 20) and the filter for which the magnitudes are set (def. to ULTRASAT)
-* galactic extinction in the field as E(B-V)
+* source magnitudes: an array mag (or 1 mag for all, def. to 20) and the filter for which the magnitudes are set (def. to ULTRASAT); 
+  the ULTRASAT filter family may not be mixed with other families in one call
+* galactic extinction in the field as E(B-V), one value for all the sources or one per source
 * source spectra: 
-  * an array of AstSpec/AstroSpec objects or 
+  * an array of AstSpec/AstroSpec objects (a single object is used for all the sources) or 
   * an array of spectral parameters (‘BB’ + temp. or ‘PL’ + index) different or same for all the sources or 
+  * Teff and log(g) of Pickles or Phoenix stellar models or
   * an array of N source spectra as N table columns [+ wavelength grid in the last N+1 column if the grid differs from the 2000:1:11000 A grid] 
 * the desired PSF resolution (1/47.5, 1/10, ⅕, ½, 1 of the ULTRASAT pixel) (def. to ⅕) 
+* the PSF rotation angle: one for all the sources or one per source ('RotAng', def. to 0 deg) and the spacecraft jitter 
+  ('Jitter', def. off; amplitudes 'JitterPar' for a 300 s exposure, scaled as the square root of the exposure)
 * the number of exposures in a set (def. to 3) and the exposure length (def. to 300 s)
 * the aim point position in RA, DEC and the detector rotation angle (def. to 0 deg) 
+* the observation time ('DateObs', def. to '2026-07-01T00:00:00') and the random number seed ('Seed', def. to none) 
+* the background, noise and detector parameters (see below)
+* extended objects (Sersic, Gaussian, flat or user-given profiles) instead of a point-source catalog ('ExtProfileType' and 
+  the other 'Ext...' arguments)
 * the output directory (def. to current) and output filename template (def. to 'SimImage')
+* 'Verbosity': 0 (def.) runs silently, 1 reports the progress and timing
+
+## Background, noise and detector effects
+
+The background components are given as rates in e-/pix/s; the defaults are the estimates used so far.
+
+| Argument | Default | Meaning |
+|---|---|---|
+| `Zodi` | 0.09 | zodiacal light (27 e-/pix in 300 s); `'model'` computes it for the pointing and `DateObs` with **ultrasat.zodiac_bck**, one value per tile |
+| `Cherenkov` | 0.05 | Cherenkov background |
+| `Stray` | 0.04 | stray light |
+| `DarkCurrent` | 0.04 | dark current |
+| `ReadNoise` | sqrt(6) | read-out noise [e-/pix] in one frame, zero-mean |
+| `CrossTalk` | 2 | cross-talk noise variance [e-^2/pix] in one frame, zero-mean |
+| `FlatMatrix` | [] | a 4738 x 4738 flat field in the image orientation; it scales the photon counts (sources, zodiacal, Cherenkov and stray light) before the noise |
+| `LowCountNonLin` | 'none' | the low-count detector non-linearity, e.g. `@ultrasat.lowCountNonLin` with its parameter in `LowCountNonLinPar` |
+| `AddCRStreaks` | false | cosmic-ray hits (a crude placeholder model) |
+
+`NoiseZody`, `NoiseCher`, `NoiseStray`, `NoiseDark` and `NoiseCross` switch the components on and off, and `NoisePoisson = false` 
+gives the expected counts without noise. Each pixel gets Poisson noise below 100 expected electrons (`PoissonThreshold`) and 
+Gaussian noise above it. The low-count non-linearity is applied to the noisy image of each frame, after the cosmic rays and 
+before the full-well cut and the conversion to ADU.
+
+## Outputs
+
+* an AstroImage object: the image, its expected variance (the Var layer: sources, background, read-out and cross-talk noise), 
+  the mean background, the source catalog, and a header with the background and detector parameters used 
+  (ZODIRATE, CHERRATE, STRAYRAT, DARKRATE, RDNOISE, XTALKVAR, NONLIN, NONLINPA, SIMSEED, ...)
+* an AstroPSF object with the PSF of every source, in the image orientation, with the source number as the dimension 'Source': 
+  `AP.getPSF('PsfArgs', {'Source', k})` gives the PSF of source k (also attached to the image as `PSFData`)
+* an image in ADU, for a single exposure
+* files (with `OutType` 'all' or 'FITS'): `<OutName>_tile<Tile>.fits`, `_ADU.fits`, `_InCat.txt` and `.reg`
 
 ## Examples
 
@@ -41,8 +81,17 @@ SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Pl
 % and dereddened SDSS g magnitudes given by a vector Mag, account for extinction of E(B-V) = 0.1, 
 % with the telescope aimpoint at RA, Dec = 210, 52:
 SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Mag', Mag, 'Ebv', 0.1, 'FiltFam', 'SDSS', 'Filt', 'g');
+% A single 300 s exposure with the zodiacal light computed for the pointing and date, the low-count non-linearity
+% with a charge deficit of 15 e-, and a fixed random seed (the run can be repeated exactly):
+[SimImage, AP, ImADU] = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Exposure', [1 300], ...
+                                      'Zodi', 'model', 'DateObs', '2026-12-15T22:00:00', ...
+                                      'LowCountNonLin', @ultrasat.lowCountNonLin, 'LowCountNonLinPar', 15, 'Seed', 1);
+% A single extended Sersic-profile object with a 10000 K blackbody spectrum:
+SimImage = ultrasat.usim('ExtProfileType', 'sersic', 'ExtProfilePar', [70 4 1], 'ExtAxisRatio', 1, ...
+                         'ExtSizeRA', 370, 'ExtSizeDec', 370, 'ExtOversampling', 1, ...
+                         'ExtRA0', 221.787891, 'ExtDec0', 56.361518, 'ExtMag', 13, ...
+                         'ExtSpecType', 'BB', 'ExtSpec', 10000, 'Tile', 'B', 'Exposure', [1 300]);
 ```
-
 
 ## Simulating a real field from Gaia DR3
 
