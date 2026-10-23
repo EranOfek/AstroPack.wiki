@@ -123,7 +123,12 @@ Group corresponds to the general topic or theme that keywords belong to, and Tab
 | Variance                 | EV     | `VARMTHD`   | uint8                        | Code of the method used for the variance estimation, from the same dictionary as `BCKMTHD`. When a single method estimates both the background and the variance, the two keywords carry the same code. |
 | Variance                 | EV     | `MEANVAR`   | $e^{-}$ $^2$                      | Mean variance estimate.                                                                                                               |
 | Variance                 | EV     | `MEDVAR`    | $e^{-}$ $^2$                      | Median variance estimate.                                                                                                             |
-| Sources                  | EV     | `N_STARS`   |                              | Number of stars found and measured in the image.                                                                                    |
+| Sources                  | EV     | `N_STARS`   |                              | Number of stars found and measured in the image.  |
+ | Sources                  | V      | `SPATQ50`   |                              | Median number of detected sources per cell, with all the sources binned on the `SPATNBIN` grid over the image area. |
+  | Sources                  | V      | `SPATQ75`   |                              | 75th percentile of the per-cell source counts on the same grid. |
+  | Sources                  | V      | `SPATQ90`   |                              | 90th percentile of the per-cell source counts on the same grid. |
+  | Sources                  | V      | `SPATQ95`   |                              | 95th percentile of the per-cell source counts. |
+  | Sources                  | V      | `SPATNBIN`  |                              | Number of grid cells used for the `SPATQ*` quantiles (144 = 12×12).|
 | Matched                  | EV     | `M_CHI2D`   |                              | Median of the best-fit chi-square of all sources in the image.                                          |
 | Matched                  | EV     | `RP_MRMS`   | mag                          | Minimum (asymptotic) RMS of relative photometry over all epochs in visit.                                                                          |
 | Matched                  | EV     | `RP_MMRMS`  | mag                          | Magnitude of the minimum (asymptotic) RMS of relative photometry over all epochs in visit.                                                         |
