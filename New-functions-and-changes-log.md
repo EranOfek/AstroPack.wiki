@@ -990,6 +990,32 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.psf.fwhmOfStamp__ - Given a cube of image stamps containing PSFs, directly calculate the FWHM and FWHE of PSFs.
 * __VO.Chandra.buildChandraObsIDcat__ - Build a catalog of all Chandra ObsID observations via the CXC TAP service.
 
+## Dana Kovaleva (2026 May 23)  
+
+* __pipeline.last.quality.masks.compareMaskBitsPipelines__ - Compare two pipeline outputs at the bitmask-aggregate level, without pairing individual files: maskBitStatistics on each path, then a per-bit comparison table.
+* __pipeline.last.quality.masks.plotMaskBitsComparison__ - One point per mask bit, old-pipeline versus new-pipeline aggregate pixel fraction.
+* __pipeline.last.quality.photCalib.plotPhotForcedMatch__ - Paired RMS comparison of FORCED=1 against FORCED=0 sources.
+
+## Dana Kovaleva (2026 May 20) 
+
+* __pipeline.last.quality.photCalib.runPhotDiagnostics__ - One-stop runner: calibrates a set of visits (calibrateVisits), optionally cross-matches them (matchEpochs), and dispatches a user-selected list of plot families.
+
+## Dana Kovaleva (2026 May 18)  
+
+* __pipeline.last.quality.photCalib.calibrateVisits__ - Run imProc.calib.fitPhotCalibTrans on every visit and return the PhotCalibTrans objects, the calibrated catalogs, and per-crop fit diagnostics (fit RMS, center values).
+* __pipeline.last.quality.photCalib.matchEpochs__ - Cross-match the catalogs of all epochs into a flat per-crop MatchedSources.
+* __pipeline.last.quality.photCalib.plotARMSHistograms__ - Histograms of the per-crop ARMS produced by batchARMSHistograms; accepts a Result struct, a bare ARMS table, or a cell of them (overlaid).
+* __pipeline.last.quality.photCalib.plotPhotSeries__ - One or more per-crop quantities versus epoch: central crops bold/solid, peripheral thin/dashed, cross-crop median overlaid, one figure per quantity.
+
+## Dana Kovaleva (2026 May 15)  
+
+* __pipeline.last.quality.photCalib.batchARMSHistograms__ - Per-crop ARMS distributions across many visits, for one or two cohorts (same visit-discovery API as the other batch tools).
+* __pipeline.last.quality.photCalib.compareStabilityMS__ - Overlay the binned Std-vs-Median trend lines of two or more MatchedSources sets (e.g. two calibration runs) for any named quantity.
+* __VO.prep.nedPretypeNames__ - The canonical NED 'pretype' object-type list (extragalactic and galactic) used to encode the NEDTAP.objdir pretype string column as positional integer codes.
+* __pipeline.last.quality.photCalib.compareTran2D__ - Compare the position-dependent transmission surfaces of two paired PhotCalibTrans arrays, evaluated at a reference wavelength on a grid covering each crop.
+* __catsHTM.addSource__ - Insert new sources into a catsHTM catalog: the source catalog (BaseDir) is read but never written, the result goes to OutDir.
+* __catsHTM.removeSource__ - Remove sources from a catsHTM catalog by cone match, with the same read-only-source / OutDir contract.
+
 ## Sasha Krassilchtchikov (2026 May 14)
 
 * __io.fits.mex.read_header__ - a native cfitsio-based reader for FITS headers (also from compressed files) 
@@ -1004,8 +1030,46 @@ __Important__: When editing this page please follow the format used without chan
 * __imProc.streaks.addStreak2Mask__ - Set Streak bit in MaskData for every detected streak in an AstroImage.
 * __imProc.cat.applyProperMotionSimple__ - Apply proper motion without radial velocity and parallax.
 
+## Dana Kovaleva (2026 May 9)  
+
+* __catsHTM.removeColumn__ - Drop a column (matched by name) from every htm_<id> dataset of a catalog and update the ColCell .mat.
+* __catsHTM.delete_dataset__ - Unlink a dataset from an HDF5 file in place with H5L.delete (the file does not reclaim the freed space).
+* __catsHTM.getNsrcMeta__ - Per-cell source counts from the HDF5 dataspace metadata only (same output as catsHTM.get_nsrc, without reading the data).
+* __catsHTM.load_colcell_from_dir__ - Load <CatName>_htmColCell.mat from a given directory, for a read-only BaseDir that is not on the MATLAB path (e.g. /euclid/catsHTM).
+* __catsHTM.project_to_colcell__ - Project an AstroCatalog (matched by column name) or a numeric matrix onto the ColCell order; missing columns become NaN, extras warn.
+* __catsHTM.resolve_cat_paths__ - Resolve BaseDir (argument, then ASTROPACK_CATSHTM_PATH, then /euclid/catsHTM) and the catalog subdirectory (then catsHTM.catalogs) for a catalog name.
+* __pipeline.last.quality.photCalib.calibratorRejectFraction__ - Local calibrator rejection rate: sorts the calibrators by one named characteristic (e.g. nearest-neighbor distance) and slides a fixed-size window over the sorted vector.
+
+## Dana Kovaleva (2026 May 7) 
+
+* __pipeline.last.quality.photCalib.calibratorAudit__ - Pool every calibrator of one calibrated visit and compare the used against the non-used ones over LAST-side and Gaia-side neighbor and quality metrics.
+* __pipeline.last.quality.photCalib.compareCalibSpectra__ - Compare calibrator spectral SHAPES (each spectrum normalized at a pivot wavelength) for the Used and NonUsed sub-populations, pooled over all crops of a visit.
+* __pipeline.last.quality.photCalib.plotAuditDiff__ - Compare two calibratorAudit results for the SAME image at different strictness and highlight the calibrators rejected only by the stricter run.
+
+## Dana Kovaleva (2026 May 6)  
+
+* __pipeline.last.quality.photCalib.plotPhotParamMosaic__ - Per-crop mosaic map of one or more fitted PhotCalibTrans parameters for a single epoch.
+
+## Dana Kovaleva (2026 May 4)   
+
+* __pipeline.last.quality.photCalib.plotPhotMagCompare__ - Pairwise scatter of catalog magnitudes from two AstroImage arrays of equal crop count (two coadds, versions or pipelines), cross-matched per crop by sky position.
+* __pipeline.last.quality.photCalib.plotPhotParamCompare__ - Pairwise scatter of one named PhotCalibTrans quantity from two PC arrays of equal crop count.
+
+## Dana Kovaleva (2026 May 2)  
+
+* __pipeline.last.quality.photCalib.plotHeaderScatter__ - 2D scatter of two FITS header keywords pooled over many visit directories (discovery one level or recursive; Cat + Header loaded, no pixels).
+
 
 # Apr 2026
+
+## Dana Kovaleva (2026 Apr 29) 
+
+* __pipeline.last.quality.photCalib.plotHeaderHist__ - Histogram (or several overlaid) of one or more FITS header keywords pooled over many visit directories, with optional summary statistics.
+* __pipeline.last.quality.photCalib.plotPhotCatHist__ - Histogram of one or more catalog columns pooled over many visit directories.
+
+## Dana Kovaleva (2026 Apr 25)  
+
+* __pipeline.last.quality.photCalib.plotPhotParamHist__ - Histogram of one named photometric-calibration quantity, one value per (epoch, crop).
 
 ## Eran Ofek (2026 Apr 23)
 
@@ -1022,6 +1086,7 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.time.riseSet__ - Next rise and set times for fixed equatorial coordinates.
 
 ## Dana Kovaleva (2026 Apr 22)
+
 * __pipeline.last.quality.catalogFlagStatistics__ - per-bit source statistics over a set of FITS catalog files
 * __pipeline.last.quality.plotCatalogFlagStatistics__ - plots 2D distribution/histograms for catalogFlagStatistics
 * __pipeline.last.quality.maskBitStatistics__ - per-bit pixel statistics over a set of FITS mask files
@@ -1029,7 +1094,8 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.quality.plotOutliersScatter__ - diagnostic plots for outliers on Mag-vs-Std diagram
 * __pipeline.last.quality.checkMaskPropagationOper__ - Check whether a named mask bit survives an operation on AstroImage(s).
 * __pipeline.last.quality.plotPhotParamScatter__ - 2D scatter plot for any two named quantities in photometric model (PhotCalibTrans) of fitted transmission parameters, parameters from header, fit-quality parameters 
-
+* __VO.prep.createCatalogWgetList__ - Generate the wget list and the md5 checksum file for all *.hdf5 and *.mat files of one catsHTM catalog directory.
+* __pipeline.last.load.benchLoaders__ - Benchmark loadVisitCatHdr and loadMergedMat against the AstroPack loaders on the same visit directory, to pick a loader on measured timings.
 
 ## Eran Ofek (2026 Apr 22)
 
@@ -1064,6 +1130,9 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.quality.plotPhotShapeSynchrony__ - same as plotPhotParamSynchrony, but only for transmission shape-defining atmospheric parameters (Norm = 1)
 * __pipeline.last.quality.plotPhotAsympRMS__ - asymptotic RMS for calibrated vs initial magnitudes vs epoch
 * __pipeline.last.quality.plotPhotResidualsRMS__ - RMS of calibrator residuals vs magnitude
+* __PhotCalibTrans.derivePC__ - Deep copy of a PhotCalibTrans with its transmission parameters replaced by reference values, optionally keeping this crop's own Norm and absorbing the Tran2D center offset.
+* __VO.prep.decalsSweepToHdf5__ - Download the DECaLS DR10 sweep FITS files from NERSC and convert each into an HDF5 file holding the extracted 23-column numeric matrix.
+
 
 ## Eran Ofek (2026 Apr 14)
 
@@ -1233,11 +1302,6 @@ __Important__: When editing this page please follow the format used without chan
 * __celestial.healpix.xyf2nest__ - Convert (NSide, X, Y, Face) to HEALPix nested pixel index.
 * __celestial.healpix.findNeighbors__ - Return the 8 (or 9 incl. self) neighbors of HEALPix NESTED pixels.
 * celestial.healpix - some non-working functions moved to +obsolete. unitTest was updated.
-
-
-
-
-
 
 ## Dana Kovaleva (2026 Feb 18)
 
