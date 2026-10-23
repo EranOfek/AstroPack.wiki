@@ -207,6 +207,11 @@ __Important__: When editing this page please follow the format used without chan
 * catsHTM.cone_search - Selects columns only when 'Columns' is given; the PGC galaxy matching of pipelineII
   failed on every visit (issue #1422)
 
+## Dana Kovaleva (2026 Oct 18)  
+
+* __astro.stars.gaia2picklesClass__ - Pickles template per star from Gaia BP-RP, G and parallax, with the luminosity class taken from the star's position in the Gaia CMD.
+* __astro.stars.buildLumClassBoundaries__ - Luminosity-class boundaries in the Gaia CMD from PARSEC isochrones, for gaia2picklesClass (the V/III line runs midway across the dwarf-giant gap at red colors).
+* __ultrasat.simulateGaiaField__ - Simulate an ULTRASAT tile image of a sky field from Gaia DR3 stars, with Pickles templates chosen from the Gaia CMD.
 
 ## Sasha Krassilchtchikov (2026 Oct 17)
 
@@ -225,11 +230,25 @@ __Important__: When editing this page please follow the format used without chan
 * imProc.quality.noiseExcess - The noise ratio is the worst of a grid of boxes, new argument 'Nbox' (default
   [4 6]); [1 1] gives the old centre box. Used by pipeline.generic.prePrep (LAST_issues #242)
 
+## Dana Kovaleva (2026 Oct 17)  
+
+* __astro.stars.bprp2teff__ - Effective temperature and log(g) from Gaia BP-RP, G and parallax, uniformly for all stars.
+* catsHTM.cone_search - Each loaded HTM cell is trimmed to the cone before concatenation ('Method','percell', default; 'joined' keeps the original path): about half the peak memory and a third less time for wide cones, identical output. New optional 'Columns' returns only the requested columns, in the requested order (issue #1403).
+
 
 ## Sasha Krassilchtchikov (2026 Oct 15)
 
 * pipeline.last.pipes.PipelineDemon - New argument 'PipelineIIMaxAgeDays' (default Inf): visits older than
   this get pipelineI only. startBatchLASTPipeline sets it to 2 days for v1 production
+
+## Dana Kovaleva (2026 Oct 15)  
+
+* __VO.ZTF.read_ZTF_cat__ - Read a ZTF per-epoch catalog (SExtractor sexcat and/or PSF psfcat) into a LAST-like AstroCatalog/AstroImage (issue #1393).
+* __VO.ZTF.read_ZTF_inventory__ - Read an IRSA ZTF inventory CSV and key it by product file name.
+* __VO.ZTF.ztf_prop2filename__ - Construct a ZTF per-epoch product file name from its properties (the inverse of VO.ZTF.ztf_filename2prop).
+* __VO.ZTF.flags2LastMask__ - Translate SExtractor FLAGS into a LAST bit mask.
+* __VO.ZTF.pixScale__ - ZTF plate scale and readout-quadrant size.
+* __pipeline.last.quality.fieldCalibrators__ - Expected number of photometric calibrators per crop for every LAST field (measured crop area and calibrator survival fraction).
 
 
 ## Sasha Krassilchtchikov (2026 Oct 14)
@@ -241,6 +260,12 @@ __Important__: When editing this page please follow the format used without chan
   CAMNUM missing in old coadds are taken from PROJNAME (issue #1375)
 
 * pipeline.last.reference.buildRefImages - Finds coadds named with a time other than in the DB (issue #1375)
+
+## Dana Kovaleva (2026 Oct 14)  
+
+* __astro.transmission.filterTransmission__ - Tabulated transmission of a named mission/survey band, interpolated onto the requested wavelength grid and zero outside the band; CompositeFun-compatible. 'Source' selects the filter store (AstroTransmission, default, or AstFilter) (issue #1393).
+* __PhotCalibTrans.missionDefaults__ - Per-mission calibration conventions (reference spectrum, calibrator magnitude window) in one table: the settings that belong to the instrument rather than to the transmission model.
+* imProc.calib.fitPhotCalibTrans, PhotCalibTrans.calibrate - New 'Mission'/'Band' arguments calibrate a non-LAST band with its tabulated filter curve (MissionFunList and the Mission_* optimization sequences), and 'FilterSource' picks the filter store; LAST (the default) is unchanged. Every mission uses the same calibrator window G = [12 16], set by the calibrator catalog (issue #1393).
 
 
 ## Sasha Krassilchtchikov (2026 Oct 13)
@@ -288,6 +313,9 @@ __Important__: When editing this page please follow the format used without chan
 * pipeline.last.pipes.pipelineI - The full-frame images are freed after the cut into sub-images, lowering the
   peak memory by about 9 GB (issue #1367)
 
+## Dana Kovaleva (2026 Oct 9)  
+
+* __PhotCalibTrans.fitNormOnly__ - Re-fit the zero point alone after a clipping step dropped the calibrator pool below MinCalibrators: the 8-parameter transmission model is then unsupported (Reduced calibration mode, issue #1381).
 
 ## Sasha Krassilchtchikov (2026 Oct 7)
 
@@ -297,6 +325,12 @@ __Important__: When editing this page please follow the format used without chan
 * pipeline.last.pipes.pipelineI - With UseParfor, maskHoles, fwhm and fitPhotCalibTrans now run on the
   parallel workers (pipelineI ~325 -> ~300 s per visit); products unchanged (issue #1256)
 
+## Dana Kovaleva (2026 Oct 7)  
+
+* __pipeline.last.quality.harvestNight__ - Collect per-crop quality metrics from all visit-coadd headers of one observing night, walking every camera directory under a LAST data root.
+* __pipeline.last.quality.nightReport__ - One-night quality report as self-contained HTML from the harvestNight table: session summary, median +/- 5-95% metric table, per-camera breakdown, anomaly census, and distribution / run-of-the-night figures.
+* __pipeline.last.quality.specDensityMap__ - Spectral-calibrator surface density over the LAST field grid.
+* __PhotCalibTrans.blankCalibKeys__ - Assign every calibration keyword blank in advance (issue #1252).
 
 ## Sasha Krassilchtchikov (2026 Oct 5)
 
@@ -579,6 +613,15 @@ __Important__: When editing this page please follow the format used without chan
 
 * imUtil.psf.pseudoFWHM - widths are taken from interpolated level crossings and no longer quantized to whole pixels (issue #1310).
 
+## Dana Kovaleva (2026 Sep 23)   
+
+* __imProc.cat.usableColor__ - Return a source's color based on the Gaia match: the gate for the nearest-neighbor color of imProc.cat.addColor (issue #1306).
+
+## Dana Kovaleva (2026 Sep 21) 
+
+* __imProc.cat.starsSpatialDensity__ - Quantiles of the per-bin source counts on an NbinX x NbinY grid over the image: a smooth field gives close quantiles, a localized overdensity (artifact clump, ghost halo) separates them (issue #1274).
+* __PhotCalibTrans.evalColorTermDelta__ - DeltaMag at one or more slope offsets (alpha - RefSpecSlope).
+
 ## Eran Ofek (2026 Sep 18)
 
 * __astro.accretion.accDisk<various functions>__ - functions to calculation accretion disks proerties.
@@ -590,6 +633,15 @@ __Important__: When editing this page please follow the format used without chan
 * __ultrasat.lab.writeFITS__ - Export the DESY lab TIFF frames of one device as FITS files, one per gain half (issue #1283)
 
 * io.files.moveFiles - New Ok and Msg outputs with the per-file move status, and an 'ErrorOnFail' argument (default true, as before; false reports failures in Ok/Msg and moves the remaining files) (issue #1286).
+
+## Dana Kovaleva (2026 Sep 16)  
+
+* __imProc.calib.applyColorTerm__ - Apply the per-star color correction to calibrated magnitudes: the zero point is built from ONE reference spectrum, so a star of different spectral slope is mis-calibrated by an amount that grows with airmass (issue #1287).
+* __PhotCalibTrans.evaluateColorTerm__ - Measure the image's photometric sensitivity to the reference-spectrum slope by re-evaluating the fitted model at a second slope.
+
+## Dana Kovaleva (2026 Sep 15)  
+
+* __imProc.cat.addColor__ - Cross-match a source catalog against Gaia and attach, for the nearest match, the requested Gaia columns, its separation and a neighbor count.
 
 ## Sasha Krassilchtchikov (2026 Sep 15)
 
