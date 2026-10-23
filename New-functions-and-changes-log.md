@@ -99,6 +99,15 @@ __Important__: When editing this page please follow the format used without chan
 * imProc.astrometry.astrometryCore - For an AstroCatalog input: the header is not updated (issue #1440), and the
   reference catalog is queried within at least the bounding radius of the input catalog (issue #1300)
 
+## Dana Kovaleva (2026 Oct 19)  
+
+* __Installer.installCatsHTM__ - Download catsHTM catalogs (HDF5/HTM) from the catsHTM server, each into its own sub-directory of OutDir as on the server; MD5-checked and resumable (issue #1425).
+* __Installer.catsHTMList__ - List the catsHTM catalogs that Installer.installCatsHTM can download.
+* __PhotCalibTrans.initNormFromData__ - Data-driven start for Norm: predicted counts scale linearly with Norm, so one model evaluation gives Norm0 * median(F_obs/F_pred) over the calibrators (issue #1431).
+* __PhotCalibTrans.normFromModel__ - The fitted Norm (effective collecting area, m^2) of a transmission model, found by the handle of its Normalization function; NaN when there is none.
+* __PhotCalibTrans.convertLegacyNorm__ - Convert a Norm restored from a header or report written before issue #1431 (dimensionless, relative to LAST's collecting area) to the effective area in m^2.
+* PhotCalibTrans, imProc.calib.fitPhotCalibTrans - No geometric collecting area (issue #1431): the fit constrains Aperture x Norm, so Norm is now the effective collecting area [m^2]. The 'Aperture' and 'FluxErrorNorm' arguments are obsolete (accepted and ignored with a log warning). The calibrator spectral error is the relative error of the synthetic flux, propagated from the Gaia XP spectrum through the band of the run. New header keywords: PT_NORMU = 'm2' (headers without it are older, and their Norm is converted on reading; report rows carry NormUnit) and PT_FNORM = Norm / CollectingArea, a dimensionless throughput ('CollectingArea' argument of fitPhotCalibTrans / photCalibTransToHeader, default PhotCalibTrans.CollectingAreaLAST = pi*0.1397^2 m^2; always written, blank when Norm is undefined).
+
 ## Sasha Krassilchtchikov (2026 Oct 19)
 
 * __io.files.saveMat__ - Save the fields of a struct as variables of a MAT file and check with whos('-file') that
