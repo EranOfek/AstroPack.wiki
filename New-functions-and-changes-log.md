@@ -6,7 +6,20 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Sasha Krassilchtchikov (2026 Oct 23)
+
+* ultrasat.usim - New argument 'ADUOutput' for the ADU image(s) of a single-exposure run: 'threshold' (default,
+  unchanged: one 14-bit _ADU.fits with the gain flag in the top bit), 'raw' (_ADU_HI.fits and _ADU_LO.fits, every
+  pixel read with each gain) or 'production' (a 13-bit _ADU.fits without the gain bit and an 8-bit _GAIN.fits map
+  of the gain used, 1 = low gain) (discussion #1384)
+
 ## Sasha Krassilchtchikov (2026 Oct 22)
+
+* ultrasat.usim - New argument 'Vignetting', default 'ELOP': the 2-D map of the obscured part of the aperture
+  (ELOP, 2022) replaces the radial obscuration for the sources (a 0-4% change) and scales the zodiacal, Cherenkov
+  and stray light by the map over its tile mean (10-14% less light at the far corner); needs
+  ObscurationMapELOP.mat in the ULTRASAT data folder, otherwise usim stops with an error; 'none' turns it off
+  (discussion #1384)
 
 * ultrasat.lowCountNonLin - No longer a placeholder: Q_out = Q*exp(-D/Q), with one parameter, the charge deficit
   D [e-/pix/frame] (default 15), fitted to the lab photon-transfer curves; usim keeps 'LowCountNonLin' = 'none'
