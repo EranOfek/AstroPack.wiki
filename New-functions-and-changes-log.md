@@ -733,6 +733,11 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.last.quality.removeRaw__ - Remove LAST RAW images selected by quality cuts, with a dry run option
   (issue #1228). Consumes the table produced by pipeline.last.quality.raw. 
 
+## Dana Kovaleva (2026 Aug 26)  
+
+* __pipeline.last.quality.photCalib.compareRMS2MagErr__ - Per-source light-curve RMS (plain and robust) against the catalog magnitude error, to validate the aperture-photometry error formula (issue #1134).
+
+
 ## Dana Kovaleva (2026 Aug 25)
 
 * __imProc.cat.addPrimary__ - Add a 'primary' ownership column to catalogs of overlapping image crops: 1 for the copy whose
@@ -766,6 +771,9 @@ __Important__: When editing this page please follow the format used without chan
 * __telescope.geometry.vignettingCircFilter__ - Calculate geometrical vignetting due to a circular filter.
 * __telescope.geometry.vignettingRectFilter__ - Calculate geometrical vignetting due to a rectangular filter.
 
+## Dana Kovaleva (2026 Aug 23) 
+
+* __imProc.psf.visitWingProfile__ - One visit-level PSF wing SHAPE profile per crop from bright stars, replacing the per-epoch wing re-estimation (phase 1 of the single-PSF scheme).
 
 ## Dana Kovaleva (2026 Aug 16) 
 * __catsHTM.catalogSignature__ - computes a fingerprint of the catalog's current build (hashes for number of rows, ColNames, documented checksum)
@@ -774,6 +782,12 @@ __Important__: When editing this page please follow the format used without chan
 ## Eran Ofek (2026 Aug 12)
 
 * __imUtil.agis.*__ - AGIS astrometric solver (several functions)
+
+## Dana Kovaleva (2026 Aug 12)  
+
+* __PhotCalibTrans.evaluatePhotZP__ - Photometric zero point of the image at its center -> Obj.PhotZP: the magnitude of a source whose total flux over the full exposure is 1 count.
+* __PhotCalibTrans.fluxToMag__ - Flux -> magnitude dispatching on MagType: 'lup' (luptitude, finite for negative flux) or 'mag' (NaN for Flux<=0), with the shared Flux0 = 10^(0.4*ZP).
+
 
 ## Dana Kovaleva (2026 Aug 9) 
 * PhotCalibTrans.calcAperCorr - Positional fitting mode added (uses imUtil.calib.fitPositionalDiff)
@@ -788,6 +802,8 @@ __Important__: When editing this page please follow the format used without chan
 * __PhotCalibTrans.auditCalibCandidates__ - Pre-filtering of doubtful calibrator candidates based on characteristics in Gaia and LAST
 * __PhotCalibTrans.findCalibCandidates__ - Find candidate calibrators in a catsHTM catalog
 * __imProc.cat.joinCropsToCatalog__ - Build a single full-frame AstroCatalog from an N-crop AstroImage array with overlap dedup 
+* __pipeline.last.load.hdToTable__ - Flatten an extractHeaderData struct plus its filename grid into a one-row-per-file table (header sweep -> CSV).
+
 
 ## Dana Kovaleva (2026 Aug 6)
 * __catsHTM.renameCat__ - Rename a catsHTM catalog in place (file renames + rewrite internal HTM dataset name)
@@ -802,6 +818,11 @@ __Important__: When editing this page please follow the format used without chan
 * __catsHTM.catRowID2Pointer__ - inverse to catsHTM.catRowID (converts (CatName, CatRowID) to [CellID, RowInCell]).
 * __catsHTM.gatherByPointer__ - reads the cell rows addressed by pointers (grouped by cell). 
 
+## Dana Kovaleva (2026 Aug 2)  
+
+* __pipeline.last.quality.photCalib.overlapPairStability__ - Per-source epoch-to-epoch stability of the sources shared by two neighboring crops, in three scenarios (crop A only, crop B only, random per-epoch pick), to expose inter-crop calibration drift.
+* __pipeline.last.quality.photCalib.overlapPoolStability__ - overlapPairStability pooled over every crop interface of the tiled focal plane (LASToverlaps), with the three-scenario STD-vs-magnitude plot.
+
 
 ## Eran Ofek (2026 Aug 1)
 
@@ -809,6 +830,34 @@ __Important__: When editing this page please follow the format used without chan
 
 
 # Jul 2026
+
+## Dana Kovaleva (2026 Jul 30)  
+
+* __pipeline.last.quality.masks.plotOverlapFlagHist__ - 1D histograms of a chosen field (default XFULL, YFULL) for the overlapFlagTally source pairs, split by Overlap-flag category (both / one / neither).
+* __pipeline.last.quality.masks.plotOverlapFlagSources__ - Scatter of the overlapFlagTally matched sources colored by Overlap-flag category, in sky (RA/Dec), crop-pixel (X/Y) or full-frame (XFULL/YFULL) coordinates.
+* __pipeline.last.quality.photCalib.diffPhotStabilityHeatmap__ - Pixel-wise difference or ratio of two plotPhotStabilityXY heatmaps (structs or saved .mat files).
+
+## Dana Kovaleva (2026 Jul 27)  
+
+* __pipeline.last.quality.photCalib.plotPhotStabilityXY__ - 2D focal-plane map of per-source photometric scatter: each source at its median (X,Y), color-coded by its epoch-to-epoch STD.
+* __pipeline.last.quality.photCalib.stabilityAllCrops__ - One MatchedSources per crop over the same set of visits (epochs matched within the crop): the per-crop analogue of stabilityN3.
+* __pipeline.last.quality.photCalib.plotCurvesMS__ - Overlay per-source curves of ANY MatchedSources quantity against ANY per-epoch quantity (airmass, JD, hours, or any MS column), gated by epoch count and by a median window on a selection field (was plotMagAirmass -> plotMagCurves).
+
+## Dana Kovaleva (2026 Jul 22)  
+
+* __pipeline.last.quality.LASToverlaps__ - The crop-pair (neighbor interface) index table of LAST's 24-crop focal plane; 'new' (current) and 'old' (pre-2025) tilings.
+* __pipeline.last.quality.photCalib.batchOverlapSources__ - Bulk overlap-source comparison across many coadd visits: loads the crops, per-crop calibrates them, runs overlapSources, and aggregates per interface and per visit.
+* __pipeline.last.quality.photCalib.plotPhotStabilityMap__ - Per-source photometric scatter versus detector position as two 1D marginal panels (std-vs-X, std-vs-Y) with a binned-median band.
+* __pipeline.last.quality.photCalib.report2table__ - Flatten a batchPhotCalibTrans Report struct array into a table, with the Tran2D Chebyshev coefficients expanded one per column.
+
+## Dana Kovaleva (2026 Jul 16)  
+
+* __pipeline.last.quality.photCalib.bulkCalibrate__ - Bulk-calibrate LAST coadd catalogs and write the calibrated catalogs as FITS with the header preserved; resumable (skips existing outputs unless 'Force').
+* __pipeline.last.quality.photCalib.stabilityN3__ - Photometric stability over a set of calibrated catalogs: glob, header pre-pass (FWHM and airmass cuts), cross-match, per-source statistics and binned trends.
+* __pipeline.last.quality.photCalib.plotCalParams__ - Scatter any calibration quantity against another with a binned median and an optional Q1-Q3 or MAD band; input may be a fitPhotCalibTrans CalibTrajectory, a table or an AstroCatalog.
+* __PhotCalibTrans.calibrateCropFromJointFit__ - Apply a joint (full-frame) fit, whose Tran2D lives in XFULL/YFULL, to one crop's own native catalog.
+* __PhotCalibTrans.cloneTransModel__ - Independent clone of a CompositeFun transmission model (CompositeFun is a handle class and not Copyable, so a copied PhotCalibTrans would share it).
+
 
 ## Eran Ofek (2026 Jul 16)
 
@@ -819,6 +868,19 @@ __Important__: When editing this page please follow the format used without chan
 ## Sasha Krassilchtchikov (2026 Jul 15)
 
 * __celestial.polygon.checkPolygonCoverage__ - Check whether a set of sky polygons provides sufficient coverage (def. 99.9%) of a reference sky polygon by one of two methods: rasterizing to healpix (more robust, based on celestial.healpix.mex.rasterize_polygon) or analytic calculation of the overlap area (faster, based on celestial.polygon.areaPolyIntersection, for convex polygons only) 
+
+## Dana Kovaleva (2026 Jul 13)  
+
+* __pipeline.last.quality.photCalib.batchPhotCalibTrans__ - Multi-config PhotCalibTrans campaign over the coadds beneath a path: discovers visits (24 crops each) and runs every (RunMode x OptSeqName) combination, one Report row per config.
+* __pipeline.last.quality.photCalib.plotResidualsFromReport__ - Residuals-vs-X plot pooling every surviving calibrator from the CalibTrajectory snapshot of each selected Report row.
+* __pipeline.last.quality.photCalib.plotResidualsEvolutionFromReport__ - Stage-evolution of the quality metrics along the CalibTrajectory (post-stage snapshots), one curve per requested quantity.
+* __pipeline.last.quality.photCalib.rebuildPCFromReportRow__ - Reconstruct a PhotCalibTrans (TransModel, Tran2DObj and observation metadata) from one row of a batchPhotCalibTrans Report.
+* __PhotCalibTrans.absorbTran2DCenterIntoNorm__ - Post-fit relabelling of the (Norm, Tran2D-DC) gauge freedom so that Tran2D at the field center is 0 and the offset sits in Norm.
+
+## Dana Kovaleva (2026 Jul 6) 
+
+* __astro.transmission.atmParFromAirmass__ - Degree-2 polynomial fits of the median atmospheric parameters versus AIRMASS (from 835 LAST visits, airmass 1.28-1.92): physics-based initial values.
+
 
 ## Eran Ofek (2026 Jul 5)
 
@@ -846,6 +908,9 @@ __Important__: When editing this page please follow the format used without chan
 * __VO.prep.GAIA.dr3.buildGaiaClassprobHTM__ - Build a local catsHTM of Gaia DR3 classprob from a pre-downloaded VOTable
 * __VO.prep.GAIA.dr3.mergeGAIADR3spec__ - Append selected Gaia DR3 columns to GAIADR3spec in one pass
 * __VO.prep.GAIA.dr3.checkGAIADR3specMerge__ - Post-merge sanity check: non-NaN fraction of the appended Gaia columns
+## Dana Kovaleva (2026 Jun 28)   [APPEND]
+* __PhotCalibTrans.plotCalibratorWeightHist__ - Histogram of the calibrator weights aggregated over crops.
+* __PhotCalibTrans.resolveOverlay__ - Extract X / Y / UsedFlag from a SourceData catalog for the plotZPMap overlay.
 
 ## Eran Ofek (2026 Jun 28)
 
