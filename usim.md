@@ -60,8 +60,18 @@ before the full-well cut and the conversion to ADU.
   (ZODIRATE, CHERRATE, STRAYRAT, DARKRATE, RDNOISE, XTALKVAR, NONLIN, NONLINPA, SIMSEED, ...)
 * an AstroPSF object with the PSF of every source, in the image orientation, with the source number as the dimension 'Source': 
   `AP.getPSF('PsfArgs', {'Source', k})` gives the PSF of source k (also attached to the image as `PSFData`)
-* an image in ADU, for a single exposure
-* files (with `OutType` 'all' or 'FITS'): `<OutName>_tile<Tile>.fits`, `_ADU.fits`, `_InCat.txt` and `.reg`
+* an image in ADU, for a single exposure (`Exposure(1) = 1`); its form is set by `ADUOutput`:
+
+| `ADUOutput` | ADU files | ADU volume per tile |
+|---|---|---|
+| `'threshold'` (default) | `_ADU.fits`: 14-bit values, each pixel read with the gain chosen by the threshold (1.6e4 e-), the gain flag in the top bit | 45 MB |
+| `'raw'` | `_ADU_HI.fits` and `_ADU_LO.fits`: every pixel read with the high gain and with the low gain (as in the ELOP simulations) | 90 MB |
+| `'production'` | `_ADU.fits`: 13-bit values without the gain bit, and `_GAIN.fits`: an 8-bit map of the gain used (1 = low gain) | 45 + 22 MB |
+
+  The header keyword `GCHANNEL` says which gain a file holds (HIGH, LOW or THRESHOLD). The returned ADU array has two planes 
+  for `'raw'` ([HI LO]) and `'production'` ([ADU GainMap]).
+* files (with `OutType` 'all' or 'FITS'): `<OutName>_tile<Tile>.fits` (90 MB), the ADU file(s) above, `_InCat.txt` and `.reg` 
+  (about 0.1 MB per 1000 sources together)
 
 ## Examples
 
