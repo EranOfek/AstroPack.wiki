@@ -6,6 +6,15 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Sasha Krassilchtchikov (2026 Oct 24)
+
+* ultrasat.usim - New arguments 'ExtLaw' ('CCM89', default, or 'F99') and 'Rv' (default 3.08): the extinction
+  law and R_V used to redden the point and the extended sources, written to the header as EXTLAW and EXTRV; with
+  the defaults the output is unchanged; F99 is coded for R_V = 3.1 only, so 'F99' needs 'Rv',3.1 (issue #1449)
+
+* ultrasat.simulateGaiaField - 'ExtLaw' and 'Rv' are passed to ultrasat.usim, so any law usim supports can be
+  used (before, anything but CCM89 with R_V = 3.08 stopped with an error) (issue #1449)
+
 ## Sasha Krassilchtchikov (2026 Oct 23)
 
 * ultrasat.usim - New argument 'ADUOutput' for the ADU image(s) of a single-exposure run: 'threshold' (default,
