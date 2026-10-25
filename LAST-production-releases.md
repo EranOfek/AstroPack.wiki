@@ -25,7 +25,8 @@ the forced-photometry list).
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.2.0](#lv120)** | `89cd37099` | 2026 Oct 22 | 2026 Oct 22, 21:05 UT (checkout) and 21:10–21:12 UT (pipelines started), all 20 computers; archimedes | **New series.** The PSF fit takes its background from the aperture ring, so faint PSF magnitudes are no longer too faint (#1442); background keywords and read noise in the background (#1441); astrometry asks the catalogue for at least the image's radius (#1300) |
+| **[lv1.2.1](#lv121)** | `44ba43e47` | 2026 Oct 25 | 2026 Oct 25, 09:40–10:08 UT, 18 computers (last04w, last08e down); archimedes and WRX80 between nights | the background map is extended to the crop edges (no more flat edge zone); astrometry starts from the next epoch if the first is not solved (#1448); catalogue files over 2 GB saved (#1447) |
+| [lv1.2.0](#lv120) | `89cd37099` | 2026 Oct 22 | 2026 Oct 22, 21:05 UT (checkout) and 21:10–21:12 UT (pipelines started), all 20 computers; archimedes | **New series.** The PSF fit takes its background from the aperture ring, so faint PSF magnitudes are no longer too faint (#1442); background keywords and read noise in the background (#1441); astrometry asks the catalogue for at least the image's radius (#1300) |
 
 ### lv1.1 series (2026 Oct 19–22)
 
@@ -52,6 +53,36 @@ the forced-photometry list).
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.2.1
+
+Commit `44ba43e47` on `main`, 2026 Oct 25 (lv1.2.0 + 18 commits). A fix in the lv1.2 series: the products made with
+lv1.2.0 stay in the archive, and the reprocessing continues with lv1.2.1. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6396597204).
+
+**What changed in the pipeline.**
+* **Background near the crop edges** (`b8e7a5d16`): the background map is made of 512×512-pixel blocks. Between the
+  outermost block centres and the image edges (about 320 pixels on a LAST crop) it was kept flat; now it is extended
+  linearly (`imUtil.image.sparse2full`, option `ExtrapMethod='linear'`, used by pipelineI for epochs and coadds).
+  On a sloping sky the background there was off by up to about 1 ADU, which gave false or missed faint detections
+  near the crop edges and a step of about 2 ADU between neighbouring crops.
+* **Astrometry** (#1448, `62670cef5`): if the first epoch of a visit is not solved, the solution of the visit starts
+  from the next epoch.
+* **Large catalogue files** (#1447, `c3976c0f6`): variables over 2 GB (epoch catalogues of very dense fields) are saved
+  in the `-v7.3` MAT format instead of failing.
+* **Night report**: the half-energy width (FWHE) in the night statistics.
+
+The other commits since lv1.2.0 change ULTRASAT simulation code, not the LAST products.
+
+**Test before the tag** (archimedes, 3 visits of 2022 and 2023, one in a dense Milky Way field, against the lv1.2.0
+products of the same visits made on the same computer): no errors and the same product files. Inside the crops
+(more than 320 pixels from an edge) nothing changes: PSF magnitudes within 0.3 mmag, background unchanged. Within
+100 pixels of the crop edges the background is higher by 0.02–1.05 ADU and there are up to 8 % fewer sources, almost
+all faint (S/N about 2) and without a Gaia DR3 counterpart.
+
+**Deployment.** Pinned in LAST_tools (`b0ab876`, last-tool 1.0.9794.17133). On the LAST computers each pipeline was
+stopped at the end of a visit, moved to lv1.2.1 and restarted (last01e at 09:40 UT, the other 17 by 10:08 UT); the
+restart also reconnected the pipelines to the database, lost in the power cut of 2026 Oct 24. last04w and last08e,
+down since that power cut, are moved when they come back. archimedes and WRX80 (2023 reprocessing) move between nights.
 
 ## lv1.2.0
 
