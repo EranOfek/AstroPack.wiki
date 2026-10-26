@@ -6,6 +6,16 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Dana Kovaleva (2026 Oct 26)  
+
+* __ultrasat.dut.config__ - The configuration of a DUT simulation set (transient detection after the All-Sky Survey).
+* __ultrasat.simconfig.toArgs__ - The key,val cell of one stage of a simulation configuration, for the function of that stage, with further key,val appended (the last value wins).
+* __ultrasat.simconfig.compare__ - The field paths in which two simulation configurations differ (recursive; the run record is ignored).
+* __ultrasat.simconfig.write__ - Save a simulation configuration as .mat and .json with a run record (time, host, MATLAB release, git commit and status, and the default expressions of the functions it does not fully set).
+* __ultrasat.simconfig.read__ - Read a configuration saved by ultrasat.simconfig.write.
+* __ultrasat.simconfig.funDefaults__ - The default expressions of the name-value arguments of a function, read from its arguments block (metafunction, MATLAB R2024a or later).
+
+
 ## Sasha Krassilchtchikov (2026 Oct 26)
 
 * pipeline.last.insertDB.insertArchiveImageHeaders2DB, pipeline.last.insertDB.insertArchiveSourceCatalogs2DB -
@@ -17,6 +27,20 @@ __Important__: When editing this page please follow the format used without chan
 
 * pipeline.last.insertDB.ingestLogger, pipeline.last.insertDB.ingestLog - New: create the logger of the two
   ingestion functions, and write one line to it (works around the MsgLogger problems of issue #1456)
+
+
+## Dana Kovaleva (2026 Oct 25)   
+
+* __ultrasat.detectorModel__ - Synthetic fixed pixel maps of one ULTRASAT tile, repeatable with Seed.
+* __ultrasat.simulateCalibFrames__ - Simulate ULTRASAT dark or flat calibration frames with the detector maps of ultrasat.detectorModel (no sources).
+* __ultrasat.simulateCatalogField__ - Simulate an ULTRASAT tile image of a sky field from a source catalog.
+* ultrasat.usim - New 'SaveSrcImage' and 'AddSrcImage': save the noiseless source image of a run with its geometry, and add a saved one to the sources of a later run before the exposure, flat field, vignetting and noise.
+* imUtil.image.sparse2full, imUtil.background.backVar, imProc.background.backVar, pipeline.last.pipes.pipelineI - New 'ExtrapMethod' option: 'linear' extrapolates the background map with the gradient of the last two block centers out to the image edges ('nearest', the default, kept it flat there, up to ~1 ADU off on a sloping sky); with 'linear' the variance is floored at the lowest block variance. pipelineI uses 'linear' for the epochs and the coadds.
+
+## Dana Kovaleva (2026 Oct 24)   
+
+* __ultrasat.simulateRefSet__ - Simulate a set of ULTRASAT reference images.
+* __ultrasat.simulateNewSet__ - Simulate a set of ULTRASAT "new" images.
 
 ## Sasha Krassilchtchikov (2026 Oct 24)
 
