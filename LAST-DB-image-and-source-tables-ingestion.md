@@ -3,7 +3,7 @@ created and filled. Three functions in `pipeline.last.insertDB` do it:
 
 | Function | What it does |
 |---|---|
-| `discussion2sql` | Builds the `CREATE TABLE` statement and the column list of a table from its design discussion. |
+| `discussion2sql` | Builds the `CREATE TABLE` statement and the column list of a table from its design discussion: by default the columns only, optionally also the indexes and projections. |
 | `insertArchiveImageHeaders2DB` | Fills `image_visit` (coadd image headers) and `image_proc` (epoch image headers). |
 | `insertArchiveSourceCatalogs2DB` | Fills `src_visit` (coadd catalogues) and `src_proc` (epoch catalogues). |
 
@@ -15,14 +15,17 @@ column list from the discussion text itself, so the table, the ingestion and the
 pipeline versions added or redefined columns is listed in
 [LAST DB columns by pipeline version](https://github.com/EranOfek/AstroPack/wiki/LAST-DB-columns-by-pipeline-version).
 
-**Status (2026 Oct 21):** the four tables exist in the test database `last_test` on euclid.
+**Status (2026 Oct 26):** the four tables exist in the test database `last_test` on euclid. Their `CREATE TABLE`
+scripts (columns only) are in [`+insertDB/sql`](https://github.com/EranOfek/AstroPack/tree/main/matlab/image/%2Bpipeline/%2Blast/%2BinsertDB/sql); the indexes and projections are created separately.
 
 ### Workflow
 
 1. **Freeze the discussion text.** Save the body of the discussion as a markdown file (for example
    `image_visit_1409.md`). Production runs should always use such a frozen file: the discussion may change later, and
    euclid has no `gh` to fetch it.
-2. **Create the table** with `discussion2sql` and run the SQL in ClickHouse.
+2. **Create the table** with `discussion2sql` and run the SQL in ClickHouse. By default the script has the columns and
+   the table key only; the indexes and projections are added separately (with `'Indexes',true` the function writes
+   them from the discussion text, also as an ALTER script for a table that already exists).
 3. **Fill the table** with the ingestion function, giving it the same frozen file. Before inserting, the function
    compares the column names of the file with those of the table and stops if they differ.
 
@@ -42,10 +45,14 @@ pipeline versions added or redefined columns is listed in
 | `Engine` | `'MergeTree'` | Table engine. |
 | `OrderBy` | `[]` | Sorting key; if empty, taken from the text ("ORDER BY name"). A "PARTITION BY name" in the text is used too. |
 | `OutFile` | `[]` | If given, the SQL is also written to this file. |
+| `Indexes` | `false` | Which parts of the scripts to write. `false`: the columns (types, default values), `PARTITION BY` and `ORDER BY` only. `true`: also the indexes and projections of the text, in `CREATE TABLE` and in the ALTER script. |
+| `IndexFile` | `[]` | With `Indexes` true: if given, the ALTER script that adds the indexes and projections to an existing table is written to this file. |
+| `Materialize` | `true` | Add `MATERIALIZE` lines to the ALTER script, which build the indexes for the rows already in the table; `false`: only rows inserted later are indexed. |
 | `Repo` | `'EranOfek/AstroPack'` | Repository of the discussion. |
 
 Outputs: the SQL text; `Spec`, a table with one row per column (`Column`, `Keyword`, `Type`, `Default`, `Kind`,
-`SecPart`); and `Info` (`TableName`, `OrderBy`, `PartitionBy`, `Text`).
+`SecPart`); and `Info` (`TableName`, `OrderBy`, `PartitionBy`, `Text`, and with `Indexes` true `Indexes`,
+`Projections` and `AlterSQL`, the ALTER script).
 
 What it reads from the text:
 * Every row of the form ``| `KEYWORD` | ✅ | `Type` | default | …`` becomes a column named after the keyword in lower
@@ -56,15 +63,20 @@ What it reads from the text:
   the table tag is kept.
 * With `TableTag`, a column row is kept if its range cell names that table ("visit:" or "proc:") or names neither, and
   catalogue columns renamed because their name is an SQL keyword (`primary` → `is_primary`) keep the catalogue name.
+* With `Indexes` true: the optional tables "### Indexes" (``| `name` | `expression` | `type` | granularity | table | purpose |``)
+  and "### Projections" (``| `name` | `SELECT … ORDER BY col` | table | purpose |``). A row with an empty table cell is used
+  for every table of the discussion; every column named in them must be a column of the table.
 
 Examples:
 ```matlab
-% image tables, from frozen texts
+% image tables, from frozen texts (columns only)
 SQL = pipeline.last.insertDB.discussion2sql('image_visit_1409.md', 'OutFile','image_visit.sql');
 SQL = pipeline.last.insertDB.discussion2sql('image_proc_1413.md',  'OutFile','image_proc.sql');
 % source tables: two tables from one discussion
 SQL = pipeline.last.insertDB.discussion2sql('src_tables_1411.md', 'TableName','src_visit', 'TableTag',"visit", 'OutFile','src_visit.sql');
 SQL = pipeline.last.insertDB.discussion2sql('src_tables_1411.md', 'TableName','src_proc',  'TableTag',"proc",  'OutFile','src_proc.sql');
+% with the indexes and projections of the text, and the ALTER script for a table that already exists
+SQL = pipeline.last.insertDB.discussion2sql('image_visit_1409.md', 'OutFile','image_visit.sql', 'Indexes',true, 'IndexFile','image_visit_indexes.sql');
 % the live discussion text (needs gh), for a quick look
 [SQL, Spec] = pipeline.last.insertDB.discussion2sql(1409);
 ```
