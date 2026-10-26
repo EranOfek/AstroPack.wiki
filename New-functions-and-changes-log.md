@@ -34,7 +34,7 @@ __Important__: When editing this page please follow the format used without chan
 * __ultrasat.detectorModel__ - Synthetic fixed pixel maps of one ULTRASAT tile, repeatable with Seed.
 * __ultrasat.simulateCalibFrames__ - Simulate ULTRASAT dark or flat calibration frames with the detector maps of ultrasat.detectorModel (no sources).
 * __ultrasat.simulateCatalogField__ - Simulate an ULTRASAT tile image of a sky field from a source catalog.
-* ultrasat.usim - New 'SaveSrcImage' and 'AddSrcImage': save the noiseless source image of a run with its geometry, and add a saved one to the sources of a later run before the exposure, flat field, vignetting and noise.
+* ultrasat.usim - New 'SaveSrcImage' and 'AddSrcImage': save the noiseless source image of a run with its geometry, and add a saved one to the sources of a later run.
 * imUtil.image.sparse2full, imUtil.background.backVar, imProc.background.backVar, pipeline.last.pipes.pipelineI - New 'ExtrapMethod' option: 'linear' extrapolates the background map with the gradient of the last two block centers out to the image edges ('nearest', the default, kept it flat there, up to ~1 ADU off on a sloping sky); with 'linear' the variance is floored at the lowest block variance. pipelineI uses 'linear' for the epochs and the coadds.
 
 ## Dana Kovaleva (2026 Oct 24)   
