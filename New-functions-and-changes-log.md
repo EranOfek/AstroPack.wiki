@@ -6,6 +6,18 @@ __Important__: When editing this page please follow the format used without chan
 
 # Oct 2026
 
+## Sasha Krassilchtchikov (2026 Oct 26)
+
+* pipeline.last.insertDB.insertArchiveImageHeaders2DB, pipeline.last.insertDB.insertArchiveSourceCatalogs2DB -
+  Log through MsgLogger to the screen and to one file per night,
+  ~/matlab/log/last/insertDB/<yyyy>/<yyyy-mm-dd>/insertDB_tables.log: run start, each visit (rows and stage
+  times), skipped visits with the reason, errors that stop the run, .status stamps and the totals; new argument
+  'Logger'; the *_no_status_dir.txt files are no longer written (see
+  [LAST DB image and source tables ingestion](LAST-DB-image-and-source-tables-ingestion))
+
+* pipeline.last.insertDB.ingestLogger, pipeline.last.insertDB.ingestLog - New: create the logger of the two
+  ingestion functions, and write one line to it (works around the MsgLogger problems of issue #1456)
+
 ## Sasha Krassilchtchikov (2026 Oct 24)
 
 * ultrasat.usim - New arguments 'ExtLaw' ('CCM89', default, or 'F99') and 'Rv' (default 3.08): the extinction

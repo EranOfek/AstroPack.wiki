@@ -94,9 +94,8 @@ Both go through the visit folders under `RootDir` (`<RootDir>/proc/HHMMSSv<N>`),
 4. **Stamp** the visit's `.status` file with "Injected into the `<table>` table".
 
 A visit whose `.status` already has the stamp of a table is skipped for that table. A visit folder without a
-`.status` file is skipped, and its name is written to `image_headers_no_status_dir.txt` /
-`source_catalogs_no_status_dir.txt` in the current folder. A visit that cannot be read is skipped with its error
-message (in `Result`); a DB error stops the run. Only the latest reduction of each visit is used (the largest `N` of
+`.status` file is skipped with a warning in the log. A visit that cannot be read is skipped with its error
+message (in the log and in `Result`); a DB error stops the run. Only the latest reduction of each visit is used (the largest `N` of
 `HHMMSSv<N>`, if `N` ≥ `MinVersion`).
 
 | Argument | Default | Meaning |
@@ -114,11 +113,44 @@ message (in `Result`); a DB error stops the run. Only the latest reduction of ea
 | `StampStatus` | true | false: insert without stamping `.status`, for tests on archive folders. A later run inserts these visits again. |
 | `DryRun` | false | true: read and build the columns, but do not insert or stamp; `Result` then holds the built columns. |
 | `MaxVisits` | Inf | Stop after this many inserted visits. |
+| `Logger` | `[]` | A logger from `pipeline.last.insertDB.ingestLogger`; empty = a new one with the default log file (see Logging below). |
 
 `Result` has one element per visit: `Dir`, `Nvisit` and `Nproc` (rows for the two tables), `Status` ("injected",
 "dry run" or "read error: …"), `Time` (seconds of each stage: reading, building the columns, `bjd` for the source
 tables, insert and stamping, separately for the two tables), and with `DryRun` the built columns in `Visit` and
-`Proc`. Each visit is also reported on one line with its row counts and stage times.
+`Proc`. Each visit is also reported on one line of the log with its row counts and stage times.
+
+#### Logging
+
+Both functions write a log through AstroPack's `MsgLogger`, to the screen and to one file per night (noon to noon
+UTC): `~/matlab/log/last/insertDB/<yyyy>/<yyyy-mm-dd>/insertDB_tables.log`, shared by the two functions. Each line
+has the process number, the time, the level and the function name:
+
+```text
+[774187] 2026-10-26 06:53:48.372 > [INF] insertArchiveSourceCatalogs2DB start on euclid...: RootDir ..., tables src_visit,src_proc in localhost:9000/last_test; spec ...; DryRun 0, StampStatus 1, MaxVisits Inf
+[774187] 2026-10-26 06:53:56.787 > [INF] insertArchiveSourceCatalogs2DB injected .../proc/212940v1: 44152 coadd, 317451 epoch rows; read 1.22+2.30 s, convert 0.09+0.27 s, bjd 1.56+0.68 s, insert 0.10+0.42 s, stamp 0.01 s
+[774187] 2026-10-26 06:53:56.796 > [WRN] insertArchiveSourceCatalogs2DB skipped .../proc/213000v1: no .status
+[774187] 2026-10-26 06:53:56.806 > [INF] insertArchiveSourceCatalogs2DB end: 1 visits injected, 0 dry run, 0 skipped (read errors), 1 without .status, 0 done before; 44152 coadd + 317451 epoch rows; 8.4 s
+```
+
+* **Info:** the start of a run (host, folders, tables, database, design files, options), the number of visit folders,
+  one line per inserted visit (or dry-run visit), and the totals at the end.
+* **Warning:** a visit folder without `.status`, or a visit that cannot be read (with the error and where it happened).
+* **Error:** a failure before the first visit (design file, DB connection, table check) or a DB or stamping error
+  that stops the run; the totals so far are written before the error is passed on.
+* **Verbose** (file only): each `.status` stamp.
+
+The levels shown on the screen and written to the file are those of `config/MsgLogger.yml` (by default Info and above
+on the screen, everything in the file). To write elsewhere, or to share one file between several runs:
+
+```matlab
+L = pipeline.last.insertDB.ingestLogger('LogDir','/home/euclid/ingest_logs', 'Console',false);
+pipeline.last.insertDB.insertArchiveImageHeaders2DB(RootDir, ..., 'Logger',L);
+pipeline.last.insertDB.insertArchiveSourceCatalogs2DB(RootDir, ..., 'Logger',L);
+```
+
+The functions write the lines with `pipeline.last.insertDB.ingestLog`, not with `MsgLogger.msgLog`, because of the
+problems described in issue #1456.
 
 Examples:
 ```matlab
