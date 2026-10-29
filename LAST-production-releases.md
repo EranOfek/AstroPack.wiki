@@ -25,7 +25,8 @@ the forced-photometry list).
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.2.1](#lv121)** | `44ba43e47` | 2026 Oct 25 | 2026 Oct 25, 09:40–10:08 UT, 18 computers (last04w, last08e down); archimedes and WRX80 between nights | the background map is extended to the crop edges (no more flat edge zone); astrometry starts from the next epoch if the first is not solved (#1448); catalogue files over 2 GB saved (#1447) |
+| **[lv1.2.2](#lv122)** | `f41d51397` | 2026 Oct 29 | 2026 Oct 29, 14:36–15:45 UT, all 20 computers; archimedes, WRX80, euler, newton, camilla between nights | a visit no longer fails when a sub-image's fitted stars lie in a narrow strip (#1460); a blank saturation level falls back to the default, so early-2022 PSF magnitudes are no longer all NaN (#1452) |
+| [lv1.2.1](#lv121) | `44ba43e47` | 2026 Oct 25 | 2026 Oct 25, 09:40–10:08 UT, 18 computers (last04w, last08e down); archimedes and WRX80 between nights | the background map is extended to the crop edges (no more flat edge zone); astrometry starts from the next epoch if the first is not solved (#1448); catalogue files over 2 GB saved (#1447) |
 | [lv1.2.0](#lv120) | `89cd37099` | 2026 Oct 22 | 2026 Oct 22, 21:05 UT (checkout) and 21:10–21:12 UT (pipelines started), all 20 computers; archimedes | **New series.** The PSF fit takes its background from the aperture ring, so faint PSF magnitudes are no longer too faint (#1442); background keywords and read noise in the background (#1441); astrometry asks the catalogue for at least the image's radius (#1300) |
 
 ### lv1.1 series (2026 Oct 19–22)
@@ -53,6 +54,38 @@ the forced-photometry list).
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.2.2
+
+Commit `f41d51397` on `main`, 2026 Oct 29 (lv1.2.1 + 34 commits). A fix in the lv1.2 series: the products made with
+lv1.2.0 and lv1.2.1 stay in the archive, and the reprocessing continues with lv1.2.2. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6501447700).
+
+**What changed in the pipeline.**
+* **Astrometry quality test** (#1460, `f41d51397`): `AstroWCS.populateSucess` checks the residuals of a sub-image's fit
+  on a 3×3 grid built from the area of the fitted stars. When those stars all lay in a strip narrower than one grid
+  step, the grid was empty and the whole visit failed ("Operands to the || and && operators must be convertible to
+  logical scalar values"). Now that sub-image is marked "astrometry not reliable" and the rest of the visit is
+  processed. Seen on 3 visits, all on mount 06 west.
+* **Saturation level** (#1452, `d13f5cbb0`): `imProc.mask.maskSaturated` treats a saturation or non-linearity level
+  that is not a positive number (a blank header card, read as 0) as missing and uses `DefSatLevel`/`DefNonLinLevel`.
+  Before, every pixel was flagged saturated and the coadd photometric calibration found no calibrators, so all PSF
+  magnitudes were NaN (a few early-2022 nights).
+* **Calibrator audit** (#1454, `0e6c42bf9`): the photometric calibration can reject calibrators contaminated by Gaia
+  neighbours in the aperture; **off by default** (`AuditContamMax = NaN`), so the products do not change.
+
+The other commits change tools the pipeline does not run (database ingestion, ULTRASAT simulation, DESY analysis) or
+add functions it does not call (`imProc.cat.coneTable`).
+
+**Test before the tag** (WRX80, the same 3 archive visits with lv1.2.1 and with lv1.2.2): a normal field
+(01.02.04, 2023 Dec 25) and a dense Milky Way field (01.08.03, 2023 Jun 15) are identical (all FITS data and headers
+except the creation dates, epoch catalogues, epoch headers and matched-source files). 01.02.02, 2022 Sep 7 (blank
+saturation level): PSF magnitudes NaN for all 36,955 coadd sources before, for none after; the images are unchanged.
+The 3 visits that failed on last06w (#1460) are processed normally.
+
+**Deployment.** Pinned in LAST_tools (`18299a5`); on the computers only the pin line of the installed
+`github-repos.gledmagicwater` was changed, with no package rebuild. On the LAST computers each pipeline was stopped at
+the end of a visit, moved to lv1.2.2 and restarted (last01e at 14:36 UT, 17 more by 15:04 UT, last04w at 15:14 UT and
+last10e at 15:45 UT). The 2023 reprocessing computers (archimedes, WRX80, euler, newton, camilla) move between nights.
 
 ## lv1.2.1
 
