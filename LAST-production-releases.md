@@ -25,7 +25,8 @@ the forced-photometry list).
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.2.2](#lv122)** | `f41d51397` | 2026 Oct 29 | 2026 Oct 29, 14:36–15:45 UT, all 20 computers; archimedes, WRX80, euler, newton, camilla between nights | a visit no longer fails when a sub-image's fitted stars lie in a narrow strip (#1460); a blank saturation level falls back to the default, so early-2022 PSF magnitudes are no longer all NaN (#1452) |
+| **[lv1.2.3](#lv123)** | `e4b10472f` | 2026 Nov 3 | 2026 Nov 3, last01e 05:40 UT (canary), the other 19 computers 20:01–20:09 UT; archimedes, WRX80, euler, newton, camilla, gauss between nights | calibrators contaminated by neighbour light rejected: dense-field calibration scatter about 4× lower (#1454); bright-star halos measured against the local background (#1470); the reprocessing computers process 10-image visits |
+| [lv1.2.2](#lv122) | `f41d51397` | 2026 Oct 29 | 2026 Oct 29, 14:36–15:45 UT, all 20 computers; archimedes, WRX80, euler, newton, camilla between nights | a visit no longer fails when a sub-image's fitted stars lie in a narrow strip (#1460); a blank saturation level falls back to the default, so early-2022 PSF magnitudes are no longer all NaN (#1452) |
 | [lv1.2.1](#lv121) | `44ba43e47` | 2026 Oct 25 | 2026 Oct 25, 09:40–10:08 UT, 18 computers (last04w, last08e down); archimedes and WRX80 between nights | the background map is extended to the crop edges (no more flat edge zone); astrometry starts from the next epoch if the first is not solved (#1448); catalogue files over 2 GB saved (#1447) |
 | [lv1.2.0](#lv120) | `89cd37099` | 2026 Oct 22 | 2026 Oct 22, 21:05 UT (checkout) and 21:10–21:12 UT (pipelines started), all 20 computers; archimedes | **New series.** The PSF fit takes its background from the aperture ring, so faint PSF magnitudes are no longer too faint (#1442); background keywords and read noise in the background (#1441); astrometry asks the catalogue for at least the image's radius (#1300) |
 
@@ -54,6 +55,62 @@ the forced-photometry list).
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.2.3
+
+Commit `e4b10472f` on `main`, 2026 Nov 3 (lv1.2.2 + 27 commits). The products made with lv1.2.0–lv1.2.2 stay in the
+archive, and the reprocessing continues with lv1.2.3. Unlike the earlier lv1.2 fixes, **this release changes the
+photometric calibration and the source catalogues**, so products of lv1.2.3 and of the earlier lv1.2 tags are not made
+the same way (see "Differences from earlier lv1.2 products" below). Release note:
+[#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6614574211).
+
+**What changed in the pipeline.**
+* **Calibrators contaminated by neighbour light** (#1454, Dana Kovaleva, `0a1a46e36`, `9a1b17216`):
+  `imProc.calib.fitPhotCalibTrans` now rejects by default (`AuditContamMax = 0.02`) a calibrator with more than 2% of its
+  aperture light from Gaia neighbours. The fraction is read from the `FCONT` column of GAIADR3spec (no Gaia cone search
+  when the column is present); the catalogue copies on the LAST computers already have it.
+* **Bright-star halos** (#1470, `e6510457a`, `1cdcf19c2`): `imProc.sources.multiIterExtractor` matches the bright-star
+  halo step to the uniPSF stamp (`MethodBS = 'unipsf'`, new default) and measures a star's wing at 10–12 pix above the
+  local level at 40–50 pix (`BS_FarAnnulusR`, `BS_TrigNoise = 'local'`), instead of above twice the sky. In dense fields
+  the light of unresolved neighbours had made nearly every star trigger a halo, and faint stars were lost. A catalogue
+  with no sources no longer stops the extraction (#1469, `6416365ae`).
+* **WRobust coadd** (#1404, `f7729b382`): `imProc.stack.coadd_WRobust` uses the scaled mean absolute deviation for the
+  pixel scatter (`StdMethod` 3 → 2); the weighted MAD underestimated the scatter for few images and clipped good pixels.
+* **10-image visits on the reprocessing computers** (`e4b10472f`): `PipelineDemon` in `StaticRAWDir` mode (used by the
+  reprocessing computers) queued only groups of **more than** `MinInGroup` (10) images, while the LAST computers take
+  10. Whole nights observed in 10-image visits (for example early September 2023) were skipped; they are now processed.
+
+The other commits change tools the pipeline does not run: reference-image building (`coadd_Proper`,
+`combine_proper`, `stamp2full`, `buildRefImages`), `celestial.healpix`, catalogue tools (`gaiaFcont`,
+`addFcontGAIADR3spec`, `catsHTM.insertColumns`), fast-motion fitting (#1459) and wiki figures.
+
+**Test before the tag** (WRX80, 5 archive visits with lv1.2.2 and with lv1.2.3):
+
+| Field | Calibration scatter `PT_ARMS` (mmag) | Calibrators `PT_NCALI` | Coadd sources |
+|---|---|---|---|
+| Normal (01.02.04, 2023 Dec 25) | 5.7 → 4.5 | 125 → 117 | −3.7% |
+| Dense (01.08.03, 2023 Jun 15) | 7.3 → 5.7 | 49 → 40 | −5.0% |
+| Blank saturation level (01.02.02, 2022 Sep 7) | 15.5 → 9.8 | 12 → 9 | −66% |
+| Very dense, b ≈ 4° (01.02.03, 2022 Aug 16) | **38.1 → 10.5** | 960 → 125 | **+10.4%** |
+| Sparse (01.02.03, 2022 Aug 18) | 3.8 → 4.3 | 44 → 44 | −13% |
+
+In the blank-saturation case the 26,000 lost sources have no Gaia counterpart at all; in the sparse field 97% of the
+lost sources have none; in the very dense field 97,000 sources are gained, 75% of them Gaia stars. A 10-image visit that
+lv1.2.2 skipped (01.08.03, 2023 Sep 4) is processed (calibration scatter 3.9 mmag). Run time and memory are unchanged.
+Canary night on last01e (2026 Nov 3): calibration scatter 4.1 → 3.7 and 4.3 → 3.5 mmag on its two cameras, while the
+lv1.2.2 cameras on the same mount were unchanged; no rejections or crashes.
+
+**Differences from earlier lv1.2 products.**
+* Dense-field zero points move by about **−0.05 mag** (up to −0.11) when the contaminated calibrators are dropped, so
+  dense fields reprocessed with lv1.2.0–lv1.2.2 and with lv1.2.3 differ by that much.
+* The source catalogues differ: mostly false detections removed, and in very dense fields real stars recovered; in one
+  dense test field (01.08.03) about 2% fewer Gaia stars.
+
+**Deployment.** Pinned in LAST_tools (`e3587c8`); on the computers only the pin line of the installed
+`github-repos.gledmagicwater` was changed, with no package rebuild. last01e was moved on 2026 Nov 3 at 05:40 UT as a
+canary for one night; the other 19 LAST computers followed between 20:01 and 20:09 UT, each pipeline stopped at the end
+of a visit, moved and restarted. The reprocessing computers (archimedes, WRX80, euler, newton, camilla, gauss) move
+between nights.
 
 ## lv1.2.2
 
