@@ -4,7 +4,137 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+# Nov 2026
+
+## Sasha Krassilchtchikov (2026 Nov 15)
+
+* pipeline.last.pipes.pipelineI - A visit whose images have no pointing (blank RA/DEC: the mount did not report
+  its position) is rejected right after prePrep, like a prePrep rejection, instead of failing in the astrometry;
+  skipped when the caller gives the coordinates (issue #1485)
+
+## Sasha Krassilchtchikov (2026 Nov 13)
+
+* pipeline.last.insertDB.insertArchiveImageHeaders2DB, pipeline.last.insertDB.insertArchiveSourceCatalogs2DB -
+  Insert into full table names (db.table): the ClickHouse mex reopens the connection on the default database
+  after some errors, and later inserts failed with "Table default.image_visit does not exist"
+
+## Sasha Krassilchtchikov (2026 Nov 12)
+
+* imProc.psf.fwhm - PSF_ERR is NaN, instead of a complex number, when the PSF-weighted variance ratio under the
+  square root is negative or not finite; seen in epochs whose PSF stars were crossed by a bright satellite streak
+  (issue #1479)
+
+* db.mex.clickhouse_mex - An insert of complex data raises the error ClickHouse:complexData instead of crashing
+  MATLAB; the connection keeps working
+
+* pipeline.last.insertDB.insertArchiveImageHeaders2DB - A complex header value is stored as NaN
+
+* pipeline.last.insertDB.insertArchiveImageHeaders2DB, pipeline.last.insertDB.insertArchiveSourceCatalogs2DB -
+  New argument 'StampFile' (default '.ingested'): the ingestion stamps are written to this file in the visit dir,
+  not to .status, which the daily last-backup --remove on the nodes overwrites with the node's copy (the visit was
+  then inserted again); .status is still read for the transfer check
+
+## Sasha Krassilchtchikov (2026 Nov 11)
+
+* __pipeline.last.insertDB.dailySummary__ - Summary of one day of ingestion into the image_visit / image_proc
+  tables, from DB queries: counts of visits, coadd, epoch and raw images per night and telescope, histograms of
+  LIMMAG, FWHM, PT_ARMS and AST_ARMS, per-telescope medians with outliers flagged; writes an HTML and a Markdown
+  file (issue #1398)
+
+* pipeline.last.insertDB.insertArchiveImageHeaders2DB, pipeline.last.insertDB.insertArchiveSourceCatalogs2DB -
+  New argument 'TransferStamp' (default "transfered"): only visits whose .status says the transfer has finished
+  are ingested; the .status arrives before the other files, so a visit still being copied could be ingested
+  incomplete and stamped
+
+* imUtil.art.addSources - The stamps of a cell input are counted with numel: in R2026a a 1xN cell failed ("Colon
+  operands must be real scalars"), in older versions only its first stamp was injected; the cell and cube inputs
+  accept non-square odd stamps (separate X and Y half-sizes), and an even stamp size is rejected (issue #1478)
+
+* Installer (config/Installer.yml) - The LAST data set includes the reference image grid
+  LAST_RefIm_Grid_v3.mat (with LAST_FieldsID.txt and RefGrid/); the old LAST_RefIm_Grid.mat is dropped; download
+  URL fixed to LAST/LAST.tar (issue #1045)
+
+## Sasha Krassilchtchikov (2026 Nov 10)
+
+* pipeline.last.insertDB.insertArchiveImageHeaders2DB, pipeline.last.insertDB.insertArchiveSourceCatalogs2DB -
+  New argument 'Version' (default 1, replaces 'MinVersion'): only the visit dirs HHMMSSv<Version> are ingested;
+  the stamps name the database ("Injected into <DbName>.<table>")
+
+* pipeline.last.insertDB.ingestLogger - New argument 'ChLog' (default true): the log lines also go to the
+  ClickHouse central log (io.chlog.ChLogger); 'ChLogProcess' sets the process name (default 'insertDB')
+
+## Sasha Krassilchtchikov (2026 Nov 4)
+
+* imProc.stack.stitchCrops - The overlap bands that belong to no crop of the set (their direct neighbour is
+  missing) are filled from another crop covering them, instead of staying NaN; the catalog rows follow the same
+  pixel ownership, so the sources of these bands are included once; a full grid of crops is unchanged (issue #1472)
+
+* io.files.writeCsv - An error when the matrices do not match the column names or differ in type, instead of a
+  MATLAB crash in the mex; empty matrices are skipped, so an empty first catalog no longer selects the wrong type
+
+## Sasha Krassilchtchikov (2026 Nov 3)
+
+* pipeline.last.pipes.PipelineDemon - In StaticRAWDir mode (reprocessing computers) a group of exactly MinInGroup
+  images is processed, as in production; every 10-frame visit was skipped before
+
 # Oct 2026
+
+## Sasha Krassilchtchikov (2026 Oct 31)
+
+* imProc.stack.coadd_Proper - New argument 'UnitVar' (default true): the variance of the proper and rproper
+  coadds is set to 1, their noise by construction, instead of the backVar measurement, which on dense fields
+  changes with a half-pixel shift of the same coadd; VARMTHD code 40 'unit' (issue #1466)
+
+* imProc.sources.multiIterExtractor - In the 'unipsf' bright-star halo step the star's wing is measured at 10-12
+  pix above the local level at 40-50 pix (new argument 'BS_FarAnnulusR', default [40 50]) instead of above twice
+  the sky, and the trigger noise from the same measurement at random positions (new argument 'BS_TrigNoise',
+  'local' (default) or 'white'); in dense fields nearly every star triggered a halo and faint stars were lost
+  (issue #1470)
+
+* imProc.sources.multiIterExtractor - The CleanSN and RA/Dec steps are skipped when the catalog has no sources,
+  instead of an error (issue #1469)
+
+* celestial.healpix.pixRadius - Correct radii: the equal-area radius was pi times too large; the maximal radius
+  is now the healpy max_pixrad; works element-wise on an array of Nside (issue #1467)
+
+* celestial.healpix.coneSearch - Sample spacing follows the corrected pixel radius; new argument 'Oversampling'
+  (default 2: no pixel missed against healpy query_disc in 240 cones); the cone centre is always sampled
+  (issue #1467)
+
+* celestial.healpix.healpixVertices - Correct corners (they were 0.4-0.9 rad from the pixel centre): rewritten
+  with the standard HEALPix face mapping, matches healpy.boundaries to < 3e-14 rad; longitudes in [0, 2*pi);
+  'ring' input allowed up to Nside 2^16 (issue #1468)
+
+* catsHTM.catalogs - The GAIADR3spec description mentions the new FCONT column (issue #1454)
+
+## Sasha Krassilchtchikov (2026 Oct 30)
+
+* imProc.stack.coadd_Proper - The transparency 1./FluxMatch is passed as F to the proper coadd and to the
+  EffectiveGain formula, so an epoch with a lower zero point gets less weight, not more (issue #1462)
+
+* imUtil.properCoadd.combine_proper - The coadd is zero at the frequencies where the coadd PSF transform is
+  exactly 0, instead of 0/0 = NaN spread by ifft2 over the whole image (issue #1464)
+
+* imUtil.psf.stamp2full - In 'corner' mode the PSF centre goes to the pixel that ifftshift moves to (1,1), so on
+  an even grid the proper coadd is no longer shifted by half a pixel (issue #1465)
+
+* pipeline.last.reference.buildRefImages - New argument 'ClearInputBits' (default {'CoaddLessImages','NaN'}):
+  these mask bits of the input epochs are cleared before the coaddition, so the reference sets them from its own
+  count of images per pixel instead of the OR of all input masks (issue #1463)
+
+## Sasha Krassilchtchikov (2026 Oct 29)
+
+* pipeline.last.reference.buildRefImages - 'StackMethod' accepts several methods, e.g. ["wrobust","proper"]: one
+  reference per method from the same stitched epochs, written to OutputDir/<method>/ ('Write2DB' must be false);
+  the output is an AstroImage array, one row per field and one column per method
+
+* AstroWCS.populateSucess - No success, instead of an error, when the fitted stars span less than one test bin
+  of the regional test (issue #1460)
+
+## Sasha Krassilchtchikov (2026 Oct 28)
+
+* astro.extinction.extinction - F99 warns only when R_V is not 3.1, through warning() with the id
+  astro:extinction:F99Rv, instead of printing on every call
 
 ## Dana Kovaleva (2026 Oct 26)  
 
@@ -28,6 +158,12 @@ __Important__: When editing this page please follow the format used without chan
 * pipeline.last.insertDB.ingestLogger, pipeline.last.insertDB.ingestLog - New: create the logger of the two
   ingestion functions, and write one line to it (works around the MsgLogger problems of issue #1456)
 
+* pipeline.last.insertDB.discussion2sql - New arguments 'Indexes' (default false: columns only - types,
+  defaults, PARTITION BY, ORDER BY - and no ALTER script), 'IndexFile' (the ALTER script with the indexes and
+  projections) and 'Materialize' (default true); the folder pipeline/+last/+insertDB/sql/ holds the CREATE TABLE
+  scripts of image_visit, image_proc, src_visit and src_proc (see
+  [LAST DB image and source tables ingestion](LAST-DB-image-and-source-tables-ingestion))
+
 
 ## Dana Kovaleva (2026 Oct 25)   
 
@@ -36,6 +172,22 @@ __Important__: When editing this page please follow the format used without chan
 * __ultrasat.simulateCatalogField__ - Simulate an ULTRASAT tile image of a sky field from a source catalog.
 * ultrasat.usim - New 'SaveSrcImage' and 'AddSrcImage': save the noiseless source image of a run with its geometry, and add a saved one to the sources of a later run.
 * imUtil.image.sparse2full, imUtil.background.backVar, imProc.background.backVar, pipeline.last.pipes.pipelineI - New 'ExtrapMethod' option: 'linear' extrapolates the background map with the gradient of the last two block centers out to the image edges ('nearest', the default, kept it flat there, up to ~1 ADU off on a sloping sky); with 'linear' the variance is floored at the lowest block variance. pipelineI uses 'linear' for the epochs and the coadds.
+
+## Sasha Krassilchtchikov (2026 Oct 25)
+
+* imProc.mask.maskSaturated - A saturation or non-linearity level that is not a positive number (missing, NaN,
+  or a blank keyword that the mex FITS reader returns as 0) counts as missing; new arguments 'DefSatLevel' and
+  'DefNonLinLevel' (default [], no fallback) give fallback levels, written to the header when used; before, every
+  pixel of the early-2022 raw images with blank SATURVAL/NONLIN was flagged and their photometric calibration
+  failed (issue #1452)
+
+* pipeline.last.pipes.pipelineI - Default 'basicCalibArgs' sets the fallback levels to 60000 / 50000 ADU;
+  pipeline.generic.basicCalib and pipeline.generic.singleRaw2proc pass 'maskSaturatedArgs' on (issue #1452)
+
+* ultrasat.usim - An empty catalog (0, zeros(0,2), [] or an empty AstroCatalog) gives an image with background
+  and noise only (dark and flat frames); 'DarkCurrent' and 'ReadNoise' accept 4738 x 4738 maps (rows = Y), with
+  the header keywords DARKMAP / RDNMAP; pixels with zero background are no longer left blank; the defaults are
+  unchanged (issue #1450)
 
 ## Dana Kovaleva (2026 Oct 24)   
 
@@ -50,6 +202,18 @@ __Important__: When editing this page please follow the format used without chan
 
 * ultrasat.simulateGaiaField - 'ExtLaw' and 'Rv' are passed to ultrasat.usim, so any law usim supports can be
   used (before, anything but CCM89 with R_V = 3.08 stopped with an error) (issue #1449)
+
+* imProc.astrometry.astrometryVisitSubImage - If no sub image of the first epoch is solved, the next epochs are
+  tried in turn as the reference epoch (new argument 'MaxStartEpoch', default 2) and all the other epochs are
+  solved from it; before, all the epochs of such a visit failed (issue #1448)
+
+* __io.files.chooseMatVersion__ - The MAT-file version for saving a struct: '-v7.3' if a variable is estimated
+  to be larger than 1.8e9 bytes (the data held in handle objects included), otherwise the requested one
+  (issue #1447)
+
+* io.files.saveMat, io.files.saveAsync - Variables over 2 GB are saved as -v7.3 (a dense-field epoch catalog
+  failed with "The file could not be closed"); saveAsync saves such a file synchronously; normal visits keep -v7
+  (issue #1447)
 
 ## Sasha Krassilchtchikov (2026 Oct 23)
 
