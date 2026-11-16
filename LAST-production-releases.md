@@ -25,7 +25,8 @@ the forced-photometry list).
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.2.3](#lv123)** | `e4b10472f` | 2026 Nov 3 | 2026 Nov 3, last01e 05:40 UT (canary), the other 19 computers 20:01–20:09 UT; archimedes, WRX80, euler, newton, camilla, gauss between nights | calibrators contaminated by neighbour light rejected: dense-field calibration scatter about 4× lower (#1454); bright-star halos measured against the local background (#1470); the reprocessing computers process 10-image visits |
+| **[lv1.2.4](#lv124)** | `b91069781` | 2026 Nov 15 | 2026 Nov 15, last01e 16:06 UT (canary), the other LAST computers from 2026 Nov 16 05:58 UT (last02w, last03w, last09w when repaired); archimedes, WRX80, euler, newton, camilla, gauss, last11e, last11w between nights | a visit whose images have no pointing is rejected instead of crashing (#1485); `PSF_ERR` NaN instead of a complex number (#1479); `BACKMAG` blank for a non-positive background (#1473); products otherwise unchanged |
+| [lv1.2.3](#lv123) | `e4b10472f` | 2026 Nov 3 | 2026 Nov 3, last01e 05:40 UT (canary), the other 19 computers 20:01–20:09 UT; archimedes, WRX80, euler, newton, camilla, gauss between nights | calibrators contaminated by neighbour light rejected: dense-field calibration scatter about 4× lower (#1454); bright-star halos measured against the local background (#1470); the reprocessing computers process 10-image visits |
 | [lv1.2.2](#lv122) | `f41d51397` | 2026 Oct 29 | 2026 Oct 29, 14:36–15:45 UT, all 20 computers; archimedes, WRX80, euler, newton, camilla between nights | a visit no longer fails when a sub-image's fitted stars lie in a narrow strip (#1460); a blank saturation level falls back to the default, so early-2022 PSF magnitudes are no longer all NaN (#1452) |
 | [lv1.2.1](#lv121) | `44ba43e47` | 2026 Oct 25 | 2026 Oct 25, 09:40–10:08 UT, 18 computers (last04w, last08e down); archimedes and WRX80 between nights | the background map is extended to the crop edges (no more flat edge zone); astrometry starts from the next epoch if the first is not solved (#1448); catalogue files over 2 GB saved (#1447) |
 | [lv1.2.0](#lv120) | `89cd37099` | 2026 Oct 22 | 2026 Oct 22, 21:05 UT (checkout) and 21:10–21:12 UT (pipelines started), all 20 computers; archimedes | **New series.** The PSF fit takes its background from the aperture ring, so faint PSF magnitudes are no longer too faint (#1442); background keywords and read noise in the background (#1441); astrometry asks the catalogue for at least the image's radius (#1300) |
@@ -55,6 +56,45 @@ the forced-photometry list).
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.2.4
+
+Commit `b91069781` on `main`, 2026 Nov 15 (lv1.2.3 + 53 commits, all of `main`). A fix in the lv1.2 series: products
+of normal visits are the same as with lv1.2.3 (see the test below), so the reprocessing continues with lv1.2.4 and the
+products of both tags are made the same way. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-6909530689).
+
+**What changed in the pipeline.**
+* **Visits without pointing** (#1485, `b91069781`): when none of a visit's images has a finite `RA`/`DEC` (the mount did
+  not report its position), `pipelineI` now rejects the visit right after the quality checks of `prePrep`, as a peaceful
+  rejection ("No pointing in visit - all N images have no RA/DEC in their headers"). Before, the empty Gaia catalogue at
+  a NaN pointing made the astrometry crash (`selectConeCols`). Seen on 36 visits of 2023 Jun 21 (01.08.03, 01.08.04).
+  Such visits give no products either way.
+* **PSF error** (#1479, `cdcb260d7`): `imProc.psf.fwhm` writes NaN to `PSF_ERR` when the PSF-weighted variance ratio is
+  negative or not finite, instead of a complex number (seen in epochs whose PSF stars were crossed by a satellite streak).
+* **Background magnitude** (#1473, `ebdccdefe`, Dana Kovaleva): `imProc.calib.backmag` leaves `BACKMAG` blank for a
+  background-subtracted image and for a non-positive background level, whose logarithm was complex. The visit coadds of
+  the pipeline keep their background, so their `BACKMAG` is unchanged.
+* **Gain** (#1175, `0ed6860cd`, Dana Kovaleva): `imProc.sources.multiIterExtractor` reads the gain from the header when
+  the `Gain` argument is not finite, instead of making every flux error NaN.
+* Smaller: `imUtil.stack.wcoaddRobust` accepts a single image; `tools.array.bitor_array` along a singleton dimension
+  returns the array; `io.files.writeCsv` raises an error instead of crashing MATLAB on mismatched input.
+
+The other commits do not change what the pipeline produces: ClickHouse logging in `MsgLogger` (`io.chlog.ChLogger`, off
+by default), TOML files in `Configuration`, the `clickhouse_mex` and database-ingestion tools, reference-image building
+(`buildRefGrid`, `buildRefImages`, #1045), `celestial.healpix` (#1481, #1482), `addSources` (#1478), ULTRASAT simulation,
+the ToO planner and the DESY reports.
+
+**Test before the tag** (WRX80, the 5 archive visits of lv1.2.3, plus the no-pointing visit, with lv1.2.3 and lv1.2.4,
+each with its own `config/`): the products of the 5 visits are identical (all coadd header keywords and the number of
+catalogue sources), with the same or slightly lower run time and 1–4 GB less memory; the no-pointing visit (01.08.03,
+2023 Jun 21) crashes with lv1.2.3 and is rejected with lv1.2.4. Canary on last01e from 2026 Nov 15 16:06 UT (archive
+reprocessing only, no observing that night): 227 visits done, no rejections or crashes, calibration scatter as before.
+
+**Deployment.** Pinned in LAST_tools (`ccef949`); on the computers only the pin line of the installed
+`github-repos.gledmagicwater` was changed, with no package rebuild. last01e was moved on 2026 Nov 15 at 16:06 UT as a
+canary; the other LAST computers followed on 2026 Nov 16 from 05:58 UT, each pipeline stopped at the end of a visit,
+moved and restarted (last02w, last03w and last09w, under repair, will be moved when they are back). The reprocessing
+computers (archimedes, WRX80, euler, newton, camilla, gauss, last11e, last11w) move between nights.
 
 ## lv1.2.3
 
