@@ -1,1 +1,0 @@
-imUtil.sources.moments - some parameters are not exposed in multiIterExtractor (e.g., SigmaWidth)
