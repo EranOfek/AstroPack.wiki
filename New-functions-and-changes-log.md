@@ -6,6 +6,10 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2026
 
+## Eran Ofek (2026 Nov 17)
+
+* __tools.listener.execListener__ - Watch a directory for MATLAB script files, run them, and archive them. An "execute scripts dropped into a folder" loop.
+
 ## Sasha Krassilchtchikov (2026 Nov 15)
 
 * pipeline.last.pipes.pipelineI - A visit whose images have no pointing (blank RA/DEC: the mount did not report
