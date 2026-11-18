@@ -38,21 +38,27 @@ camera are 00. Only the Image and Cat files have a full header.
 
 For each reference image of the grid:
 
-1. **Input images.** The visit coadds that overlap the reference are taken from the DB table `last.visit_images`
-   (argument `SearchTable`), with the quality filter `QueryFilter` (default `fwhm < 4`). The files are read from
-   `/mnt/euclid/last/data` (`BasePath`).
-2. **Epochs.** The crops of one telescope and one visit form an epoch (`GroupByFields`: mount, camera, `jd_start`).
-   An epoch is used only if:
+1. **Input images.** The visit coadds that overlap the reference are taken from the DB table `last1.image_visit`, the
+   coadds of the reprocessing (`InputVersion` = `'v1'`, default). Each file is looked for under `/bigdata3`, `/bigdata2`
+   and `/bigdata` (`/projects/last/data`), since the products of different years are on different disks.
+   `InputVersion` = `'v0'` uses the coadds of the old pipeline (`last.visit_images`), which are being deleted once the
+   reprocessed ones exist.
+2. **Epochs.** The crops of one telescope and one visit (night and visit folder) form an epoch. An epoch is used only if:
    * its crops cover the reference area (`MinCoverage`, default 0.999);
+   * the median FWHM of these crops is below `MaxEpochFWHM` (default 5 arcsec). The limit is on the whole epoch, so a
+     single crop with a wider PSF, e.g. in a camera corner, does not drop it;
    * all its files exist (otherwise it is skipped as missing, issue #1492);
    * all its crops have a WCS;
    * the astrometry of the stitched epoch succeeds.
 3. **Stitching.** The crops of an epoch are stitched into one image by `imProc.stack.stitchCrops`, with a new astrometric
-   and photometric solution and a PSF averaged from the crops (`PSFMethod`, default `'wmean'`).
+   solution and a PSF averaged from the crops (`PSFMethod`, default `'wmean'`). The zero point of the epoch is the mean
+   `PT_ZP` of its crops (`PH_ZP` where there is no `PT_ZP`; `PhotZPMethod` = `'header'`, `KeyZP`), and the epochs are
+   brought to a common flux scale with it before stacking (issue #1121).
 4. **Too few epochs.** With fewer than `MinEpoch` (default 8) accepted epochs, the reference is the single epoch with the
    smallest FWHM, without pixel rejection, and `COADDOP` = `'best'` (`MinEpochAction`, default `'best'`; issue #1404).
+   If no epoch is below `MaxEpochFWHM`, this epoch is the sharpest of those above it.
 5. **Stacking.** The epochs are stacked with `pipeline.generic.procCoadd` onto the reference WCS (`StackMethod`, default
-   `'wrobust'`; `'rproper'` is the alternative under discussion). The background is subtracted, and the catalog, PSF,
+   `'wrobust'`; `'rproper'` is the alternative under test). The background is subtracted, and the catalog, PSF,
    photometric calibration (`PT_ZP`) and limiting magnitude are made from the stack.
 6. **Mask and header** (see below), then the files are written to `OutputDir`, one subdirectory per method when several
    methods are given.
@@ -96,11 +102,8 @@ Keywords specific to references:
 
 ## Known limitations (Nov 2026)
 
-* **Input table.** The inputs are the visit coadds of the old pipeline (`last.visit_images`). These are being deleted
-  once the reprocessed coadds (`last1.image_visit`) exist, and references then lose those epochs. Moving to
-  `last1.image_visit` is under discussion (#1461).
-* **Epoch brightness matching.** With the default `PhotZPMethod` (`'photometricZP'`) the epochs are not scaled to a common
-  brightness before stacking; taking the zero point from the headers (`'header'`) is proposed (#1121).
+* **Input coverage.** The reprocessed coadds (`last1.image_visit`) do not include 2025 yet, and some months of 2024
+  are incomplete; a reference uses only the epochs present there.
 * **Noise.** The pixel variance of a reference does not include the correlation between neighbouring pixels, so the
   catalog errors of PSF fluxes are underestimated (#1430).
 * **Extended sources.** Source extraction may split galaxies into several sources (#1113).

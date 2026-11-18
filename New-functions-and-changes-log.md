@@ -13,6 +13,16 @@ __Important__: When editing this page please follow the format used without chan
   instead of being read as empty images and reported as a bad WCS (issue #1492)
 * pipeline.last.reference.buildRefImages - The ClearInputBits default also clears HighRN and FlatHighStd in the
   input epochs: combined over all epochs these bits were set on most pixels of a reference (issue #1463)
+* pipeline.last.reference.buildRefImages - New argument InputVersion ('v1', default: the reprocessed coadds, table
+  last1.image_visit; 'v0': the old coadds, table last.visit_images), which sets the defaults of SearchTable, Fields,
+  GroupByFields, BasePath and QueryFilter; for v1 the files are found by the table's filename column under several
+  base paths, and the epochs are grouped by night and visit folder (issue #1461)
+* pipeline.last.reference.buildRefImages - New argument MaxEpochFWHM (5 arcsec for v1): an epoch is used only if the
+  median FWHM of its crops covering the reference is below it; if none is, the reference is made from the sharpest
+  epoch; new counter Info.CounterFWHM (issue #1461)
+* pipeline.last.reference.buildRefImages - Default PhotZPMethod is now 'header': the epochs are scaled by the PT_ZP
+  of their headers (PH_ZP if there is no PT_ZP) before stacking (issue #1121); default NsideSearch 2^7 -> 2^6, which
+  finds the crops overlapping only a corner of the reference (issue #1461)
 
 ## Eran Ofek (2026 Nov 17)
 
