@@ -10,6 +10,10 @@ __Important__: When editing this page please follow the format used without chan
 
 * __tools.listener.execListener__ - Watch a directory for MATLAB script files, run them, and archive them. An "execute scripts dropped into a folder" loop.
 
+## Dana Kovaleva (2026 Nov 17)  
+
+* __VO.prep.buildHTMfromTiles__ - Build a catsHTM catalog from HDF5 tile files, each holding the sources of one RA/Dec tile plus a margin around it (larger than the HTM cell radius); then the index is written. Resumable (completion log <CatName>_completed.mat) (issue #1483).
+
 ## Sasha Krassilchtchikov (2026 Nov 15)
 
 * pipeline.last.pipes.pipelineI - A visit whose images have no pointing (blank RA/DEC: the mount did not report
@@ -67,6 +71,11 @@ __Important__: When editing this page please follow the format used without chan
 * pipeline.last.insertDB.ingestLogger - New argument 'ChLog' (default true): the log lines also go to the
   ClickHouse central log (io.chlog.ChLogger); 'ChLogProcess' sets the process name (default 'insertDB')
 
+## Dana Kovaleva (2026 Nov 9)   
+
+* __ultrasat.dut.buildPowerLawCatalog__ - A synthetic source catalog of a DUT set: the same columns as ultrasat.dut.buildSourceCatalog.
+* __ultrasat.dut.sedColors__ - U - G(Vega) and U - NUV of an SED ('BB<Teff>' or a Pickles template) by synthetic photometry in the ULTRASAT, Gaia G and GALEX NUV bands.
+
 ## Sasha Krassilchtchikov (2026 Nov 4)
 
 * imProc.stack.stitchCrops - The overlap bands that belong to no crop of the set (their direct neighbour is
@@ -75,6 +84,10 @@ __Important__: When editing this page please follow the format used without chan
 
 * io.files.writeCsv - An error when the matrices do not match the column names or differ in type, instead of a
   MATLAB crash in the mex; empty matrices are skipped, so an empty first catalog no longer selects the wrong type
+
+## Dana Kovaleva (2026 Nov 4)   
+
+* __ultrasat.dut.readTruth__ - The truth catalog of a DUT image: the star truth catalog of its star image (header keyword STARCAT) joined with its own transient rows.
 
 ## Sasha Krassilchtchikov (2026 Nov 3)
 
@@ -126,6 +139,13 @@ __Important__: When editing this page please follow the format used without chan
   these mask bits of the input epochs are cleared before the coaddition, so the reference sets them from its own
   count of images per pixel instead of the OR of all input masks (issue #1463)
 
+## Dana Kovaleva (2026 Oct 30)  
+
+* __VO.prep.GAIA.dr3.gaiaFcont__ - Light of the Gaia DR3 neighbors falling into the photometric aperture of each source, relative to its own (FCONT) (issue #1454).
+* __VO.prep.GAIA.dr3.addFcontGAIADR3spec__ - Appends FCONT (from gaiaFcont) to GAIADR3spec as a new column (issue #1454).
+
+
+
 ## Sasha Krassilchtchikov (2026 Oct 29)
 
 * pipeline.last.reference.buildRefImages - 'StackMethod' accepts several methods, e.g. ["wrobust","proper"]: one
@@ -139,6 +159,11 @@ __Important__: When editing this page please follow the format used without chan
 
 * astro.extinction.extinction - F99 warns only when R_V is not 3.1, through warning() with the id
   astro:extinction:F99Rv, instead of printing on every call
+
+
+## Dana Kovaleva (2026 Oct 27)  
+
+* __imProc.cat.coneTable__ - RA, Dec and selected columns of raw catalog cones, one table per cone, for an array of cones.
 
 ## Dana Kovaleva (2026 Oct 26)  
 
