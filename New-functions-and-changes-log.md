@@ -6,6 +6,14 @@ __Important__: When editing this page please follow the format used without chan
 
 # Nov 2026
 
+## Sasha Krassilchtchikov (2026 Nov 18)
+
+* pipeline.last.reference.buildRefImages - An epoch whose input files are missing (e.g., old visit coadds deleted
+  after the reprocessing) is skipped with "input files not found" and counted in the new Info.CounterMissing,
+  instead of being read as empty images and reported as a bad WCS (issue #1492)
+* pipeline.last.reference.buildRefImages - The ClearInputBits default also clears HighRN and FlatHighStd in the
+  input epochs: combined over all epochs these bits were set on most pixels of a reference (issue #1463)
+
 ## Eran Ofek (2026 Nov 17)
 
 * __tools.listener.execListener__ - Watch a directory for MATLAB script files, run them, and archive them. An "execute scripts dropped into a folder" loop.
@@ -13,6 +21,19 @@ __Important__: When editing this page please follow the format used without chan
 ## Dana Kovaleva (2026 Nov 17)  
 
 * __VO.prep.buildHTMfromTiles__ - Build a catsHTM catalog from HDF5 tile files, each holding the sources of one RA/Dec tile plus a margin around it (larger than the HTM cell radius); then the index is written. Resumable (completion log <CatName>_completed.mat) (issue #1483).
+
+## Sasha Krassilchtchikov (2026 Nov 17)
+
+* tools.git.getVersion - A git call that fails gives an empty part instead of its error text, which went into
+  PIPEVER when MATLAB ran as another user than the owner of the AstroPack tree (issue #1489)
+* io.Syslog - The UDP socket is no longer saved with the objects that carry the logger, and
+  pipeline.last.load.loadEpochCatMat loads older proc_Head/proc_Cat MAT files without the UDPPort warning
+  (issue #1490)
+
+## Sasha Krassilchtchikov (2026 Nov 16)
+
+* pipeline.last.insertDB.dailySummary - New 'HtmlUrl' option: the Markdown summary links the HTML report by its web
+  address instead of its path on euclid; a median without values is shown as a dash instead of NaN
 
 ## Sasha Krassilchtchikov (2026 Nov 15)
 
