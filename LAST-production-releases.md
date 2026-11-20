@@ -25,7 +25,8 @@ the forced-photometry list).
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.2.4](#lv124)** | `b91069781` | 2026 Nov 15 | 2026 Nov 15, last01e 16:06 UT (canary), the other LAST computers from 2026 Nov 16 05:58 UT (last02w, last03w, last09w when repaired); archimedes, WRX80, euler, newton, camilla, gauss, last11e, last11w between nights | a visit whose images have no pointing is rejected instead of crashing (#1485); `PSF_ERR` NaN instead of a complex number (#1479); `BACKMAG` blank for a non-positive background (#1473); products otherwise unchanged |
+| **[lv1.2.5](#lv125)** | `8b98afca6` | 2026 Nov 19 | 2026 Nov 19, last01e 09:15 UT (canary), the other 19 LAST computers 19:30–20:02 UT; last11e, archimedes, last11w, euler, WRX80, gauss between nights (Nov 19 21:39 – Nov 20 05:12 UT), camilla after its night; newton stays on lv1.2.4 (leaves the reprocessing on Nov 21) | a visit with a frame whose data is lost across the image centre no longer crashes in `prePrep` (#1493); coadd effective gain with the flux-match factors; products otherwise unchanged (header values within 1e-5) |
+| [lv1.2.4](#lv124) | `b91069781` | 2026 Nov 15 | 2026 Nov 15, last01e 16:06 UT (canary), the other LAST computers from 2026 Nov 16 05:58 UT (last02w, last03w, last09w on Nov 18, 06:18 UT, after their repair); archimedes, WRX80, euler, newton, camilla, gauss, last11e, last11w between nights | a visit whose images have no pointing is rejected instead of crashing (#1485); `PSF_ERR` NaN instead of a complex number (#1479); `BACKMAG` blank for a non-positive background (#1473); products otherwise unchanged |
 | [lv1.2.3](#lv123) | `e4b10472f` | 2026 Nov 3 | 2026 Nov 3, last01e 05:40 UT (canary), the other 19 computers 20:01–20:09 UT; archimedes, WRX80, euler, newton, camilla, gauss between nights | calibrators contaminated by neighbour light rejected: dense-field calibration scatter about 4× lower (#1454); bright-star halos measured against the local background (#1470); the reprocessing computers process 10-image visits |
 | [lv1.2.2](#lv122) | `f41d51397` | 2026 Oct 29 | 2026 Oct 29, 14:36–15:45 UT, all 20 computers; archimedes, WRX80, euler, newton, camilla between nights | a visit no longer fails when a sub-image's fitted stars lie in a narrow strip (#1460); a blank saturation level falls back to the default, so early-2022 PSF magnitudes are no longer all NaN (#1452) |
 | [lv1.2.1](#lv121) | `44ba43e47` | 2026 Oct 25 | 2026 Oct 25, 09:40–10:08 UT, 18 computers (last04w, last08e down); archimedes and WRX80 between nights | the background map is extended to the crop edges (no more flat edge zone); astrometry starts from the next epoch if the first is not solved (#1448); catalogue files over 2 GB saved (#1447) |
@@ -56,6 +57,40 @@ the forced-photometry list).
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.2.5
+
+Commit `8b98afca6` on `main`, 2026 Nov 19 (lv1.2.4 + 30 commits, all of `main`). A fix in the lv1.2 series: catalogues
+and matched-source files of normal visits are the same as with lv1.2.4 (see the test below), so the reprocessing
+continues with lv1.2.5. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-7038601971).
+
+**What changed in the pipeline.**
+* **Frames with lost data** (#1493, `8b98afca6`): `pipeline.generic.prePrep` measures the image sharpness (ACF FWHM)
+  only on frames still marked good, and `imUtil.psf.fwhm_fromACF` sets all its outputs (`ACF` empty) when it treats an
+  image as saturated. Before, a frame with a band of lost data (pixels 32768) across the image centre, already rejected
+  by the fixed-value check, made `fwhm_fromACF` return without `ACF`, and the visit crashed. Seen on 50 visits of
+  LAST.01.05.01, 2026 April (raw images from a recovered drive); they are reprocessed with lv1.2.5.
+* **Coadd gain** (`89d78139d`, Dana Kovaleva): `imProc.stack.coadd_WRobust` computes the effective gain with the
+  flux-match factors, Gain*(sum 1/(F^2 V))^2/sum 1/(F^3 V^2). In the test `GAIN` changes by at most 1e-5.
+* Smaller: `HDF5.save` loops over the attribute rows (`72cbbe4b3`); the moment parameters of
+  `imUtil.sources.find_measure_sources` can be passed from `imProc.sources.multiIterExtractor` (#1487, Eran Ofek);
+  `tools.git.getVersion` gives an empty part instead of git's error text (`fa994afa1`).
+
+The other commits do not change what the pipeline produces: `buildRefImages` from the reprocessed coadds, Euclid DR1 in
+catsHTM (#1483), `dailySummary`, the ToO planner and alert filters, ULTRASAT and the DESY reports.
+
+**Test before the tag** (WRX80, the 5 archive visits of lv1.2.3 and lv1.2.4, plus the #1493 visit): the 5 visits give
+the same number of sources in all 118 coadd catalogues and identical MergedMat files; coadd header values differ by at
+most 1e-5 in `GAIN` and 1.4e-5 mag in `LIMMAG` (gain formula), with the same run time and memory. The #1493 visit
+(01.05.01, 2026 Apr 18 20:32:47) crashes with lv1.2.4 and is processed with lv1.2.5 from its 13 good frames. Canary on
+last01e from 2026 Nov 19 09:15 UT (archive reprocessing, no observing): 143 visits done, no rejections or crashes.
+
+**Deployment.** Pinned in LAST_tools (`e000205`); on the computers only the pin line of the installed
+`github-repos.gledmagicwater` is changed, with no package rebuild. last01e was moved on 2026 Nov 19 at 09:15 UT as a
+canary; the other 19 LAST computers followed from 19:30 UT (last07e, whose visits run back to back, at 20:02 UT), each
+pipeline stopped at the end of a visit, moved and restarted. The reprocessing computers moved between nights (last11e,
+archimedes, last11w, euler, WRX80, gauss from Nov 19 21:39 to Nov 20 05:12 UT; camilla after its night); newton stays
+on lv1.2.4 until it leaves the reprocessing on Nov 21.
 
 ## lv1.2.4
 
@@ -93,7 +128,7 @@ reprocessing only, no observing that night): 227 visits done, no rejections or c
 **Deployment.** Pinned in LAST_tools (`ccef949`); on the computers only the pin line of the installed
 `github-repos.gledmagicwater` was changed, with no package rebuild. last01e was moved on 2026 Nov 15 at 16:06 UT as a
 canary; the other LAST computers followed on 2026 Nov 16 from 05:58 UT, each pipeline stopped at the end of a visit,
-moved and restarted (last02w, last03w and last09w, under repair, will be moved when they are back). The reprocessing
+moved and restarted (last02w, last03w and last09w, under repair, were moved on 2026 Nov 18 at 06:18 UT). The reprocessing
 computers (archimedes, WRX80, euler, newton, camilla, gauss, last11e, last11w) move between nights.
 
 ## lv1.2.3
