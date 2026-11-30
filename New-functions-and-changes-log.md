@@ -4,7 +4,13 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 
 __Important__: When editing this page please follow the format used without changes 
 
+
 # Nov 2026
+
+## Eran Ofek (2026 Nov 30)
+
+* __lcUtil.findAstrometricFlare__ - Search for flares whose centroid shifts along the parallactic direction.
+
 
 ## Sasha Krassilchtchikov (2026 Nov 18)
 
