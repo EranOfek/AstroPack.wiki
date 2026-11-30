@@ -60,7 +60,7 @@ In each catalog, the following column names are available.
 | `YFULL`          | pix           | PSF-fit Y position of the source as measured in the full image (after overscan removal, as calculated using `ORIGSEC` header keyword). |
 | `FLUX_PSF`       | $e^{-}$       | PSF-fit flux of the source.                                                                                                                                               |
 | `MAG_PSF`        | mag           | Calibrated magnitude corresponding to the PSF-fit flux. For faint sources it is slightly too bright, by about $1.0857/\mathrm{SN}^2$ mag (0.04 mag at S/N 5, 0.01 mag at S/N 10); this is not corrected in the catalogs. See [PSF-fit flux bias (`poisson_bias_mag`)](#psf-fit-flux-bias-poisson_bias_mag) below. |
-| `MAGERR_PSF`     | mag           | Photometric uncertainty of `MAG_PSF`, including PSF-fit flux uncertainty but excluding calibration uncertainty unless otherwise specified.                                |
+| `MAGERR_PSF`     | mag           | Photometric uncertainty of `MAG_PSF`, including PSF-fit flux uncertainty but excluding calibration uncertainty unless otherwise specified. For faint forced-photometry rows it is 10–20% too small; see [Forced photometry](#forced-photometry) below.                                |
 | `PSF_CHI2DOF`    | —             | Reduced $\chi^2$ of the PSF fit, $\chi^2/\mathrm{dof}$. Expected to be $\approx 1$ only for faint sources; for bright sources it grows as $\mathrm{SN}^2$ because of the PSF-model systematic error. See [PSF-fit chi-square and the systematic-error floor](#psf-fit-chi-square-and-the-systematic-error-floor) below. |
 | `SN`             | —             | Signal-to-noise ratio of the PSF fit.                                                                                                                                     |
 | `MITER`          | —             | Number of the PSF-fitting iteration in which the source was found.                                                                                                        |
@@ -84,9 +84,11 @@ In each catalog, the following column names are available.
 
 The forced photometry is done (only on the epoch images) on a list of pre-defined positions.
 By default, this list contains all the known white dwarfs (GAIA), quasars, CV, and about 200,000 transients from the TNS.
-In order to avoid astrometric drifts due to source non-detection, the PSF fitting is limited to two positional iteartions, and can move up to 0.2 pix from the initial astrometric position.
+In order to avoid astrometric drifts due to source non-detection, the PSF fitting is limited to two position iterations of at most 0.1 pix in X and in Y each, followed by one more step of the same size, so the fitted position can move up to 0.3 pix in X and in Y (0.42 pix in total) from the initial astrometric position.
 The initial astrometric position includes proper motion.
 Forced photometry measurments are indicated by true in the `FORCED` column.
+
+**The errors of faint forced measurements are too small.** At faint or empty positions the fit almost always moves the position by the full allowed amount (0.42 pix), toward a nearby noise peak. As a result, the scatter of `FLUX_PSF` for faint forced-photometry rows is 10–20% larger than `FLUXERR_PSF`, and `MAGERR_PSF` is too small by the same factor. At empty positions the flux is also pulled toward the noise peak. Bright stars are not affected. Measured at empty positions: scatter / reported error 1.21 on a synthetic image (1.08 with the position fixed) and 1.53 on a LAST coadd (1.29 with the position fixed; the rest is the correlated noise of the coadd, [#1430](https://github.com/EranOfek/AstroPack/issues/1430)). The behaviour is kept on purpose, since real shifts of this size occur in rare cases ([#1518](https://github.com/EranOfek/AstroPack/issues/1518)).
  
 ### Overlap de-duplication (`primary`)
 
