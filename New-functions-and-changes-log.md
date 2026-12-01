@@ -12,6 +12,13 @@ __Important__: When editing this page please follow the format used without chan
 * imProc.match.unify - Refine is now true by default: source positions in the merged (MergedMat) files are the
   median of their detections, and each detection is assigned to one merged source only; 'Refine',false gives the
   previous behaviour (issue #591)
+* startup - New argument WarningOff (default true); if false, the warning state is restored after the path setup
+  (issue #1521)
+* AstroPSF.fitFunPSF - Default LsqOptions are lsqnonlin options, which removes a warning on every call (issue #1521)
+* telescope.optics.mirrorReflectanceLAST, telescope.optics.correctorTransmissionLAST - Use the stored polynomial
+  coefficients instead of the stored function handle: same values, no warning (issue #1521)
+* imUtil.streaks.streak_photometry - The streak parabola fit uses a lower-order fit with fewer than 3 points and drops
+  all points with NaN weight (issue #1521)
 
 
 # Nov 2026
