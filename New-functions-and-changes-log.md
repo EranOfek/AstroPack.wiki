@@ -5,7 +5,22 @@ For changes made between May 2021 to Sep 2023 see <a href="https://docs.google.c
 __Important__: When editing this page please follow the format used without changes 
 
 
+# Dec 2026
+
+## Sasha Krassilchtchikov (2026 Dec 01)
+
+* imProc.match.unify - Refine is now true by default: source positions in the merged (MergedMat) files are the
+  median of their detections, and each detection is assigned to one merged source only; 'Refine',false gives the
+  previous behaviour (issue #591)
+
+
 # Nov 2026
+
+## Sasha Krassilchtchikov (2026 Nov 30)
+
+* imProc.match.unify - New arguments Refine and RefineNiter: move each merged source to the median position of its
+  detections, merge sources closer than the matching radius and re-match all epochs, so that faint sources are not
+  split into two entries (issue #591)
 
 ## Eran Ofek (2026 Nov 30)
 
