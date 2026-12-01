@@ -21,11 +21,133 @@ __Important__: When editing this page please follow the format used without chan
 * imProc.match.unify - New arguments Refine and RefineNiter: move each merged source to the median position of its
   detections, merge sources closer than the matching radius and re-match all epochs, so that faint sources are not
   split into two entries (issue #591)
+* celestial.healpix.pix2ang - Accepts int64/uint64 pixel indices without conversion to double, so it is exact above
+  Nside 2^24; the latitude near the poles is computed as in the HEALPix C library; an invalid pixel index gives NaN
+  and an invalid Nside is an error. The Windows .mexw64 files were removed and need a rebuild (issue #578)
+* celestial.healpix.ang2pix - The mex functions agree with healpy up to Nside 2^29: the nested indices were wrong
+  above Nside 2^16 and the ring indices near the poles above 2^24; non-double coordinates are converted to double.
+  The Windows .mexw64 files were removed and need a rebuild (issue #1519)
+* celestial.healpix.isInside - Works again (it called pixBoundries, which always fails): a point is inside when
+  ang2pix assigns it to the pixel; Index may be a scalar or one per point (issue #1519)
+* celestial.healpix.coneSearch - The pixel centres (2nd and 3rd outputs) are correct above Nside 2^24 (issue #648)
+* AstroWCS - Supports the Hammer-Aitoff (AIT) projection in xy2sky and sky2xy; pixels outside the map ellipse give
+  NaN (issue #737)
+* __AstroWCS.celestialPole__ - Celestial coordinates of the native pole from CRVAL, LONPOLE and LATPOLE (static;
+  issue #737)
+* AstroWCS.phitheta2alphadelta - RA is returned in [0, 2pi), so the catalog RA is no longer negative or above 360
+  deg for images near RA=0 or containing the pole; the visit centre in pipelineII, the field centre in
+  imProc.match.match2Galaxies and the median RA in lcUtil.reportMatchedSource are now correct across RA=0 (issue
+  #528)
+* imProc.transIm.register - The reference may be a bare AstroWCS (output size from RefCCDSEC, or that of the input
+  image); RotatePSF works and rotates in the right direction (it failed, and the sign was reversed for LAST images)
+  (issue #884)
+* imUtil.astrometry.cdmatrix2rotScale - The call with a single 2x2 CD matrix works (issue #884)
+* imProc.sources.forcedPhot - FLUXERR_PSF is the flux error of the PSF fit in flux units (it was 1/SN) and
+  MAGERR_PSF is 1.086/|SN|, not negative for a negative flux; forcedPhotNew, used by the pipeline, was already
+  correct (issue #529)
+* imProc.sources.multiIterExtractor - The output catalog keeps its JD: it was empty in all the epoch and coadd
+  catalogs (issue #555)
+* imUtil.calib.resid_vs_mag - Method 'poly' works (it failed on an undefined variable); method 'fitpred' is
+  implemented: a fit of rms^2 = A + B/F + C/F^2 to the binned data, with the new argument FitMinNperBin (default 5)
+  and the parameters in Res.FitPar; 'bin' is unchanged (issue #399)
+* tools.math.stat.rstd - Algo 1 and 2 give correct results with NaN values and with fewer than 4 values; Dim=[1 2]
+  means the whole array (issue #314)
+* imUtil.frt.transformRadonCoo - IsTranspose=true is taken into account (it was ignored, so steep lines came back
+  with a wrong slope and intercept); a vertical line gives A=Inf, B=NaN, Theta=90 (issue #192)
+* imUtil.psf.stamp2full - New 'CenterPosition' option 'pixcorner': as 'corner', but the PSF center is pixel
+  ceil(N/2) also for an even stamp size, with no fractional shift; used by the AstroZOGY Pr_hat/Pn_hat/Pd_hat
+  getters (issue #736)
+* ImageIO, AstroImage, AstroHeader - A string file name or template is accepted like a char one; in AstroImage a
+  string array is a list of files (issue #622)
+* ImageComponent - Reading .Image (and the AstroImage Image/Back/Var/Mask) is several times faster when there is no
+  rescaling (issue #735)
+* telescope.obs.nearZenithFarFromMoon - The returned RA is in [0, 360) deg; new arguments Method ('farthest',
+  default, as before; 'minDist': the zenith unless the Moon is up and closer than MinMoonDist) and MinMoonDist
+  (default 30 deg) (issue #723)
+* Installer.installSingle - On Windows the files are downloaded with websave (there is no wget), and
+  db.Db.connectCH_Java stops with a clear message when the ClickHouse jar is not found (issue #704)
+* Configuration.loadYaml - A missing YAML file gives only the log entry, without a MATLAB warning (issue #9)
+* pipeline.last.pipes.VisitVariability - getLC keeps only the source nearest to the target when several lie within
+  SearchRadius (plotLC failed on them); plotLC labels the Gaia neighbours with their G magnitude and is about 3
+  times faster (issue #731)
+* ultrasat.usim - The sky background no longer has fake single-pixel spikes (about 3 per image) when the sky level
+  is in single precision (issue #1517)
 
 ## Eran Ofek (2026 Nov 30)
 
 * __lcUtil.findAstrometricFlare__ - Search for flares whose centroid shifts along the parallactic direction.
 
+
+## Sasha Krassilchtchikov (2026 Nov 29)
+
+* imUtil.psf.readULTRASATlabDB - Builds the lab PSF library from the de-folded PSFs where they exist and from
+  ELOP's files elsewhere, all on one canvas (216 x 216 at 1/5 pixel by default), with a Status map (0 delivered, 1
+  de-folded, 2 de-folded and uncertain, 3 folded); new arguments RawDir, UnfoldedDir, NotRecalculatedFile,
+  Uncertain, ImRes (default 5), Canvas, OutDir, Verbosity (issue #1486)
+* ultrasat.usim - New catalog columns PSF_UNC (the share of a source's counts from uncertain or folded PSFs) and
+  PSF_FLAG (set above the new argument PSFUncertainLevel, default 0.01), and header keywords PSFLIB, PSFSTAT,
+  PSFNUNC, PSFFUNC, PSFRUNC (issue #1486)
+
+## Sasha Krassilchtchikov (2026 Nov 26)
+
+* __ultrasat.counts2ADU__ - Convert an image in electrons to ADU for the high or the low gain: gain, bias, read
+  noise added after the gain, and the gain bit (issue #1505)
+* ultrasat.usim, ultrasat.ELOPsim - The ADU images get a bias and the read noise that the camera adds after the
+  gain; new arguments Bias and ReadNoiseADU ([high low] or two bias maps; defaults 398.75 / 412.80 ADU and 1.93 /
+  1.99 ADU, from the DESY laboratory devices); new header keywords BIASHI, BIASLO, BIASMAP, RDNADUHI, RDNADULO,
+  BIASTEMP; the electron images do not change (issue #1505)
+* ultrasat.ADU2e, ultrasat.measureLabPSF - New argument Bias ([high low] ADU, default [0 0]), subtracted from an
+  ADU image (issue #1505)
+* ultrasat.measureLabPSF - The background is the mean after 3-sigma clipping instead of the median, which made R50
+  and R80 of low-gain ADU images 10-20% too small (issue #1507); the combined PSF is no longer flattened in the
+  core of bright sources (R50 was up to 38% too large); a NaN or Inf pixel no longer stops the source search, and a
+  warning tells how many lie near a measured source (issue #1508)
+* imUtil.kernel2.moffat - The kernel is (1 + r^2/Alpha^2)^(-Beta); it had a minus sign, so every kernel was wrong
+  (issue #1506)
+
+## Sasha Krassilchtchikov (2026 Nov 25)
+
+* ultrasat.measureLabPSF - R50 and the new R80 are measured from the light interpolated around the source centroid;
+  the FWHM is taken from the area above the half maximum; new outputs from an elliptical Gaussian fit (FWHMopt,
+  FWHMmajor, FWHMminor, Angle) and R50opt, R80opt; defocused sources are found; new arguments SrcXY, IsADU,
+  CentRadius, MinSN; GainMask may be a matrix or a file; CutRadius default 12 -> 14 pix (issue #1504)
+* ultrasat.measureLabPSF - Several images of the same source at different sub-pixel positions (a cube or a list of
+  files), or several SrcXY in one image, are combined into one PSF on a 0.5 pix grid, which removes the R50 bias of
+  undersampled PSFs (issue #1504)
+* ultrasat.ADU2e - The gain of each pixel is taken from its own gain bit, or from the new argument GainMask (an
+  image with both gains was converted with the high gain only) (issue #1504)
+
+## Sasha Krassilchtchikov (2026 Nov 24)
+
+* ultrasat.usim - Extended sources are no longer mirrored about the image diagonal (issue #1502)
+
+## Sasha Krassilchtchikov (2026 Nov 23)
+
+* pipeline.last.reference.buildRefImages - New argument MaxNepoch (default Inf): stack at most this number of
+  epochs, the sharpest first, to limit the memory and time of very deep fields
+* pipeline.last.pipes.pipelineI - Frames with no pointing (blank RA/Dec) are removed from the visit instead of
+  crashing it; the visit is rejected only when fewer than MinNim images are left (issue #1485)
+
+## Sasha Krassilchtchikov (2026 Nov 21)
+
+* convert.date2str - The time is rounded to whole ms with a carry into the minute, hour and day, so that 59.9996 s
+  is written as the next minute and not as 60.000 s (issue #1496)
+* celestial.coo.convertdms - The sexagesimal string outputs round the seconds to the printed decimals with a carry,
+  e.g., '01:02:00.000' instead of '01:01:60.000' (issue #1496)
+* pipeline.last.insertDB.insertArchiveImageHeaders2DB - A header time written with 60 seconds is read as the next
+  minute instead of 1970-01-01 (issue #1496)
+
+## Sasha Krassilchtchikov (2026 Nov 20)
+
+* io.fits.mex.mex_fits_table_write_image_header - The image header written after a catalog table is padded with
+  blanks instead of zero bytes, so astropy no longer warns on the catalog files; existing files are not rewritten
+  (issue #1494)
+
+## Sasha Krassilchtchikov (2026 Nov 19)
+
+* pipeline.generic.prePrep - The ACF is measured only on frames not already rejected, and imUtil.psf.fwhm_fromACF
+  sets all its outputs in its saturated branch: a frame with a band of lost data crashed the whole visit (issue
+  #1493)
 
 ## Sasha Krassilchtchikov (2026 Nov 18)
 
