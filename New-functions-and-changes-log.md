@@ -114,6 +114,7 @@ __Important__: When editing this page please follow the format used without chan
 ## Dana Kovaleva (2026 Nov 27)  
 
 * __pipeline.last.reference.findRefsForNew__ - A block of the modular PipelineII. The reference images of each New image. 
+* __io.blosc2.read1__ - Reads a 2-D float32 image stored as a Blosc2 NDArray file (.b2nd, written by python-blosc2), with its FITS header (metadata 'FITS_HEADER'), returned as a 3-column cell or as text. Uses a MEX reader linked statically with C-Blosc2 (io.blosc2.mex.build rebuilds it).
 
 ## Sasha Krassilchtchikov (2026 Nov 26)
 
