@@ -7,6 +7,11 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2026
 
+
+## Dana Kovaleva (2026 Dec 2)  
+
+* __pipeline.last.transients.matchKnown__ - A block of the modular PipelineII. Matches the transient candidates of a visit (the CatData of the AstroZOGY pairs) to known objects (galaxies, stars, asteroids, comets). 
+
 ## Sasha Krassilchtchikov (2026 Dec 01)
 
 * imProc.match.unify - Refine is now true by default: source positions in the merged (MergedMat) files are the
@@ -84,6 +89,13 @@ __Important__: When editing this page please follow the format used without chan
 
 * __lcUtil.findAstrometricFlare__ - Search for flares whose centroid shifts along the parallactic direction.
 
+## Dana Kovaleva (2026 Nov 30)  
+* __pipeline.generic.subtractPairs__ - A block of the modular PipelineII. Image subtraction of registered (New, Ref) AstroZOGY pairs: the proper subtraction image D, then the Gabor, S, Scorr and translient Z2 images. 
+
+## Dana Kovaleva (2026 Nov 29)   
+
+* __pipeline.generic.registerPairs__ - A block of the modular PipelineII. Registers the Ref to the New in each (New, Ref) AstroDiff pair, reports per pair the zero points, the overlap fraction (over the whole New and over the pair's owned part) and the PSF presence. 
+* __pipeline.generic.makeDiffPairs__ -  A block of the modular PipelineII. Makes the (New, Ref) image pairs for image subtraction, one AstroZOGY object per row of a RefMap table, so a New may have several references. Gives each pair its own copy of a shared image. For a New with several references, reports the part of the New each one owns.
 
 ## Sasha Krassilchtchikov (2026 Nov 29)
 
@@ -94,6 +106,14 @@ __Important__: When editing this page please follow the format used without chan
 * ultrasat.usim - New catalog columns PSF_UNC (the share of a source's counts from uncertain or folded PSFs) and
   PSF_FLAG (set above the new argument PSFUncertainLevel, default 0.01), and header keywords PSFLIB, PSFSTAT,
   PSFNUNC, PSFFUNC, PSFRUNC (issue #1486)
+
+## Dana Kovaleva (2026 Nov 28)  
+
+* __pipeline.last.reference.readRefs__ - A block of the modular PipelineII. Reads the reference images listed in a RefMap table (from pipeline.last.reference.findRefsForNew), with its Mask, catalog and PSF.
+
+## Dana Kovaleva (2026 Nov 27)  
+
+* __pipeline.last.reference.findRefsForNew__ - A block of the modular PipelineII. The reference images of each New image. 
 
 ## Sasha Krassilchtchikov (2026 Nov 26)
 
@@ -111,6 +131,10 @@ __Important__: When editing this page please follow the format used without chan
   warning tells how many lie near a measured source (issue #1508)
 * imUtil.kernel2.moffat - The kernel is (1 + r^2/Alpha^2)^(-Beta); it had a minus sign, so every kernel was wrong
   (issue #1506)
+
+## Dana Kovaleva (2026 Nov 26)  
+
+* __pipeline.generic.prepSubImage__ - A block of the modular PipelineII: prepares a New or Ref image for image subtraction, the same steps for both images, with the recipe chosen by the caller: fills empty Back/Var images, re-populates the PSF, re-fits the PSF photometry and PH_ZP, and calibrates with fitPhotCalibTrans.
 
 ## Sasha Krassilchtchikov (2026 Nov 25)
 
