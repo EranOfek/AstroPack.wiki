@@ -12,6 +12,8 @@ __Important__: When editing this page please follow the format used without chan
 * __lcUtil.searchFastAst__ - Search one MatchedSources visit for fast-moving asteroids.
 * __lcUtil.searchSatGlints__ - Single-epoch detections in one MatchedSources visit.
 * __lcUtil.searchTrends__ - Polynomial trends for the sources in one MatchedSources visit.
+* __lcUtil.selectMagBest__ - Choose MAG_APER_3 or MAG_PSF for each source from the scatter curves.
+* __lcUtil.searchPeriod__ - Periodogram of MAG_BEST for one MatchedSources visit.
 
 
 ## Dana Kovaleva (2026 Dec 2)  
