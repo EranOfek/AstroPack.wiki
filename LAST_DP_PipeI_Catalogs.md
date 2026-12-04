@@ -35,23 +35,26 @@ In each catalog, the following column names are available.
 | `XY`             | pix $^2$       | Weighted second central cross moment, $\langle XY \rangle$, of the source.                                                                                                |
 | `SN_1`           | —             | Signal-to-noise ratio assuming the source is a delta function.                                                                                                            |
 | `SN_2`           | —             | Signal-to-noise ratio assuming the source is an unresolved PSF, as measured in the image.                                                                                 |
-| `SN_3`           | —             | Signal-to-noise ratio assuming the source has a slightly extended PSF, modeled with an exponential profile.                                                               |
 | `BACK_IM`        | $e^{-}$       | Background at the source position, measured from the background image.                                                                                                    |
 | `VAR_IM`         | $(e^-)^2$     | Variance at the source position, measured from the variance image.                                                                                                        |
 | `BACK_ANNULUS`   | $e^{-}$       | Local background around the source, estimated as the median pixel value in an annulus around the source.                                                                  |
 | `STD_ANNULUS`    | $e^{-}$       | Standard deviation of the local background, measured from the pixels in an annulus around the source.                                                                     |
-| `FLUX_APER_1`    | $e^{-}$       | Annulus-background-subtracted aperture flux of the source, measured in aperture 1, with radius 2 pix.                                                                     |
-| `FLUX_APER_2`    | $e^{-}$       | Annulus-background-subtracted aperture flux of the source, measured in aperture 2, with radius 4 pix.                                                                     |
+| `FLUX_APER_1`    | $e^{-}$       | Annulus-background-subtracted aperture flux of the source, measured in aperture 1, with radius 3 pix.                                                                     |
+| `FLUX_APER_2`    | $e^{-}$       | Annulus-background-subtracted aperture flux of the source, measured in aperture 2, with radius 5 pix.                                                                     |
 | `FLUX_APER_3`    | $e^{-}$       | Annulus-background-subtracted aperture flux of the source, measured in aperture 3, with radius 6 pix.                                                                     |
+| `FLUX_APER_4`    | $e^{-}$       | Annulus-background-subtracted aperture flux of the source, measured in aperture 4, with radius 7 pix.                                                                     |
 | `FLUXERR_APER_1` | —             | Relative error in the flux corresponding to `FLUX_APER_1`. Measured from $\sqrt{F + S^2}/F$, where $F$ is the source flux and $S$ is `STD_ANNULUS`.                       |
 | `FLUXERR_APER_2` | —             | Relative error in the flux corresponding to `FLUX_APER_2`. Measured from $\sqrt{F + S^2}/F$, where $F$ is the source flux and $S$ is `STD_ANNULUS`.                       |
 | `FLUXERR_APER_3` | —             | Relative error in the flux corresponding to `FLUX_APER_3`. Measured from $\sqrt{F + S^2}/F$, where $F$ is the source flux and $S$ is `STD_ANNULUS`.                       |
-| `MAG_APER_1`     | mag           | Calibrated magnitude in aperture 1, with radius 2 pix.                                                                                                                    |
-| `MAG_APER_2`     | mag           | Calibrated magnitude in aperture 2, with radius 4 pix.                                                                                                                    |
-| `MAG_APER_3`     | mag           | Calibrated magnitude in aperture 3, with radius 6 pix. The calibration is likely derived using the transmission-fitting method and includes aperture correction.          |
+| `FLUXERR_APER_4` | —             | Relative error in the flux corresponding to `FLUX_APER_4`. Measured from $\sqrt{F + S^2}/F$, where $F$ is the source flux and $S$ is `STD_ANNULUS`.                       |
+| `MAG_APER_1`     | mag           | Calibrated magnitude in aperture 1, with radius 3 pix. It uses the same zero point as `MAG_APER_3` (`AB_ZP`) plus the position-dependent aperture correction from aperture 3 to aperture 1 (header keywords `APC0_A1`, `APCX_A1`, `APCY_A1`, `APCXY_A1`). |
+| `MAG_APER_2`     | mag           | Calibrated magnitude in aperture 2, with radius 5 pix. It uses the same zero point as `MAG_APER_3` (`AB_ZP`) plus the position-dependent aperture correction from aperture 3 to aperture 2 (header keywords `APC0_A2`, `APCX_A2`, `APCY_A2`, `APCXY_A2`). |
+| `MAG_APER_3`     | mag           | Calibrated magnitude in aperture 3, with radius 6 pix. This is the reference aperture: the photometric zero point (`AB_ZP`) is fitted on it, and it has no aperture correction. |
+| `MAG_APER_4`     | mag           | Calibrated magnitude in aperture 4, with radius 7 pix. It uses the same zero point as `MAG_APER_3` (`AB_ZP`) plus the position-dependent aperture correction from aperture 3 to aperture 4 (header keywords `APC0_A4`, `APCX_A4`, `APCY_A4`, `APCXY_A4`). |
 | `MAGERR_APER_1`  | mag           | Photometric uncertainty of `MAG_APER_1`, including source Poisson noise and background noise, but excluding calibration uncertainty.                                      |
 | `MAGERR_APER_2`  | mag           | Photometric uncertainty of `MAG_APER_2`, including source Poisson noise and background noise, but excluding calibration uncertainty.                                      |
 | `MAGERR_APER_3`  | mag           | Photometric uncertainty of `MAG_APER_3`, including source Poisson noise and background noise, but excluding calibration uncertainty.                                      |
+| `MAGERR_APER_4`  | mag           | Photometric uncertainty of `MAG_APER_4`, including source Poisson noise and background noise, but excluding calibration uncertainty.                                      |
 | `FLUX_XYPEAK`    | $e^{-}$       | Flux-like matched-filter or detection statistic measured at the integer-pixel peak position `XPEAK`,`YPEAK`. Exact definition should be verified from the pipeline code.  |
 | `FLAGS`          | —             | 32-bit mask propagated from the mask image (all pixels within 3 pix radius from the source position). See bitmask description in: [Image bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_BitMask) page.                                      |
 | `X`              | pix           | PSF-fit X position of the source.                                                                                                                                         |
@@ -67,13 +70,15 @@ In each catalog, the following column names are available.
 | `SN_ITER1`       | —             | S/N of the first-iteration matched-filter image (detection PSF, before any source was subtracted), taken as the maximum within 1 pix (3x3) of `XPEAK`,`YPEAK`. Equals `SN_2` for sources found in iteration 1 (`MITER`=1). For `MITER`>1, `SN_ITER1`/`SN` > 2 marks a likely residual of a subtracted galaxy. See [Residual detections around galaxies](#residual-detections-around-galaxies-sn_iter1) below. NaN for forced-photometry rows. |
 | `RA`             | deg           | J2000.0 right ascension corresponding to the PSF-fit `X`,`Y` position of the source.                                                                                      |
 | `Dec`            | deg           | J2000.0 declination corresponding to the PSF-fit `X`,`Y` position of the source.                                                                                          |
-| `MergedCatMask`  | —             | A bit mask indicating possible association of the source with external catalogs. Different bits correspond to different catalogs (See: MergedCat bit mask table). |
+| `BP_RP`          | mag           | Gaia DR3 BP−RP color of the nearest Gaia DR3 source within 1'' (`imProc.cat.addColor`). NaN when there is no Gaia match or the Gaia source has no color. |
+| `MergedCatMask`  | —             | A bit mask indicating possible association of the source with external catalogs. Different bits correspond to different catalogs (See: [MergedCat bit mask table](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_MatchedCatBitMask)). |
 | `DistMP`         | arcsec       | Distance of the source from the nearest known minor planet (NaN if no minor planet within 10'').                   |
 | `AIRMASS`        | —             | Hardie airmass of the source.                                                                                                 |
 | `UPIX_PAR`       | —             | Healpix unique-identifier of source (partition: NSide= $2^3$).                |
 | `UPIX_LOW`       | —             | Healpix unique-identifier of source (low: NSide= $2^8$).                                               |
 | `UPIX_HIG`       | —             | Healpix unique-identifier of source (high: NSide= $2^{16}$).                                               |
-| `AB_ZP`          | mag           | AB-magnitude photometric zero point used to convert instrumental fluxes into AB magnitudes.                                                                               
+| `N_DET`          | —             | Visit catalogs only: the number of epoch images of the visit in which the source was detected, from the matched-sources catalog (match radius 1.5'', `imProc.cat.addNdet`). NaN if the source has no counterpart there. |
+| `AB_ZP`          | mag           | Photometric zero point at the source position, for a flux in counts per second: `MAG_APER_3` = −2.5 log10(`FLUX_APER_3`/t) + `AB_ZP`, where t is the exposure time of a single frame (`EXPTIME`/`NCOADD`, 20 s). It is only an approximation of an AB zero point, made for a star of average color. See [AB_ZP: an approximate AB zero point for an average color](#ab_zp-an-approximate-ab-zero-point-for-an-average-color) below. |
 | `FORCED` | logical  | A flag indicating if the source is a forced photometry source (true) or not (false). |
 | `primary` | — | Crop-ownership flag: 1 if the source's exact PSF-fit `X`,`Y` position falls inside the crop's unique section (`UNIQSEC` header keyword), 0 if the source is a duplicate copy from an overlapping neighbouring crop. (See: the Overlap bit in the [Image bit mask](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_BitMask)). |
 
@@ -163,6 +168,30 @@ since `SN` is the PSF-fit flux divided by its error. This is about 0.04 mag at S
 The catalog values are not corrected. The v1 database source tables carry the column `poisson_bias_mag` $=1.0857/\mathrm{SN}^2$ (NaN for $\mathrm{SN}\le 0$), computed at ingestion for every source (discussion [#1411](https://github.com/EranOfek/AstroPack/discussions/1411)); the corrected magnitude is `MAG_PSF` + `poisson_bias_mag`. The same can be computed from the catalog columns. At S/N below about 5 the estimate is itself noisy, and it is up to the user whether to apply it.
 
 An error in the background has an effect of the same size: with a sky of 400 $e^-$/pix, a background over-subtracted by only 1 $e^-$/pix (0.25%) makes faint PSF fluxes about 4% too low at S/N 5 and 2% at S/N 10.
+
+### AB_ZP: an approximate AB zero point for an average color
+
+`AB_ZP` is not the zero point of the AB system. It is computed from the transmission
+(atmosphere and instrument) fitted to each image, with Gaia DR3 spectra as calibrators. The
+calibration integrates a reference spectrum through that transmission
+([Photometric calibration](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PhotometricCalibration#2-the-physical-model)).
+
+- **Reference spectrum.** The reference spectrum is not the flat F_ν spectrum of the AB
+  system. It is the power law F_ν = 3631 Jy · (λ / 5500 Å)^α with α = 1.642 (header
+  keywords `PT_REFSL`, `PT_REFPV`). This is the slope of a star with Gaia BP−RP = 1.0
+  (`PT_REFC`), the median color of a typical LAST field.
+- **Average color.** A source with this spectrum gets `MAG_APER_3` equal to
+  −2.5 log10(F_ν(5500 Å) / 3631 Jy). For a star of any other color, the magnitude is
+  wrong by an amount that grows with the difference in color and with airmass. The
+  catalog magnitudes are not corrected for this. The per-image correction is described in
+  [Correcting a magnitude for star color](https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PhotometricCalibration#4-correcting-a-magnitude-for-star-color).
+- **AB offset.** The zero point for a flat F_ν spectrum is `AB_ZP` − `PT_DZPAB`.
+  `PT_DZPAB`, about 0.03 mag, is the difference at the image center.
+- **Position dependence.** `AB_ZP` varies across the image by the fitted position-dependent
+  term (the pipeline does not use a per-source airmass).
+- **Relation to `PT_ZP`.** `AB_ZP` is for 1 count per second. The header `PT_ZP` is for
+  1 count over the full exposure and is evaluated at the image center, so
+  `PT_ZP` = `AB_ZP`(center) + 2.5 log10(t), with t = 20 s, i.e. 3.25 mag larger.
 
 ### Artifacts
 
