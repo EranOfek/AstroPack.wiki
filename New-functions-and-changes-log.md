@@ -7,6 +7,30 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2026
 
+## Dana Kovaleva (2026 Dec 7) 
+
+* pipeline.generic.makeDiffPairs - The New of several pairs is divided among its references by 'OwnerRule': 'centerorder' (default; the references ordered by the distance between their center and the New center, each one owning what it covers and the earlier ones do not), 'areaorder' (ordered by the covered area) or 'nearest' (each block to the covering reference with the nearest center). A pair owning less than 'MinOwnedPix' (default 1e5) owns nothing and is not kept ('DropUnowned'). New PairInfo columns OwnedBlocks, OwnerStep and Unowned, and Info.NotOwnedFrac.
+* pipeline.generic.registerPairs - The minimum overlap test uses the overlap over the owned part of the pair (the whole New with one reference, as before).
+* __pipeline.generic.makeInjectionList__ - The list of artificial point sources for each (New, Ref) pair.
+* __pipeline.generic.injectSources__ - Injects the sources into the New image of each pair (the New PSF shifted to the sub-pixel position and scaled by the flux); optional photon noise ('AddNoise'); 'CreateNewObj' injects into copies of the pairs.
+* __pipeline.generic.evalInjection__ - Matches the injected sources to the transient candidates of their pair and gives the recovery table and the recovery per magnitude or S/N bin.
+* pipeline.last.pipes.pipelineIIm - New 'Injection': 'none' (default), 'inrun' (sources injected into the searched pairs and removed from the candidate lists before TCL1/TCL2) or 'copy' (injected into copies of the pairs, searched separately; TCL1/TCL2 unchanged); new output InjResult.
+
+## Dana Kovaleva (2026 Dec 6)  
+
+* __imUtil.calib.bandTransfer__ - Magnitude transfer between two photometric bands, DeltaMag = m_target - m_source per source: from an image's PhotCalibTrans band to a standard band, to another instrument (e.g. any filter given as a [lambda T] table), or to another filter of the same telescope. 
+* __imUtil.calib.resolveBandCurve__ - Turns a band (PhotCalibTrans object, {Family, Band} filter name, [lambda T] table, AstroTransmission, or an already resolved curve) into a throughput curve and a reference spectrum on a wavelength grid. 
+* __imUtil.calib.bandSynMag__ - Synthetic magnitudes of spectra in a band from resolveBandCurve (photon counting), with the covered fraction of the band.
+* __imUtil.calib.fitBandTransferColorLaw__ - Fits DeltaMag(BP-RP) between two bands by synthetic photometry of a spectral library (Pickles by default, optionally reddened over an E(B-V) grid, or a user library); returns the polynomial, its range and residuals.
+* __imUtil.calib.picklesLibraryFnu__ - The Pickles stellar templates as F_nu on a wavelength grid, selected by name, regular expression or luminosity class, optionally reddened (CCM89 or F99); cached.
+
+## Dana Kovaleva (2026 Dec 5) 
+
+* __pipeline.last.transients.buildTCL__ - Builds the output products of a visit of the modular PipelineII from the flagged candidate catalogs of its difference images: TCL1 and TCL2. Reports the counts in Info. Same result as section 9 of pipeline.last.pipes.pipelineII.
+* __pipeline.last.pipes.pipelineIIm__ - The modular PipelineII: the image subtraction and transient search of a visit as a chain of blocks (findRefsForNew, readRefs, prepSubImage, makeDiffPairs, registerPairs, subtractPairs, findCandidates, matchKnown, flagCandidates, buildTCL). The wrapper holds the selection rules and the Status; each block reports in Info, which the wrapper returns. Same outputs as pipeline.last.pipes.pipelineII with the same arguments.
+* __pipeline.generic.findCandidates__ - Finds the transient candidates of each (New, Ref) pair (AstroDiff.findTransients) and reports their numbers (positive, negative).
+* __pipeline.generic.flagCandidates__ - Measures, flags and calibrates the transient candidates of each pair (measureTransients, flagNonTransients, calibrateTransients).
+
 ## Eran Ofek (2026 Dec 3)
 
 * __lcUtil.searchFastAst__ - Search one MatchedSources visit for fast-moving asteroids.
@@ -20,6 +44,10 @@ __Important__: When editing this page please follow the format used without chan
 ## Dana Kovaleva (2026 Dec 2)  
 
 * __pipeline.last.transients.matchKnown__ - A block of the modular PipelineII. Matches the transient candidates of a visit (the CatData of the AstroZOGY pairs) to known objects (galaxies, stars, asteroids, comets). 
+* __VO.prep.addCatToMergedCat__ - Appends the sources of one catsHTM catalog to the merged catalog MergedCat without rebuilding it. New 'SkipExisting' resumes an interrupted run (issue #1520).
+* __catsHTM.htm_cell_of_points__ - The leaf HTM cell of many positions at once (vectorized descent of the tree; same result as celestial.htm.htm_search_point, which takes one position per call).
+* __catsHTM.copy_datasets__ - Copies HDF5 datasets, with their attributes.
+
 
 ## Sasha Krassilchtchikov (2026 Dec 01)
 
