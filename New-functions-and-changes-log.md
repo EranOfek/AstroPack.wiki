@@ -39,6 +39,7 @@ __Important__: When editing this page please follow the format used without chan
 * __lcUtil.selectMagBest__ - Choose MAG_APER_3 or MAG_PSF for each source from the scatter curves.
 * __lcUtil.searchPeriod__ - Periodogram of MAG_BEST for one MatchedSources visit.
 * __lcUtil.searchMS__ - Run the visit searches on one MatchedSources object.
+* __lcUtil.searchAstrometricFlare__ - Astrometric chromatic-refraction flare search in one MatchedSources visit.
 
 
 ## Dana Kovaleva (2026 Dec 2)  
