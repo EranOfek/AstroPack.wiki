@@ -11,9 +11,10 @@ when `main` holds changes that are not ready for production.
 **What the numbers mean.** The last number (`lv1.0.1`, `lv1.0.2`, …) counts fixes: each corrects a specific problem,
 and products made before and after it are otherwise made the same way. The middle number (`lv1.0` → `lv1.1`) is a
 **step of a higher level**: it changes how the products themselves are made — the photometric calibration, the coadd
-algorithm, the product files — so products of different `lv1.x` series should not be mixed. **lv1.1.0 and lv1.2.0 are
-such steps.** All products made before each of them were removed from the archive, and all data are reprocessed with the
-new series (since 2026 Oct 22: lv1.2.0).
+algorithm, the product files — so products of different `lv1.x` series should not be mixed. **lv1.1.0, lv1.2.0 and
+lv1.3.0 are such steps.** All products made before lv1.1.0 and before lv1.2.0 were removed from the archive, and all
+data were reprocessed with the new series (from 2026 Oct 22: lv1.2.0). For lv1.3.0 (2026 Dec 9) it is not yet decided
+whether the products made with lv1.2 are reprocessed.
 The last number can also mark a change of a catalogue that the pipeline reads, with the same code (**lv1.1.3**:
 the forced-photometry list).
 
@@ -21,11 +22,19 @@ the forced-photometry list).
 `src_visit`, `src_proc`) or changed the meaning of existing columns are listed in
 [LAST DB columns by pipeline version](https://github.com/EranOfek/AstroPack/wiki/LAST-DB-columns-by-pipeline-version).
 
-### lv1.2 series (current)
+### lv1.3 series (current)
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.2.5](#lv125)** | `8b98afca6` | 2026 Nov 19 | 2026 Nov 19, last01e 09:15 UT (canary), the other 19 LAST computers 19:30–20:02 UT; last11e, archimedes, last11w, euler, WRX80, gauss between nights (Nov 19 21:39 – Nov 20 05:12 UT), camilla after its night; newton stays on lv1.2.4 (leaves the reprocessing on Nov 21) | a visit with a frame whose data is lost across the image centre no longer crashes in `prePrep` (#1493); coadd effective gain with the flux-match factors; products otherwise unchanged (header values within 1e-5) |
+| **[lv1.3.0](#lv130)** | `5993bc8d8` | 2026 Dec 9 | 2026 Dec 9, last01e 08:58 UT (canary), 17 LAST computers 11:11–11:20 UT, last07e 14:41 UT; camilla, last11e, archimedes, last11w, gauss between nights (11:22 – 17:01 UT); WRX80 and euler after their current nights | **New series.** Exposure catalogue magnitudes get the coadd's position-dependent aperture correction, so exposure and coadd magnitudes of a star agree across the crop; Earth position from INPOP (#827); matched-source files keep the catalogue row of each source (#580) |
+
+### lv1.2 series (2026 Oct 22 – Dec 9)
+
+| Tag | Commit | Date | In production | Main changes |
+|---|---|---|---|---|
+| **[lv1.2.7](#lv127)** | `1e3079c28` | 2026 Dec 2 | 2026 Dec 2, last01e 09:48 UT (canary), the other 16 reachable LAST computers 11:50–11:59 UT; archimedes, camilla, last11e, WRX80, euler, last11w, gauss between nights (13:05 – 22:04 UT); last01w, last02w, last03w on Dec 7, 14:47–15:13 UT, after their service | matched-source (MergedMat) files: a faint star is no longer split into two rows, and a detection is no longer copied into two rows (#591); everything else unchanged |
+| [lv1.2.6](#lv126) | `0f6521345` | 2026 Nov 30 | 2026 Nov 30, last01e 22:04 UT (canary), the other 16 reachable LAST computers Dec 1, 06:30–06:40 UT; camilla, last11w, archimedes, WRX80, euler, last11e, gauss between nights (Dec 1, 06:30 – 17:36 UT); last01w, last02w, last03w (in service) went from lv1.2.5 straight to lv1.2.7 | a visit where only some frames have no pointing no longer crashes: those frames are dropped (#1485); FITS headers padded with blanks (#1494); products otherwise unchanged |
+| [lv1.2.5](#lv125) | `8b98afca6` | 2026 Nov 19 | 2026 Nov 19, last01e 09:15 UT (canary), the other 19 LAST computers 19:30–20:02 UT; last11e, archimedes, last11w, euler, WRX80, gauss between nights (Nov 19 21:39 – Nov 20 05:12 UT), camilla after its night; newton stays on lv1.2.4 (leaves the reprocessing on Nov 21) | a visit with a frame whose data is lost across the image centre no longer crashes in `prePrep` (#1493); coadd effective gain with the flux-match factors; products otherwise unchanged (header values within 1e-5) |
 | [lv1.2.4](#lv124) | `b91069781` | 2026 Nov 15 | 2026 Nov 15, last01e 16:06 UT (canary), the other LAST computers from 2026 Nov 16 05:58 UT (last02w, last03w, last09w on Nov 18, 06:18 UT, after their repair); archimedes, WRX80, euler, newton, camilla, gauss, last11e, last11w between nights | a visit whose images have no pointing is rejected instead of crashing (#1485); `PSF_ERR` NaN instead of a complex number (#1479); `BACKMAG` blank for a non-positive background (#1473); products otherwise unchanged |
 | [lv1.2.3](#lv123) | `e4b10472f` | 2026 Nov 3 | 2026 Nov 3, last01e 05:40 UT (canary), the other 19 computers 20:01–20:09 UT; archimedes, WRX80, euler, newton, camilla, gauss between nights | calibrators contaminated by neighbour light rejected: dense-field calibration scatter about 4× lower (#1454); bright-star halos measured against the local background (#1470); the reprocessing computers process 10-image visits |
 | [lv1.2.2](#lv122) | `f41d51397` | 2026 Oct 29 | 2026 Oct 29, 14:36–15:45 UT, all 20 computers; archimedes, WRX80, euler, newton, camilla between nights | a visit no longer fails when a sub-image's fitted stars lie in a narrow strip (#1460); a blank saturation level falls back to the default, so early-2022 PSF magnitudes are no longer all NaN (#1452) |
@@ -57,6 +66,117 @@ the forced-photometry list).
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.3.0
+
+Commit `5993bc8d8` on `main`, 2026 Dec 9 (lv1.2.7 + 45 commits, all of `main`). **A new series:** the magnitudes in the
+exposure (epoch) catalogues are now calibrated differently, so they should not be mixed with exposure magnitudes made
+by lv1.2. Coadd images and catalogues, and the matched-source files, are made as with lv1.2.7. Products of visits
+processed before the switch keep the old exposure magnitudes; whether they are reprocessed is not yet decided. Release
+note: #1266 (to follow).
+
+**What changed in the pipeline.**
+* **Exposure magnitudes** (Dana Kovaleva, `5993bc8d8`, `16ab439f9`): `PhotCalibTrans.applyPhotCalibShifts` now corrects
+  the magnitudes of each exposure catalogue with the coadd's position-dependent aperture correction (the fitted surface
+  APC0 + APCX·x + APCY·y + APCXY·x·y, through `applyAperCorr`, the code that corrects the coadd catalogue). Before,
+  an exposure got one constant per crop (the median), while the coadd was corrected position by position, so the
+  exposure and coadd magnitudes of the same star differed by an amount that changed across the crop. New argument
+  `'AperCorrMode'` (`'auto'` default, `'scalar'` = the previous behaviour, `'positional'`). `MAG_APER_3`, the reference
+  aperture, has no aperture correction and is unchanged. `PhotCalibTrans.photCalibTransFromHeader` restores the
+  parameter names, so a calibration read from a header can be applied again.
+* **Earth position from INPOP** (#827, `3b0257bc6`): `celestial.coo.proper_motion_parallax`, used for the proper motion
+  of the Gaia stars, takes the Earth's barycentric position from INPOP instead of VSOP87 (VSOP87 if INPOP is not
+  available or the date is outside 1897–2102). The two differ by about 1,200 km (8e-6 au), so positions do not
+  change measurably.
+* **Catalogue row of each matched source** (#580, `54a51ed2a`): the matched-source (MergedMat) files have a new dataset
+  `IndInCat` (epochs × sources), the row of each source in each epoch's catalogue (NaN if not detected).
+* Smaller: `PipelineDemon` loads only the dark and flat of the visit's own camera, not the nearest in time of any
+  camera (#813, `42ed518ce`); fewer pipeline warnings (#1521, `44415bc8b`).
+
+The other commits do not change what the pipeline produces: the building blocks of the modular pipelineII
+(`pipelineIIm`, `makeDiffPairs`, `subtractPairs`, `matchKnown`, `buildTCL`, artificial-source injection), database
+tools (`src_asteroids`, `image_ref`, the object matcher), `lcUtil` and `genLC`, catsHTM tools (`addSource`,
+`buildHTMfromTiles`, the Gaia DR4 calibrator table), `bandTransfer`, `singleImageI`, `fitGeocentricOrbit`, healpix
+tests, and the DESY and SNR scripts.
+
+**Test before the tag** (WRX80, lv1.2.7 against lv1.3.0 on the same 7 fields as for lv1.2.7, from the Galactic plane to
+the pole, 2024 and 2026, 7 telescopes): all visits processed with 24 coadds, with the same run time and memory. For
+stars matched between each exposure and its coadd, the difference of `MAG_PSF` was fitted across each crop: its range
+over the crop (median of the 24 crops) is 0.06–0.40 mag per field with lv1.2.7 and 0.01–0.02 mag with lv1.3.0 (worst
+crop 0.10 mag, all others below 0.04 mag). `MAG_APER_3` and the rows of all 3,360 exposure catalogues are identical;
+the coadd images, headers and catalogues are identical; the matched-source values are identical, with the new
+`IndInCat` dataset. Canary on last01e from 2026 Dec 9 08:58 UT: 38 visits in 2 hours, no failures.
+
+**Deployment.** Pinned in LAST_tools (`c081b40`); on the computers only the pin line of the installed
+`github-repos.gledmagicwater` is changed, with no package rebuild. last01e was moved on 2026 Dec 9 at 08:58 UT as a
+canary; 17 other LAST computers followed from 11:11 to 11:20 UT, each pipeline stopped at the end of a visit, moved and
+restarted; last07e, whose visits run back to back, at 14:41 UT. A power cut at about 13:00 UT restarted all 20 LAST
+computers; 18 came back within 3 minutes, last04w and last08e (already moved) at about 17:00 UT. The
+reprocessing computers moved between nights: camilla 11:22, last11e 14:25, archimedes 14:53, last11w 16:52, gauss
+17:01 UT; WRX80 and euler move after their current nights.
+
+## lv1.2.7
+
+Commit `1e3079c28` on `main`, 2026 Dec 2 (lv1.2.6 + 12 commits). It changes one product on purpose, the matched-source
+(MergedMat) files of a visit; everything else is the same as with lv1.2.6. Products of visits processed before the
+switch keep the old matching; the visit table records which release made each visit. Release note:
+[#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-7376308021).
+
+**What changed in the pipeline.**
+* **Matched sources are refined by default** (#591, `f45a99af8`): after the first matching, `imProc.match.unify` takes
+  each source position as the median over the epochs, merges rows closer than the match radius (1.5"), and matches
+  every detection again to one row only. Before, a faint star was often split into two rows, and a detection was
+  copied into both.
+
+The other commits do not change what the pipeline produces: database-ingestion tools (ClickHouse client over http, csv
+input) and SOC service scripts.
+
+**Test before the tag** (WRX80, lv1.2.6 against lv1.2.7 on 12 visits: the 5 archive visits used for earlier releases
+and 7 fields from the Galactic plane to the pole, 2024 and 2026): all processed with 24 coadds, with the same run time
+and memory. Matched-source files have 2.5–5.5% fewer rows per field, and pairs of rows closer than 1.5" fall by half or
+more; no distinct detection is lost (0.02–0.2% more are kept). In lv1.2.6 the raw detection count was 5–6% too high,
+because one detection was often copied into two rows. Coadd values change only in the last digits (zero point within
+0.0005 mag in six of seven fields, 0.01 mag in one crop). Canary on last01e from 2026 Dec 2 09:48 to 11:50 UT: 43
+visits, no failures.
+
+**Deployment.** Pinned in LAST_tools (`6456b80`). last01e was moved on 2026 Dec 2 at 09:48 UT as a canary; the other 16
+reachable LAST computers followed from 11:50 to 11:59 UT, each pipeline at the end of a visit. The reprocessing
+computers moved between nights on Dec 2: archimedes 13:05, camilla 14:50, last11e 16:38, WRX80 16:42, euler 19:25,
+last11w 21:06, gauss 22:04 UT. last01w, last02w and last03w, in service, were moved from lv1.2.5 on Dec 7 (last03w
+14:47, last01w 14:56, last02w 15:13 UT).
+
+## lv1.2.6
+
+Commit `0f6521345` on `main`, 2026 Nov 30 (lv1.2.5 + 70 commits, all of `main`). A fix in the lv1.2 series: normal
+visits give the same products as with lv1.2.5 (see the test below), so the reprocessing continues with lv1.2.6.
+Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-7324285667).
+
+**What changed in the pipeline.**
+* **Frames without pointing are dropped** (#1485, `da46bd43b`): when only some frames of a visit have blank `RA`/`DEC`,
+  those frames are dropped, like frames rejected by the quality checks, and the visit is rejected only when fewer than
+  5 frames are left. Before, the visit crashed. Seen on one visit of 2023 (01.08.03, 2023 Aug 15 20:56:35).
+* **FITS headers** (#1494): image headers are padded with blanks instead of zero bytes, so all FITS readers accept them.
+* Smaller: forced photometry reports `FLUXERR_PSF` in flux units and a positive `MAGERR_PSF` (#529);
+  `multiIterExtractor` keeps the catalogue time after merging its iterations (#555); `rstd` handles NaN values and very
+  few values (#314); `PipelineDemon` writes one ready-for-transfer line per night in `raw/.status` (#414) and creates
+  the calibration folder before checking the master dark and flat (#563); healpix, `pix2ang` and the cone search are
+  exact for large pixel indices, and RA stays in [0, 360) near RA = 0 and the pole (#528, #578, #648, #1519).
+
+The other commits do not change what the pipeline produces: pipelineII building blocks, reference images (the
+`Negative` bit and missing header keywords, #1499), the AstroWCS AIT projection, ULTRASAT and lab tools, the SNR
+calculator, ingestion tools and documentation.
+
+**Test before the tag** (WRX80, the visits used for lv1.2.3 to lv1.2.5): the 5 archive visits and the #1493 visit give
+the same number of sources in every coadd catalogue, identical matched-source files, no coadd header differences and
+identical coadd masks, with the same run time and memory. The #1485 visit crashes with lv1.2.5 and is processed with
+lv1.2.6 from its 19 frames with a pointing (no coadds: its images are poor). Canary on last01e from 2026 Nov 30
+22:04 UT to Dec 1 06:30 UT: 106 visits, no failures.
+
+**Deployment.** Pinned in LAST_tools (`1f8d6b1`). last01e was moved on 2026 Nov 30 at 22:04 UT as a canary; the other
+16 reachable LAST computers followed on Dec 1 from 06:30 to 06:40 UT, each pipeline at the end of a visit. The
+reprocessing computers moved between nights on Dec 1: camilla 06:30, last11w 09:40, archimedes 10:24, WRX80 10:40,
+euler 13:03, last11e 14:26, gauss 17:36 UT. newton left the reprocessing. last01w, last02w and last03w, in service,
+stayed on lv1.2.5 and were moved straight to lv1.2.7.
 
 ## lv1.2.5
 
