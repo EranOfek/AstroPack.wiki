@@ -26,7 +26,7 @@ the forced-photometry list).
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.3.0](#lv130)** | `5993bc8d8` | 2026 Dec 9 | 2026 Dec 9, last01e 08:58 UT (canary), 17 LAST computers 11:11–11:20 UT, last07e 14:41 UT; camilla, last11e, archimedes, last11w, gauss between nights (11:22 – 17:01 UT); WRX80 and euler after their current nights | **New series.** Exposure catalogue magnitudes get the coadd's position-dependent aperture correction, so exposure and coadd magnitudes of a star agree across the crop; Earth position from INPOP (#827); matched-source files keep the catalogue row of each source (#580) |
+| **[lv1.3.0](#lv130)** | `5993bc8d8` | 2026 Dec 9 | 2026 Dec 9, last01e 08:58 UT (canary), 18 LAST computers 11:11–11:20 UT, last07e 14:41 UT; camilla, last11e, archimedes, last11w, gauss, WRX80, euler between nights (11:22 – 21:34 UT) | **New series.** Exposure catalogue magnitudes get the coadd's position-dependent aperture correction, so exposure and coadd magnitudes of a star agree across the crop; Earth position from INPOP (#827); matched-source files keep the catalogue row of each source (#580) |
 
 ### lv1.2 series (2026 Oct 22 – Dec 9)
 
@@ -73,7 +73,7 @@ Commit `5993bc8d8` on `main`, 2026 Dec 9 (lv1.2.7 + 45 commits, all of `main`). 
 exposure (epoch) catalogues are now calibrated differently, so they should not be mixed with exposure magnitudes made
 by lv1.2. Coadd images and catalogues, and the matched-source files, are made as with lv1.2.7. Products of visits
 processed before the switch keep the old exposure magnitudes; whether they are reprocessed is not yet decided. Release
-note: #1266 (to follow).
+note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-7580794079).
 
 **What changed in the pipeline.**
 * **Exposure magnitudes** (Dana Kovaleva, `5993bc8d8`, `16ab439f9`): `PhotCalibTrans.applyPhotCalibShifts` now corrects
@@ -109,11 +109,11 @@ the coadd images, headers and catalogues are identical; the matched-source value
 
 **Deployment.** Pinned in LAST_tools (`c081b40`); on the computers only the pin line of the installed
 `github-repos.gledmagicwater` is changed, with no package rebuild. last01e was moved on 2026 Dec 9 at 08:58 UT as a
-canary; 17 other LAST computers followed from 11:11 to 11:20 UT, each pipeline stopped at the end of a visit, moved and
+canary; 18 other LAST computers followed from 11:11 to 11:20 UT, each pipeline stopped at the end of a visit, moved and
 restarted; last07e, whose visits run back to back, at 14:41 UT. A power cut at about 13:00 UT restarted all 20 LAST
 computers; 18 came back within 3 minutes, last04w and last08e (already moved) at about 17:00 UT. The
 reprocessing computers moved between nights: camilla 11:22, last11e 14:25, archimedes 14:53, last11w 16:52, gauss
-17:01 UT; WRX80 and euler move after their current nights.
+17:01, WRX80 17:40, euler 21:34 UT.
 
 ## lv1.2.7
 
