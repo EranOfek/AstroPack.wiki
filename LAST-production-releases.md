@@ -11,10 +11,10 @@ when `main` holds changes that are not ready for production.
 **What the numbers mean.** The last number (`lv1.0.1`, `lv1.0.2`, …) counts fixes: each corrects a specific problem,
 and products made before and after it are otherwise made the same way. The middle number (`lv1.0` → `lv1.1`) is a
 **step of a higher level**: it changes how the products themselves are made — the photometric calibration, the coadd
-algorithm, the product files — so products of different `lv1.x` series should not be mixed. **lv1.1.0, lv1.2.0 and
-lv1.3.0 are such steps.** All products made before lv1.1.0 and before lv1.2.0 were removed from the archive, and all
-data were reprocessed with the new series (from 2026 Oct 22: lv1.2.0). For lv1.3.0 (2026 Dec 9) it is not yet decided
-whether the products made with lv1.2 are reprocessed.
+algorithm, the product files — so products of different `lv1.x` series should not be mixed. **lv1.1.0, lv1.2.0, lv1.3.0 and lv1.4.0 are such steps.** All products made before lv1.1.0 and before lv1.2.0 were
+removed from the archive, and all data were reprocessed with the new series (from 2026 Oct 22: lv1.2.0). For lv1.3.0
+(2026 Dec 9) and lv1.4.0 (2026 Dec 13) it is not yet decided whether the products made with the earlier series are
+reprocessed.
 The last number can also mark a change of a catalogue that the pipeline reads, with the same code (**lv1.1.3**:
 the forced-photometry list).
 
@@ -22,11 +22,18 @@ the forced-photometry list).
 `src_visit`, `src_proc`) or changed the meaning of existing columns are listed in
 [LAST DB columns by pipeline version](https://github.com/EranOfek/AstroPack/wiki/LAST-DB-columns-by-pipeline-version).
 
-### lv1.3 series (current)
+### lv1.4 series (current)
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.3.0](#lv130)** | `5993bc8d8` | 2026 Dec 9 | 2026 Dec 9, last01e 08:58 UT (canary), 18 LAST computers 11:11–11:20 UT, last07e 14:41 UT; camilla, last11e, archimedes, last11w, gauss, WRX80, euler between nights (11:22 – 21:34 UT) | **New series.** Exposure catalogue magnitudes get the coadd's position-dependent aperture correction, so exposure and coadd magnitudes of a star agree across the crop; Earth position from INPOP (#827); matched-source files keep the catalogue row of each source (#580) |
+| **[lv1.4.0](#lv140)** | `4336b3604` | 2026 Dec 13 | 2026 Dec 13, last01e 08:38 UT (canary), the other 19 LAST computers 15:04–15:13 UT; the reprocessing computers between nights from 15:33 UT (last11e; the others to follow) | **New series.** The PSF fit converges for most sources where it used to stop early, so PSF magnitudes change (#1160); forced-photometry rows get every aperture and the S/N, PSF fit quality and residual-detection columns (#1541, #1548) |
+
+### lv1.3 series (2026 Dec 9–13)
+
+| Tag | Commit | Date | In production | Main changes |
+|---|---|---|---|---|
+| **[lv1.3.1](#lv131)** | `aa93b7961` | 2026 Dec 11 | 2026 Dec 11, last01e 21:59 UT (canary); the other 19 LAST computers Dec 12, 09:58–10:24 UT; archimedes, last11e, last11w, gauss, WRX80, euler, camilla between nights (Dec 12 09:58 – Dec 13 02:16 UT) | **header comments only:** `COMMENT` and `HISTORY` written as plain comment lines, no repeated cfitsio lines (#1386); data and all other header cards unchanged |
+| [lv1.3.0](#lv130) | `5993bc8d8` | 2026 Dec 9 | 2026 Dec 9, last01e 08:58 UT (canary), 18 LAST computers 11:11–11:20 UT, last07e 14:41 UT; camilla, last11e, archimedes, last11w, gauss, WRX80, euler between nights (11:22 – 21:34 UT) | **New series.** Exposure catalogue magnitudes get the coadd's position-dependent aperture correction, so exposure and coadd magnitudes of a star agree across the crop; Earth position from INPOP (#827); matched-source files keep the catalogue row of each source (#580) |
 
 ### lv1.2 series (2026 Oct 22 – Dec 9)
 
@@ -66,6 +73,66 @@ the forced-photometry list).
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.4.0
+
+Commit `4336b3604` on `main`, 2026 Dec 13 (lv1.3.0 + 30 commits, all of `main`; 6 of them are the #1386 header fixes
+already in lv1.3.1). **A new series:** PSF magnitudes are measured differently, so they should not be mixed with PSF
+magnitudes made by lv1.3. Aperture magnitudes are unchanged. Products of visits processed before the switch keep the
+old values; whether they are reprocessed is not yet decided. Release note: to follow.
+
+**What changed in the pipeline.**
+* **The PSF fit converges** (#1160, `8a9fa9812`, `7b32ec475`): the PSF fit of `imUtil.sources.psfPhotCube` (method
+  `'2DGN'`, used by the pipeline) no longer moves the fitting circle with the source at each step, which made 7.7% of the
+  sources (45% on images with broad stars) jump between two positions without converging. The circle now stays at the
+  start position, a fit that cycles is stopped, and the fit radius and largest step follow the PSF width of each stamp.
+  Not converged: 2.1% of the sources. New output: one convergence flag per source. The `'1D'` and `'2D'` methods (not
+  used by the pipeline) were also fixed (#1536, #1537).
+* **Forced-photometry rows are complete** (#1541 `a9e86d59e`, #1548 `4336b3604`): `imProc.sources.forcedPhotNew` fills
+  every aperture radius (`FLUX_APER_4`, `FLUXERR_APER_4`, `MAG_APER_4`, `MAGERR_APER_4` were NaN), and `SN_1`, `SN_2`,
+  `PSF_CHI2DOF` and `SN_ITER1` (were NaN). `BACK_IM`, `VAR_IM` and `FLUX_XYPEAK` are NaN when there is no background image.
+* The #1386 FITS header fixes of lv1.3.1; package names added to same-package calls (#1542).
+
+The other commits do not change what the pipeline produces: the position-dependent aperture correction in the database
+ingestion (#1535), Gaia DR4 catalogues in catsHTM, `imProc.background.haloBack` (off by default, #1513), the modular
+pipelineII blocks moved to `imProc.sub` (#1533), `celestial.coo.calc_pm` (#1545), `imProc.cat.insertImageVal`
+(#1546), `imProc.sources.forcedPhot` `'UseBack'` (#1547), mex fixes (#1538–#1540) and SOC service scripts.
+
+**Test before the tag** (WRX80, 2026 Dec 12, lv1.3.1 against lv1.4.0 on the same 7 fields as for lv1.3.0, from the
+Galactic plane to the pole, 2024 and 2026): all visits processed with 24 coadds; run time 1–5% shorter, same memory.
+In the matched-source files the forced entries now have `MAG_APER_4` (60–68%, as many as apertures 2 and 3), `SN_1`,
+`SN_2`, `SN_ITER1` (99%) and `PSF_CHI2DOF` (100%); with lv1.3.1 all these were empty. For detections with S/N above 50,
+`MAG_APER_3` changes by less than 0.3 mmag; `MAG_PSF` by a median of −1 mmag, with 5–95% ranges from −13/+4 mmag
+(ecliptic field) to −99/+51 mmag (the field with the broadest stars). Positions move by about 10 mas, so the coadds
+are aligned very slightly differently and the coadd catalogues have 0.1–0.5% more or fewer sources.
+
+**Deployment.** Pinned in LAST_tools (`bcc6f26`); on the computers only the pin line of the installed
+`github-repos.gledmagicwater` is changed. last01e moved on 2026 Dec 13 at 08:38 UT as a canary (76 visits by 14:00 UT, no failures; the forced
+entries of the matched-source files filled as in the test); the other 19 LAST computers on Dec 13 from 15:04 to
+15:13 UT, each pipeline stopped at the end of a visit. The reprocessing computers move between nights: last11e 15:33 UT;
+the others to follow.
+
+## lv1.3.1
+
+Commit `aa93b7961`, 2026 Dec 11: lv1.3.0 plus the six #1386 FITS header commits of `main` (`19b769926`, `e21fc7a5c`,
+`d460c5276`, `71b1e5ddb`, `4ddaf7093`, `8b222b4eb`), cherry-picked; no other `main` commits. The tag is not on a
+branch. It changes only the comment lines of the FITS headers. Release note: to follow.
+
+**What changed in the pipeline.**
+* `COMMENT` and `HISTORY` cards are written as plain comment lines (before: `COMMENT = 'text'`, with `CONTINUE` lines
+  for long text), and the cfitsio lines "FITS (Flexible Image Transport System) format …" are no longer copied again
+  into every product (#1386). The mex FITS writers were rebuilt to run on all computers.
+* `imUtil.util.fits.fitswrite` is removed; `ultrasat.umergeTileImages` uses `FITS.write`.
+
+**Test before the tag** (WRX80, 2026 Dec 11, lv1.3.0 against lv1.3.1 on 3 visits, 2024 and 2026, 3 telescopes):
+image, mask, PSF and catalogue data byte-identical, all header cards other than comments identical, matched-source
+files identical, same run time and memory; only the comment lines change (480 instead of 576 per 96 files). A dry
+database ingestion gives identical rows apart from the pipeline version.
+
+**Deployment.** Pinned in LAST_tools (`37f55da`). last01e moved on 2026 Dec 11 at 21:59 UT as a canary (21 visits by
+Dec 12 01:30 UT, no failures); the other 19 LAST computers on Dec 12 from 09:58 to 10:24 UT, each pipeline stopped at
+the end of a visit. The reprocessing computers moved between nights: archimedes 09:58, last11e 15:00, last11w 15:40,
+gauss 18:11, WRX80 18:56, euler 20:38 (Dec 12), camilla 02:16 UT (Dec 13).
 
 ## lv1.3.0
 
