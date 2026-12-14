@@ -26,7 +26,7 @@ the forced-photometry list).
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.4.0](#lv140)** | `4336b3604` | 2026 Dec 13 | 2026 Dec 13, last01e 08:38 UT (canary), the other 19 LAST computers 15:04–15:13 UT; the reprocessing computers between nights from 15:33 UT (last11e; the others to follow) | **New series.** The PSF fit converges for most sources where it used to stop early, so PSF magnitudes change (#1160); forced-photometry rows get every aperture and the S/N, PSF fit quality and residual-detection columns (#1541, #1548) |
+| **[lv1.4.0](#lv140)** | `4336b3604` | 2026 Dec 13 | 2026 Dec 13, last01e 08:38 UT (canary), the other 19 LAST computers 15:04–15:13 UT; last11e, archimedes, last11w, WRX80, gauss, camilla, euler between nights (Dec 13 15:33 – Dec 14 06:14 UT) | **New series.** The PSF fit converges for most sources where it used to stop early, so PSF magnitudes change (#1160); forced-photometry rows get every aperture and the S/N, PSF fit quality and residual-detection columns (#1541, #1548) |
 
 ### lv1.3 series (2026 Dec 9–13)
 
@@ -109,8 +109,8 @@ are aligned very slightly differently and the coadd catalogues have 0.1–0.5% m
 **Deployment.** Pinned in LAST_tools (`bcc6f26`); on the computers only the pin line of the installed
 `github-repos.gledmagicwater` is changed. last01e moved on 2026 Dec 13 at 08:38 UT as a canary (76 visits by 14:00 UT, no failures; the forced
 entries of the matched-source files filled as in the test); the other 19 LAST computers on Dec 13 from 15:04 to
-15:13 UT, each pipeline stopped at the end of a visit. The reprocessing computers move between nights: last11e 15:33 UT;
-the others to follow.
+15:13 UT, each pipeline stopped at the end of a visit. The reprocessing computers moved between nights: last11e 15:33, archimedes 18:18,
+last11w 20:25, WRX80 23:53 UT; on Dec 14 gauss 00:23, camilla 02:10, euler 06:14 UT.
 
 ## lv1.3.1
 
