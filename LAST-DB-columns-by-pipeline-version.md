@@ -58,3 +58,17 @@ reprocessed with `lv1.1.2` (for example 2026 April) do not have them.
 | LAST_OCS `67c3f4d`, raw images from the night of 2026 Aug 20 | `image_visit`, `image_proc` | `quicfwhm` | **new:** the camera software's quick estimate of the FWHM in the centre of the raw image, in pixels; in `image_visit` the value of one of the epochs. |
 
 Rows made before a column existed hold the column default (`''` for text, NaN for numbers).
+
+### RA and HEALPix columns of old visits (#1564)
+
+Up to `lv1.2.5`, RA near 0 or near the poles could be outside 0–360 (#528). Up to `lv1.2.3`, positions with RA < 0
+could also get wrong `UPIX_PAR`, `UPIX_LOW` and `UPIX_HIG` (mostly at |Dec| above about 42 deg), so a search by these
+columns misses them.
+
+* **`last1` tables (`image_visit`, `image_proc`, `src_asteroids`):** the wrong indices were corrected in December 2026,
+  in the image tables also RA and the corner columns. The ingestion now corrects these values when it reads old files.
+* **Image and catalogue files:** not corrected. When reading files of these versions, bring RA into 0–360 and
+  recompute the indices from RA and Dec (`celestial.healpix.ang2pix` with `'UniqueID',true`, Nside 2^3, 2^8, 2^16).
+* **`diff_src` and the v0 tables:** not corrected. Wrong rows: `diff_src` 111,607; `visit_images` 9,914; `raw_images`
+  5,410; `visit_asteroids` 57; `ref_images` 47; `visit_src` about 24 million and `proc_src` about 167 million (both
+  below 0.1%, estimated). The v0 tables will be removed in about mid-2027.
