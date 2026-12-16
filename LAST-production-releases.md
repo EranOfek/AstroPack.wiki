@@ -26,7 +26,7 @@ the forced-photometry list).
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.4.1](#lv141)** | `8a4f31f62` | 2026 Dec 15 | 2026 Dec 15, last01e 21:02 UT (canary); the other 19 LAST computers Dec 16, 09:21–09:28 UT; the reprocessing computers between nights: to follow | **transient search only:** the smear template is built without rejection (#1439); the cosmic-ray test no longer rejects a candidate by itself and the S/N floor also applies where no smear is found (#1383); the local PSF-fit quality around a candidate is measured relative to the image and at the right place in the reference (#1189); products of the first pass (pipelineI) unchanged |
+| **[lv1.4.1](#lv141)** | `8a4f31f62` | 2026 Dec 15 | 2026 Dec 15, last01e 21:02 UT (canary); the other 19 LAST computers Dec 16, 09:21–09:28 UT; camilla, gauss, euler, archimedes, last11e, WRX80, last11w between nights (Dec 16, 11:00–14:36 UT) | **transient search only:** the smear template is built without rejection (#1439); the cosmic-ray test no longer rejects a candidate by itself and the S/N floor also applies where no smear is found (#1383); the local PSF-fit quality around a candidate is measured relative to the image and at the right place in the reference (#1189); products of the first pass (pipelineI) unchanged |
 | [lv1.4.0](#lv140) | `4336b3604` | 2026 Dec 13 | 2026 Dec 13, last01e 08:38 UT (canary), the other 19 LAST computers 15:04–15:13 UT; last11e, archimedes, last11w, WRX80, gauss, camilla, euler between nights (Dec 13 15:33 – Dec 14 06:14 UT) | **New series.** The PSF fit converges for most sources where it used to stop early, so PSF magnitudes change (#1160); forced-photometry rows get every aperture and the S/N, PSF fit quality and residual-detection columns (#1541, #1548) |
 
 ### lv1.3 series (2026 Dec 9–13)
@@ -106,8 +106,8 @@ up or down by a few hundred. Run time unchanged; peak memory 66.6 → 74.7 GB on
 **Deployment.** Pinned in LAST_tools (`8c429c7`); on the computers only the pin line of the installed
 `github-repos.gledmagicwater` is changed. last01e moved on 2026 Dec 15 at 21:02 UT as a canary (49 visits by
 23:34 UT, no failures, no restarts; all were archive visits, so pipelineII did not run); the other 19 LAST computers
-on Dec 16 from 09:21 to 09:28 UT, each pipeline stopped at the end of a visit. The reprocessing computers move
-between nights: to follow.
+on Dec 16 from 09:21 to 09:28 UT, each pipeline stopped at the end of a visit. The reprocessing computers moved
+between nights: camilla 11:00, gauss 11:28, euler 11:48, archimedes 12:47, last11e 13:52, WRX80 13:58, last11w 14:36 UT.
 
 ## lv1.4.0
 
