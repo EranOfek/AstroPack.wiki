@@ -26,7 +26,8 @@ the forced-photometry list).
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.4.0](#lv140)** | `4336b3604` | 2026 Dec 13 | 2026 Dec 13, last01e 08:38 UT (canary), the other 19 LAST computers 15:04–15:13 UT; last11e, archimedes, last11w, WRX80, gauss, camilla, euler between nights (Dec 13 15:33 – Dec 14 06:14 UT) | **New series.** The PSF fit converges for most sources where it used to stop early, so PSF magnitudes change (#1160); forced-photometry rows get every aperture and the S/N, PSF fit quality and residual-detection columns (#1541, #1548) |
+| **[lv1.4.1](#lv141)** | `8a4f31f62` | 2026 Dec 15 | 2026 Dec 15, last01e 21:02 UT (canary); the other 19 LAST computers Dec 16, 09:21–09:28 UT; the reprocessing computers between nights: to follow | **transient search only:** the smear template is built without rejection (#1439); the cosmic-ray test no longer rejects a candidate by itself and the S/N floor also applies where no smear is found (#1383); the local PSF-fit quality around a candidate is measured relative to the image and at the right place in the reference (#1189); products of the first pass (pipelineI) unchanged |
+| [lv1.4.0](#lv140) | `4336b3604` | 2026 Dec 13 | 2026 Dec 13, last01e 08:38 UT (canary), the other 19 LAST computers 15:04–15:13 UT; last11e, archimedes, last11w, WRX80, gauss, camilla, euler between nights (Dec 13 15:33 – Dec 14 06:14 UT) | **New series.** The PSF fit converges for most sources where it used to stop early, so PSF magnitudes change (#1160); forced-photometry rows get every aperture and the S/N, PSF fit quality and residual-detection columns (#1541, #1548) |
 
 ### lv1.3 series (2026 Dec 9–13)
 
@@ -73,6 +74,40 @@ the forced-photometry list).
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.4.1
+
+Commit `8a4f31f62`, 2026 Dec 15: lv1.4.0 plus five commits of `main` by Ruslan Konno on the transient search
+(`183a43311`, `eaf19afc6`, `6eb4b8f36`, `478d00e37`, `f75203d59`), cherry-picked; no other `main` commits. The tag is
+not on a branch. Only the transient search (pipelineII) changes; on the LAST computers it runs on visits up to 2 days
+old, so archive reprocessing is not affected. Release note: to follow.
+
+**What changed in the pipeline.**
+* **Smear template** (#1439, `imProc.sub.smearTemplate`): the template for smeared (moving or drifting) sources is
+  built as a plain mean, `'CoaddMode'` default `'wrobust'` → `'mean'`. The rejection erased the track at long drifts,
+  so the visit failed in pipelineII (e.g. 212116v1, 2026 Nov 4, 01.08.02/03). `'wrobust'` stays as an option.
+* **Cosmic-ray and S/N tests** (#1383, `imProc.sub.flagNonTransients`): `CR_DeltaHT` no longer sets `BadPixelHard`
+  on its own; it is left to `BadPixelSoft`, which keeps the `SCORE` floor. That floor now applies on every crop,
+  also where no smear is found (`NoSmear`).
+* **Local PSF-fit quality** (#1189, `imProc.sub.findTransients`): `N_PSF_CHI2DOF_LOCAL_MED` and
+  `R_PSF_CHI2DOF_LOCAL_MED` are now the median, over the nearby sources, of each source's χ²/dof divided by the
+  image's median χ²/dof at the same S/N (before: the plain median χ²/dof). The reference sources are placed by RA/Dec
+  (before, the reference image's own pixel positions were used as if they were the new image's, so `R_…` came from
+  another part of the sky). The `'Chi2dofLimitsLocality'` limits ([0.1 1.5]) of `flagNonTransients` apply to these
+  relative values.
+
+**Test before the tag** (last05e, 2026 Dec 15, lv1.4.0 against lv1.4.1 with the full node pipeline on 3 visits of
+LAST.01.05.01, 2026 Nov 1, fields 1150, 905 and 825): all visits processed by both passes. pipelineI products
+identical (apart from the version keyword). The transient candidates are the same rows (29,324 / 19,474 / 59,204);
+reported transients 0 / 1 / 0 with both versions. The flags change as intended: `BadPixelHard` down by 18–63%,
+`Overdensity` down (in the densest field 16,259 → 36), `BadPixelSoft` up or down per field, `Streak` and `PSFChi2`
+up or down by a few hundred. Run time unchanged; peak memory 66.6 → 74.7 GB on one visit, unchanged on the other two.
+
+**Deployment.** Pinned in LAST_tools (`8c429c7`); on the computers only the pin line of the installed
+`github-repos.gledmagicwater` is changed. last01e moved on 2026 Dec 15 at 21:02 UT as a canary (49 visits by
+23:34 UT, no failures, no restarts; all were archive visits, so pipelineII did not run); the other 19 LAST computers
+on Dec 16 from 09:21 to 09:28 UT, each pipeline stopped at the end of a visit. The reprocessing computers move
+between nights: to follow.
 
 ## lv1.4.0
 
