@@ -80,7 +80,7 @@ the forced-photometry list).
 Commit `8a4f31f62`, 2026 Dec 15: lv1.4.0 plus five commits of `main` by Ruslan Konno on the transient search
 (`183a43311`, `eaf19afc6`, `6eb4b8f36`, `478d00e37`, `f75203d59`), cherry-picked; no other `main` commits. The tag is
 not on a branch. Only the transient search (pipelineII) changes; on the LAST computers it runs on visits up to 2 days
-old, so archive reprocessing is not affected. Release note: to follow.
+old, so archive reprocessing is not affected. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-7768616094).
 
 **What changed in the pipeline.**
 * **Smear template** (#1439, `imProc.sub.smearTemplate`): the template for smeared (moving or drifting) sources is
@@ -114,7 +114,7 @@ between nights: camilla 11:00, gauss 11:28, euler 11:48, archimedes 12:47, last1
 Commit `4336b3604` on `main`, 2026 Dec 13 (lv1.3.0 + 30 commits, all of `main`; 6 of them are the #1386 header fixes
 already in lv1.3.1). **A new series:** PSF magnitudes are measured differently, so they should not be mixed with PSF
 magnitudes made by lv1.3. Aperture magnitudes are unchanged. Products of visits processed before the switch keep the
-old values; whether they are reprocessed is not yet decided. Release note: to follow.
+old values; whether they are reprocessed is not yet decided. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-7768750775).
 
 **What changed in the pipeline.**
 * **The PSF fit converges** (#1160, `8a9fa9812`, `7b32ec475`): the PSF fit of `imUtil.sources.psfPhotCube` (method
@@ -151,7 +151,7 @@ last11w 20:25, WRX80 23:53 UT; on Dec 14 gauss 00:23, camilla 02:10, euler 06:14
 
 Commit `aa93b7961`, 2026 Dec 11: lv1.3.0 plus the six #1386 FITS header commits of `main` (`19b769926`, `e21fc7a5c`,
 `d460c5276`, `71b1e5ddb`, `4ddaf7093`, `8b222b4eb`), cherry-picked; no other `main` commits. The tag is not on a
-branch. It changes only the comment lines of the FITS headers. Release note: to follow.
+branch. It changes only the comment lines of the FITS headers. Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-7768749593).
 
 **What changed in the pipeline.**
 * `COMMENT` and `HISTORY` cards are written as plain comment lines (before: `COMMENT = 'text'`, with `CONTINUE` lines
