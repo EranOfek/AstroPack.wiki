@@ -7,6 +7,101 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2026
 
+## Sasha Krassilchtchikov (2026 Dec 17)
+
+* __pipeline.last.phot.forcedPhotFiles__ - Forced photometry at a sky position (one, or one per file) in a list of
+  image files. Only a cutout around the position is read from each Image and Mask file (51 by 51 pix, 'HalfSize'),
+  and it is measured with imProc.sources.forcedPhotNew. The output is a table with a line per file: PSF and
+  aperture fluxes, FLAGS, JD, zero point and the flux scaled to a common zero point; a file that cannot be
+  processed gives NaNs and the reason in Status. By default the position is fixed ('FixedPos'); 'Nworkers'
+  processes the files in parallel
+
+## Sasha Krassilchtchikov (2026 Dec 16)
+
+* pipeline.last.insertDB.dailySummary - New argument 'AsteroidTable' adds the number of known asteroids
+  (detections, different asteroids, coadd images with a detection) to the daily summary; not counted by default
+  (issue #1398)
+
+## Sasha Krassilchtchikov (2026 Dec 15)
+
+* __pipeline.last.insertDB.util.wrapRaUpix__ - Brings RA and the image corners into 0-360 deg and recomputes the
+  healpix indices where they are wrong or missing (visits of pipeline versions up to lv1.2.5). Used by
+  insertArchiveImageHeaders2DB, insertArchiveSourceCatalogs2DB and insertArchiveKnownAsteroids2DB (issue #1564)
+* pipeline.last.insertDB.util.correctEpochPhot - Visits of lv1.4.1 are corrected like those of lv1.4.0
+* celestial.healpix.pixCoversPolygon - Returns all the pixels that touch a cone around the polygon, so that no
+  overlapping image is missed at high Dec. New arguments CropSize, PixScale and Margin; NsideSearch is removed, and
+  a call that passes it fails (issue #1557)
+* pipeline.last.reference.buildRefImages - Uses this search, with the new argument CropSize (default 1716) instead
+  of NsideSearch; new counter Info.CounterNearFull of the accepted epochs that cover slightly less than the full
+  field ('FullCoverage') (issue #1557)
+
+## Sasha Krassilchtchikov (2026 Dec 14)
+
+* AstroWCS.buildSimpleWCS - The reference pixel is the image centre, CRPIX = (N+1)/2 (it was N/2, a shift of half a
+  pixel), and the default image size is 1716 by 1716 (it was 1726). imProc.stack.stitch has the same CRPIX
+  correction (issue #1559)
+* pipeline.last.reference.buildRefImages - A failure in one field no longer stops the run: it is reported in Info
+  (RefMode 'failed', ErrorId, ErrorMessage); 'StopOnError',true gives the previous behaviour. All the input files
+  of an epoch are checked before reading, and epochs without PT_ZP are dropped; new Info fields CounterNoZP,
+  CounterCoverage and BestCoverage (issue #1556)
+* pipeline.last.reference.buildRefImages - The input gain is the mean over the stacked epochs only, and that of an
+  epoch is the harmonic mean over its crops. GainFrom follows InputVersion by default: 'gain' for v1, 'ncoadd' for
+  v0 (issue #1558)
+
+## Sasha Krassilchtchikov (2026 Dec 12)
+
+* imProc.sources.forcedPhotNew - The forced rows are complete: all the aperture radii are filled (the columns of
+  the 4th one were NaN), as well as SN_n, PSF_CHI2DOF and SN_ITER1; FLAGS is given for every position inside the
+  image, also near its edge. New arguments SNTemplate and SNIter1Template set the filters of the S/N columns;
+  pipelineI passes those used in the detection (issues #1541, #1548, #1550)
+* imProc.sources.forcedPhotNew, imProc.sources.forcedPhot - 'UseBack',true works with a background image, and stops
+  with a clear message if there is no background or variance (issues #1541, #1547)
+* imProc.cat.insertImageVal - Works again: adds the values of images at the source positions as new catalog columns
+  (issue #1546)
+* AstroImage.getImageVal - The call with pixel indices or logical flags instead of X, Y works; an invalid index
+  gives NaN (issue #1549)
+* celestial.coo.calc_pm - Correct proper motion in RA: the cos(Dec) factor and the crossing of RA=0. The function
+  is obsolete, use celestial.pm.fitLinearProperMotion (issue #1545)
+* celestial.coo.convert_coo - Stops with an error for horizontal coordinates, for which the results were wrong; use
+  celestial.coo.radec2azalt and celestial.coo.azalt2hadec. Supergalactic coordinates work again (issues #1544,
+  #1542)
+* tools.math.stat.wmean - Runs on R2020b, and accepts a single two-column [Val, Err] input as documented (issue
+  #1551)
+* tools.array.mex.bitorArray, tools.array.mex.bitandArray - Arrays of any number of dimensions and any Dim (it was
+  2-D arrays only) (issue #1540)
+* tools.find.mex.binarySearch - The options can be given by name ('first', 'closest', ...), the 5th argument is
+  respected, and input that is not of a supported class is rejected (issue #1539)
+* tools.interp.mex.interp2_nearest_mex - NaN (it was 0) outside the grid and for NaN coordinates; integer images
+  still give 0 (issue #1538)
+* About 50 functions, mostly in astro.lensing, astro.binary, astro.spec, celestial.SolarSys and tools.math, work
+  again: they called functions of their own package without the package name (issue #1542)
+
+## Sasha Krassilchtchikov (2026 Dec 11)
+
+* FITS.readHeader1 - The text of COMMENT lines is read in full (the first two characters were lost) (issue #1386)
+* FITS.writeHeader - Empty COMMENT and HISTORY lines are skipped (they stopped the writing), and the standard
+  comment lines added by cfitsio are no longer duplicated each time a file is read and written again (issue #1386)
+* io.fits.mex.mex_fits_write_image, io.fits.mex.mex_fits_write_image_thread,
+  io.fits.mex.mex_fits_table_write_image_header - COMMENT and HISTORY are written as plain comment lines, without
+  '=' and quotes, and the standard "FITS format" lines are not duplicated. The Windows .mexw64 files still write
+  the old form and need a rebuild (issue #1386)
+* io.fits.generateHeaderBlocks - The same form of COMMENT and HISTORY; string values longer than 68 characters are
+  continued on the next lines instead of being overwritten (issue #1386)
+* imUtil.util.fits.fitswrite - Removed, use FITS.write (issue #1386)
+
+## Sasha Krassilchtchikov (2026 Dec 9)
+
+* imUtil.sources.psfPhotCube - The default '2DGN' fit converges for more sources (2.1% do not converge instead of
+  7.7%). New arguments: FitCircle ('start', default: the fit circle does not move during the iterations; 'step': as
+  before), CycleDetect (default true: stops jumps between two positions) and ScaleWithPSF (default true: the fit
+  radius and the maximal step grow with the PSF FWHM). Fluxes change by less than 0.1% on normal images, and by up
+  to 20-30% for bright stars on out-of-focus ones. 'FitCircle','step' with the other two false gives the previous
+  results (issue #1160)
+* imUtil.sources.psfPhotCube - ConvergeFlag is a vector with one value per source; new outputs ConvergeFlagIter
+  (the state after each iteration), NiterSrc (number of iterations per source) and FitRadius (issue #1160)
+* imUtil.sources.psfPhotCube - Methods '1D' and '2D' (not used by the pipeline) give the same results for single
+  and double precision input, and '2D' no longer steps towards a maximum of chi^2 (issues #1536, #1537)
+
 ## Dana Kovaleva (2026 Dec 7) 
 
 * pipeline.generic.makeDiffPairs - The New of several pairs is divided among its references by 'OwnerRule': 'centerorder' (default; the references ordered by the distance between their center and the New center, each one owning what it covers and the earlier ones do not), 'areaorder' (ordered by the covered area) or 'nearest' (each block to the covering reference with the nearest center). A pair owning less than 'MinOwnedPix' (default 1e5) owns nothing and is not kept ('DropUnowned'). New PairInfo columns OwnedBlocks, OwnerStep and Unowned, and Info.NotOwnedFrac.
@@ -16,6 +111,19 @@ __Important__: When editing this page please follow the format used without chan
 * __pipeline.generic.evalInjection__ - Matches the injected sources to the transient candidates of their pair and gives the recovery table and the recovery per magnitude or S/N bin.
 * pipeline.last.pipes.pipelineIIm - New 'Injection': 'none' (default), 'inrun' (sources injected into the searched pairs and removed from the candidate lists before TCL1/TCL2) or 'copy' (injected into copies of the pairs, searched separately; TCL1/TCL2 unchanged); new output InjResult.
 
+## Sasha Krassilchtchikov (2026 Dec 7)
+
+* pipeline.last.queryDB.genLC - Works with the v1 visits ('TableName',"last1.image_visit") and keeps variables of
+  large amplitude: SysRem is fitted and applied to the quiet stars only. New arguments TableName, RangeJD,
+  searchVisitsByCooArgs, BasePath, Fields, MaxDist, MaxDistUnits, SysremQuietRatio, SysremExcludeRadius and
+  SysremMinQuiet; new outputs Flags.Quiet and Flags.SysremApplied
+* pipeline.last.queryDB.searchVisitsByCoo, pipeline.last.queryDB.table2path - Support the v1 tables of the last1
+  database, with default columns, quality cuts and archive paths set by the table
+* pipeline.last.queryDB.loadProducts - New argument Fields: read only the given fields of the MergedMat files
+* celestial.coo.proper_motion_parallax - The Earth position is taken from INPOP instead of VSOP87 (still used
+  outside the years 1897-2102); same results to 0.0014 mas, and imProc.cat.applyProperMotion with 'ApplyPlx',true
+  is about 12 times faster (issue #827)
+
 ## Dana Kovaleva (2026 Dec 6)  
 
 * __imUtil.calib.bandTransfer__ - Magnitude transfer between two photometric bands, DeltaMag = m_target - m_source per source: from an image's PhotCalibTrans band to a standard band, to another instrument (e.g. any filter given as a [lambda T] table), or to another filter of the same telescope. 
@@ -23,6 +131,17 @@ __Important__: When editing this page please follow the format used without chan
 * __imUtil.calib.bandSynMag__ - Synthetic magnitudes of spectra in a band from resolveBandCurve (photon counting), with the covered fraction of the band.
 * __imUtil.calib.fitBandTransferColorLaw__ - Fits DeltaMag(BP-RP) between two bands by synthetic photometry of a spectral library (Pickles by default, optionally reddened over an E(B-V) grid, or a user library); returns the polynomial, its range and residuals.
 * __imUtil.calib.picklesLibraryFnu__ - The Pickles stellar templates as F_nu on a wavelength grid, selected by name, regular expression or luminosity class, optionally reddened (CCM89 or F99); cached.
+
+## Sasha Krassilchtchikov (2026 Dec 6)
+
+* __pipeline.last.insertDB.insertArchiveKnownAsteroids2DB__ - Inserts the known asteroids found in the archived v1
+  visits into the DB table src_asteroids, one row per detection (the default database is last_test)
+* imProc.match.unify, imProc.cat.catalog2MatchedSources, MatchedSources.unifiedCatalogsIntoMatched - The output has
+  a new field IndInCat [Nepoch X Nsrc]: the row of each source in the catalog of each epoch, NaN if not detected;
+  'AddIndInCat',false turns it off (issue #580)
+* imProc.match.unifiedSourcesCatalog - New 4th output IndInCat (issue #580)
+* MatchedSources.mergeByCoo - New field IndInMS: the index of the input element from which each epoch was taken
+  ('AddIndInMS'); fields missing in an input element are set to NaN (issue #580)
 
 ## Dana Kovaleva (2026 Dec 5) 
 
@@ -49,6 +168,22 @@ __Important__: When editing this page please follow the format used without chan
 * __catsHTM.htm_cell_of_points__ - The leaf HTM cell of many positions at once (vectorized descent of the tree; same result as celestial.htm.htm_search_point, which takes one position per call).
 * __catsHTM.copy_datasets__ - Copies HDF5 datasets, with their attributes.
 
+
+## Sasha Krassilchtchikov (2026 Dec 2)
+
+* __pipeline.last.pipes.singleImageI__ - Reduces a single raw LAST image with pipelineI and returns its crops with
+  astrometry and photometric calibration. The dark and flat are given, or those nearest in time are taken from the
+  calib directory of the camera; the products are written only with 'Write',true (issue #1335)
+* __pipeline.last.insertDB.insertRefImages2DB__ - Inserts the headers of reference images, from memory or from
+  files, into the DB table image_ref, one row per image (discussion #1500)
+* pipeline.last.reference.buildRefImages - 'Write2DB',true writes through insertRefImages2DB into last1.image_ref
+  and needs the name of the reference set in the new argument RefSet; DBTemplate is removed
+* imProc.db.insertImages - An empty header value is written to a text column as an empty string and not as 'nan'
+  (issue #1498)
+* celestial.artSat.fitGeocentricOrbit - Finds the correct orbit of distant satellites: the fit starts from every
+  solution for the initial range up to MaxRange (default 2e6 km) and the best one is kept. New arguments MaxRange,
+  StartRanges and PoorChi2red; new outputs PerigeeAlt_km, Determined (false for an orbit with the perigee below 100
+  km) and Candidates (issue #1385)
 
 ## Sasha Krassilchtchikov (2026 Dec 01)
 
