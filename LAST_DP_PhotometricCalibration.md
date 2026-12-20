@@ -299,7 +299,7 @@ The `α(BP−RP)` coefficients (c₂, c₁, c₀) and `SigmaAlpha` are **not** i
 header: they are global constants, identical for every image.
 
 
-##Appendix 2: Known issues
+## Appendix 2: Known issues
 
 **Faint stars near brighter ones: the "moat" (issue #1553)**
 
