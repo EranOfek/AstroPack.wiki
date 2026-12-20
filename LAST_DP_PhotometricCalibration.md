@@ -251,7 +251,7 @@ obtained in the reduced mode is naturally worse.
 
 ---
 
-## Appendix: dedicated header keyword reference (see https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_Header for the full list of keywords)
+## Appendix 1: dedicated header keyword reference (see https://github.com/EranOfek/AstroPack/wiki/LAST_DP_PipeI_Header for the full list of keywords)
 
 | keyword | meaning |
 |---|---|
@@ -298,3 +298,44 @@ audited) from the header alone; a typical user does not need them.
 The `α(BP−RP)` coefficients (c₂, c₁, c₀) and `SigmaAlpha` are **not** in the
 header: they are global constants, identical for every image.
 
+
+##Appendix 2: Known issues
+
+**Faint stars near brighter ones: the "moat" (issue #1553)**
+
+**The problem.** `multiIterExtractor` finds stars in three passes (S/N > 500, > 50, > 4). After each pass, the models of the stars found so far are subtracted from the image and also added to the background. This leaves a dark hole, the "moat", up to 12 px around each subtracted star. The moat is intentional: it keeps the residuals of bright stars from being detected as new sources. But a fainter star found in a later pass is then measured on top of this hole. Its flux comes out too low, sometimes negative, and its magnitude scatters a lot from visit to visit.
+
+**What is affected.** Each pass threshold is 10 times lower than the previous one, which is about 2.5 mag. So in practice the affected stars are those that are:
+- at least about 2.5 mag fainter than a neighbor, and
+- within about 18 px of it (12 px of model plus the 6 px radius of aperture 3).
+
+The distance depends on the neighbor:
+
+| neighbor | affected within |
+|---|---|
+| G < 10 | ~18 px |
+| G 10–12 | ~13 px |
+| G > 12 | ~10 px |
+
+MAG_APER_3 is hit hardest; MAG_PSF less.
+
+**Partial cure.** The option `'PhotBackNoMoat',true` (off by default) can be passed to `multiIterExtractor`, or in the pipeline through `multiIterExtractorArgs`. Detection stays the same. Only the measurement of stars from later passes uses a background without the subtracted models. 
+
+**Limitations.**
+- It removes only the moat, not the light of the bright star. Within about 16 px of G < 10 stars, the stars are still several times noisier than isolated ones.
+- Between 18 and 30 px from G < 10 stars, the rms is about 25% higher than for isolated stars, with or without the option. This comes from light beyond the 12 px model, and the option doesn't help there.
+- Closer than about 12 px to G < 10 stars, almost no fainter stars are detected, so there is nothing to measure.
+
+
+**Duplicate ("twin") sources in the catalogs (issue #1554)**
+
+Some stars appear twice in a catalog: two rows with the same position (X/Y within 0.5 pix) and nearly the same flux. This affects ~2 rows per 1000 in coadd catalogs and ~1 per 1000 in epoch catalogs. It is a known feature of the source extraction and is not corrected in the catalogs; it will be handled when light curves are built.
+
+There are two cases:
+
+1. **Two peaks on one star** (94%). The detection finds two peaks on one star, and the PSF fits of both end at the same place. The two rows have different `XPEAK/YPEAK` and the same `MITER`. More common when the PSF is broad or irregular (high `MED_X2+MED_Y2`, `PSF_NPK` or `M_CHI2D`).
+2. **One star fitted twice** (~6% of twins, bright stars). The PSF fit of the star failed, so the star was not removed and was detected again in the next iteration. The two rows have the same `XPEAK/YPEAK`, `MITER` = 2 and 3, and usually identical values. Their `MAG_PSF` is wrong (too bright).
+
+**What to do:** treat rows closer than 0.5 pix in the same catalog as one source and keep one of them. 
+
+Note: in epoch catalogs a forced-photometry row (`FORCED=1`) can also coincide with a detected star. That is by design and is not part of this issue.
