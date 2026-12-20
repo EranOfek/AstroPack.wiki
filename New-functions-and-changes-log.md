@@ -7,6 +7,22 @@ __Important__: When editing this page please follow the format used without chan
 
 # Dec 2026
 
+## Sasha Krassilchtchikov (2026 Dec 20)
+
+* __ultrasat.writeADU__ - Writes an ADU image and the gain of each pixel (extension CHANNEL, 0 = high, 1 = low)
+  into one FITS file (issue #1576)
+* ultrasat.usim - The ADU images are in the format of the camera: values in steps of 2 ADU, the low gain used
+  where the high-gain value reaches 'GainThresh' (default 14000 ADU). The default 'ADUOutput' is now 'production',
+  one file with the values and the gain map. 'ADUFormat','decimal','ADUOutput','threshold' gives the former
+  output (issue #1576)
+* ultrasat.ELOPsim - New arguments 'ADUFormat' ('decimal', default, or 'camera') and 'GainThresh' (issue #1576)
+* ultrasat.counts2ADU - New arguments 'Format' ('camera', default, or 'decimal') and 'GainThresh'; the gain of
+  each pixel can be chosen by the threshold (issue #1576)
+* ultrasat.ADU2e - 'Format' ('camera' or 'decimal') must now be given; the gains and the bias can be maps; new
+  argument 'DroppedBit' (issue #1576)
+* ultrasat.measureLabPSF - The ADU format is taken from the file; 'ADUFormat' must be given for an ADU image given
+  as a matrix (issue #1576)
+
 ## Sasha Krassilchtchikov (2026 Dec 17)
 
 * __pipeline.last.phot.forcedPhotFiles__ - Forced photometry at a sky position (one, or one per file) in a list of
