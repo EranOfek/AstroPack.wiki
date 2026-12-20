@@ -60,16 +60,24 @@ before the full-well cut and the conversion to ADU.
   (ZODIRATE, CHERRATE, STRAYRAT, DARKRATE, RDNOISE, XTALKVAR, NONLIN, NONLINPA, SIMSEED, ...)
 * an AstroPSF object with the PSF of every source, in the image orientation, with the source number as the dimension 'Source': 
   `AP.getPSF('PsfArgs', {'Source', k})` gives the PSF of source k (also attached to the image as `PSFData`)
-* an image in ADU, for a single exposure (`Exposure(1) = 1`); its form is set by `ADUOutput`:
+* an image in ADU, for a single exposure (`Exposure(1) = 1`), by default in the format of the camera: the 14-bit value 
+  loses its lowest bit, so the values go in steps of 2 ADU (even numbers from 0 to 16382), and each pixel is read with the low gain 
+  where its high-gain value, with the bias, reaches `GainThresh` (def. to 14000 ADU, about 11,500 e-). The form of the output is set by `ADUOutput`:
 
 | `ADUOutput` | ADU files | ADU volume per tile |
 |---|---|---|
-| `'threshold'` (default) | `_ADU.fits`: 14-bit values, each pixel read with the gain chosen by the threshold (1.6e4 e-), the gain flag in the top bit | 45 MB |
-| `'raw'` | `_ADU_HI.fits` and `_ADU_LO.fits`: every pixel read with the high gain and with the low gain (as in the ELOP simulations) | 90 MB |
-| `'production'` | `_ADU.fits`: 13-bit values without the gain bit, and `_GAIN.fits`: an 8-bit map of the gain used (1 = low gain) | 45 + 22 MB |
+| `'production'` (default) | `_ADU.fits`: the ADU values, and in the extension `CHANNEL` an 8-bit map of the gain used (0 = high, 1 = low gain) | 67 MB |
+| `'threshold'` | `_ADU.fits`: the same as one image of 14-bit words, the gain flag in the lowest bit (1 = low gain) | 45 MB |
+| `'raw'` | `_ADU_HI.fits` and `_ADU_LO.fits`: every pixel read with the high gain and with the low gain, each file with its extension `CHANNEL` | 134 MB |
 
-  The header keyword `GCHANNEL` says which gain a file holds (HIGH, LOW or THRESHOLD). The returned ADU array has two planes 
-  for `'raw'` ([HI LO]) and `'production'` ([ADU GainMap]).
+  The header keyword `GCHANNEL` says which gain a file holds (HIGH, LOW or THRESHOLD), `GTHRESH` is the threshold and `ADUFMT` the 
+  format of the values. The returned ADU array has two planes for `'production'` ([ADU GainMap]) and `'raw'` ([HI LO]).
+
+  Images made before 20 Dec 2026 have another format (3 decimal digits and an exponent, the gain flag in the top bit, 
+  the low gain above 16,000 e-) and no keyword `ADUFMT`. It is still available: `'ADUFormat', 'decimal', 'ADUOutput', 'threshold'` gives 
+  the former default output. In this format `'production'` writes the gain map to a separate file, `_GAIN.fits`.
+
+  To convert an ADU image back to electrons use **ultrasat.ADU2e**; the format must be given, `'camera'` or `'decimal'` (see the examples).
 * files (with `OutType` 'all' or 'FITS'): `<OutName>_tile<Tile>.fits` (90 MB), the ADU file(s) above, `_InCat.txt` and `.reg` 
   (about 0.1 MB per 1000 sources together)
 
@@ -97,6 +105,10 @@ SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Ma
 [SimImage, AP, ImADU] = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Exposure', [1 300], ...
                                       'Zodi', 'model', 'DateObs', '2026-12-15T22:00:00', ...
                                       'LowCountNonLin', @ultrasat.lowCountNonLin, 'LowCountNonLinPar', 15, 'Seed', 1);
+% Read the ADU image and the gain map of a simulated exposure and convert them to electrons:
+ADU     = FITS.read1('SimImage_tileB_ADU.fits');
+GainMap = FITS.read1('SimImage_tileB_ADU.fits', 2);
+[~, Counts] = ultrasat.ADU2e(ADU, 'Format', 'camera', 'GainMask', GainMap, 'Bias', [398.75 412.80]);
 % A single extended Sersic-profile object with a 10000 K blackbody spectrum:
 SimImage = ultrasat.usim('ExtProfileType', 'sersic', 'ExtProfilePar', [70 4 1], 'ExtAxisRatio', 1, ...
                          'ExtSizeRA', 370, 'ExtSizeDec', 370, 'ExtOversampling', 1, ...
