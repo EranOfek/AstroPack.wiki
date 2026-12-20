@@ -77,7 +77,15 @@ before the full-well cut and the conversion to ADU.
   the low gain above 16,000 e-) and no keyword `ADUFMT`. It is still available: `'ADUFormat', 'decimal', 'ADUOutput', 'threshold'` gives 
   the former default output. In this format `'production'` writes the gain map to a separate file, `_GAIN.fits`.
 
-  To convert an ADU image back to electrons use **ultrasat.ADU2e**; the format must be given, `'camera'` or `'decimal'` (see the examples).
+  With `'ADUElectrons', true` the ADU image is also converted back to electrons and saved as a separate image, `_ADU_E.fits` (90 MB; 
+  for `'raw'` two images, `_ADU_HI_E.fits` and `_ADU_LO_E.fits`); it is also the fourth output of the function. This is the electron image 
+  one gets from the camera: unlike the main image, it has the steps of the ADU values (1.7 e- in the high and 27 e- in the low gain) and 
+  the read noise of the low gain (about 27 e-). The bias is not subtracted: by the header keywords it is `BIASHI/GAINHI` (336 e-) in the 
+  high gain pixels and `BIASLO/GAINLO` (5,578 e-) in the low gain ones. It needs a single exposure.
+
+  With `'SaveImage', false` the main image in electrons, `<OutName>_tile<Tile>.fits`, is not written (it is still returned by the function).
+
+  To convert an ADU image back to electrons separately use **ultrasat.ADU2e**; the format must be given, `'camera'` or `'decimal'` (see the examples).
 * files (with `OutType` 'all' or 'FITS'): `<OutName>_tile<Tile>.fits` (90 MB), the ADU file(s) above, `_InCat.txt` and `.reg` 
   (about 0.1 MB per 1000 sources together)
 
@@ -105,6 +113,8 @@ SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Ma
 [SimImage, AP, ImADU] = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Exposure', [1 300], ...
                                       'Zodi', 'model', 'DateObs', '2026-12-15T22:00:00', ...
                                       'LowCountNonLin', @ultrasat.lowCountNonLin, 'LowCountNonLinPar', 15, 'Seed', 1);
+% A single exposure, with the ADU image also converted back to electrons (SimImage_tileB_ADU_E.fits):
+[SimImage, AP, ImADU, ImElectrons] = ultrasat.usim('Cat', 10, 'Exposure', [1 300], 'ADUElectrons', true);
 % Read the ADU image and the gain map of a simulated exposure and convert them to electrons:
 ADU     = FITS.read1('SimImage_tileB_ADU.fits');
 GainMap = FITS.read1('SimImage_tileB_ADU.fits', 2);

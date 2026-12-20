@@ -15,6 +15,9 @@ __Important__: When editing this page please follow the format used without chan
   where the high-gain value reaches 'GainThresh' (default 14000 ADU). The default 'ADUOutput' is now 'production',
   one file with the values and the gain map. 'ADUFormat','decimal','ADUOutput','threshold' gives the former
   output (issue #1576)
+* ultrasat.usim - New argument 'ADUElectrons' (default false): the ADU image is also converted back to electrons,
+  the bias not subtracted, saved as _ADU_E.fits and returned as the fourth output; for a single exposure only. New
+  argument 'SaveImage' (default true): if false, the main image in electrons is not written (issue #1576)
 * ultrasat.ELOPsim - New arguments 'ADUFormat' ('decimal', default, or 'camera') and 'GainThresh' (issue #1576)
 * ultrasat.counts2ADU - New arguments 'Format' ('camera', default, or 'decimal') and 'GainThresh'; the gain of
   each pixel can be chosen by the threshold (issue #1576)
