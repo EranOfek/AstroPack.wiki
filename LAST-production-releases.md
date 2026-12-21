@@ -26,7 +26,8 @@ the forced-photometry list).
 
 | Tag | Commit | Date | In production | Main changes |
 |---|---|---|---|---|
-| **[lv1.4.1](#lv141)** | `8a4f31f62` | 2026 Dec 15 | 2026 Dec 15, last01e 21:02 UT (canary); the other 19 LAST computers Dec 16, 09:21–09:28 UT; camilla, gauss, euler, archimedes, last11e, WRX80, last11w between nights (Dec 16, 11:00–14:36 UT) | **transient search only:** the smear template is built without rejection (#1439); the cosmic-ray test no longer rejects a candidate by itself and the S/N floor also applies where no smear is found (#1383); the local PSF-fit quality around a candidate is measured relative to the image and at the right place in the reference (#1189); products of the first pass (pipelineI) unchanged |
+| **[lv1.4.2](#lv142)** | `249d9eb88` | 2026 Dec 20 | 2026 Dec 20, last01e 17:28 UT (canary); 18 other LAST computers Dec 21, 07:21–07:27 UT (last03w: when it is back); archimedes, euler, camilla, gauss, WRX80 Dec 21, 07:35 UT (all idle) | **forced photometry:** `FLAGS` is now set for forced positions near the image edge (#1550); a forced position can move by at most 0.42 pix again, for any PSF width (#1572); new `pipeline.last.phot.forcedPhotFiles` (#1569); small fixes (#1549, #1551, #1571, #1573, #1574, #1532). Detected sources keep their values, except that the zero point of some sub-images moves by less than 1 mmag; the coadd catalogue's `N_DET` changes and a few coadds change slightly, because the coadd is made from the epoch catalogues that include the forced rows |
+| [lv1.4.1](#lv141) | `8a4f31f62` | 2026 Dec 15 | 2026 Dec 15, last01e 21:02 UT (canary); the other 19 LAST computers Dec 16, 09:21–09:28 UT; camilla, gauss, euler, archimedes, last11e, WRX80, last11w between nights (Dec 16, 11:00–14:36 UT) | **transient search only:** the smear template is built without rejection (#1439); the cosmic-ray test no longer rejects a candidate by itself and the S/N floor also applies where no smear is found (#1383); the local PSF-fit quality around a candidate is measured relative to the image and at the right place in the reference (#1189); products of the first pass (pipelineI) unchanged |
 | [lv1.4.0](#lv140) | `4336b3604` | 2026 Dec 13 | 2026 Dec 13, last01e 08:38 UT (canary), the other 19 LAST computers 15:04–15:13 UT; last11e, archimedes, last11w, WRX80, gauss, camilla, euler between nights (Dec 13 15:33 – Dec 14 06:14 UT) | **New series.** The PSF fit converges for most sources where it used to stop early, so PSF magnitudes change (#1160); forced-photometry rows get every aperture and the S/N, PSF fit quality and residual-detection columns (#1541, #1548) |
 
 ### lv1.3 series (2026 Dec 9–13)
@@ -74,6 +75,55 @@ the forced-photometry list).
 | [lv1.0.1](#lv101) | `4ec180318` | 2026 Oct 13 | 2026 Oct 13, 19:35 UT, all 20 computers | transients written to the database again (#1396); bright-sky images no longer rejected by the histogram check (#1179) |
 | [lv1.0.0](#lv100) | `456c80f68` | 2026 Oct 11 | 2026 Oct 11, 18:10 UT (18 computers), last03w/last04w on Oct 13 | first release |
 
+
+## lv1.4.2
+
+Commit `249d9eb88`, 2026 Dec 20: lv1.4.1 plus 13 commits of `main`, cherry-picked (`0a6e98484`, `6482b0325`,
+`05c349a85`, `9366e9dd7`, `e436c9bae`, `22887b3ff`, `3f43c4f47`, `cef5e4fcc`, `fcb108947`, `4e83e9bd9`, `da375f3e6`,
+`ece58e443`, `eae482103`). The tag is not on a branch. It has none of the epoch photometry fixes of `main` (#1535,
+#1561 and later), so the epoch photometry correction of the database ingestion (`correctEpochPhot`) treats lv1.4.2
+like lv1.4.1 (`4a58b924e`). Release note: [#1266](https://github.com/EranOfek/AstroPack/issues/1266#issuecomment-7905217497).
+
+**What changed in the pipeline.**
+* **Forced-photometry flags** (#1550, `imProc.sources.forcedPhotNew`, with #1549 `AstroImage.getImageVal`): the mask
+  was read only at positions more than `MinEdgeDist` from the edge, so forced rows near the edge had `FLAGS = NaN`.
+  Now every position inside the image gets its `FLAGS`; `NaN` only outside the image.
+* **Forced position held in place** (#1572, `imProc.sources.forcedPhotNew`): since lv1.4.0 (#1160) the `'2DGN'` fit
+  raised the step limit to 0.05 of the PSF FWHM, so `MaxStep` did not hold the position (0.70 pix on a LAST coadd,
+  more for wider PSFs). Now the shift at an empty position is at most 0.42 pix for any PSF width. Bright stars are
+  unchanged.
+* **New `pipeline.last.phot.forcedPhotFiles`** (#1569): forced photometry at a position in a list of image files,
+  reading only a cutout around it; with it `AstroImage` reads a `CCDSEC` region of all its images and corrects the
+  WCS and catalogue (#1569), and `FITS.read1` reads the requested HDU (#1573). Not used by the pipeline itself.
+* **Other fixes:** every `AstroImage` has its own exposure image (#1571); `coaddW` `'wmean'` fixed and `'wsigmaclip'`
+  rejects outliers and NaN pixels (#1571, #1574); `tools.math.stat.wmean` runs on R2020b (#1551);
+  `ForcedPhotServer.selectObservations` zero-point sign; `proper_motion_parallax` treats input positions as
+  barycentric (#1532).
+
+**Test before the tag** (last05e, 2026 Dec 20, lv1.4.1 against lv1.4.2 with the full node pipeline on the 3 visits
+of the lv1.4.1 test: LAST.01.05.01, 2026 Nov 1, fields 1150, 905 and 825). The tag message says that the epoch
+catalogues are identical; that is not right, the correct result is:
+* **Epoch images:** identical.
+* **Epoch catalogues, detected sources:** the same rows with the same values, except the magnitudes and `AB_ZP` in
+  some sub-images: the zero point moved in 0, 40 and 100 of the 480 sub-images of the three visits, by a median of
+  0.08–0.27 mmag and at most 0.67 mmag. The zero point is fitted after the forced photometry, with the forced rows
+  in the catalogue. The order of the rows changes (detected and forced rows interleave differently).
+* **Epoch catalogues, forced rows:** the same number; their values change (flags, position, photometry).
+* **Matched sources (`MergedMat`):** the sources with at least one detection are unchanged; sources made only of
+  forced measurements drop to between a third and a half (1,803 → 815, 1,416 → 514, 1,011 → 407).
+* **Coadds:** the catalogue column `N_DET` changes; 7 of the 72 crops get a slightly different coadd (median magnitude
+  change 0.04–2 mmag, 99th percentile up to 38 mmag; positions median below 3 mas; a few faint sources more or fewer),
+  and 2 more differ only in the `RP_*` header values.
+* **Transient search:** reported transients 0 / 1 / 0 with both versions.
+* **Cause:** bisection on field 905: all these differences come from the three `forcedPhotNew` commits (#1549,
+  #1550, #1572); with the other 10 commits every product is the same as with lv1.4.1; lv1.4.1 run twice gives
+  identical products. Unit tests of the changed functions pass.
+
+**Deployment.** Pinned in LAST_tools (`812ed81`); on the computers only the pin line of the installed
+`github-repos.gledmagicwater` is changed. last01e moved on 2026 Dec 20 at 17:28 UT as a canary (28 visits of that
+night by 19:30 UT, no failures; the transient search ran on all of them); 18 other LAST computers on Dec 21 from
+07:21 to 07:27 UT, each pipeline stopped at the end of a visit; last03w was down and moves when it is back. The
+reprocessing computers archimedes, euler, camilla, gauss and WRX80 had no work left and moved on Dec 21 at 07:35 UT.
 
 ## lv1.4.1
 
