@@ -25,6 +25,12 @@ __Important__: When editing this page please follow the format used without chan
   argument 'DroppedBit' (issue #1576)
 * ultrasat.measureLabPSF - The ADU format is taken from the file; 'ADUFormat' must be given for an ADU image given
   as a matrix (issue #1576)
+* __ultrasat.writeSimCatalog__ - Writes the source catalog and the background table of a simulated image into one
+  FITS file (issue #1576)
+* ultrasat.usim - The source catalog of the image is written by default as <image name>_Catalog.fits: the input, the
+  ULTRASAT magnitude and the expected electrons of each source, and a table of the background components. New
+  arguments 'SaveCatalog' (default true) and 'SaveTextCat' (default false): the text file _InCat.txt is no longer
+  written by default (issue #1576)
 
 ## Sasha Krassilchtchikov (2026 Dec 17)
 

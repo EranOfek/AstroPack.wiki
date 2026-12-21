@@ -86,8 +86,20 @@ before the full-well cut and the conversion to ADU.
   With `'SaveImage', false` the main image in electrons, `<OutName>_tile<Tile>.fits`, is not written (it is still returned by the function).
 
   To convert an ADU image back to electrons separately use **ultrasat.ADU2e**; the format must be given, `'camera'` or `'decimal'` (see the examples).
-* files (with `OutType` 'all' or 'FITS'): `<OutName>_tile<Tile>.fits` (90 MB), the ADU file(s) above, `_InCat.txt` and `.reg` 
-  (about 0.1 MB per 1000 sources together)
+* files (with `OutType` 'all' or 'FITS'): `<OutName>_tile<Tile>.fits` (90 MB), the ADU file(s) above, the source catalog
+  `_Catalog.fits` (0.1 MB per 1000 sources) and `.reg`. The text catalog `_InCat.txt` is written only with `'SaveTextCat', true`.
+
+  `_Catalog.fits` (off with `'SaveCatalog', false`) has the header of the image and two tables:
+  * `SOURCES`, a row per source: the row in the input list (`InRow`), the position, the distance from the inner corner of the tile, the input
+    magnitude and its filter, E(B-V), the spectrum, the ULTRASAT magnitude, the count rate, the expected number of electrons in the image
+    (`Electrons`: with the flat field and the vignetting, before the noise and the cut at the full well), the share of the PSF on the tile,
+    the background at the source, the S/N and the PSF columns. The names of the filters and of the spectra are in the header
+    (`FILTn`, `SPECn`);
+  * `BACKGROUND`, a row per component (the names are in `COMPn`): the input rate, the mean, lowest and highest number of electrons per
+    pixel, and the noise variance.
+
+  With `AddSrcImage` the catalog lists only the sources of this run; the keyword `ADDSRCAT` names the catalog of the added source image, 
+  which a run with `SaveSrcImage` writes for any `OutType`.
 
 ## Examples
 
@@ -119,6 +131,9 @@ SimImage = ultrasat.usim('Cat', Cat, 'SkyCat', true, 'RA0', 210, 'Dec0', 52, 'Ma
 ADU     = FITS.read1('SimImage_tileB_ADU.fits');
 GainMap = FITS.read1('SimImage_tileB_ADU.fits', 2);
 [~, Counts] = ultrasat.ADU2e(ADU, 'Format', 'camera', 'GainMask', GainMap, 'Bias', [398.75 412.80]);
+% Read the source catalog and the background table of a simulated image:
+Src  = FITS.readTable1('SimImage_tileB_Catalog.fits');
+Back = FITS.readTable1('SimImage_tileB_Catalog.fits', 'HDUnum', 3);
 % A single extended Sersic-profile object with a 10000 K blackbody spectrum:
 SimImage = ultrasat.usim('ExtProfileType', 'sersic', 'ExtProfilePar', [70 4 1], 'ExtAxisRatio', 1, ...
                          'ExtSizeRA', 370, 'ExtSizeDec', 370, 'ExtOversampling', 1, ...
