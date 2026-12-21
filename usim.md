@@ -1,8 +1,8 @@
 This function can be employed to simulate an image obtained with one of the four ULTRASAT tiles 
 exposed to a number of emission sources in its field of view. 
 The primary outputs are an AstroImage object containing the injected source catalog and a FITS image file, 
-as well as ds9-style region files containing positions of all the modeled sky sources and a text table with the catalog 
-source positions (X, Y, RA, DEC), source magnitudes and count rates.
+as well as ds9-style region files containing positions of all the modeled sky sources and a FITS table with [the source catalog](#the-source-catalog): 
+source positions, magnitudes, spectra, count rates and electrons in the image.
 
 ## Possible inputs
 
@@ -88,18 +88,82 @@ before the full-well cut and the conversion to ADU.
   To convert an ADU image back to electrons separately use **ultrasat.ADU2e**; the format must be given, `'camera'` or `'decimal'` (see the examples).
 * files (with `OutType` 'all' or 'FITS'): `<OutName>_tile<Tile>.fits` (90 MB), the ADU file(s) above, the source catalog
   `_Catalog.fits` (0.1 MB per 1000 sources) and `.reg`. The text catalog `_InCat.txt` is written only with `'SaveTextCat', true`.
+  The columns of `_Catalog.fits` are described [below](#the-source-catalog).
 
-  `_Catalog.fits` (off with `'SaveCatalog', false`) has the header of the image and two tables:
-  * `SOURCES`, a row per source: the row in the input list (`InRow`), the position, the distance from the inner corner of the tile, the input
-    magnitude and its filter, E(B-V), the spectrum, the ULTRASAT magnitude, the count rate, the expected number of electrons in the image
-    (`Electrons`: with the flat field and the vignetting, before the noise and the cut at the full well), the share of the PSF on the tile,
-    the background at the source, the S/N and the PSF columns. The names of the filters and of the spectra are in the header
-    (`FILTn`, `SPECn`);
-  * `BACKGROUND`, a row per component (the names are in `COMPn`): the input rate, the mean, lowest and highest number of electrons per
-    pixel, and the noise variance.
+## The source catalog
 
-  With `AddSrcImage` the catalog lists only the sources of this run; the keyword `ADDSRCAT` names the catalog of the added source image, 
-  which a run with `SaveSrcImage` writes for any `OutType`.
+`<OutName>_tile<Tile>_Catalog.fits` lists the simulated sources and the background of the image. It is written by default together with 
+the image; `'SaveCatalog', false` turns it off. The first HDU has no data, only the header of the image. The two tables are in the 
+extensions `SOURCES` (HDU 2) and `BACKGROUND` (HDU 3). All the columns are numbers; the names of the filters, spectra and background 
+components are in the header of the table. To read them:
+
+```matlab
+[Src, Head] = FITS.readTable1('SimImage_tileB_Catalog.fits');               % SOURCES and its header
+Back        = FITS.readTable1('SimImage_tileB_Catalog.fits', 'HDUnum', 3);  % BACKGROUND
+```
+
+The numbers of electrons are the expected values for the whole exposure (all the frames together), before the noise, the cosmic rays, 
+the low-count non-linearity and the cut at the full well.
+
+### SOURCES: one row per source
+
+Sources outside the tile, or without a valid flux, are not in the table: use `InRow` to match the rows to the input lists.
+
+The examples are the row of a Sun-like star of Gaia G = 16 mag in a single 300 s exposure (`FILT1` = 'GAIA/G', `SPECTYPE` = 'PICKLES'), made with
+
+```matlab
+ultrasat.usim('Cat', [1500 2500], 'Mag', 16, 'FiltFam', 'GAIA', 'Filt', 'G', 'Ebv', 0.05, ...
+              'SpecType', 'Pickles', 'Spec', [5800 4.4], 'Exposure', [1 300]);
+```
+
+| Column | Unit | Example | Explanation |
+|---|---|---|---|
+| `InRow` | | 1 | the row of the source in the input lists (`Cat`, `Mag`, `Spec`, ...) |
+| `RA`, `Dec` | deg | 219.4548, 56.6650 | sky position |
+| `X`, `Y` | pix | 1500, 2500 | position on the tile: X is the column and Y the row of the image, the center of the first pixel is (1, 1) |
+| `FieldRad` | deg | 4.407 | distance from the inner corner of the tile (the telescope axis) |
+| `InMag` | mag | 16 | the input magnitude, before extinction; an input NaN is replaced by 100 (practically no flux) |
+| `FiltNum` | | 1 | the filter of `InMag`: number n means the name in the header keyword `FILTn`, e.g. `GAIA/G`. For `ULTRASAT` it is the filter of the zone `FiltZone` |
+| `Ebv` | mag | 0.05 | E(B-V) applied to the source |
+| `SpecNum` | | 0 | the spectrum: number n means the name in the header keyword `SPECn`. If there are no such keywords, it is the number of the input spectrum. 0 for the models described by `SpecPar1`, `SpecPar2` |
+| `SpecPar1` | | 5800 | the temperature [K] for the blackbody, Pickles and Phoenix spectra, the index for a power law; NaN for other spectra |
+| `SpecPar2` | | 4.4 | log(g) for the Pickles and Phoenix spectra; NaN for other spectra |
+| `MagU` | mag | 20.63 | the ULTRASAT AB magnitude, with extinction, in the filter of the zone `FiltZone`; NaN with `'CalculateULTRASATMag', false` |
+| `FiltZone` | | 12 | the number of the radial zone (1-25, from the telescope axis to 10 deg) of the ULTRASAT filter |
+| `CountRate` | e-/s | 1.486 | the count rate of the whole source, with extinction and the throughput at its field radius, before the flat field and the 2-D vignetting |
+| `Electrons` | e- | 448.6 | **the expected total number of electrons from the source in the image**: `CountRate` x exposure, with the flat field and the 2-D vignetting, only the part that falls on the tile |
+| `TileFrac` | | 1 | the share of the source image (its PSF, or the profile of an extended object) that falls on the tile: 1 unless it is cut by the edge |
+| `Back` | e-/pix | 67.09 | the expected background in the pixel of the source |
+| `SNR` | | 13.4 | the estimated S/N; NaN with `'CalculateCrudeSNR', false`. The default method is the best circular aperture, with the noise of the source, the mean background of the tile (not `Back`), the read-out and the cross-talk. It does not include the flat field, the 2-D vignetting and the cut by the tile edge |
+| `PSF_DX`, `PSF_DY` | pix | 0, 0 | the offset of the PSF center from the center of its stamp, corrected at the injection; 0 for `'PSFCenter', 'none'` (default) |
+| `PSF_UNC` | | 0 | the share of the source counts that comes from uncertain laboratory PSFs (large field radius, red light); NaN if the PSF library has no such information |
+| `PSF_FLAG` | | 0 | 0: good PSF; 1: uncertain; 2: folded at the edge of the laboratory image; 3: both. Set where the share is above `PSFUncertainLevel` (def. to 0.01) |
+
+Header keywords of this table: `EXPTIME` (total exposure [s]), `NEXP` (number of exposures), `SPECTYPE` (kind of the input spectra: BB, PL, 
+PICKLES, PHOENIX, TAB or AstroSpec), `SNRMETH` (the S/N method), `FILTn`, `SPECn`, and `EXTPROF` (the profile) for extended objects.
+
+### BACKGROUND: one row per component
+
+The rows are: 1 zodiacal light, 2 Cherenkov, 3 stray light, 4 dark current, 5 read-out noise, 6 cross-talk noise, 7 total 
+(the names are also in the header keywords `COMP1` ... `COMP7`). The examples are the row of the zodiacal light 
+in the same image.
+
+| Column | Unit | Example | Explanation |
+|---|---|---|---|
+| `Component` | | 1 | the number of the component |
+| `Rate` | e-/pix/s | 0.09 | the input rate (the mean, if a map is given); NaN for the read-out and cross-talk noise |
+| `Mean`, `Min`, `Max` | e-/pix | 27, 25.05, 28.59 | the expected level in the image: the mean of the tile, the lowest and the highest pixel; 0 for the read-out and cross-talk noise |
+| `Variance` | e-^2/pix | 27 | the noise variance, the mean of the tile |
+
+For example, the default background of a single 300 s exposure has the mean 27 + 15 + 12 + 12 = 66 e-/pix and the variance 66 + 6 + 2 = 74 e-^2/pix.
+
+### Notes
+
+* With `AddSrcImage` the catalog lists only the sources of this run. The keyword `ADDSRCAT` in the first HDU names the catalog of the added 
+  source image, which a run with `SaveSrcImage` writes for any `OutType`.
+* The output AstroImage object holds a shorter catalog (`SimImage.CatData`) with the columns `X`, `Y`, `Counts/s` (= `CountRate`), `InMAG`, 
+  `MagU`, `SNR`, `RA`, `Dec`, `PSF_DX`, `PSF_DY`, `PSF_UNC` and `PSF_FLAG`.
+* The optional text file `_InCat.txt` (`'SaveTextCat', true`) has the first eight of these columns.
 
 ## Examples
 
