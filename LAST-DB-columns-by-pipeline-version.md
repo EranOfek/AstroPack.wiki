@@ -81,5 +81,7 @@ columns misses them.
   28 million other rows still have RA outside 0–360, but their indices are right. In 3.9 million of the corrected rows
   `ingestion_time` is NULL, because their ingestion time had not been stored.
 * **v0 table `visit_asteroids`:** corrected on 2026 Dec 23: the wrong indices (57 rows) and RA (18,065 rows).
-* **v0 table `proc_src`:** not corrected: about 167 million wrong rows (below 0.1%, estimated).
+* **v0 table `proc_src`:** the wrong indices (166.7 million rows) were corrected on 2026 Dec 23, with RA in the same rows. About
+  175 million other rows still have RA outside 0–360, but their indices are right. In 32 million of the corrected rows
+  `ingestion_time` is NULL, for the same reason as in `visit_src`.
   The v0 tables will be removed in about mid-2027.
