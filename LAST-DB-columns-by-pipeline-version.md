@@ -73,6 +73,7 @@ columns misses them.
   in the image tables also RA and the corner columns. The ingestion now corrects these values when it reads old files.
 * **Image and catalogue files:** not corrected. When reading files of these versions, bring RA into 0–360 and
   recompute the indices from RA and Dec (`celestial.healpix.ang2pix` with `'UniqueID',true`, Nside 2^3, 2^8, 2^16).
-* **`diff_src` and the v0 tables:** not corrected. Wrong rows: `diff_src` 111,607; `visit_images` 9,914; `raw_images`
-  5,410; `visit_asteroids` 57; `ref_images` 47; `visit_src` about 24 million and `proc_src` about 167 million (both
-  below 0.1%, estimated). The v0 tables will be removed in about mid-2027.
+* **v0 table `last.visit_images`:** corrected on 2026 Dec 23: the wrong indices (9,914 rows), RA and the corner columns.
+  The older copies `visit_images2506` and `visit_images2508` were not corrected.
+* **`diff_src` and the other v0 tables:** not corrected. Wrong rows: `diff_src` 111,607; `raw_images` 5,410; `visit_asteroids` 57;
+  `ref_images` 47; `visit_src` about 24 million and `proc_src` about 167 million (both below 0.1%, estimated). The v0 tables will be removed in about mid-2027.
