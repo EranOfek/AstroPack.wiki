@@ -76,6 +76,9 @@ columns misses them.
 * **v0 image tables `visit_images`, `ref_images` and `raw_images`:** corrected on 2026 Dec 23: the wrong indices (9,914, 47
   and 5,410 rows), RA and the corner columns (`raw_images` has none). The older copies `visit_images2506` and
   `visit_images2508` were not corrected.
-* **`diff_src` and the other v0 tables:** not corrected. Wrong rows: `diff_src` 111,607; `visit_asteroids` 57; `visit_src`
-  about 24 million and `proc_src` about 167 million (both below 0.1%, estimated).
+* **`diff_src` (both servers):** corrected on 2026 Dec 23: the wrong indices (111,607 rows) and RA (227,415 rows).
+* **v0 table `visit_src`:** the wrong indices (24.3 million rows) were corrected on 2026 Dec 23, with RA in the same rows. About
+  28 million other rows still have RA outside 0–360, but their indices are right. In 3.9 million of the corrected rows
+  `ingestion_time` is NULL, because their ingestion time had not been stored.
+* **Other v0 tables:** not corrected. Wrong rows: `visit_asteroids` 57; `proc_src` about 167 million (below 0.1%, estimated).
   The v0 tables will be removed in about mid-2027.
